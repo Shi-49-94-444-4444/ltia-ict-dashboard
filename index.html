@@ -595,6 +595,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
     </div>
     <div class="actions">
       <div class="clockbox"><div class="time" id="liveTime">--:--:--</div><div class="date" id="liveDate">--/--/----</div><div class="date" id="dataStatus">Loading Excel data…</div></div>
+      <button class="btn analysis-link" type="button" onclick="window.location.href='analysis.html'">Analysis</button>
       <button class="btn hide-sm btn-print" onclick="printCurrentView()">Print</button>
       <button type="button" class="btn hide-sm freeze-column-btn" id="freezeColumnBtn" onclick="toggleFreezeFirstColumn()" aria-pressed="false">Freeze</button>
       <button class="btn primary" onclick="resetFilters()">Default</button>
@@ -1399,6 +1400,13 @@ window.addEventListener('focus',()=>reloadPublishedData(false));
     padding:13px 10px !important;
     font-size:13px !important;
   }
+}
+</style>
+
+<style id="analysis-navigation-responsive">
+@media screen and (max-width:700px) {
+  .actions .analysis-link { grid-column:2; }
+  .actions .btn.primary { grid-column:3; }
 }
 </style>
 

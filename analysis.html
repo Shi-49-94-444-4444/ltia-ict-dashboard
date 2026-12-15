@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LTIA ICT Dashboard | Document Analytics</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233562c9'/%3E%3Cpath d='M49 8 17 43l-3-3L49 8Z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f6fc;--card:#fff;--ink:#1e2b43;--muted:#7e899c;--line:#e4eaf3;--blue:#5877df;--green:#39a88e;--orange:#e8a15e;--red:#c8796e;--purple:#9274bf;--teal:#4a9eaa;--shadow:0 4px 18px rgba(33,51,88,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+.app{max-width:1920px;margin:auto;padding:18px 24px 36px}
+.top{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:var(--shadow)}
+.brand{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#6379b5;text-transform:uppercase}.title{font-size:27px;font-weight:850;letter-spacing:-.5px;margin:3px 0 0}.top-actions{margin-left:auto;display:flex;gap:8px}
+.btn{border:1px solid #dbe3f0;background:#fff;border-radius:9px;padding:9px 13px;color:#405170;font-weight:750;cursor:pointer}.btn.primary{background:#4768c9;color:#fff;border-color:#4768c9}
+.filters{margin:12px 0 10px;padding:13px 16px;background:#fff;border:1px solid var(--line);border-radius:13px;display:grid;grid-template-columns:auto repeat(4,minmax(120px,1fr)) auto;gap:10px;align-items:end;box-shadow:var(--shadow)}
+.filter-label{font-size:10px;letter-spacing:1px;font-weight:900;color:#6e7b92;padding-bottom:12px}.field label{display:block;font-size:10px;font-weight:850;color:#8490a4;letter-spacing:.8px;margin:0 0 5px;text-transform:uppercase}.field select{width:100%;height:38px;border:1px solid #dfe5ef;border-radius:8px;background:#fafbfd;color:#34445f;padding:0 10px;font-weight:650}
+.meta{color:#8b96a8;font-size:11px;margin:8px 0 10px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px;min-height:112px;box-shadow:var(--shadow);position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--blue))}.klabel{font-size:10px;font-weight:900;letter-spacing:1px;color:#7f8ba0;text-transform:uppercase}.kvalue{font-size:30px;font-weight:900;letter-spacing:-.8px;margin-top:5px}.ksub{font-size:11px;color:#98a2b2;margin-top:2px}
+.section{display:flex;align-items:center;gap:10px;margin:20px 0 10px;color:#687994;font-size:11px;letter-spacing:1.3px;font-weight:900;text-transform:uppercase}.section:after{content:"";height:1px;background:#dce3ef;flex:1}.section span{background:#e4ebfb;color:#4b69bd;border-radius:6px;padding:4px 7px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.grid.equal{grid-template-columns:1fr 1fr}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 19px;box-shadow:var(--shadow);min-width:0}.eyebrow{font-size:9px;letter-spacing:1.2px;font-weight:900;color:#6981c0;text-transform:uppercase}.card h2{font-size:16px;margin:4px 0 2px;font-weight:850}.desc{font-size:11px;color:#8b96a8;margin:0 0 12px}.chart{width:100%;min-height:220px;overflow:hidden}.chart svg{width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;color:#68758b;font-size:10px}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.split{display:grid;grid-template-columns:160px 1fr;gap:15px;align-items:center}.stat-list{display:grid;gap:10px}.stat-row{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:11px;color:#637086}.stat-row b{font-size:13px;color:#27364e}.dot{width:8px;height:8px;border-radius:50%}
+.matrix-wrap{overflow:auto}.matrix{width:100%;border-collapse:separate;border-spacing:3px;font-size:10px;min-width:720px}.matrix th{color:#7e8aa0;font-weight:850;text-align:center;padding:7px 5px}.matrix th:first-child,.matrix td:first-child{text-align:left;white-space:nowrap}.matrix td{padding:9px 6px;text-align:center;border-radius:6px;font-weight:800;color:#334564}.matrix td:first-child{background:#f3f6fb}.note{font-size:10px;color:#98a2b2;margin-top:9px}
+.empty{padding:45px;text-align:center;color:#8793a7}
+@media(max-width:1000px){.app{padding:12px}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.filter-label{display:none}.grid,.grid.equal{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top{padding:14px;align-items:flex-start}.title{font-size:21px}.top-actions{flex-direction:column}.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.filters .field:last-of-type{grid-column:1/-1}.kpis{gap:8px}.kpi{padding:12px;min-height:95px}.kvalue{font-size:24px}.card{padding:14px}.split{grid-template-columns:1fr}.chart{min-height:180px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div><div class="brand">LTIA · ICT DOCUMENT MANAGEMENT</div><h1 class="title">Document Analytics</h1></div>
+    <div class="top-actions"><button class="btn" onclick="location.href='index.html'">← Document List</button><button class="btn primary" onclick="resetFilters()">↻ Reset</button></div>
+  </header>
+  <section class="filters">
+    <div class="filter-label">FILTERS</div>
+    <div class="field"><label for="typeFilter">Type</label><select id="typeFilter"><option value="">All types</option><option>RFA</option><option>RFA-SDS</option><option>RFI</option></select></div>
+    <div class="field"><label for="packageFilter">Package / Holder</label><select id="packageFilter"><option value="">All packages</option><option value="5.10">5.10 · Vietur</option><option value="5.11">5.11 · ETC</option></select></div>
+    <div class="field"><label for="systemFilter">System</label><select id="systemFilter"><option value="">All systems</option></select></div>
+    <div class="field"><label for="periodFilter">Period</label><select id="periodFilter"><option value="all">All time</option><option value="6">Last 6 months</option><option value="12">Last 12 months</option><option value="24">Last 24 months</option></select></div>
+    <button class="btn" onclick="resetFilters()">Reset</button>
+  </section>
+  <div class="meta" id="dataMeta">Loading published Excel data…</div>
+  <section class="kpis">
+    <div class="kpi" style="--accent:#5b78dc"><div class="klabel">Latest document records</div><div class="kvalue" id="kTotal">—</div><div class="ksub">Current active revisions</div></div>
+    <div class="kpi" style="--accent:#39a88e"><div class="klabel">Closed / issued</div><div class="kvalue" id="kClosed">—</div><div class="ksub">Employer has issued final response</div></div>
+    <div class="kpi" style="--accent:#e5a35f"><div class="klabel">Under review</div><div class="kvalue" id="kReview">—</div><div class="ksub">JCJV or Employer review</div></div>
+    <div class="kpi" style="--accent:#c8796e"><div class="klabel">Resubmission queue</div><div class="kvalue" id="kResub">—</div><div class="ksub">Records requiring resubmission</div></div>
+  </section>
+
+  <div class="section"><span>01</span> Document status & activity</div>
+  <section class="grid">
+    <article class="card"><div class="eyebrow">Monthly activity</div><h2>Submission & Response</h2><p class="desc">Monthly hard-copy submissions and responses recorded in the workbook.</p><div class="chart" id="monthlyChart"></div><div class="legend"><span><i style="background:#5b78dc"></i>Package submission</span><span><i style="background:#e8a15e"></i>JCJV response</span><span><i style="background:#39a88e"></i>Employer response</span></div></article>
+    <article class="card"><div class="eyebrow">Workflow status</div><h2>Current Workflow Stage</h2><p class="desc">Latest active revision grouped by review stage, independent of package holder.</p><div class="split"><div class="chart" id="holderChart"></div><div class="stat-list" id="holderLegend"></div></div><div class="note">Workflow stage is separate from package ownership (5.10 / 5.11).</div></article>
+  </section>
+
+  <div class="section"><span>02</span> Response & resubmission</div>
+  <section class="grid equal">
+    <article class="card"><div class="eyebrow">JCJV</div><h2>JCJV Response Performance</h2><p class="desc">Timely vs late response, calculated from JCJV deadline and hard-copy response date.</p><div class="split"><div class="chart" id="jcjvChart"></div><div class="stat-list" id="jcjvLegend"></div></div></article>
+    <article class="card"><div class="eyebrow">Vietur / ETC</div><h2>Resubmission Delay</h2><p class="desc">Distribution of overdue resubmissions, based on the resubmission deadline and actual date.</p><div class="chart" id="resubChart"></div><div class="note" id="resubNote"></div></article>
+  </section>
+
+  <div class="section"><span>03</span> Document distribution & responses</div>
+  <section class="grid equal">
+    <article class="card"><div class="eyebrow">Document keywords</div><h2>Documents by Keyword</h2><p class="desc">Area represents document count. The largest keyword groups are shown first.</p><div class="chart" id="keywordChart"></div></article>
+    <article class="card"><div class="eyebrow">Holder</div><h2>Documents by Holder</h2><p class="desc">Holder mapping: 5.10 → Vietur · 5.11 → ETC. Resubmission is tracked as a separate queue and can overlap either package.</p><div class="chart" id="packageChart"></div><div class="legend"><span><i style="background:#5b78dc"></i>Vietur · 5.10</span><span><i style="background:#39a88e"></i>ETC · 5.11</span><span><i style="background:#c8796e"></i>Resubmission queue (overlap)</span></div></article>
+  </section>
+  <section class="grid" style="margin-top:12px">
+    <article class="card"><div class="eyebrow">Employer response</div><h2>Response Status Overview</h2><p class="desc">Employer status values from the source workbook.</p><div class="chart" id="employerChart"></div><div class="note">A / B / C / RFCS / RBE / SUP are kept as source status codes.</div></article>
+    <article class="card"><div class="eyebrow">How to read the holder split</div><h2>Package owner vs workflow stage</h2><p class="desc">The workbook's Package field identifies the package owner: 5.10 → Vietur, 5.11 → ETC. Workflow stage remains independent: JCJV review, Employer review, Closed, or Withdrawn / Changed. Resubmission is a separate queue and may overlap either package.</p><div class="note">This separation avoids counting a document as both a different package owner and a workflow holder.</div></article>
+  </section>
+
+  <div class="section"><span>04</span> Documents by system</div>
+  <section class="card"><div class="eyebrow">All documents</div><h2>Documents by System</h2><p class="desc">Systems across columns · Current workflow stages down rows. Select filters above to narrow the matrix.</p><div class="matrix-wrap" id="systemMatrix"></div><div class="note" id="matrixNote"></div></section>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="dashboard-config.js"></script>
+<script src="excel-data-loader.js"></script>
+<script>
+'use strict';
+let ALL=[], LATEST=[], systems=[];
+const COLORS=['#5b78dc','#39a88e','#e8a15e','#c8796e','#9274bf','#4a9eaa','#9aa6b8'];
+const $=id=>document.getElementById(id);
+const num=v=>Number.isFinite(Number(v))?Number(v):0;
+const serialDate=s=>{if(!num(s))return null;return new Date(Date.UTC(1899,11,30)+num(s)*86400000)};
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function tokens(s){return String(s||'').split(/\r?\n|[,;]+/).map(x=>x.trim()).filter(Boolean)}
+function baseOf(ref){return String(ref||'').replace(/[A-Z]+$/,'')}
+function currentRows(records){const groups=new Map();records.forEach(r=>{const b=baseOf(r.ref);if(!groups.has(b))groups.set(b,[]);groups.get(b).push(r)});const out=[];for(const group of groups.values()){const active=group.filter(r=>!['X','O'].includes(String(r.withdraw||'').trim().toUpperCase()));out.push(active.length?active[active.length-1]:group[group.length-1])}return out}
+function isResub(x){return (x.current_holder==='Vietur - Resubmission') || (!!x.resub_deadline_raw && ['B','C'].includes(String(x.employer_status||'').trim().toUpperCase()))}
+function filtered(){const type=$('typeFilter').value,pkg=$('packageFilter').value,sys=$('systemFilter').value,period=$('periodFilter').value;let rows=LATEST.filter(x=>(!type||x.type===type)&&(!pkg||String(x.package||'')===pkg)&&(!sys||tokens(x.system).includes(sys)));if(period!=='all'){const cutoff=new Date();cutoff.setMonth(cutoff.getMonth()-Number(period));const min=Date.UTC(cutoff.getFullYear(),cutoff.getMonth(),1);rows=rows.filter(x=>{const d=serialDate(x.vietur_hard_serial||x.deadline_serial);return d&&d.getTime()>=min})}return rows}
+function svgDonut(values,labels,colors){const total=values.reduce((a,b)=>a+b,0)||1;let angle=-Math.PI/2;const r=72,cx=100,cy=100;let paths='';values.forEach((v,i)=>{if(!v)return;const next=angle+v/total*Math.PI*2;const x1=cx+r*Math.cos(angle),y1=cy+r*Math.sin(angle),x2=cx+r*Math.cos(next),y2=cy+r*Math.sin(next),large=next-angle>Math.PI?1:0;paths+=`<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${colors[i]}"/>`;angle=next});return `<svg viewBox="0 0 200 200" role="img"><circle cx="100" cy="100" r="74" fill="#f5f7fb"/>${paths}<circle cx="100" cy="100" r="48" fill="white"/><text x="100" y="96" text-anchor="middle" font-size="24" font-weight="850" fill="#24334c">${fmt(values.reduce((a,b)=>a+b,0))}</text><text x="100" y="114" text-anchor="middle" font-size="9" fill="#8994a6">RECORDS</text></svg>`}
+function legendRows(id,labels,values,colors){$(id).innerHTML=labels.map((l,i)=>`<div class="stat-row"><i class="dot" style="background:${colors[i]}"></i><span>${l}</span><b>${fmt(values[i])}</b></div>`).join('')}
+function barChart(id,labels,series){const W=720,H=245,L=38,R=12,T=12,B=36,plotH=H-T-B,plotW=W-L-R,max=Math.max(1,...series.flatMap(s=>s.values)),step=plotW/labels.length,barW=Math.min(20,step/(series.length+1));let out='';for(let k=0;k<=4;k++){const y=T+plotH*k/4,val=Math.round(max*(1-k/4));out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#edf1f6"/><text x="${L-8}" y="${y+3}" text-anchor="end" font-size="9" fill="#929cad">${val}</text>`}labels.forEach((l,i)=>{series.forEach((s,j)=>{const v=s.values[i]||0,h=v/max*plotH,x=L+i*step+step/2+(j-(series.length-1)/2)*(barW+3)-barW/2,y=T+plotH-h;out+=`<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${s.color}"><title>${l}: ${s.name} ${v}</title></rect>`});out+=`<text x="${L+i*step+step/2}" y="${H-12}" text-anchor="middle" font-size="9" fill="#8994a6">${l}</text>`});$(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}">${out}</svg>`}
+function hBars(id,labels,values,colors){const max=Math.max(1,...values),H=Math.max(130,labels.length*36+20),W=700,L=160,R=40;let out='';labels.forEach((l,i)=>{const y=12+i*36,w=(W-L-R)*values[i]/max;out+=`<text x="${L-12}" y="${y+17}" text-anchor="end" font-size="11" fill="#65738a">${l}</text><rect x="${L}" y="${y+3}" width="${W-L-R}" height="16" rx="8" fill="#eef1f6"/><rect x="${L}" y="${y+3}" width="${w}" height="16" rx="8" fill="${colors[i]}"/><text x="${L+w+8}" y="${y+16}" font-size="11" font-weight="800" fill="#34445f">${fmt(values[i])}</text>`});$(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}">${out}</svg>`}
+function treemap(id,entries){const W=700,H=260,sorted=entries.filter(x=>x.value>0).sort((a,b)=>b.value-a.value);if(!sorted.length){$(id).innerHTML='<div class="empty">No data</div>';return}let x=0,y=0,rowH=0,total=sorted.reduce((s,e)=>s+e.value,0);let rects='';const cols=['#4e69bf','#6683d0','#4b929a','#a6815d','#8f79b0','#527f9d','#a1a9bb','#579e91'];sorted.forEach((e,i)=>{const w=Math.max(60,W*e.value/total);if(x+w>W){x=0;y+=rowH+4;rowH=0}const h=Math.max(36,Math.min(82,(H-y)*e.value/Math.max(1,total*.22)));rowH=Math.max(rowH,h);rects+=`<g><rect x="${x}" y="${y}" width="${Math.min(w,W-x)}" height="${h}" rx="4" fill="${cols[i%cols.length]}"/><text x="${x+8}" y="${y+h/2-3}" font-size="12" font-weight="800" fill="white">${e.label.slice(0,16)}</text><text x="${x+8}" y="${y+h/2+13}" font-size="11" fill="white">${fmt(e.value)} · ${pct(e.value,total)}%</text></g>`;x+=w+4});$(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}">${rects}</svg>`}
+function monthKey(s){const d=serialDate(s);return d?`${String(d.getUTCMonth()+1).padStart(2,'0')}/${String(d.getUTCFullYear()).slice(-2)}`:null}
+function monthlyData(rows){const map=new Map();rows.forEach(x=>{[['sub',x.vietur_hard_serial],['jcjv',x.jcjv_hard_serial||x.jcjv_response_serial],['emp',x.employer_hard_serial||x.employer_email_serial]].forEach(([k,s])=>{const m=monthKey(s);if(m){if(!map.has(m))map.set(m,{sub:0,jcjv:0,emp:0,sort:serialDate(s).getTime()});map.get(m)[k]++}})});const arr=[...map.entries()].sort((a,b)=>a[1].sort-b[1].sort).slice(-12);return {labels:arr.map(x=>x[0]),sub:arr.map(x=>x[1].sub),jcjv:arr.map(x=>x[1].jcjv),emp:arr.map(x=>x[1].emp)}}
+function delayDays(x){const actual=num(x.actual_resub_serial),deadline=num(x.resub_deadline_serial);if(actual&&deadline)return Math.max(0,Math.round(actual-deadline));if(num(x.resub_delay)>0)return num(x.resub_delay);return 0}
+function render(){const rows=filtered(),total=rows.length;const holderLabels=['Under Review (JCJV)','Under Review (Employer)','Closed','Withdrawn / Changed'];const holderValues=[rows.filter(x=>x.current_holder==='JCJV').length,rows.filter(x=>x.current_holder==='Employer').length,rows.filter(x=>x.current_holder==='Closed').length,rows.filter(x=>x.current_holder==='Withdrawn / Changed').length];const resub=rows.filter(isResub);const closed=holderValues[2],review=holderValues[0]+holderValues[1];$('kTotal').textContent=fmt(total);$('kClosed').textContent=fmt(closed);$('kReview').textContent=fmt(review);$('kResub').textContent=fmt(resub.length);
+const m=monthlyData(rows);barChart('monthlyChart',m.labels,[{name:'Submission',values:m.sub,color:'#5b78dc'},{name:'JCJV response',values:m.jcjv,color:'#e8a15e'},{name:'Employer response',values:m.emp,color:'#39a88e'}]);
+$('holderChart').innerHTML=svgDonut(holderValues,holderLabels,COLORS.slice(0,4));legendRows('holderLegend',holderLabels,holderValues,COLORS.slice(0,4));
+const jc=rows.filter(x=>num(x.deadline_serial||x.deadline_calc_serial||x.deadline_serial)!==0&&num(x.jcjv_hard_serial||x.jcjv_response_serial)!==0);let timely=0,late=0;const today=Date.now();jc.forEach(x=>{const dl=num(x.deadline_serial),resp=num(x.jcjv_hard_serial||x.jcjv_response_serial);if(resp<=dl)timely++;else late++});$('jcjvChart').innerHTML=svgDonut([timely,late],['Timely','Late'],['#39a88e','#c8796e']);legendRows('jcjvLegend',['Timely response','Late response','Responses with dates'],[timely,late,jc.length],['#39a88e','#c8796e','#9aa6b8']);
+const delayRows=resub.map(delayDays).filter(v=>v>0),bins=[delayRows.filter(v=>v<=7).length,delayRows.filter(v=>v>7&&v<=14).length,delayRows.filter(v=>v>14).length];hBars('resubChart',['1–7 days late','8–14 days late','Over 14 days'],bins,['#5b78dc','#e8a15e','#c8796e']);$('resubNote').textContent=`${resub.length} records in the resubmission queue · ${delayRows.length} with a recorded overdue duration.`;
+const pkgV=rows.filter(x=>String(x.package)==='5.10').length,pkgE=rows.filter(x=>String(x.package)==='5.11').length;$('packageChart').innerHTML=`<div class="stat-list">${[['Vietur · Package 5.10',pkgV,'#5b78dc'],['ETC · Package 5.11',pkgE,'#39a88e'],['Resubmission queue',resub.length,'#c8796e']].map(([l,v,c])=>`<div><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:750;color:#647188;margin-bottom:6px"><span>${l}</span><b style="color:#2d3c55">${fmt(v)}</b></div><div style="height:13px;background:#eff2f7;border-radius:9px;overflow:hidden"><div style="height:100%;width:${pct(v,total)}%;background:${c};border-radius:9px"></div></div></div>`).join('')}</div>`;
+const empCounts=['A','B','C','RFCS','RBE','SUP'].map(s=>rows.filter(x=>String(x.employer_status||'').trim().toUpperCase()===s).length);hBars('employerChart',['A','B','C','RFCS','RBE','SUP'],empCounts,COLORS.slice(0,6));
+const kw=new Map();rows.forEach(x=>{const k=String(x.keyword||'Unspecified').trim()||'Unspecified';kw.set(k,(kw.get(k)||0)+1)});treemap('keywordChart',[...kw].map(([label,value])=>({label,value})));
+const systems=[...new Set(rows.flatMap(x=>tokens(x.system)))].sort();const stages=['JCJV','Employer','Vietur - Resubmission','Closed','Withdrawn / Changed'];const matrix=stages.map(stage=>({stage,vals:systems.map(sys=>rows.filter(x=>x.current_holder===stage&&tokens(x.system).includes(sys)).length)}));let mat=`<table class="matrix"><thead><tr><th>Current workflow stage</th>${systems.map(s=>`<th>${s}</th>`).join('')}<th>Total</th></tr></thead><tbody>`;matrix.forEach(r=>{const sum=r.vals.reduce((a,b)=>a+b,0);mat+=`<tr><td>${r.stage}</td>${r.vals.map(v=>`<td style="background:rgba(83,116,205,${v?Math.min(.72,.12+v/Math.max(1,total)*2):.04});color:${v?'#30466e':'#aab2bf'}">${v||'·'}</td>`).join('')}<td style="background:#e9eef9">${sum}</td></tr>`});mat+='</tbody></table>';$('systemMatrix').innerHTML=mat;$('matrixNote').textContent=`${systems.length} systems · ${fmt(total)} records in current selection.`;
+}
+function resetFilters(){['typeFilter','packageFilter','systemFilter'].forEach(id=>$(id).value='');$('periodFilter').value='all';render()}
+function initSystems(){systems=[...new Set(LATEST.flatMap(x=>tokens(x.system)))].sort();$('systemFilter').innerHTML='<option value="">All systems</option>'+systems.map(s=>`<option>${s}</option>`).join('')}
+async function load(){try{const r=await window.LTIAExcelLoader.load();ALL=r.payload.records||[];LATEST=ALL.filter(x=>x.is_latest_calc);if(!LATEST.length)LATEST=currentRows(ALL);initSystems();render();$('dataMeta').textContent=`${fmt(LATEST.length)} latest active document chains · Source date ${r.payload.source_modified||r.payload.published_at||'—'} · Data refreshes automatically`; }catch(e){$('dataMeta').textContent='Unable to load Excel data. '+e.message;console.error(e)}}
+['typeFilter','packageFilter','systemFilter','periodFilter'].forEach(id=>$(id).addEventListener('change',render));
+load();setInterval(load,Number(window.LTIAExcelLoader.config.refreshMs)||15000);
+</script>
+</body></html>
