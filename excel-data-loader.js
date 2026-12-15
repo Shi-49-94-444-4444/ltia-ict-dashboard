@@ -12,87 +12,40 @@
     'RFA': {
       type: 'RFA',
       columns: {
-        system: 2,
-        keyword: 3,
-        ref: 4,
-        deadline: 5,
-        subject: 6,
-        subject_vi: 7,
-        jcjv_status: 8,
-        processing: 9,
-        delay: 10,
-        withdraw: 11,
-        links: [12, 13, 14, 15, 16],
-        employer_status: 17,
-        vietur_soft: 18,
-        vietur_email: 19,
-        vietur_hard: 20,
-        jcjv_response: 21,
-        jcjv_hard: 22,
-        signed_by: 23,
-        employer_email: 24,
-        employer_hard: 25,
-        resub_deadline: 26,
-        actual_resub: 27,
-        resub_assessment: 28,
-        resub_delay: 29,
-        notes: 30
+        package: 1, system: 2, keyword: 3, ref: 4, deadline: 5, subject: 6, subject_vi: 7,
+        jcjv_status: 8, processing: 9, delay: 10, withdraw: 11,
+        links: [12, 13, 14, 15, 16], employer_status: 17,
+        vietur_soft: 18, vietur_email: 19, vietur_hard: 20,
+        jcjv_response: 21, jcjv_hard: 22, signed_by: 23,
+        employer_email: 24, employer_hard: 25,
+        resub_deadline: 26, actual_resub: 27, resub_assessment: 28,
+        resub_delay: 29, notes: 30
       }
     },
     'RFA-SDS': {
       type: 'RFA-SDS',
       keyword: 'SDS',
       columns: {
-        system: 2,
-        ref: 3,
-        deadline: 4,
-        subject: 5,
-        subject_vi: 6,
-        jcjv_status: 7,
-        processing: 8,
-        delay: 9,
-        withdraw: 10,
-        links: [11, 12, 13, 14, 15],
-        employer_status: 16,
-        vietur_soft: 17,
-        vietur_email: 18,
-        vietur_hard: 19,
-        jcjv_response: 20,
-        jcjv_hard: 21,
-        signed_by: 22,
-        employer_email: 23,
-        employer_hard: 24,
-        resub_deadline: 25,
-        actual_resub: 26,
-        resub_assessment: 27,
-        resub_delay: 28,
-        notes: 29
+        package: 1, system: 2, ref: 3, deadline: 4, subject: 5, subject_vi: 6,
+        jcjv_status: 7, processing: 8, delay: 9, withdraw: 10,
+        links: [11, 12, 13, 14, 15], employer_status: 16,
+        vietur_soft: 17, vietur_email: 18, vietur_hard: 19,
+        jcjv_response: 20, jcjv_hard: 21, signed_by: 22,
+        employer_email: 23, employer_hard: 24,
+        resub_deadline: 25, actual_resub: 26, resub_assessment: 27,
+        resub_delay: 28, notes: 29
       }
     },
     'RFI': {
       type: 'RFI',
       keyword: 'RFI',
       columns: {
-        system: 2,
-        ref: 3,
-        deadline: 4,
-        subject: 5,
-        subject_vi: 6,
-        jcjv_status: 7,
-        processing: 8,
-        delay: 9,
-        withdraw: 10,
-        links: [11, 12, 13, 14, 15],
-        employer_status: 16,
-        vietur_soft: 17,
-        vietur_email: 18,
-        vietur_hard: 19,
-        jcjv_response: 20,
-        jcjv_hard: 21,
-        signed_by: 22,
-        employer_email: 23,
-        employer_hard: 24,
-        notes: 25
+        package: 1, system: 2, ref: 3, deadline: 4, subject: 5, subject_vi: 6,
+        jcjv_status: 7, processing: 8, delay: 9, withdraw: 10,
+        links: [11, 12, 13, 14, 15], employer_status: 16,
+        vietur_soft: 17, vietur_email: 18, vietur_hard: 19,
+        jcjv_response: 20, jcjv_hard: 21, signed_by: 22,
+        employer_email: 23, employer_hard: 24, notes: 25
       }
     }
   };
@@ -100,10 +53,7 @@
   const EXCEL_EPOCH_UTC = Date.UTC(1899, 11, 30);
 
   function encodeCell(row, col) {
-    return XLSX.utils.encode_cell({
-      r: row,
-      c: col
-    });
+    return XLSX.utils.encode_cell({ r: row, c: col });
   }
 
   function cell(ws, row, col) {
@@ -187,18 +137,22 @@
     return text(ref).replace(/[A-Z]+$/, '');
   }
 
+  function resolvePackageOwner(packageValue, ref) {
+    const p = String(packageValue || '').trim();
+    const r = String(ref || '');
+    if (/^5\.10(?:\b|$)/.test(p) || /LTIA-5\.10-/i.test(r)) return 'Vietur';
+    if (/^5\.11(?:\b|$)/.test(p) || /LTIA-5\.11-/i.test(r)) return 'ETC';
+    return 'Other';
+  }
+
   function currentHolder(record) {
-    const w = String(record.withdraw || '').trim().toUpperCase();
-    if (w === 'X' || w === 'O') return 'Withdrawn / Changed';
-
+    if (String(record.withdraw || '').trim().toUpperCase() === 'X') return 'Withdrawn / Changed';
     const emp = String(record.employer_status || '').trim().toUpperCase();
-    if (record.type === 'RFI') {
-      if (emp === 'RBE') return 'Closed';
-    } else {
+    if (record.type === 'RFI') { if (emp === 'RBE') return 'Closed'; }
+    else {
       if (emp === 'A') return 'Closed';
-      if ((emp === 'B' || emp === 'C') && record.resub_deadline_raw) return 'Vietur - Resubmission';
+      if ((emp === 'B' || emp === 'C') && record.resub_deadline_raw) return `${record.package_owner} - Resubmission`;
     }
-
     if (!record.jcjv_response_raw && !record.jcjv_hard_raw) return 'JCJV';
     return 'Employer';
   }
@@ -206,11 +160,11 @@
   function buildRecord(ws, row, spec) {
     const c = spec.columns;
     const ref = text(value(ws, row, c.ref));
-    const tt = value(ws, row, 0);
-    if (!ref || String(tt).trim() === '' || !Number.isFinite(Number(tt))) return null;
+    if (!ref || !Number.isFinite(Number(value(ws, row, 0)))) return null;
 
     const record = {
       type: spec.type,
+      package: c.package === undefined ? '' : text(value(ws, row, c.package)),
       system: text(value(ws, row, c.system)),
       keyword: spec.keyword !== undefined ? spec.keyword : text(value(ws, row, c.keyword)),
       ref,
@@ -244,6 +198,8 @@
       }
     };
 
+    record.package_owner = resolvePackageOwner(record.package, record.ref);
+    record.package = record.package || (record.package_owner === 'Vietur' ? '5.10' : record.package_owner === 'ETC' ? '5.11' : '');
     record.base = baseOf(record.ref);
     record.latest = '0';
     record.need_submission = null;
@@ -291,18 +247,14 @@
     }
 
     record.current_holder = currentHolder(record);
-    if (record.current_holder === 'Vietur - Resubmission') record.need_submission = 'YES';
+    record.is_resubmission = / - Resubmission$/.test(record.current_holder);
+    if (record.is_resubmission) record.need_submission = 'YES';
     record.is_latest_calc = false;
     return record;
   }
 
   function parseWorkbook(buffer) {
-    const workbook = XLSX.read(buffer, {
-      type: 'array',
-      cellDates: false,
-      cellHTML: false,
-      cellStyles: true
-    });
+    const workbook = XLSX.read(buffer, { type: 'array', cellDates: false, cellHTML: false, cellStyles: true });
     const records = [];
 
     Object.keys(SHEET_SPECS).forEach(sheetName => {
@@ -323,10 +275,7 @@
     });
 
     groups.forEach(group => {
-      const active = group.filter(
-        r => String(r.withdraw || '').trim().toUpperCase() !== 'X' &&
-        String(r.withdraw || '').trim().toUpperCase() !== 'O'
-      );
+      const active = group.filter(r => String(r.withdraw || '').trim().toUpperCase() !== 'X');
       const latest = active.length ? active[active.length - 1] : null;
       if (latest) latest.latest = '1';
       group.forEach(r => {
@@ -344,9 +293,7 @@
     return {
       version: shortHash(buffer),
       source_modified: sourceDate,
-      published_at: new Date().toLocaleString('en-GB', {
-        hour12: false
-      }),
+      published_at: new Date().toLocaleString('en-GB', { hour12: false }),
       records,
       error: ''
     };
@@ -383,16 +330,11 @@
     const errors = [];
     for (const url of candidates()) {
       try {
-        const response = await fetch(bust(url), {
-          cache: 'no-store'
-        });
+        const response = await fetch(bust(url), { cache: 'no-store' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const buffer = await response.arrayBuffer();
         if (!buffer.byteLength) throw new Error('Empty workbook');
-        return {
-          payload: parseWorkbook(buffer),
-          url
-        };
+        return { payload: parseWorkbook(buffer), url };
       } catch (err) {
         errors.push(`${url}: ${err.message}`);
       }

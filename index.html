@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LTIA ICT Document Dashboard - Shared</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2064%2064'%3E%3Crect width='64' height='64' rx='14' fill='%233562c9'/%3E%3Cpath d='M49,8c1,-1 3,0 2,2L39,34l-2,12-4,4-3,-13L17,43l-3,-3 13,-10L15,18l4,-2 12,12L49,8Z' fill='%23fff'/%3E%3Cpath d='M9,53c5,-1 10,-4 15,-8' fill='none' stroke='%23b9d0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f4f7fb; --card:#fff; --line:#e4e9f1; --text:#202736; --muted:#7e889b;
@@ -43,7 +42,7 @@
 .main{padding:22px 28px 40px;max-width:1920px;margin:auto}
 .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:17px;padding:10px 12px;background:#f9fbff;border:1px solid #e2e8f4;border-radius:10px}.search{flex:1;max-width:620px;position:relative}.search input{width:100%;height:42px;border:1px solid #dce2eb;border-radius:9px;padding:0 40px 0 14px;background:#fff;outline:none}.search input:focus{border-color:#8da9ec;box-shadow:0 0 0 3px #eaf0ff}
 .select{height:42px;border:1px solid #dce2eb;border-radius:9px;padding:0 34px 0 11px;background:#fff;color:#4f5969;font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:12px;margin-bottom:18px}.kpi{height:162px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;box-shadow:0 1px 2px rgba(20,40,70,.02)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:12px;margin-bottom:18px}.kpi{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;box-shadow:0 1px 2px rgba(20,40,70,.02)}
 .kpi.docs{border-top:4px solid #5f82d8}
 .kpi.jcjv-review{border-top:4px solid #e5a448}
 .kpi.employer-pending{border-top:4px solid #d5bf48}
@@ -65,7 +64,7 @@
 .filter-chipbar{display:none;align-items:center;gap:8px;margin:0 0 12px;padding:8px 11px;border:1px solid #dfe6f2;background:#fff;border-radius:9px;color:#596579;font-size:12px}
 .filter-chipbar.show{display:flex}.filter-chipbar b{color:#30415f}.filter-clear{margin-left:auto;border:0;background:#eef3fb;color:#50617d;border-radius:6px;padding:5px 9px;font-weight:750;cursor:pointer}
 .table-card{background:#fff;border:1px solid #dfe5ef;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(20,40,70,.02);border-top:4px solid #6f86b8}
-.table-wrap{overflow:auto;height:clamp(320px, calc(100vh - 260px), 640px);max-height:640px} table{border-collapse:separate;border-spacing:0;width:100%;min-width:1450px}
+.table-wrap{overflow:auto;max-height:calc(100vh - 260px)} table{border-collapse:separate;border-spacing:0;width:100%;min-width:1450px}
 th{position:sticky;top:0;background:#f8fafc;z-index:2;text-align:left;color:#566174;font-size:12px;padding:12px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
 th:nth-child(1),th:nth-child(2),th:nth-child(3),th:nth-child(4){background:#eef3ff;color:#405b96}
     th:nth-child(1),th:nth-child(4){text-align:left}
@@ -88,35 +87,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
 .related-list{padding-top:8px}.related-item{display:flex;align-items:center;gap:9px;padding:10px 2px;border-bottom:1px solid #edf0f5}.related-item .doc{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.notes{white-space:pre-wrap;color:#586477;padding:12px 2px}
 .small-link{display:inline-block;margin-right:9px;margin-bottom:4px}
 .empty{padding:40px;text-align:center;color:#8c96a6}
-.system-cell{
-  white-space:pre-line;
-  line-height:1.25;
-}
-.sortable{
-  cursor:pointer;
-  user-select:none;
-}
-.sortable:hover{
-  filter:brightness(.94);
-}
-.sort-icon{
-  display:inline-block;
-  margin-left:5px;
-  font-size:11px;
-  font-weight:900;
-  opacity:.45;
-  vertical-align:middle;
-}
-.sortable.active .sort-icon{
-  opacity:1;
-}
-.sortable.active.desc .sort-icon{
-  color:#3159a6;
-}
-.sortable.active.asc .sort-icon{
-  color:#3159a6;
-}
-@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi{height:auto;min-height:162px}.table-wrap{height:clamp(300px, calc(100vh - 300px), 640px)}.modal-body{grid-template-columns:1fr}.leftgrid{grid-template-columns:1fr}.tabs{display:none}.actions .hide-sm{display:none}}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.modal-body{grid-template-columns:1fr}.leftgrid{grid-template-columns:1fr}.tabs{display:none}.actions .hide-sm{display:none}}
 
 
 /* Action buttons - clean neutral style */
@@ -130,7 +101,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
   .kpis{grid-template-columns:repeat(5,1fr)!important;gap:6px!important;margin-bottom:10px!important}
   .kpi{box-shadow:none!important;border:1px solid #cfd6e3!important;break-inside:avoid}
   .table-card{overflow:visible!important;border:1px solid #bcc6d6!important;box-shadow:none!important}
-  .table-wrap{overflow:visible!important;height:auto!important;min-height:0!important;max-height:none!important}
+  .table-wrap{overflow:visible!important;max-height:none!important}
   table{font-size:8.5pt!important;width:100%!important}
   th{position:static!important}
   td,th{white-space:normal!important;padding:6px 5px!important}
@@ -164,7 +135,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
     outline:0!important;
     box-shadow:none!important;
     overflow:visible!important;
-    height:auto!important;min-height:0!important;max-height:none!important;
+    max-height:none!important;
     width:100%!important;
   }
   table{
@@ -252,326 +223,18 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
 }
 </style>
 
-
-<style id="initial-dashboard-loading-style">
-  @keyframes ltiaShimmer {
-    0% { background-position: 180% 0; }
-    100% { background-position: -80% 0; }
-  }
-  @keyframes ltiaReveal {
-    from { opacity: .35; }
-    to { opacity: 1; }
-  }
-  .ltia-skeleton {
-    background: linear-gradient(100deg, #edf1f7 15%, #f8faff 35%, #e8edf5 55%);
-    background-size: 220% 100%;
-    animation: ltiaShimmer 1.35s ease-in-out infinite;
-    border-radius: 5px;
-  }
-  /* KPI titles are fixed UI labels, so keep them visible during initial data loading. */
-  body.is-loading .kpi .value {
-    width: 52px; height: 35px; line-height: 35px; margin: 4px auto 0; color: transparent !important;
-    background: linear-gradient(100deg, #edf1f7 15%, #f8faff 35%, #e8edf5 55%);
-    background-size: 220% 100%; animation: ltiaShimmer 1.35s ease-in-out infinite;
-    border-radius: 5px; font-size: 0 !important;
-  }
-  /* TOTAL/RFA/RFA-SDS/RFI labels are static; shimmer only their numeric values. */
-  body.is-loading .ks b {
-    display:block; width: 28px; height: 22px; line-height: 22px; margin: 0 auto; color: transparent !important;
-    background: linear-gradient(100deg, #edf1f7 15%, #f8faff 35%, #e8edf5 55%);
-    background-size: 220% 100%; animation: ltiaShimmer 1.35s ease-in-out infinite;
-    border-radius: 4px; font-size: 0 !important;
-  }
-  body.is-loading .table-wrap { pointer-events: none; }
-  .skeleton-row td { height: 42px; }
-  .skeleton-row .sk-line { display:block; height:10px; width:72%; }
-  .skeleton-row td:nth-child(1) .sk-line { width:88%; }
-  .skeleton-row td:nth-child(2) .sk-line { width:35px; }
-  .skeleton-row td:nth-child(3) .sk-line { width:55px; }
-  .skeleton-row td:nth-child(4) .sk-line { width:92%; }
-  .skeleton-row td:nth-child(5) .sk-line,
-  .skeleton-row td:nth-child(6) .sk-line { width:68px; }
-  .skeleton-row td:nth-child(7) .sk-line,
-  .skeleton-row td:nth-child(9) .sk-line { width:30px; }
-  .skeleton-row td:nth-child(11) .sk-line { width:64px; }
-  .skeleton-row td:nth-child(12) .sk-line { width:76px; }
-  body.data-ready .kpi { animation: ltiaReveal .34s ease-out both; }
-  body.data-ready .kpi:nth-child(2) { animation-delay:.035s; }
-  body.data-ready .kpi:nth-child(3) { animation-delay:.07s; }
-  body.data-ready .kpi:nth-child(4) { animation-delay:.105s; }
-  body.data-ready .kpi:nth-child(5) { animation-delay:.14s; }
-  body.data-ready .table-card { animation: ltiaReveal .38s ease-out .08s both; }
-  @media (prefers-reduced-motion: reduce) {
-    .ltia-skeleton,
-    body.is-loading .kpi .value,
-    body.is-loading .ks b { animation:none !important; }
-    body.data-ready .kpi, body.data-ready .table-card { animation:none !important; }
-  }
+<style id="ict-shared-analysis-v1">
+.primary-nav{display:flex;align-items:stretch;gap:6px;margin-left:18px}.primary-nav-btn{border:0;background:transparent;color:#687286;font-weight:800;font-size:13px;padding:0 17px;position:relative;cursor:pointer}.primary-nav-btn:after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px;background:transparent}.primary-nav-btn.active{color:#4167bd}.primary-nav-btn.active:after{background:#4167bd}
+.page-section{display:none;min-width:0}.page-section.active{display:block}.toolbar{flex-wrap:wrap}.toolbar .search{flex:1 1 260px;min-width:190px}.period-filter select{height:40px;min-width:110px;border:1px solid #dce3ed;border-radius:10px;background:#fff;color:#39465b;padding:0 10px;font-weight:700;font-size:12px}
+.analysis-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding:22px 4px 18px}.analysis-heading .eyebrow,.card-kicker{font-size:10px;letter-spacing:1.15px;font-weight:850;color:#6881b7}.analysis-heading h1{margin:5px 0 4px;font-size:28px;line-height:1.12;color:#202b42;font-weight:900}.analysis-heading p,.analysis-card>p{margin:0;color:#7d8798;font-size:12px;line-height:1.5}.analysis-scope{background:#edf2ff;color:#536fae;padding:8px 12px;border-radius:8px;font-size:11px;font-weight:800;white-space:nowrap}.analysis-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 2px 18px}.analysis-kpi{background:#fff;border:1px solid #e6eaf1;border-radius:12px;padding:13px 16px;box-shadow:0 3px 12px rgba(30,48,82,.025);cursor:pointer}.analysis-kpi small{display:block;color:#7c8798;font-size:9px;font-weight:850;letter-spacing:.8px}.analysis-kpi strong{display:block;margin-top:5px;color:#26344c;font-size:24px;font-weight:900}.analysis-kpi span{display:block;margin-top:2px;color:#8b95a4;font-size:10px}.section-label{display:flex;align-items:center;gap:10px;margin:8px 2px 12px;color:#69758b;font-size:11px;font-weight:900;letter-spacing:1.2px}.section-label span{background:#e4ebff;color:#5874b9;padding:5px 8px;border-radius:6px;letter-spacing:.5px}.analysis-grid{display:grid;gap:14px;margin-bottom:18px;min-width:0}.analysis-grid.two-col{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.analysis-card{background:#fff;border:1px solid #e6eaf1;border-radius:14px;box-shadow:0 3px 14px rgba(30,48,82,.035);padding:18px 20px;min-width:0;overflow:hidden}.analysis-card h2{font-size:17px;color:#202b42;margin:5px 0;font-weight:850}.chart-area{min-height:220px;margin-top:16px;display:flex;align-items:flex-end;gap:10px;overflow-x:auto;padding:5px 2px 0}.month-group{flex:1 0 44px;min-width:44px;height:200px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;cursor:pointer}.month-bars{height:170px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px;border-bottom:1px solid #e8edf4;padding:0 2px}.month-bar{width:9px;min-height:2px;border-radius:4px 4px 0 0;transition:height .25s ease}.month-label{font-size:10px;color:#8a93a2;white-space:nowrap}.chart-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;color:#778294;font-size:10px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.donut-layout{display:flex;align-items:center;gap:20px;min-height:220px;padding:16px 4px}.donut{width:138px;height:138px;flex:0 0 138px;border-radius:50%;position:relative;display:grid;place-items:center;background:#eef1f6}.donut:after{content:"";position:absolute;width:86px;height:86px;border-radius:50%;background:#fff}.donut-center{position:relative;z-index:1;text-align:center;color:#26344d;font-size:24px;font-weight:900}.donut-center small{display:block;font-size:8px;letter-spacing:.8px;color:#8993a2;font-weight:800}.donut-legend{display:grid;gap:11px;min-width:0;flex:1}.donut-legend button{display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:0;padding:3px 0;text-align:left;color:#5d687a;font-size:11px;cursor:pointer}.donut-legend strong{font-size:13px;color:#29374e}.horizontal-chart{display:grid;gap:12px;margin-top:20px}.hbar-row{display:grid;grid-template-columns:minmax(90px,130px) minmax(60px,1fr) 36px;gap:10px;align-items:center;cursor:pointer}.hbar-label{font-size:11px;color:#586579;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbar-track{height:10px;background:#eef1f6;border-radius:99px;overflow:hidden}.hbar-fill{height:100%;border-radius:99px}.hbar-value{text-align:right;font-size:11px;font-weight:850;color:#344158}.matrix-wrap{overflow-x:auto;margin-top:15px}.matrix{border-collapse:separate;border-spacing:3px;width:100%;min-width:580px;font-size:10px}.matrix th{color:#7c8798;font-weight:850;padding:7px 6px;text-align:center;white-space:nowrap}.matrix th:first-child{text-align:left;min-width:120px}.matrix td{background:#edf1fa;border-radius:5px;text-align:center;padding:9px 7px;color:#334361;font-weight:800;cursor:pointer}.matrix td:hover{outline:2px solid #8199df}.matrix td:first-child{background:#f4f6fa;text-align:left;color:#536078;cursor:default}.analysis-footnote{font-size:10px;color:#8a93a2;padding:14px 4px 20px}
+.analysis-drill-overlay{position:fixed;inset:0;background:rgba(20,30,48,.46);z-index:10050;display:none;align-items:center;justify-content:center;padding:20px}.analysis-drill-overlay.show{display:flex}.analysis-drill-modal{background:#fff;border-radius:16px;width:min(760px,96vw);max-height:82vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(12,25,48,.22);overflow:hidden}.analysis-drill-head{padding:18px 20px;border-bottom:1px solid #e4e9f1;display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.analysis-drill-head h2{margin:4px 0;color:#26344c;font-size:18px}.analysis-drill-head p{margin:0;color:#8993a2;font-size:11px}.analysis-drill-list{overflow:auto;padding:8px 14px 14px}.analysis-drill-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid #edf0f5}.analysis-drill-row button{border:0;background:transparent;text-align:left;color:#38558e;font-size:12px;font-weight:800;cursor:pointer;overflow-wrap:anywhere}.analysis-drill-row span{font-size:10px;color:#8791a2;white-space:nowrap}
+.table-wrap table{min-width:1500px;border-collapse:separate;border-spacing:0}.table-wrap th.row-no-head,.table-wrap td.row-no{width:52px;min-width:52px;max-width:52px;text-align:center}.table-wrap th.ref-head,.table-wrap td.ref{width:250px;min-width:250px;max-width:250px}.table-wrap td.row-no{font-weight:800;color:#778398;background:#fff}.table-wrap td.ref{background:#fff}.table-wrap th.row-no-head,.table-wrap th.ref-head{position:sticky;top:0;z-index:8;background:#eef3ff}.desktop-label{display:inline}.mobile-label{display:none}
+.freeze-columns .table-wrap td.row-no,.freeze-columns .table-wrap td.ref{position:sticky;z-index:5;background:#fff}.freeze-columns .table-wrap td.row-no{left:0}.freeze-columns .table-wrap td.ref{left:52px;box-shadow:5px 0 7px -7px rgba(20,35,60,.4)}.freeze-columns .table-wrap th.row-no-head,.freeze-columns .table-wrap th.ref-head{position:sticky;top:0;z-index:15}.freeze-columns .table-wrap th.row-no-head{left:0}.freeze-columns .table-wrap th.ref-head{left:52px}
+@media(max-width:900px){.topbar{flex-wrap:wrap;gap:8px}.primary-nav{margin-left:auto}.analysis-grid.two-col{grid-template-columns:minmax(0,1fr)}.analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.primary-nav{order:3;width:100%;margin:0;justify-content:center;border-top:1px solid #edf0f5;min-height:42px}.primary-nav-btn{padding:9px 24px}.toolbar .search{flex-basis:100%;max-width:none}.toolbar .multi-filter{flex:1 1 calc(50% - 8px);min-width:0}.toolbar .multi-filter-btn{width:100%;justify-content:space-between}.period-filter{flex:1 1 calc(50% - 8px)}.period-filter select{width:100%}.analysis-heading{align-items:flex-start;flex-direction:column;padding:18px 2px 14px}.analysis-kpis{gap:8px}.analysis-kpi{padding:11px 12px}.analysis-kpi strong{font-size:21px}.analysis-scope{white-space:normal}.analysis-card{padding:15px 14px}.donut-layout{gap:12px}.donut{width:116px;height:116px;flex-basis:116px}.donut:after{width:72px;height:72px}.donut-center{font-size:20px}.hbar-row{grid-template-columns:minmax(76px,100px) minmax(40px,1fr) 28px;gap:7px}.analysis-drill-overlay{padding:8px}.analysis-drill-modal{width:100%;max-height:90vh}.desktop-label{display:none}.mobile-label{display:inline}.table-wrap table{min-width:1500px}.table-wrap th.row-no-head,.table-wrap td.row-no{width:42px;min-width:42px;max-width:42px}.table-wrap th.ref-head,.table-wrap td.ref{width:205px;min-width:205px;max-width:205px}.table-wrap td.row-no{position:sticky!important;left:0!important;z-index:6;background:#fff}.table-wrap td.ref{position:sticky!important;left:42px!important;z-index:6;background:#fff;box-shadow:5px 0 7px -7px rgba(20,35,60,.4)}.table-wrap th.row-no-head{position:sticky;left:0;top:0;z-index:16}.table-wrap th.ref-head{position:sticky;left:42px;top:0;z-index:16}}
+@media(prefers-reduced-motion:reduce){.month-bar{transition:none}}
+.skeleton-row td{height:47px;padding:10px 12px}.skeleton-row i{display:block;height:10px;width:70%;border-radius:8px;background:linear-gradient(90deg,#edf0f5 20%,#f8f9fb 42%,#edf0f5 64%);background-size:220% 100%;animation:ltiaShimmer 1.35s ease-in-out infinite}.skeleton-row td:nth-child(4n) i{width:90%}.is-loading .kpi .value{color:transparent!important;min-width:42px;min-height:24px;border-radius:6px;background:linear-gradient(90deg,#edf0f5 20%,#f8f9fb 42%,#edf0f5 64%);background-size:220% 100%;animation:ltiaShimmer 1.35s ease-in-out infinite}.is-loading .kpi-split b{color:#cbd2dc}@keyframes ltiaShimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}@media(prefers-reduced-motion:reduce){.skeleton-row i,.is-loading .kpi .value{animation:none}}
 </style>
-
-
-<style id="responsive-ux-v1">
-/* Responsive refinements: desktop layout is intentionally unchanged. */
-@media screen and (max-width: 1280px) {
-  .topbar { padding-inline: 18px; gap: 16px; }
-  .main { padding: 18px 18px 32px; }
-  .brand-title { font-size: 15px; }
-  .brand-ltia, .brand-jcjv { font-size: 16px; }
-  .logo-soft { width: 72px; height: 40px; }
-  .tab { padding-inline: 12px; }
-  .clockbox { min-width: 135px; }
-  .toolbar { flex-wrap: wrap; }
-  .search { flex: 1 1 320px; max-width: none; }
-  #typeFilterMulti, #systemFilterMulti, #keywordFilterMulti, #statusFilterMulti { flex: 1 1 135px; width:auto; }
-  #holderFilterMulti { flex: 1 1 165px; width:auto; }
-  .toolbar > div[style*="margin-left:auto"] { margin-left: 0 !important; flex: 1 0 100%; justify-content:flex-start; flex-wrap:wrap; }
-}
-@media screen and (max-width: 1050px) {
-  .topbar { position:relative; flex-wrap:wrap; gap:12px; padding:14px 18px; }
-  .brandwrap { flex:1 1 auto; min-width:0; }
-  .tabs { display:flex; order:3; flex:1 0 100%; height:auto; align-items:center; overflow-x:auto; gap:5px; padding-bottom:1px; }
-  .tab { flex:0 0 auto; padding:10px 13px; border-bottom-width:2px; white-space:nowrap; }
-  .actions { margin-left:auto; gap:7px; }
-  .clockbox { min-width:120px; }
-  .main { padding:16px 16px 28px; }
-  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  .kpi { height:auto; min-height:148px; padding:13px; }
-  .table-wrap { height:clamp(320px, calc(100dvh - 330px), 620px); max-height:620px; overscroll-behavior:contain; }
-  .modal { width:min(900px,96vw); max-height:92dvh; }
-  .modal-body { grid-template-columns:minmax(0,1fr); padding:16px; max-height:calc(92dvh - 68px); }
-  .leftgrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .detail { grid-template-columns:minmax(110px, .7fr) minmax(0,1.3fr); }
-}
-@media screen and (max-width: 700px) {
-  body { font-size:13px; }
-  .topbar { padding:11px 12px; gap:10px; }
-  .brandwrap { gap:8px; }
-  .brandlogos { gap:5px; }
-  .logo-soft { width:48px; height:34px; border-radius:8px; }
-  .brandline { gap:5px; }
-  .brand-ltia, .brand-jcjv { font-size:14px; letter-spacing:0; }
-  .brand-title { font-size:13px; line-height:1.15; }
-  .actions { width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; }
-  .clockbox { min-width:0; text-align:left; padding:0; }
-  .clockbox .time { font-size:14px; }
-  .clockbox .date { font-size:10px; }
-  .actions .btn { padding:9px 10px; font-size:12px; }
-  .tabs { gap:2px; }
-  .tab { padding:9px 11px; font-size:12px; }
-  .main { padding:12px 10px 22px; }
-  .toolbar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:9px; margin-bottom:12px; }
-  .search { grid-column:1 / -1; width:100%; min-width:0; }
-  .search input { height:42px; font-size:13px; }
-  .multi-filter { width:100% !important; min-width:0; }
-  .multi-filter-btn { padding-left:10px; padding-right:28px; font-size:12px; }
-  .multi-filter-btn:after { right:10px; }
-  .multi-filter-menu { width:max-content; min-width:100%; max-width:min(88vw,340px); max-height:min(45dvh,320px); }
-  .multi-filter-option { white-space:normal; line-height:1.25; }
-  .toolbar > div[style*="margin-left:auto"] { grid-column:1 / -1; gap:5px !important; }
-  .toolbar > div[style*="margin-left:auto"] span { padding:4px 6px !important; font-size:10px; }
-  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
-  .kpi { min-height:140px; padding:10px; border-radius:9px; }
-  .kpi .label { font-size:10px; line-height:1.25; min-height:25px; }
-  .kpi .value { font-size:23px; }
-  .kpi-split { gap:3px; margin-top:8px; padding-top:7px; }
-  .ks b { font-size:14px; }
-  .ks span { font-size:9px; }
-  .filter-chipbar { flex-wrap:wrap; padding:8px; }
-  .table-card { border-radius:9px; }
-  .table-wrap { height: min(62dvh, 560px); min-height:280px; max-height:560px; overflow:auto; -webkit-overflow-scrolling:touch; }
-  table { min-width:1320px; }
-  th { padding:11px 9px; font-size:11px; }
-  td { padding:9px; font-size:12px; }
-  /* Keep the document reference visible while horizontally scrolling the wide table. */
-  th:first-child, td:first-child { position:sticky; left:0; }
-  th:first-child { z-index:4; background:#eef3ff !important; box-shadow:2px 0 4px rgba(35,50,80,.06); }
-  td:first-child { z-index:1; background:#fff; box-shadow:2px 0 4px rgba(35,50,80,.05); min-width:175px; max-width:175px; }
-  tbody tr:hover td:first-child { background:#f7f9fd; }
-  .footerbar { flex-direction:column; gap:7px; padding:9px 10px; font-size:11px; }
-  .footerbar > :last-child { text-align:left !important; }
-  .data-coverage-note { white-space:normal; }
-  .overlay { padding:8px; align-items:flex-end; }
-  .modal { width:100%; max-width:none; max-height:94dvh; border-radius:14px 14px 8px 8px; }
-  .modal-head { min-height:58px; height:auto; padding:12px 14px; gap:10px; }
-  .modal-title { font-size:15px; line-height:1.25; overflow-wrap:anywhere; }
-  .close { font-size:28px; flex:0 0 auto; }
-  .modal-body { padding:11px; gap:11px; max-height:calc(94dvh - 58px); }
-  .leftgrid { grid-template-columns:minmax(0,1fr); gap:10px; }
-  .card-head { padding:11px 12px; }
-  .card-body { padding:11px 12px; }
-  .detail { grid-template-columns:minmax(95px,.8fr) minmax(0,1.2fr); gap:7px 9px; font-size:12px; }
-  .side-tab { padding:11px 12px; font-size:12px; }
-  .related-item { align-items:flex-start; }
-}
-@media screen and (max-width: 380px) {
-  .logo-soft { width:38px; height:30px; }
-  .brand-title { font-size:12px; }
-  .brand-ltia, .brand-jcjv { font-size:13px; }
-  .actions .btn { padding:8px; font-size:11px; }
-  .kpi { padding:8px; min-height:132px; }
-  .kpi .label { font-size:9px; }
-  .kpi-split { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .ks span { font-size:8px; }
-  .detail { grid-template-columns:1fr; gap:3px; }
-  .detail dd { margin-bottom:7px; overflow-wrap:anywhere; }
-}
-@media screen and (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
-}
-</style>
-
-<style id="responsive-ux-v2">
-/* Keep desktop layout intact; shared KPI alignment fix applies at every size. */
-.kpi > .label { text-align:center; }
-.kpi .kpi-total { width:100%; text-align:center; align-items:center; }
-@media screen and (max-width:1050px) {
-  .toolbar { align-items:stretch; }
-  .toolbar > div[style*="margin-left:auto"] { display:none !important; }
-}
-@media screen and (max-width:700px) {
-  .toolbar {
-    display:grid;
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    gap:6px;
-    padding:8px;
-    overflow:visible;
-  }
-  .search { grid-column:1 / -1; }
-  .multi-filter { width:100% !important; min-width:0; }
-  .multi-filter-btn {
-    height:38px; padding:0 18px 0 6px; text-align:center;
-    font-size:clamp(9px,2.7vw,11px); font-weight:750;
-    border-radius:8px; text-overflow:clip;
-  }
-  .multi-filter-btn:after { right:6px; width:5px; height:5px; }
-  .multi-filter-menu { left:auto; right:0; width:max-content; min-width:100%; max-width:88vw; }
-  .kpis { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; margin-bottom:10px; }
-  .kpi { min-width:0; min-height:90px; height:auto; padding:8px 4px; border-radius:8px; border-top-width:3px; }
-  .kpi > .label { min-height:30px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:clamp(8px,2.4vw,10px); line-height:1.15; overflow-wrap:anywhere; }
-  .kpi .kpi-total { margin-top:3px; }
-  .kpi .value { width:auto !important; height:auto !important; margin:0 auto !important; font-size:clamp(16px,4.5vw,22px); line-height:1.2; }
-  .kpi .kpi-total small, .kpi-split { display:none !important; }
-  .table-wrap { overflow:auto; }
-  /* The final mobile rule below freezes the row-number column only. */
-  th:first-child, td:first-child { position:static !important; left:auto !important; box-shadow:none !important; }
-  .footerbar { display:none !important; }
-}
-@media screen and (min-width:701px) and (max-width:1050px) {
-  .kpis { grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
-  .kpi { min-width:0; min-height:112px; height:auto; padding:9px 6px; }
-  .kpi > .label { min-height:30px; text-align:center; display:flex; align-items:center; justify-content:center; font-size:10px; line-height:1.15; }
-  .kpi .kpi-total small, .kpi-split { display:none !important; }
-  .kpi .value { font-size:20px; }
-  .footerbar { display:none !important; }
-  th:first-child, td:first-child { position:static !important; left:auto !important; box-shadow:none !important; }
-}
-</style>
-
-<style id="responsive-ux-v3">
-/* Responsive-only alignment polish. Desktop (>1050px) intentionally untouched. */
-@media screen and (min-width:701px) and (max-width:1050px) {
-  .tabs {
-    width:100%; min-width:0; flex:1 1 100%;
-    justify-content:space-evenly;
-    gap:clamp(4px, 1.2vw, 14px);
-  }
-  .tab { flex:0 1 auto; min-width:0; }
-  .toolbar { align-items:stretch; }
-  .toolbar > .multi-filter,
-  #typeFilterMulti, #systemFilterMulti, #keywordFilterMulti,
-  #holderFilterMulti, #statusFilterMulti {
-    width:100% !important; min-width:0; max-width:none;
-    height:42px; flex:1 1 0;
-  }
-  .multi-filter-btn { width:100%; height:42px; }
-  .kpis { grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; }
-  .kpi { width:100%; min-width:0; height:112px; min-height:112px; max-height:112px; }
-  .kpi > .label {
-    min-height:32px; display:flex; align-items:center; justify-content:center;
-    text-align:center; overflow-wrap:normal; word-break:normal; hyphens:manual;
-    text-wrap:balance; line-height:1.15; padding-inline:1px;
-  }
-}
-@media screen and (max-width:700px) {
-  .tabs {
-    display:flex; width:100%; min-width:0; flex:1 1 100%;
-    justify-content:space-evenly; align-items:center;
-    gap:clamp(2px, 1vw, 8px); overflow-x:auto;
-  }
-  .tab { flex:0 1 auto; min-width:0; padding-inline:clamp(6px, 2vw, 12px); }
-  .toolbar {
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    align-items:stretch; gap:6px;
-  }
-  .multi-filter,
-  #typeFilterMulti, #systemFilterMulti, #keywordFilterMulti,
-  #holderFilterMulti, #statusFilterMulti {
-    width:100% !important; min-width:0; max-width:none; height:38px;
-  }
-  .multi-filter-btn {
-    width:100%; min-width:0; height:38px; padding-inline:4px 15px;
-    display:block; text-align:center; font-size:clamp(7.5px, 2.15vw, 10px);
-    line-height:1.1; letter-spacing:-.15px;
-  }
-  .multi-filter-btn:after { right:5px; width:4px; height:4px; }
-  .kpis {
-    grid-template-columns:repeat(5,minmax(0,1fr));
-    grid-auto-rows:104px; align-items:stretch; gap:5px;
-  }
-  .kpi {
-    width:100%; min-width:0; height:104px; min-height:104px; max-height:104px;
-    padding:7px 3px; display:flex; flex-direction:column; align-items:stretch;
-  }
-  .kpi > .label {
-    width:100%; min-width:0; min-height:42px; max-height:42px;
-    display:flex; align-items:center; justify-content:center; text-align:center;
-    font-size:clamp(7px, 2vw, 9px); line-height:1.12; letter-spacing:-.2px;
-    overflow-wrap:normal; word-break:normal; hyphens:manual; text-wrap:balance;
-    padding:0 1px;
-  }
-  .kpi .kpi-total { width:100%; min-width:0; flex:1; margin-top:2px; justify-content:center; }
-  .kpi .value { font-size:clamp(15px, 4.2vw, 21px); line-height:1.15; }
-}
-@media screen and (max-width:380px) {
-  .tabs { gap:2px; }
-  .tab { padding-inline:5px; font-size:11px; }
-  .toolbar { gap:4px; padding:7px; }
-  .multi-filter-btn { font-size:7px; padding-inline:2px 12px; }
-  .multi-filter-btn:after { right:4px; }
-  .kpis { gap:4px; grid-auto-rows:100px; }
-  .kpi { height:100px; min-height:100px; max-height:100px; padding:6px 2px; }
-  .kpi > .label { font-size:7px; min-height:42px; max-height:42px; }
-}
-</style>
-
-
-<style id="kpi-loading-responsive-polish-v1">
-/* Fixed KPI labels stay visible; dynamic numbers alone use shimmer placeholders. */
-@media screen and (max-width:1050px) {
-  .kpi { text-align:center; }
-  .kpi > .label {
-    width:100%; text-align:center; margin-inline:auto;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .kpi .kpi-total {
-    width:100%; min-width:0; margin-inline:auto;
-    align-items:center; justify-content:center; text-align:center;
-  }
-  .kpi .value { display:block; text-align:center; margin-left:auto !important; margin-right:auto !important; }
-  /* Responsive sizing above overrides the loading placeholder dimensions; restore them only while loading. */
-  body.is-loading .kpi .value {
-    width:52px !important; height:35px !important; line-height:35px !important;
-    margin:4px auto 0 !important;
-  }
-  .kpi-split { width:100%; }
-  .ks { min-width:0; text-align:center; }
-  .ks b, .ks span { margin-left:auto; margin-right:auto; }
-}
-@media (prefers-reduced-motion: reduce) {
-  body.data-ready .kpi, body.data-ready .table-card { animation:none !important; }
-}
-</style>
-
 </head>
 <body class="is-loading">
 <div class="app">
@@ -586,17 +249,10 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
         <div class="brand-title">ICT Document Tracker</div>
       </div>
     </div>
-    <div class="tabs">
-      <button class="tab active" data-tab="all">All</button>
-      <button class="tab" data-tab="over21">UR (&gt;21D)</button>
-      <button class="tab" data-tab="under21">UR (&lt;=21D)</button>
-      <button class="tab" data-tab="timely">T.R</button>
-      <button class="tab" data-tab="late">L.R</button>
-    </div>
+    <nav class="primary-nav" aria-label="Main navigation"><button class="primary-nav-btn active" data-page="documents" onclick="switchPage('documents')">Documents</button><button class="primary-nav-btn" data-page="analysis" onclick="switchPage('analysis')">Analysis</button></nav>
     <div class="actions">
       <div class="clockbox"><div class="time" id="liveTime">--:--:--</div><div class="date" id="liveDate">--/--/----</div><div class="date" id="dataStatus">Loading Excel data…</div></div>
-      <button class="btn hide-sm btn-print" onclick="printCurrentView()">Print</button>
-      <button type="button" class="btn hide-sm freeze-column-btn" id="freezeColumnBtn" onclick="toggleFreezeFirstColumn()" aria-pressed="false">Freeze</button>
+      <button class="btn hide-sm btn-print" onclick="printCurrentView()">Print</button><button class="btn hide-sm" id="freezeBtn" onclick="toggleFreezeColumns()" aria-pressed="false">Freeze</button>
       <button class="btn primary" onclick="resetFilters()">Default</button>
     </div>
   </div>
@@ -604,20 +260,24 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
   <div class="main">
     <div class="toolbar">
       <div class="search"><input id="search" placeholder="Search Document No., subject, system..." oninput="render()"></div>
-      <div class="multi-filter" id="typeFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('typeFilter',event)">Types</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('typeFilter')">Clear selection</div></div></div>
-      <div class="multi-filter" id="systemFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('systemFilter',event)">Systems</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('systemFilter')">Clear selection</div></div></div>
-      <div class="multi-filter" id="keywordFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('keywordFilter',event)">Keywords</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('keywordFilter')">Clear selection</div></div></div>
-      <div class="multi-filter" id="holderFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('holderFilter',event)">Holders</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('holderFilter')">Clear selection</div></div></div>
-      <div class="multi-filter" id="statusFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('statusFilter',event)">Statuses</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('statusFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="typeFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('typeFilter',event)">All types</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('typeFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="systemFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('systemFilter',event)">All systems</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('systemFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="keywordFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('keywordFilter',event)">All keywords</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('keywordFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="holderFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('holderFilter',event)">All holders</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('holderFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="statusFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('statusFilter',event)">All statuses</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('statusFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="workflowFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('workflowFilter',event)">All workflows</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('workflowFilter')">Clear selection</div></div></div>
+      <div class="period-filter"><select id="periodFilter" aria-label="Period" onchange="render()"><option value="all">All time</option><option value="6">Last 6 months</option><option value="12">Last 12 months</option></select></div>
       <div style="margin-left:auto;display:flex;gap:7px;align-items:center;font-size:11px;font-weight:750;color:#6e7889">
         <span style="padding:5px 8px;border-radius:6px;background:#eef3ff;color:#4869ad">Document</span>
-        <span style="padding:5px 8px;border-radius:6px;background:#eef8e9;color:#4f753b">Vietur</span>
+        <span style="padding:5px 8px;border-radius:6px;background:#eef8e9;color:#4f753b">5.10 · Vietur</span>
+        <span style="padding:5px 8px;border-radius:6px;background:#eef5ff;color:#4e6c9c">5.11 · ETC</span>
         <span style="padding:5px 8px;border-radius:6px;background:#fff1e3;color:#8a5a1e">JCJV</span>
         <span style="padding:5px 8px;border-radius:6px;background:#fff8dc;color:#776319">Employer</span>
         <span style="padding:5px 8px;border-radius:6px;background:#f1edfb;color:#65518c">Status</span>
       </div>
     </div>
 
+    <section class="page-section active" id="documentsPage">
     <div class="kpis">
       <div class="kpi docs">
         <div class="label">LATEST DOCUMENT CHAINS</div>
@@ -672,22 +332,12 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
       <div class="table-wrap">
         <table>
           <thead><tr>
-            <th class="row-number-heading"><span class="row-number-desktop">No.</span><span class="row-number-mobile">#</span></th>
-            <th class="sortable" onclick="toggleSort('ref')">Document Reference No. <span class="sort-icon" data-sort="ref">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('type')">Type <span class="sort-icon" data-sort="type">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('system')">System <span class="sort-icon" data-sort="system">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('subject')">Subject <span class="sort-icon" data-sort="subject">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('vietur_hard')">Vietur Hard Copy <span class="sort-icon" data-sort="vietur_hard">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('deadline_calc')">JCJV Deadline <span class="sort-icon" data-sort="deadline_calc">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('jcjv_status')">JCJV Status <span class="sort-icon" data-sort="jcjv_status">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('jcjv_hard')">JCJV Hard Copy <span class="sort-icon" data-sort="jcjv_hard">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('employer_status')">Employer Status <span class="sort-icon" data-sort="employer_status">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('employer_hard')">Employer Hard Copy <span class="sort-icon" data-sort="employer_hard">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('current_holder')">Current Holder <span class="sort-icon" data-sort="current_holder">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('response')">Response Status <span class="sort-icon" data-sort="response">⇅</span></th>
-            <th class="sortable" onclick="toggleSort('delayed')">Delayed Days <span class="sort-icon" data-sort="delayed">⇅</span></th>
+            <th class="row-no-head"><span class="desktop-label">No.</span><span class="mobile-label">#</span></th><th class="ref-head">Document Reference No.</th><th>Package</th><th>Type</th><th>System</th><th>Subject</th>
+            <th>Package Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th>
+            <th>Employer Status</th><th>Employer Hard Copy</th><th>Holder / Workflow</th>
+            <th>Response Status</th><th>Delayed Days</th>
           </tr></thead>
-          <tbody id="tbody"><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr></tbody>
+          <tbody id="tbody"><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody>
         </table>
       </div>
       <div class="footerbar">
@@ -698,8 +348,23 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
         <span>Read-only shared dashboard • KPI numbers are clickable filters • Click a row to view history and links</span>
       </div>
     </div>
+    </section>
+    <section class="page-section" id="analysisPage" aria-label="Document analysis">
+      <div class="analysis-heading"><div><div class="eyebrow">LTIA · ICT DOCUMENT CONTROL</div><h1>Document Analytics</h1><p>Live analysis of the same filtered document records shown in Documents.</p></div><div class="analysis-scope" id="analysisScope">All latest document chains</div></div>
+      <div class="analysis-kpis" id="analysisKpis"></div>
+      <div class="section-label"><span>01</span> DOCUMENT STATUS &amp; ACTIVITY</div>
+      <div class="analysis-grid two-col"><article class="analysis-card"><div class="card-kicker">MONTHLY ACTIVITY</div><h2>Submission &amp; Response</h2><p>Hard-copy submissions and responses recorded in the workbook.</p><div id="monthlyChart" class="chart-area"></div></article><article class="analysis-card"><div class="card-kicker">WORKFLOW STATUS</div><h2>Current Workflow Stage</h2><p>Latest document revisions grouped by current review stage.</p><div id="workflowChart" class="donut-layout"></div></article></div>
+      <div class="section-label"><span>02</span> RESPONSE &amp; RESUBMISSION</div>
+      <div class="analysis-grid two-col"><article class="analysis-card"><div class="card-kicker">JCJV</div><h2>JCJV Response Performance</h2><p>Timely and late responses calculated against the JCJV deadline.</p><div id="responseChart" class="donut-layout"></div></article><article class="analysis-card"><div class="card-kicker">VIETUR / ETC</div><h2>Resubmission Delay</h2><p>Distribution of overdue resubmissions by elapsed days.</p><div id="resubChart" class="horizontal-chart"></div></article></div>
+      <div class="section-label"><span>03</span> DOCUMENT DISTRIBUTION &amp; RESPONSES</div>
+      <div class="analysis-grid two-col"><article class="analysis-card"><div class="card-kicker">DOCUMENT KEYWORDS</div><h2>Documents by Keyword</h2><p>Click a keyword to open its matching document list.</p><div id="keywordChart" class="horizontal-chart"></div></article><article class="analysis-card"><div class="card-kicker">EMPLOYER RESPONSE</div><h2>Response Status Overview</h2><p>Employer response status values in the current selection.</p><div id="employerChart" class="horizontal-chart"></div></article></div>
+      <div class="section-label"><span>04</span> DOCUMENTS BY SYSTEM</div>
+      <article class="analysis-card"><div class="card-kicker">ALL DOCUMENTS</div><h2>Documents by System &amp; Package</h2><p>Systems across columns, package owners down rows. Click a cell to inspect records.</p><div id="systemMatrix" class="matrix-wrap"></div></article>
+      <div class="analysis-footnote">All charts use the same in-memory dataset and active filters as Documents. No separate sample data or duplicate Excel parsing.</div>
+    </section>
   </div>
 </div>
+<div class="analysis-drill-overlay" id="analysisDrillOverlay" onclick="if(event.target===this)closeAnalysisDrill()"><div class="analysis-drill-modal"><div class="analysis-drill-head"><div><div class="card-kicker">FILTERED DOCUMENTS</div><h2 id="analysisDrillTitle">Documents</h2><p id="analysisDrillCount"></p></div><button class="close" onclick="closeAnalysisDrill()">×</button></div><div id="analysisDrillList" class="analysis-drill-list"></div></div></div>
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
   <div class="modal">
@@ -707,7 +372,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
     <div class="modal-body">
       <div class="leftgrid">
         <div class="card vietur">
-          <div class="card-head"><span class="icon v">V</span>Vietur Consortium</div>
+          <div class="card-head"><span class="icon v">V</span><span id="packageOwnerTitle">Package Submission</span></div>
           <div class="card-body"><dl class="detail" id="vieturDetails"></dl></div>
         </div>
         <div class="card jcjv">
@@ -731,50 +396,6 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
   </div>
 </div>
 
-
-<script id="initial-dashboard-loading-control">
-(function () {
-  // Fill the fixed-height table viewport with placeholders before requesting Excel.
-  var skeletonBody = document.getElementById('tbody');
-  if (skeletonBody) {
-    var skeletonTemplate = skeletonBody.querySelector('.skeleton-row');
-    while (skeletonTemplate && skeletonBody.querySelectorAll('.skeleton-row').length < 14) {
-      skeletonBody.appendChild(skeletonTemplate.cloneNode(true));
-    }
-  }
-  window.__ltiaInitialLoadDone = false;
-  window.__ltiaFinishInitialLoad = function (ok, message) {
-    // Ignore duplicate failures, but allow a late successful response to recover after timeout.
-    if (window.__ltiaInitialLoadDone && !ok) return;
-    window.__ltiaInitialLoadDone = true;
-    document.body.classList.remove('is-loading');
-    document.body.classList.toggle('data-error', !ok);
-    document.body.classList.toggle('data-ready', !!ok);
-    if (!ok) {
-      var status = document.getElementById('dataStatus');
-      if (status && message) status.textContent = message;
-      var body = document.getElementById('tbody');
-      if (body && body.querySelector('.skeleton-row')) {
-        body.innerHTML = '<tr><td colspan="13" class="empty">' +
-          (message || 'Unable to load Excel data. Please refresh the page.') +
-          '</td></tr>';
-      }
-    }
-  };
-  window.setTimeout(function () {
-    if (!window.__ltiaInitialLoadDone) {
-      var status = document.getElementById('dataStatus');
-      if (status) status.textContent = 'Still loading Excel…';
-    }
-  }, 12000);
-  window.setTimeout(function () {
-    if (!window.__ltiaInitialLoadDone) {
-      window.__ltiaFinishInitialLoad(false, 'Excel load timed out. Please refresh the page.');
-    }
-  }, 45000);
-})();
-</script>
-
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="dashboard-config.js"></script>
 <script src="excel-data-loader.js"></script>
@@ -783,7 +404,6 @@ let DATA = [];
 let latest = [];
 let byRef = {};
 let activeTab='all';
-let activeSort={key:null,direction:null};
 let activeKpiFilter=null;
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
@@ -831,7 +451,7 @@ function rowDelayedDays(x){
     const d=Number(x.response_delay_calc||0);
     return d>0 ? d : '—';
   }
-  if(x.current_holder==='Vietur - Resubmission'){
+  if(/ - Resubmission$/.test(x.current_holder||'')){
     const d=Number(resubDelayedDays(x)||0);
     return d>0 ? d : '—';
   }
@@ -850,7 +470,7 @@ function kpiMatches(x, f){
     return !f.sub || x.type===f.sub;
   }
   if(f.group==='resub'){
-    if(x.current_holder!=='Vietur - Resubmission' || !['RFA','RFA-SDS'].includes(x.type)) return false;
+    if(!x.is_resubmission || !['RFA','RFA-SDS'].includes(x.type)) return false;
     return !f.sub || x.type===f.sub;
   }
   if(f.group==='closed'){
@@ -885,189 +505,57 @@ function clearKpiFilter(){
   render();
 }
 
-const MULTI_FILTERS={typeFilter:{label:'Types',values:[]},systemFilter:{label:'Systems',values:[]},keywordFilter:{label:'Keywords',values:[]},holderFilter:{label:'Holders',values:[]},statusFilter:{label:'Statuses',values:[]}};
+const MULTI_FILTERS={typeFilter:{label:'All types',values:[]},systemFilter:{label:'All systems',values:[]},keywordFilter:{label:'All keywords',values:[]},holderFilter:{label:'All holders',values:[]},statusFilter:{label:'All statuses',values:[]},workflowFilter:{label:'All workflows',values:[]}};
 function mfState(id){return MULTI_FILTERS[id].values;}
 function mfEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setMultiOptions(id,groups){const root=document.getElementById(id+'Multi');if(!root)return;const box=root.querySelector('.multi-filter-options'),selected=new Set(mfState(id));let html='';groups.forEach(g=>{if(g.label)html+=`<div class="multi-filter-group">${mfEsc(g.label)}</div>`;g.items.forEach(it=>{const val=typeof it==='string'?it:it.value,text=typeof it==='string'?it:it.text;html+=`<label class="multi-filter-option"><input type="checkbox" value="${mfEsc(val)}" ${selected.has(val)?'checked':''} onchange="multiFilterChanged('${id}',this)"><span>${mfEsc(text)}</span></label>`;});});box.innerHTML=html;MULTI_FILTERS[id].values=[...selected].filter(v=>[...box.querySelectorAll('input')].some(i=>i.value===v));box.querySelectorAll('input').forEach(i=>i.checked=mfState(id).includes(i.value));updateMultiLabel(id);}
-function updateMultiLabel(id){const root=document.getElementById(id+'Multi'),vals=mfState(id);if(!root)return;const btn=root.querySelector('.multi-filter-btn'),base=MULTI_FILTERS[id].label;let txt=base;if(vals.length===1){const inp=[...root.querySelectorAll('input')].find(i=>i.value===vals[0]);txt=inp?inp.closest('label').querySelector('span').textContent:vals[0];}else if(vals.length>1){const noun={typeFilter:'types',systemFilter:'systems',keywordFilter:'keywords',holderFilter:'holders',statusFilter:'statuses'}[id];txt=`${vals.length} ${noun}`;}btn.textContent=txt;btn.title=vals.length?vals.join(', '):base;root.classList.toggle('has-selection',vals.length>0);}
+function updateMultiLabel(id){const root=document.getElementById(id+'Multi'),vals=mfState(id);if(!root)return;const btn=root.querySelector('.multi-filter-btn'),base=MULTI_FILTERS[id].label;let txt=base;if(vals.length===1){const inp=[...root.querySelectorAll('input')].find(i=>i.value===vals[0]);txt=inp?inp.closest('label').querySelector('span').textContent:vals[0];}else if(vals.length>1){const noun={typeFilter:'types',systemFilter:'systems',keywordFilter:'keywords',holderFilter:'holders',statusFilter:'statuses',workflowFilter:'workflows'}[id];txt=`${vals.length} ${noun}`;}btn.textContent=txt;btn.title=vals.length?vals.join(', '):base;root.classList.toggle('has-selection',vals.length>0);}
 function toggleMultiFilter(id,e){e.stopPropagation();const root=document.getElementById(id+'Multi'),opening=!root.classList.contains('open');document.querySelectorAll('.multi-filter.open').forEach(x=>x.classList.remove('open'));if(opening)root.classList.add('open');}
-function multiFilterChanged(id){MULTI_FILTERS[id].values=[...document.querySelectorAll(`#${id}Multi input:checked`)].map(i=>i.value);updateMultiLabel(id);render();}
-function clearMultiFilter(id,doRender=true){MULTI_FILTERS[id].values=[];const root=document.getElementById(id+'Multi');if(root)root.querySelectorAll('input').forEach(i=>i.checked=false);updateMultiLabel(id);if(doRender)render();}
+function multiFilterChanged(id){let values=[...document.querySelectorAll(`#${id}Multi input:checked`)].map(i=>i.value);if(id==='workflowFilter'&&values.length>1){values=[values[values.length-1]];document.querySelectorAll('#workflowFilterMulti input').forEach(i=>i.checked=values.includes(i.value));}MULTI_FILTERS[id].values=values;if(id==='workflowFilter')activeTab=values[0]||'all';updateMultiLabel(id);render();}
+function clearMultiFilter(id,doRender=true){MULTI_FILTERS[id].values=[];if(id==='workflowFilter')activeTab='all';const root=document.getElementById(id+'Multi');if(root)root.querySelectorAll('input').forEach(i=>i.checked=false);updateMultiLabel(id);if(doRender)render();}
 document.addEventListener('click',()=>document.querySelectorAll('.multi-filter.open').forEach(x=>x.classList.remove('open')));
 
-function systemTokens(value){
-  const text = String(value || '').trim();
-  if (!text) return [];
-
-  return (text.match(/Smart\s+Parking|[^\s]+/gi) || [])
-    .map(s => /^smart\s+parking$/i.test(s) ? 'Smart Parking' : s);
-}
-
-function populateSystems(){
-  const vals = [...new Set(
-    latest.flatMap(x => systemTokens(x.system))
-  )].sort((a, b) =>
-    a.localeCompare(b, undefined, { sensitivity: 'base' })
-  );
-
-  setMultiOptions('systemFilter', [{ items: vals }]);
-}
+function populateSystems(){const vals=[...new Set(latest.map(x=>String(x.system||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));setMultiOptions('systemFilter',[{items:vals}]);}
 
 function populateKeywords(){const vals=[...new Set(latest.map(x=>String(x.keyword||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));setMultiOptions('keywordFilter',[{items:vals}]);}
 
 function populateStatuses(){const rank=v=>({A:1,B:2,C:3}[String(v||'').trim().toUpperCase()]||10),sorter=(a,b)=>(rank(a)-rank(b))||a.localeCompare(b,undefined,{sensitivity:'base'});const j=[...new Set(latest.map(x=>String(x.jcjv_status_display||'').trim()).filter(Boolean))].sort(sorter),e=[...new Set(latest.map(x=>String(x.employer_status||'').trim()).filter(Boolean))].sort(sorter);setMultiOptions('statusFilter',[{label:'JCJV Status',items:j.map(v=>({value:'JCJV|'+v,text:v}))},{label:'Employer Status',items:e.map(v=>({value:'EMP|'+v,text:v}))}]);}
-
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); b.classList.add('active');
-  activeTab=b.dataset.tab; render();
-});
-
-function toggleSort(key){
-  if(activeSort.key!==key){
-    activeSort={key,direction:'desc'};
-  }else if(activeSort.direction==='desc'){
-    activeSort={key,direction:'asc'};
-  }else{
-    activeSort={key:null,direction:null};
-  }
-
-  render();
-}
-
-function sortValue(x,key){
-  switch(key){
-    case 'ref': return String(x.ref||'').trim();
-    case 'type': return String(x.type||'').trim();
-    case 'system': return String(x.system||'').trim();
-    case 'subject': return String(x.subject||x.subject_vi||'').trim();
-    case 'vietur_hard': return Number(x.vietur_hard_serial||0);
-    case 'deadline_calc': return Number(x.deadline_serial||0);
-    case 'jcjv_status': return String(x.jcjv_status_display||'').trim();
-    case 'jcjv_hard': return Number(x.jcjv_hard_serial||0);
-    case 'employer_status': return String(x.employer_status||'').trim();
-    case 'employer_hard': return Number(x.employer_hard_serial||0);
-    case 'current_holder': return String(x.current_holder||'').trim();
-    case 'response': return String(x.response_assessment||'').trim();
-    case 'delayed': {
-      const v=rowDelayedDays(x);
-      return v==='' || v==='—' ? -Infinity : Number(v);
-    }
-    default: return '';
-  }
-}
-
-function sortRows(rows){
-  // Default view: newest Vietur hard-copy date first, same as the original dashboard.
-  if(!activeSort.key){
-    return [...rows].sort((a,b)=>{
-      const av=Number(a.vietur_hard_serial||0);
-      const bv=Number(b.vietur_hard_serial||0);
-      if(bv!==av) return bv-av;
-      return String(b.ref||'').localeCompare(String(a.ref||''));
-    });
-  }
-
-  const key=activeSort.key;
-  const direction=activeSort.direction==='asc' ? 1 : -1;
-  return [...rows].sort((a,b)=>{
-    const av=sortValue(a,key);
-    const bv=sortValue(b,key);
-    if(typeof av==='number' && typeof bv==='number') return (av-bv)*direction;
-    return String(av).localeCompare(String(bv),undefined,{numeric:true,sensitivity:'base'})*direction;
-  });
-}
-
-function updateSortHeaders(){
-  document.querySelectorAll('.sortable').forEach(th=>{
-    const icon=th.querySelector('.sort-icon');
-    const key=icon?.dataset.sort;
-
-    th.classList.remove('active','asc','desc');
-
-    if(key===activeSort.key){
-      th.classList.add('active',activeSort.direction);
-      icon.textContent=activeSort.direction==='desc'?'↓':'↑';
-    }else{
-      icon.textContent='⇅';
-    }
-  });
-}
+function populateHolderOptions(){setMultiOptions('holderFilter',[{label:'Package owner',items:[{value:'Vietur',text:'5.10 · Vietur'},{value:'ETC',text:'5.11 · ETC'}]},{label:'Resubmission queue',items:[{value:'Vietur - Resubmission',text:'Vietur - Resubmission'},{value:'ETC - Resubmission',text:'ETC - Resubmission'}]},{label:'Workflow stage',items:['JCJV','Employer','Closed','Withdrawn / Changed']}]);}
+function populateWorkflowOptions(){setMultiOptions('workflowFilter',[{items:[{value:'over21',text:'UR (>21D)'},{value:'under21',text:'UR (<=21D)'},{value:'timely',text:'T.R'},{value:'late',text:'L.R'}]}]);}
 
 function filtered(){
   const q=document.getElementById('search').value.trim().toLowerCase(),types=mfState('typeFilter'),systems=mfState('systemFilter'),keywords=mfState('keywordFilter'),holders=mfState('holderFilter'),statuses=mfState('statusFilter');
+  const period=document.getElementById('periodFilter')?.value||'all',activityDate=x=>Math.max(0,...[x.vietur_hard_serial,x.jcjv_hard_serial,x.employer_hard_serial].map(Number)),latestDate=Math.max(0,...latest.map(activityDate)),days=period==='6'?183:period==='12'?366:0;
   return latest.filter(x=>{
-    if(activeKpiFilter && !kpiMatches(x,activeKpiFilter)) return false;
-    if(types.length && !types.includes(x.type)) return false;
-    if (
-      systems.length &&
-      !systems.some(s =>
-        systemTokens(x.system).some(
-          token => token.toLowerCase() === s.toLowerCase()
-        )
-      )
-    ) return false;
-    if(keywords.length && !keywords.includes(String(x.keyword||'').trim())) return false;
-    if(holders.length && !holders.includes(x.current_holder)) return false;
-    if(statuses.length && !statuses.some(st=>{const p=st.indexOf('|'),party=st.slice(0,p),value=st.slice(p+1);return party==='JCJV'?String(x.jcjv_status_display||'').trim()===value:String(x.employer_status||'').trim()===value;})) return false;
-    if(q && !(`${x.ref} ${x.subject} ${x.subject_vi} ${x.system} ${x.keyword}`).toLowerCase().includes(q)) return false;
-    if(activeTab==='timely' && x.response_assessment!=='Timely response') return false;
-    if(activeTab==='late' && x.response_assessment!=='Late response') return false;
-    if(activeTab==='over21' && !(x.current_holder==='JCJV' && Number(x.jcjv_days_calc)>21)) return false;
-    if(activeTab==='under21' && !(x.current_holder==='JCJV' && Number(x.jcjv_days_calc)<=21)) return false;
+    if(activeKpiFilter&&!kpiMatches(x,activeKpiFilter))return false;
+    if(types.length&&!types.includes(x.type))return false;
+    if(systems.length&&!systems.includes(x.system))return false;
+    if(keywords.length&&!keywords.includes(String(x.keyword||'').trim()))return false;
+    if(holders.length&&!holders.some(h=>h===x.package_owner||h===x.current_holder))return false;
+    if(statuses.length&&!statuses.some(st=>{const p=st.indexOf('|'),party=st.slice(0,p),value=st.slice(p+1);return party==='JCJV'?String(x.jcjv_status_display||'').trim()===value:String(x.employer_status||'').trim()===value;}))return false;
+    if(days&&latestDate){const d=activityDate(x);if(!d||d<latestDate-days)return false;}
+    if(q&&!(`${x.ref} ${x.subject} ${x.subject_vi} ${x.system} ${x.keyword} ${x.package} ${x.package_owner} ${x.current_holder}`).toLowerCase().includes(q))return false;
+    if(activeTab==='timely'&&x.response_assessment!=='Timely response')return false;
+    if(activeTab==='late'&&x.response_assessment!=='Late response')return false;
+    if(activeTab==='over21'&&!(x.current_holder==='JCJV'&&Number(x.jcjv_days_calc)>21))return false;
+    if(activeTab==='under21'&&!(x.current_holder==='JCJV'&&Number(x.jcjv_days_calc)<=21))return false;
     return true;
-  });
+  }).sort((a,b)=>{const av=Number(a.vietur_hard_serial||0),bv=Number(b.vietur_hard_serial||0);if(bv!==av)return bv-av;return String(b.ref||'').localeCompare(String(a.ref||''));});
 }
-
 function render(){
-  const rows=sortRows(filtered());
-  updateSortHeaders();
-  const tb=document.getElementById('tbody');
-  tb.innerHTML=rows.length?rows.map((x,index)=>`<tr onclick="openModal('${x.ref.replace(/'/g,"\\'")}')">
-    <td class="row-number-cell">${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.type)}</td><td class="system-cell"><b>${esc(systemTokens(x.system).join('\n') || '—')}</b></td>
-    <td class="subject">${esc(x.subject||x.subject_vi||'—')}</td>
-    <td>${datev(x.vietur_hard)}</td><td>${isWithdrawnChanged(x)?'':datev(x.deadline_calc)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.jcjv_status_display)}</td>
-    <td>${isWithdrawnChanged(x)?'':datev(x.jcjv_hard)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.employer_status)}</td><td>${isWithdrawnChanged(x)?'':datev(x.employer_hard)}</td>
-    <td class="holder">${esc(x.current_holder)}</td><td>${isWithdrawnChanged(x)?'':pill(x.response_assessment)}</td>
-    <td class="center">${isWithdrawnChanged(x)?'':(rowDelayedDays(x)!==''?(rowDelayedDays(x)==='—'?'—':`<b>${rowDelayedDays(x)}</b>`):'')}</td></tr>`).join(''):
-    '<tr><td colspan="14" class="empty">No documents match the selected filters.</td></tr>';
+  const rows=filtered(),tb=document.getElementById('tbody');
+  tb.innerHTML=rows.length?rows.map((x,index)=>`<tr onclick="openModal('${x.ref.replace(/'/g,"\\'")}')"><td class="row-no">${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.package_owner==='Vietur'?'5.10 · Vietur':x.package_owner==='ETC'?'5.11 · ETC':'—')}</td><td>${esc(x.type)}</td><td><b>${esc(x.system||'—')}</b></td><td class="subject">${esc(x.subject||x.subject_vi||'—')}</td><td>${datev(x.vietur_hard)}</td><td>${isWithdrawnChanged(x)?'':datev(x.deadline_calc)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.jcjv_status_display)}</td><td>${isWithdrawnChanged(x)?'':datev(x.jcjv_hard)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.employer_status)}</td><td>${isWithdrawnChanged(x)?'':datev(x.employer_hard)}</td><td class="holder">${esc(x.current_holder)}</td><td>${isWithdrawnChanged(x)?'':pill(x.response_assessment)}</td><td class="center">${isWithdrawnChanged(x)?'':(rowDelayedDays(x)!==''?(rowDelayedDays(x)==='—'?'—':`<b>${rowDelayedDays(x)}</b>`):'')}</td></tr>`).join(''):'<tr><td colspan="15" class="empty">No documents match the selected filters.</td></tr>';
   document.getElementById('countText').textContent=`Showing ${rows.length.toLocaleString()} of ${latest.length.toLocaleString()} latest document chains`;
-  updateKpis();
+  updateKpis(rows);renderAnalysis(rows);
 }
-function updateKpis(){
-  const base=latest;
+function updateKpis(base=latest){
   const countType=(arr,t)=>arr.filter(x=>x.type===t).length;
-
-  document.getElementById('kTotal').textContent=base.length;
-  document.getElementById('kTotalRFA').textContent=countType(base,'RFA');
-  document.getElementById('kTotalSDS').textContent=countType(base,'RFA-SDS');
-  document.getElementById('kTotalRFI').textContent=countType(base,'RFI');
-
-  const jcjv=base.filter(x=>x.current_holder==='JCJV');
-  document.getElementById('kJCJV').textContent=jcjv.length;
-  document.getElementById('kJCJVRFA').textContent=countType(jcjv,'RFA');
-  document.getElementById('kJCJVSDS').textContent=countType(jcjv,'RFA-SDS');
-  document.getElementById('kJCJVRFI').textContent=countType(jcjv,'RFI');
-
-  const emp=base.filter(x=>x.current_holder==='Employer');
-  document.getElementById('kEmployer').textContent=emp.length;
-  document.getElementById('kEmployerRFA').textContent=countType(emp,'RFA');
-  document.getElementById('kEmployerSDS').textContent=countType(emp,'RFA-SDS');
-  document.getElementById('kEmployerRFI').textContent=countType(emp,'RFI');
-
-  const resub=base.filter(x=>x.current_holder==='Vietur - Resubmission' && (x.type==='RFA'||x.type==='RFA-SDS'));
-  document.getElementById('kResub').textContent=resub.length;
-  document.getElementById('kResubRFA').textContent=countType(resub,'RFA');
-  document.getElementById('kResubSDS').textContent=countType(resub,'RFA-SDS');
-
-  // ABE: latest RFA/RFA-SDS chain closed by Employer status A.
-  // RBE: latest RFI chain for which Employer has issued RBE.
-  const abe=base.filter(x=>(x.type==='RFA'||x.type==='RFA-SDS') && String(x.employer_status||'').trim().toUpperCase()==='A');
-  const rbe=base.filter(x=>x.type==='RFI' && String(x.employer_status||'').trim().toUpperCase()==='RBE');
-  document.getElementById('kABE').textContent=abe.length;
-  document.getElementById('kRBE').textContent=rbe.length;
-  document.getElementById('kClosed').textContent=abe.length+rbe.length;
+  document.getElementById('kTotal').textContent=base.length;document.getElementById('kTotalRFA').textContent=countType(base,'RFA');document.getElementById('kTotalSDS').textContent=countType(base,'RFA-SDS');document.getElementById('kTotalRFI').textContent=countType(base,'RFI');
+  const jcjv=base.filter(x=>x.current_holder==='JCJV');document.getElementById('kJCJV').textContent=jcjv.length;document.getElementById('kJCJVRFA').textContent=countType(jcjv,'RFA');document.getElementById('kJCJVSDS').textContent=countType(jcjv,'RFA-SDS');document.getElementById('kJCJVRFI').textContent=countType(jcjv,'RFI');
+  const emp=base.filter(x=>x.current_holder==='Employer');document.getElementById('kEmployer').textContent=emp.length;document.getElementById('kEmployerRFA').textContent=countType(emp,'RFA');document.getElementById('kEmployerSDS').textContent=countType(emp,'RFA-SDS');document.getElementById('kEmployerRFI').textContent=countType(emp,'RFI');
+  const resub=base.filter(x=>x.is_resubmission&&['RFA','RFA-SDS'].includes(x.type));document.getElementById('kResub').textContent=resub.length;document.getElementById('kResubRFA').textContent=countType(resub,'RFA');document.getElementById('kResubSDS').textContent=countType(resub,'RFA-SDS');
+  const abe=base.filter(x=>(x.type==='RFA'||x.type==='RFA-SDS')&&String(x.employer_status||'').trim().toUpperCase()==='A'),rbe=base.filter(x=>x.type==='RFI'&&String(x.employer_status||'').trim().toUpperCase()==='RBE');document.getElementById('kABE').textContent=abe.length;document.getElementById('kRBE').textContent=rbe.length;document.getElementById('kClosed').textContent=abe.length+rbe.length;
 }
-
 function drow(label,value){return `<dt>${label}</dt><dd>${value||'<span class="muted">—</span>'}</dd>`;}
 const KEYWORD_EXPLANATIONS={
   'RFA':'Request For Approval',
@@ -1102,6 +590,7 @@ function keywordExplanation(x){
 function openModal(ref){
   const x=byRef[ref]; if(!x)return;
   document.getElementById('mTitle').textContent=x.ref;
+  document.getElementById('packageOwnerTitle').textContent=(x.package_owner==='ETC'?'ETC':'Vietur')+' Submission';
   const vl = linkButton(x.links.vietur_official,'Official')+linkButton(x.links.vietur_server,'Internal');
   const jl = linkButton(x.links.jcjv_official,'Official')+linkButton(x.links.jcjv_server,'Internal');
   const el = linkButton(x.links.employer_official,'Official');
@@ -1109,9 +598,9 @@ function openModal(ref){
     drow('Document Reference No.',esc(x.ref))+
     drow('System / Type',esc(`${x.system||'—'} / ${x.type}`))+
     drow('Subject',esc(x.subject||x.subject_vi))+
-    drow('Soft copy',datev(x.vietur_soft))+
+    drow('Package soft copy',datev(x.vietur_soft))+
     drow('By Email',datev(x.vietur_email))+
-    drow('Hard copy',datev(x.vietur_hard))+
+    drow('Package hard copy',datev(x.vietur_hard))+
     drow('Link',vl);
   document.getElementById('jcjvDetails').innerHTML=
     isWithdrawnChanged(x)
@@ -1151,7 +640,7 @@ function openModal(ref){
     drow('Resubmit deadline',datev(x.resub_deadline))+
     drow('Actual resubmission',datev(x.actual_resub))+
     drow('Delayed days',resubDelayedDays(x)!==''?`<b>${resubDelayedDays(x)}</b>`:'')+
-    drow('Current holder',esc(x.current_holder));
+    drow('Package / Owner',esc((x.package||'—')+' / '+(x.package_owner||'—')))+drow('Current holder',esc(x.current_holder));
   document.getElementById('relatedPanel').innerHTML='<div class="related-list">'+x.related.map(r=>`<div class="related-item" onclick="openModal('${r.ref.replace(/'/g,"\\'")}')"><span style="color:#8791a3">▣</span><span class="doc">${esc(r.ref)}</span>${badge(r.status)}</div>`).join('')+'</div>';
   document.getElementById('notesPanel').innerHTML=`<div class="notes">${esc(x.notes||'No notes in the source file.')}</div>`;
   showSide('related');
@@ -1164,12 +653,12 @@ function showSide(which){
   document.getElementById('notesPanel').style.display=which==='notes'?'block':'none';
 }
 function closeModal(){document.getElementById('overlay').classList.remove('show')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeAnalysisDrill();}});
 
-function getPrintMeta(){const rows=filtered(),parts=[`Printed: ${new Date().toLocaleString('en-GB',{hour12:false})}`,`Records: ${rows.length}`];const add=(id,label)=>{const v=mfState(id);if(v.length)parts.push(`${label}: ${v.join(', ')}`);};add('typeFilter','Type');add('systemFilter','System');add('keywordFilter','Keyword');add('holderFilter','Holder');const sv=mfState('statusFilter');if(sv.length)parts.push(`Status: ${sv.map(v=>v.replace('JCJV|','JCJV ').replace('EMP|','Employer ')).join(', ')}`);return {rows,line:parts.join(' | ')};}
+function getPrintMeta(){const rows=filtered(),parts=[`Printed: ${new Date().toLocaleString('en-GB',{hour12:false})}`,`Records: ${rows.length}`];const add=(id,label)=>{const v=mfState(id);if(v.length)parts.push(`${label}: ${v.join(', ')}`);};add('typeFilter','Type');add('systemFilter','System');add('keywordFilter','Keyword');add('holderFilter','Holder / Package');add('workflowFilter','Workflow');const sv=mfState('statusFilter');if(sv.length)parts.push(`Status: ${sv.map(v=>v.replace('JCJV|','JCJV ').replace('EMP|','Employer ')).join(', ')}`);return {rows,line:parts.join(' | ')};}
 function printRowsHTML(rows){
   return rows.map((x,index)=>`<tr>
-    <td class="row-number-cell">${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.type)}</td><td class="system-cell"><b>${esc(systemTokens(x.system).join('\n') || '—')}</b></td>
+    <td>${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.package_owner||'—')}</td><td>${esc(x.type)}</td><td><b>${esc(x.system||'—')}</b></td>
     <td class="subject">${esc(x.subject||x.subject_vi||'—')}</td><td>${datev(x.vietur_hard)}</td>
     <td>${isWithdrawnChanged(x)?'':datev(x.deadline_calc)}</td>
     <td class="center">${isWithdrawnChanged(x)?'':badge(x.jcjv_status_display)}</td>
@@ -1183,7 +672,7 @@ function printRowsHTML(rows){
 }
 function buildPrintDocument(){
   const {rows,line}=getPrintMeta();
-  const heads='<tr><th>No.</th><th>Document Reference No.</th><th>Type</th><th>System</th><th>Subject</th><th>Vietur Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th><th>Employer Status</th><th>Employer Hard Copy</th><th>Current Holder</th><th>Response Status</th><th>Delayed Days</th></tr>';
+  const heads='<tr><th>No.</th><th>Document Reference No.</th><th>Package</th><th>Type</th><th>System</th><th>Subject</th><th>Package Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th><th>Employer Status</th><th>Employer Hard Copy</th><th>Holder / Workflow</th><th>Response Status</th><th>Delayed Days</th></tr>';
   const css=`
     @page{size:A4 landscape;margin:9mm 8mm 12mm}
     *{box-sizing:border-box}
@@ -1204,14 +693,14 @@ function buildPrintDocument(){
       white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;
       line-height:1.15;vertical-align:middle;height:auto}
     /* Colors are normal CSS backgrounds: Chrome's Background graphics option controls whether they print. */
-    th:nth-child(1),th:nth-child(2),th:nth-child(3),th:nth-child(4){background:#eef3ff;color:#405b96}
-    th:nth-child(5){background:#eef8e9;color:#4f753b}
-    th:nth-child(6),th:nth-child(7),th:nth-child(8){background:#fff1e3;color:#8a5a1e}
-    th:nth-child(9),th:nth-child(10){background:#fff8dc;color:#776319}
-    th:nth-child(11),th:nth-child(12),th:nth-child(13){background:#eef2f7;color:#536176}
-    th:nth-child(1){width:15.8%} th:nth-child(2){width:4.3%} th:nth-child(3){width:5.0%} th:nth-child(4){width:23.9%}
-    th:nth-child(5){width:7.1%} th:nth-child(6){width:6.9%} th:nth-child(7){width:5.6%} th:nth-child(8){width:6.9%}
-    th:nth-child(9){width:6.2%} th:nth-child(10){width:7.1%} th:nth-child(11){width:7.8%} th:nth-child(12){width:12.0%} th:nth-child(13){width:5.4%}
+    th:nth-child(1),th:nth-child(2),th:nth-child(3),th:nth-child(4),th:nth-child(5),th:nth-child(6){background:#eef3ff;color:#405b96}
+    th:nth-child(7){background:#eef8e9;color:#4f753b}
+    th:nth-child(8),th:nth-child(9),th:nth-child(10){background:#fff1e3;color:#8a5a1e}
+    th:nth-child(11),th:nth-child(12){background:#fff8dc;color:#776319}
+    th:nth-child(13),th:nth-child(14),th:nth-child(15){background:#eef2f7;color:#536176}
+    th:nth-child(1){width:3.5%} th:nth-child(2){width:15%} th:nth-child(3){width:5.5%} th:nth-child(4){width:4.2%} th:nth-child(5){width:5%} th:nth-child(6){width:21%}
+    th:nth-child(7){width:6.3%} th:nth-child(8){width:6.3%} th:nth-child(9){width:5.2%} th:nth-child(10){width:6.3%}
+    th:nth-child(11){width:5.5%} th:nth-child(12){width:6.3%} th:nth-child(13){width:7.2%} th:nth-child(14){width:7.2%} th:nth-child(15){width:5.5%}
     td:not(:nth-child(1)):not(:nth-child(3)):not(:nth-child(4)):not(:nth-child(11)):not(:nth-child(12)){white-space:nowrap;overflow:hidden;text-overflow:clip}
     td:nth-child(11),td:nth-child(12){white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;line-height:1.18}
     td:nth-child(1),td:nth-child(4){white-space:normal;overflow-wrap:anywhere;word-break:normal}
@@ -1227,20 +716,8 @@ function buildPrintDocument(){
       .head,.rule{break-after:avoid-page!important;page-break-after:avoid!important}
     }
   `;
-  return `<!doctype html><html><head><meta charset="utf-8"><title>JCJV - LTIA Document Tracking List</title><style>${css}</style></head><body><div class="head"><div class="a">JCJV – LTIA TERMINAL EQUIPMENT</div><div class="b">DOCUMENT TRACKING LIST</div><div class="c">RFA / RFA-SDS / RFI</div><div class="meta">${esc(line)}</div></div><div class="rule"></div><table><thead>${heads}</thead><tbody>${printRowsHTML(rows)}</tbody></table></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><title>JCJV - LTIA Document Tracking List</title><style>${css}</style></head><body><div class="head"><div class="a">LTIA · ICT DOCUMENT CONTROL</div><div class="b">DOCUMENT TRACKING LIST</div><div class="c">RFA / RFA-SDS / RFI</div><div class="meta">${esc(line)}</div></div><div class="rule"></div><table><thead>${heads}</thead><tbody>${printRowsHTML(rows)}</tbody></table></body></html>`;
 }
-function toggleFreezeFirstColumn(){
-  // The button is desktop-only; mobile keeps the first column frozen automatically.
-  const enabled = !document.body.classList.contains('freeze-first-column');
-  document.body.classList.toggle('freeze-first-column', enabled);
-  const button = document.getElementById('freezeColumnBtn');
-  if (button) {
-    button.setAttribute('aria-pressed', String(enabled));
-    button.textContent = enabled ? 'Unfreeze' : 'Freeze';
-    button.title = enabled ? 'Unfreeze the No. and Document Reference columns' : 'Freeze the No. and Document Reference columns';
-  }
-}
-
 function printCurrentView(){
   const old=document.getElementById('ltiaPrintFrame'); if(old) old.remove();
   const frame=document.createElement('iframe');
@@ -1251,15 +728,27 @@ function printCurrentView(){
   const doPrint=()=>{try{frame.contentWindow.focus();frame.contentWindow.print();}catch(e){alert('Print could not start. '+e.message);}setTimeout(()=>frame.remove(),2000);};
   if(d.readyState==='complete') setTimeout(doPrint,180); else frame.onload=()=>setTimeout(doPrint,180);
 }
-function resetFilters(){document.getElementById('search').value='';['typeFilter','systemFilter','keywordFilter','holderFilter','statusFilter'].forEach(id=>clearMultiFilter(id,false));activeTab='all';activeKpiFilter=null;activeSort={key:null,direction:null};document.getElementById('kpiFilterBar').classList.remove('show');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='all'));render();}
+function resetFilters(){document.getElementById('search').value='';['typeFilter','systemFilter','keywordFilter','holderFilter','statusFilter','workflowFilter'].forEach(id=>clearMultiFilter(id,false));activeTab='all';activeKpiFilter=null;document.getElementById('periodFilter').value='all';document.getElementById('kpiFilterBar').classList.remove('show');render();}
 function downloadCSV(){
-  const rows=sortRows(filtered());
-  updateSortHeaders(); 
-  const headers=['Document Reference No.','Type','System','Subject','Vietur Hard Copy','JCJV Deadline','JCJV Status','JCJV Hard Copy','Employer Status','Employer Hard Copy','Current Holder','Response Status','Delayed Days'];
-  const body=rows.map(x=>[x.ref,x.type,x.system,x.subject,x.vietur_hard,x.deadline_calc,x.jcjv_status_display,x.jcjv_hard,x.employer_status,x.employer_hard,x.current_holder,x.response_assessment,rowDelayedDays(x)]);
+  const rows=filtered(); const headers=['No.','Document Reference No.','Package','Package Owner','Type','System','Subject','Package Hard Copy','JCJV Deadline','JCJV Status','JCJV Hard Copy','Employer Status','Employer Hard Copy','Current Holder','Response Status','Delayed Days'];
+  const body=rows.map((x,i)=>[i+1,x.ref,x.package,x.package_owner,x.type,x.system,x.subject,x.vietur_hard,x.deadline_calc,x.jcjv_status_display,x.jcjv_hard,x.employer_status,x.employer_hard,x.current_holder,x.response_assessment,rowDelayedDays(x)]);
   const csv=[headers,...body].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob(["\ufeff"+csv],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LTIA_TE_Dashboard_Filtered.csv';a.click();URL.revokeObjectURL(a.href);
+  const blob=new Blob(["\ufeff"+csv],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LTIA_ICT_Dashboard_Filtered.csv';a.click();URL.revokeObjectURL(a.href);
 }
+
+
+function switchPage(page){const docs=page==='documents';document.getElementById('documentsPage').classList.toggle('active',docs);document.getElementById('analysisPage').classList.toggle('active',!docs);document.querySelectorAll('.primary-nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(!docs)renderAnalysis(filtered());window.scrollTo({top:0,behavior:'smooth'});}
+function toggleFreezeColumns(){const on=!document.body.classList.contains('freeze-columns');document.body.classList.toggle('freeze-columns',on);const b=document.getElementById('freezeBtn');if(b){b.textContent=on?'Unfreeze':'Freeze';b.setAttribute('aria-pressed',String(on));}}
+function monthKey(serial){if(!serial)return '';const d=new Date(Date.UTC(1899,11,30)+Number(serial)*86400000);return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`;}
+function monthLabel(k){const [y,m]=k.split('-').map(Number);return new Intl.DateTimeFormat('en-GB',{month:'2-digit',year:'2-digit',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,1)));}
+function renderDonut(id,items){const root=document.getElementById(id);if(!root)return;const total=items.reduce((a,x)=>a+x.value,0);let n=0;const stops=items.map(x=>{const a=n;n+=total?x.value/total*100:0;return `${x.color} ${a}% ${n}%`;}).join(',');root.innerHTML=`<div class="donut" style="background:${total?`conic-gradient(${stops})`:'#eef1f6'}"><div class="donut-center">${total}<small>RECORDS</small></div></div><div class="donut-legend">${items.map(x=>`<button onclick="openAnalysisDrill('${esc(x.label)}','${esc(x.key)}')"><span><i class="legend-dot" style="background:${x.color}"></i>${esc(x.label)}</span><strong>${x.value}</strong></button>`).join('')}</div>`;}
+function renderMonthlyChart(rows){const root=document.getElementById('monthlyChart');if(!root)return;const keys=[...new Set(rows.flatMap(x=>[x.vietur_hard_serial,x.jcjv_hard_serial,x.employer_hard_serial].map(monthKey).filter(Boolean)))].sort().slice(-12);if(!keys.length){root.innerHTML='<div class="empty">No dated activity in this selection.</div>';return;}const data=keys.map(k=>({k,sub:rows.filter(x=>monthKey(x.vietur_hard_serial)===k).length,jc:rows.filter(x=>monthKey(x.jcjv_hard_serial)===k).length,emp:rows.filter(x=>monthKey(x.employer_hard_serial)===k).length})),max=Math.max(1,...data.flatMap(x=>[x.sub,x.jc,x.emp]));root.innerHTML=data.map(x=>`<div class="month-group" onclick="openAnalysisDrill('Activity · ${x.k}','month:${x.k}')"><div class="month-bars"><i class="month-bar" style="height:${Math.max(2,x.sub/max*100)}%;background:#5d79dc" title="Submission ${x.sub}"></i><i class="month-bar" style="height:${Math.max(2,x.jc/max*100)}%;background:#e8a05e" title="JCJV ${x.jc}"></i><i class="month-bar" style="height:${Math.max(2,x.emp/max*100)}%;background:#3eaf9a" title="Employer ${x.emp}"></i></div><span class="month-label">${monthLabel(x.k)}</span></div>`).join('')+`<div class="chart-legend"><span><i class="legend-dot" style="background:#5d79dc"></i>Package submission</span><span><i class="legend-dot" style="background:#e8a05e"></i>JCJV response</span><span><i class="legend-dot" style="background:#3eaf9a"></i>Employer response</span></div>`;}
+function renderBars(id,items,color){const root=document.getElementById(id);if(!root)return;const max=Math.max(1,...items.map(x=>x.value));root.innerHTML=items.length?items.map(x=>`<div class="hbar-row" onclick="openAnalysisDrill('${esc(x.label)}','${esc(x.key)}')"><span class="hbar-label" title="${esc(x.label)}">${esc(x.label)}</span><span class="hbar-track"><i class="hbar-fill" style="display:block;width:${x.value/max*100}%;background:${color}"></i></span><strong class="hbar-value">${x.value}</strong></div>`).join(''):'<div class="empty">No records in this selection.</div>';}
+function renderSystemMatrix(rows){const root=document.getElementById('systemMatrix');if(!root)return;const systems=[...new Set(rows.map(x=>x.system).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));const owners=[{name:'5.10 · Vietur',owner:'Vietur'},{name:'5.11 · ETC',owner:'ETC'},{name:'Unassigned',owner:'Other'}];if(!systems.length){root.innerHTML='<div class="empty">No system data.</div>';return;}root.innerHTML=`<table class="matrix"><thead><tr><th>PACKAGE / SYSTEM</th>${systems.map(x=>`<th>${esc(x)}</th>`).join('')}<th>TOTAL</th></tr></thead><tbody>${owners.map(p=>{const vals=systems.map(sys=>rows.filter(x=>x.package_owner===p.owner&&x.system===sys).length),sum=vals.reduce((a,b)=>a+b,0);return `<tr><td>${p.name}</td>${vals.map((v,i)=>`<td onclick="openAnalysisDrill('${esc(p.name)} · ${esc(systems[i])}','matrix:${p.owner}:${encodeURIComponent(systems[i])}')" style="background:rgba(91,119,211,${v?Math.min(.58,.1+v/Math.max(1,rows.length)*2.2):.035})">${v||'·'}</td>`).join('')}<td onclick="openAnalysisDrill('${p.name}','owner:${p.owner}')">${sum}</td></tr>`;}).join('')}</tbody></table>`;}
+function renderAnalysis(rows){if(!document.getElementById('analysisPage'))return;document.getElementById('analysisScope').textContent=`${rows.length.toLocaleString()} records · shared active filters`;const k=document.getElementById('analysisKpis');if(k)k.innerHTML=`<div class="analysis-kpi" onclick="openAnalysisDrill('All latest document chains','all')"><small>LATEST DOCUMENT CHAINS</small><strong>${rows.length}</strong><span>Current filtered selection</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.10 · Vietur','owner:Vietur')"><small>PACKAGE 5.10 · VIETUR</small><strong>${rows.filter(x=>x.package_owner==='Vietur').length}</strong><span>Document chains</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.11 · ETC','owner:ETC')"><small>PACKAGE 5.11 · ETC</small><strong>${rows.filter(x=>x.package_owner==='ETC').length}</strong><span>Document chains</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('All resubmission queues','resub')"><small>RESUBMISSION QUEUE</small><strong>${rows.filter(x=>x.is_resubmission).length}</strong><span>Vietur + ETC</span></div>`;renderMonthlyChart(rows);renderDonut('workflowChart',[{label:'Under Review (JCJV)',key:'holder:JCJV',value:rows.filter(x=>x.current_holder==='JCJV').length,color:'#5d79dc'},{label:'Under Review (Employer)',key:'holder:Employer',value:rows.filter(x=>x.current_holder==='Employer').length,color:'#3eaf9a'},{label:'Vietur - Resubmission',key:'holder:Vietur - Resubmission',value:rows.filter(x=>x.current_holder==='Vietur - Resubmission').length,color:'#e8a05e'},{label:'ETC - Resubmission',key:'holder:ETC - Resubmission',value:rows.filter(x=>x.current_holder==='ETC - Resubmission').length,color:'#d7ad56'},{label:'Closed',key:'holder:Closed',value:rows.filter(x=>x.current_holder==='Closed').length,color:'#98a4b6'},{label:'Withdrawn / Changed',key:'holder:Withdrawn / Changed',value:rows.filter(x=>x.current_holder==='Withdrawn / Changed').length,color:'#c77a70'}]);const responded=rows.filter(x=>['Timely response','Late response'].includes(x.response_assessment));renderDonut('responseChart',[{label:'Timely response',key:'response:Timely response',value:responded.filter(x=>x.response_assessment==='Timely response').length,color:'#3eaf9a'},{label:'Late response',key:'response:Late response',value:responded.filter(x=>x.response_assessment==='Late response').length,color:'#c77a70'}]);const delays=[{label:'1–7 days late',key:'delay:1-7',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=1&&Number(resubDelayedDays(x)||0)<=7).length},{label:'8–14 days late',key:'delay:8-14',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=8&&Number(resubDelayedDays(x)||0)<=14).length},{label:'Over 14 days',key:'delay:15+',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>14).length}];renderBars('resubChart',delays,'#c77a70');const kws=[...new Set(rows.map(x=>String(x.keyword||'').trim()).filter(Boolean))].map(k=>({label:k,key:'keyword:'+encodeURIComponent(k),value:rows.filter(x=>String(x.keyword||'').trim()===k).length})).sort((a,b)=>b.value-a.value).slice(0,12);renderBars('keywordChart',kws,'#5d79dc');const es=[...new Set(rows.map(x=>String(x.employer_status||'').trim()).filter(Boolean))].map(k=>({label:k,key:'employer:'+k,value:rows.filter(x=>String(x.employer_status||'').trim()===k).length})).sort((a,b)=>b.value-a.value);renderBars('employerChart',es,'#3eaf9a');renderSystemMatrix(rows);}
+function drillMatches(x,key){if(key.startsWith('holder:'))return x.current_holder===key.slice(7);if(key==='resub')return !!x.is_resubmission;if(key.startsWith('response:'))return x.response_assessment===key.slice(9);if(key.startsWith('keyword:'))return String(x.keyword||'')===decodeURIComponent(key.slice(8));if(key.startsWith('employer:'))return String(x.employer_status||'')===key.slice(9);if(key.startsWith('owner:'))return x.package_owner===key.slice(6);if(key.startsWith('matrix:')){const [o,sys]=key.slice(7).split(':');return x.package_owner===o&&x.system===decodeURIComponent(sys||'');}if(key.startsWith('month:')){const m=key.slice(6);return [x.vietur_hard_serial,x.jcjv_hard_serial,x.employer_hard_serial].some(v=>monthKey(v)===m);}if(key.startsWith('delay:')){const d=Number(resubDelayedDays(x)||0),v=key.slice(6);return x.is_resubmission&&(v==='1-7'?d>=1&&d<=7:v==='8-14'?d>=8&&d<=14:d>14);}return true;}
+function openAnalysisDrill(title,key){const rows=filtered().filter(x=>drillMatches(x,key));document.getElementById('analysisDrillTitle').textContent=title;document.getElementById('analysisDrillCount').textContent=`${rows.length} matching document chains`;document.getElementById('analysisDrillList').innerHTML=rows.length?rows.map(x=>`<div class="analysis-drill-row"><button onclick="closeAnalysisDrill();openModal('${String(x.ref).replace(/'/g,"\\'")}')">${esc(x.ref)}<br><span style="font-weight:500;color:#788398">${esc(x.subject||x.subject_vi||'')}</span></button><span>${esc(x.package_owner)} · ${esc(x.current_holder)}</span></div>`).join(''):'<div class="empty">No documents match this chart selection.</div>';document.getElementById('analysisDrillOverlay').classList.add('show');}
+function closeAnalysisDrill(){document.getElementById('analysisDrillOverlay').classList.remove('show');}
 
 function updateClock(){
   const now=new Date();
@@ -1278,24 +767,24 @@ async function applyPublishedData(payload, force=false){
     if(!payload) throw new Error('Excel payload is empty');
     if(force || payload.version!==lastVersion){
       DATA=payload.records||[];
-      // latest=DATA.filter(x=>x.is_latest_calc);
-      latest=DATA;
+      latest=DATA.filter(x=>x.is_latest_calc);
       byRef=Object.fromEntries(DATA.map(x=>[x.ref,x]));
       lastVersion=payload.version||'';
       setMultiOptions('typeFilter',[{items:['RFA','RFA-SDS','RFI']}]);
-      setMultiOptions('holderFilter',[{items:['JCJV','Employer','Vietur - Resubmission','Closed','Withdrawn / Changed']}]);
+      populateHolderOptions();
+      populateWorkflowOptions();
       populateSystems();
       populateKeywords();
       populateStatuses();
       render();
     }
+    document.body.classList.remove('is-loading');
     const status=document.getElementById('dataStatus');
     status.textContent='Excel loaded: '+(payload.source_modified||payload.published_at||'—');
     status.title='Loaded directly from the Excel source file';
-    if(window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(true);
   }catch(err){
+    document.body.classList.remove('is-loading');
     document.getElementById('dataStatus').textContent='Excel data error';
-    if(window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(false,'Excel data error. Please refresh the page.');
     console.error(err);
   }
 }
@@ -1305,8 +794,8 @@ async function reloadPublishedData(force=false){
     const result=await window.LTIAExcelLoader.load();
     await applyPublishedData(result.payload, force);
   }catch(err){
+    document.body.classList.remove('is-loading');
     document.getElementById('dataStatus').textContent='Cannot read Excel';
-    if(window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(false,'Cannot read Excel. Please refresh the page.');
     console.error(err);
   }
 }
@@ -1317,161 +806,3 @@ window.addEventListener('focus',()=>reloadPublishedData(false));
 </script>
 </body>
 </html>
-<style id="responsive-ux-v4-mobile-fixes">
-/* Mobile/tablet only: keep the desktop layout and dropdowns unchanged. */
-@media screen and (max-width:700px) {
-  /* Every table heading, including the first one, shares the same sticky top edge.
-     The first body column remains horizontally scrollable (not frozen). */
-  .table-wrap thead th,
-  .table-wrap th:first-child {
-    position:sticky !important;
-    top:0 !important;
-    left:auto !important;
-    z-index:3 !important;
-  }
-  /* On phones, keep the dynamic No./# column visible while scrolling horizontally. */
-  .table-wrap th:first-child,
-  .table-wrap td:first-child {
-    position:sticky !important;
-    left:0 !important;
-    box-shadow:2px 0 4px rgba(35,50,80,.08) !important;
-  }
-  .table-wrap th:first-child {
-    top:0 !important;
-    z-index:5 !important;
-    background:#eef3ff !important;
-  }
-  .table-wrap td:first-child {
-    z-index:2 !important;
-    min-width:42px !important;
-    max-width:42px !important;
-    width:42px !important;
-    background:#fff !important;
-  }
-  .table-wrap th:nth-child(2),
-  .table-wrap td:nth-child(2) {
-    min-width:175px !important;
-    max-width:175px !important;
-  }
-  .table-wrap tbody tr:hover td:first-child { background:#f7f9fd !important; }
-
-  /* Equal-width compact filters: center labels without a decorative chevron. */
-  .multi-filter-btn {
-    padding-left:3px !important;
-    padding-right:3px !important;
-    text-align:center !important;
-  }
-  .multi-filter-btn::after { display:none !important; content:none !important; }
-
-  /* Phone-friendly bottom-sheet menu; existing checkbox/filter logic is unchanged. */
-  .multi-filter.open .multi-filter-menu {
-    position:fixed !important;
-    top:auto !important;
-    right:8px !important;
-    bottom: max(8px, env(safe-area-inset-bottom)) !important;
-    left:8px !important;
-    width:auto !important;
-    min-width:0 !important;
-    max-width:none !important;
-    max-height:min(62dvh, 520px) !important;
-    overflow-x:hidden !important;
-    overflow-y:auto !important;
-    -webkit-overflow-scrolling:touch;
-    padding:10px 10px calc(10px + env(safe-area-inset-bottom)) !important;
-    border:1px solid #dce3ef !important;
-    border-radius:16px !important;
-    box-shadow:0 16px 48px rgba(20,30,55,.24) !important;
-    z-index:1000 !important;
-  }
-  .multi-filter-option {
-    min-height:42px !important;
-    padding:9px 10px !important;
-    gap:11px !important;
-    white-space:normal !important;
-    font-size:14px !important;
-    line-height:1.3 !important;
-  }
-  .multi-filter-option input { flex:0 0 18px; width:18px !important; height:18px !important; }
-  .multi-filter-group { padding:10px 10px 5px !important; font-size:11px !important; }
-  .multi-filter-clear {
-    bottom:-10px !important;
-    margin:8px -10px -10px !important;
-    padding:13px 10px !important;
-    font-size:13px !important;
-  }
-}
-</style>
-
-<style id="dynamic-row-number-style">
-  .row-number-heading, .row-number-cell { text-align:center !important; white-space:nowrap; }
-  .row-number-heading { min-width:54px; width:54px; }
-  .row-number-cell { min-width:54px; width:54px; font-variant-numeric:tabular-nums; color:#69758a; font-weight:700; }
-  .row-number-mobile { display:none; }
-  @media screen and (max-width:700px) {
-    .row-number-desktop { display:none; }
-    .row-number-mobile { display:inline; }
-    .table-wrap th.row-number-heading, .table-wrap td.row-number-cell { min-width:42px !important; max-width:42px !important; width:42px !important; padding-left:4px !important; padding-right:4px !important; }
-    .table-wrap th:nth-child(2), .table-wrap td:nth-child(2) { min-width:175px; max-width:175px; }
-  }
-</style>
-
-<style id="freeze-first-two-columns-feature">
-/* Desktop: the Freeze control pins both the row number and document reference columns. */
-@media screen and (min-width:1051px) {
-  body.freeze-first-column .table-wrap th:first-child,
-  body.freeze-first-column .table-wrap td:first-child {
-    position:sticky !important;
-    left:0 !important;
-    box-shadow:2px 0 5px rgba(35,50,80,.10) !important;
-  }
-  body.freeze-first-column .table-wrap th:nth-child(2),
-  body.freeze-first-column .table-wrap td:nth-child(2) {
-    position:sticky !important;
-    left:54px !important;
-    box-shadow:2px 0 5px rgba(35,50,80,.10) !important;
-  }
-  body.freeze-first-column .table-wrap th:first-child,
-  body.freeze-first-column .table-wrap th:nth-child(2) {
-    z-index:6 !important;
-    background:#eef3ff !important;
-  }
-  body.freeze-first-column .table-wrap td:first-child,
-  body.freeze-first-column .table-wrap td:nth-child(2) {
-    z-index:3 !important;
-    background:#fff !important;
-  }
-  body.freeze-first-column .table-wrap tbody tr:hover td:first-child,
-  body.freeze-first-column .table-wrap tbody tr:hover td:nth-child(2) {
-    background:#f7f9fd !important;
-  }
-}
-.freeze-column-btn[aria-pressed="true"] {
-  background:#e8efff !important;
-  border-color:#9eb3ed !important;
-  color:#3159a6 !important;
-}
-/* On mobile, both No./# and Document Reference remain pinned automatically. */
-@media screen and (max-width:700px) {
-  .table-wrap th:nth-child(2),
-  .table-wrap td:nth-child(2) {
-    position:sticky !important;
-    left:42px !important;
-    box-shadow:2px 0 5px rgba(35,50,80,.10) !important;
-  }
-  .table-wrap th:nth-child(2) { z-index:5 !important; background:#eef3ff !important; }
-  .table-wrap td:nth-child(2) { z-index:2 !important; background:#fff !important; }
-  .table-wrap tbody tr:hover td:nth-child(2) { background:#f7f9fd !important; }
-}
-@media print {
-  body.freeze-first-column .table-wrap th:first-child,
-  body.freeze-first-column .table-wrap td:first-child,
-  body.freeze-first-column .table-wrap th:nth-child(2),
-  body.freeze-first-column .table-wrap td:nth-child(2),
-  .table-wrap th:nth-child(2),
-  .table-wrap td:nth-child(2) {
-    position:static !important;
-    left:auto !important;
-    box-shadow:none !important;
-  }
-}
-</style>
