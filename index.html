@@ -178,7 +178,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
 .hbar-fill{transition:width .45s cubic-bezier(.2,.75,.25,1),filter .18s ease}
 .hbar-row:hover .hbar-fill{filter:brightness(1.08)}
 .donut{transition:transform .25s ease,filter .25s ease}
-.donut-layout:hover .donut{transform:rotate(-4deg) scale(1.035);filter:drop-shadow(0 6px 10px rgba(45,64,105,.12))}
+.donut-layout:hover .donut{transform:none;filter:drop-shadow(0 3px 6px rgba(45,64,105,.08))}
 .donut-legend button{border-radius:8px;padding:5px 7px;transition:background .18s ease,transform .18s ease}
 .donut-legend button:hover{background:#f4f7fc;transform:translateX(3px)}
 .matrix td:not(:first-child){transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
@@ -275,7 +275,76 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
 @media(max-width:900px){.topbar{flex-wrap:wrap;gap:8px}.primary-nav{margin-left:auto}.analysis-grid.two-col{grid-template-columns:minmax(0,1fr)}.analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.primary-nav{order:3;width:100%;margin:0;justify-content:center;border-top:1px solid #edf0f5;min-height:42px}.primary-nav-btn{padding:9px 24px}.toolbar .search{flex-basis:100%;max-width:none}.toolbar .multi-filter{flex:1 1 calc(50% - 8px);min-width:0}.toolbar .multi-filter-btn{width:100%;justify-content:space-between}.period-filter{flex:1 1 calc(50% - 8px)}.period-filter select{width:100%}.analysis-heading{align-items:flex-start;flex-direction:column;padding:18px 2px 14px}.analysis-kpis{gap:8px}.analysis-kpi{padding:11px 12px}.analysis-kpi strong{font-size:21px}.analysis-scope{white-space:normal}.analysis-card{padding:15px 14px}.donut-layout{gap:12px}.donut{width:116px;height:116px;flex-basis:116px}.donut:after{width:72px;height:72px}.donut-center{font-size:20px}.hbar-row{grid-template-columns:minmax(76px,100px) minmax(40px,1fr) 28px;gap:7px}.analysis-drill-overlay{padding:8px}.analysis-drill-modal{width:100%;max-height:90vh}.desktop-label{display:none}.mobile-label{display:inline}.table-wrap table{min-width:1500px}.table-wrap th.row-no-head,.table-wrap td.row-no{width:42px;min-width:42px;max-width:42px}.table-wrap th.ref-head,.table-wrap td.ref{width:205px;min-width:205px;max-width:205px}.table-wrap td.row-no{position:sticky!important;left:0!important;z-index:6;background:#fff}.table-wrap td.ref{position:sticky!important;left:42px!important;z-index:6;background:#fff;box-shadow:5px 0 7px -7px rgba(20,35,60,.4)}.table-wrap th.row-no-head{position:sticky;left:0;top:0;z-index:16}.table-wrap th.ref-head{position:sticky;left:42px;top:0;z-index:16}}
 @media(prefers-reduced-motion:reduce){.month-bar{transition:none}}
-.skeleton-row td{height:47px;padding:10px 12px}.skeleton-row i{display:block;height:10px;width:70%;border-radius:8px;background:linear-gradient(90deg,#edf0f5 20%,#f8f9fb 42%,#edf0f5 64%);background-size:220% 100%;animation:ltiaShimmer 1.35s ease-in-out infinite}.skeleton-row td:nth-child(4n) i{width:90%}.is-loading .kpi .value{color:transparent!important;min-width:42px;min-height:24px;border-radius:6px;background:linear-gradient(90deg,#edf0f5 20%,#f8f9fb 42%,#edf0f5 64%);background-size:220% 100%;animation:ltiaShimmer 1.35s ease-in-out infinite}.is-loading .kpi-split b{color:#cbd2dc}@keyframes ltiaShimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}@media(prefers-reduced-motion:reduce){.skeleton-row i,.is-loading .kpi .value{animation:none}}
+
+  @keyframes ltiaShimmer {
+    0% { background-position: 180% 0; }
+    100% { background-position: -80% 0; }
+  }
+  @keyframes ltiaReveal {
+    from { opacity: .35; }
+    to { opacity: 1; }
+  }
+  .ltia-skeleton {
+    background: linear-gradient(100deg, #edf1f7 15%, #f8faff 35%, #e8edf5 55%);
+    background-size: 220% 100%;
+    animation: ltiaShimmer 1.35s ease-in-out infinite;
+    border-radius: 5px;
+  }
+  /* KPI titles are fixed UI labels, so keep them visible during initial data loading. */
+  body.is-loading .kpi .value {
+    width: 52px; height: 35px; line-height: 35px; margin: 4px auto 0; color: transparent !important;
+    background: linear-gradient(100deg, #edf1f7 15%, #f8faff 35%, #e8edf5 55%);
+    background-size: 220% 100%; animation: ltiaShimmer 1.35s ease-in-out infinite;
+    border-radius: 5px; font-size: 0 !important;
+  }
+  /* TOTAL/RFA/RFA-SDS/RFI labels are static; shimmer only their numeric values. */
+  body.is-loading .ks b {
+    display:block; width: 28px; height: 22px; line-height: 22px; margin: 0 auto; color: transparent !important;
+    background: linear-gradient(100deg, #edf1f7 15%, #f8faff 35%, #e8edf5 55%);
+    background-size: 220% 100%; animation: ltiaShimmer 1.35s ease-in-out infinite;
+    border-radius: 4px; font-size: 0 !important;
+  }
+  body.is-loading .table-wrap { pointer-events: none; }
+  .skeleton-row td { height: 42px; }
+  .skeleton-row .sk-line { display:block; height:10px; width:72%; }
+  .skeleton-row td:nth-child(1) .sk-line { width:88%; }
+  .skeleton-row td:nth-child(2) .sk-line { width:35px; }
+  .skeleton-row td:nth-child(3) .sk-line { width:55px; }
+  .skeleton-row td:nth-child(4) .sk-line { width:92%; }
+  .skeleton-row td:nth-child(5) .sk-line,
+  .skeleton-row td:nth-child(6) .sk-line { width:68px; }
+  .skeleton-row td:nth-child(7) .sk-line,
+  .skeleton-row td:nth-child(9) .sk-line { width:30px; }
+  .skeleton-row td:nth-child(11) .sk-line { width:64px; }
+  .skeleton-row td:nth-child(12) .sk-line { width:76px; }
+  body.data-ready .kpi { animation: ltiaReveal .34s ease-out both; }
+  body.data-ready .kpi:nth-child(2) { animation-delay:.035s; }
+  body.data-ready .kpi:nth-child(3) { animation-delay:.07s; }
+  body.data-ready .kpi:nth-child(4) { animation-delay:.105s; }
+  body.data-ready .kpi:nth-child(5) { animation-delay:.14s; }
+  body.data-ready .table-card { animation: ltiaReveal .38s ease-out .08s both; }
+  @media (prefers-reduced-motion: reduce) {
+    .ltia-skeleton,
+    body.is-loading .kpi .value,
+    body.is-loading .ks b { animation:none !important; }
+    body.data-ready .kpi, body.data-ready .table-card { animation:none !important; }
+  }
+
+/* Analysis panels reserve their final geometry while the shared Excel dataset is loading. */
+body.is-loading .analysis-card,
+body.is-loading .analysis-kpi { min-height: 180px; }
+body.is-loading .chart-area,
+body.is-loading .donut-layout,
+body.is-loading .horizontal-chart { min-height: 250px; }
+body.is-loading .analysis-card .chart-area:empty,
+body.is-loading .analysis-card .donut-layout:empty,
+body.is-loading .analysis-card .horizontal-chart:empty {
+  border-radius:8px;
+  background:linear-gradient(100deg,#edf1f7 15%,#f8faff 35%,#e8edf5 55%);
+  background-size:220% 100%;
+  animation:ltiaShimmer 1.35s ease-in-out infinite;
+}
+}
 </style>
 
 <style id="analysis-apex-polish-v1">
@@ -319,6 +388,336 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
 @media(prefers-reduced-motion:reduce){.analysis-card,.matrix td.matrix-value{transition:none!important}}
 </style>
 
+<style id="restored-responsive-and-period-polish">
+/* Responsive refinements: desktop layout is intentionally unchanged. */
+@media screen and (max-width: 1280px) {
+  .topbar { padding-inline: 18px; gap: 16px; }
+  .main { padding: 18px 18px 32px; }
+  .brand-title { font-size: 15px; }
+  .brand-ltia, .brand-jcjv { font-size: 16px; }
+  .logo-soft { width: 72px; height: 40px; }
+  .tab { padding-inline: 12px; }
+  .clockbox { min-width: 135px; }
+  .toolbar { flex-wrap: wrap; }
+  .search { flex: 1 1 320px; max-width: none; }
+  #typeFilterMulti, #systemFilterMulti, #keywordFilterMulti, #statusFilterMulti { flex: 1 1 135px; width:auto; }
+  #holderFilterMulti { flex: 1 1 165px; width:auto; }
+  .toolbar > div[style*="margin-left:auto"] { margin-left: 0 !important; flex: 1 0 100%; justify-content:flex-start; flex-wrap:wrap; }
+}
+@media screen and (max-width: 1050px) {
+  .topbar { position:relative; flex-wrap:wrap; gap:12px; padding:14px 18px; }
+  .brandwrap { flex:1 1 auto; min-width:0; }
+  .tabs { display:flex; order:3; flex:1 0 100%; height:auto; align-items:center; overflow-x:auto; gap:5px; padding-bottom:1px; }
+  .tab { flex:0 0 auto; padding:10px 13px; border-bottom-width:2px; white-space:nowrap; }
+  .actions { margin-left:auto; gap:7px; }
+  .clockbox { min-width:120px; }
+  .main { padding:16px 16px 28px; }
+  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .kpi { height:auto; min-height:148px; padding:13px; }
+  .table-wrap { height:clamp(320px, calc(100dvh - 330px), 620px); max-height:620px; overscroll-behavior:contain; }
+  .modal { width:min(900px,96vw); max-height:92dvh; }
+  .modal-body { grid-template-columns:minmax(0,1fr); padding:16px; max-height:calc(92dvh - 68px); }
+  .leftgrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .detail { grid-template-columns:minmax(110px, .7fr) minmax(0,1.3fr); }
+}
+@media screen and (max-width: 700px) {
+  body { font-size:13px; }
+  .topbar { padding:11px 12px; gap:10px; }
+  .brandwrap { gap:8px; }
+  .brandlogos { gap:5px; }
+  .logo-soft { width:48px; height:34px; border-radius:8px; }
+  .brandline { gap:5px; }
+  .brand-ltia, .brand-jcjv { font-size:14px; letter-spacing:0; }
+  .brand-title { font-size:13px; line-height:1.15; }
+  .actions { width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; }
+  .clockbox { min-width:0; text-align:left; padding:0; }
+  .clockbox .time { font-size:14px; }
+  .clockbox .date { font-size:10px; }
+  .actions .btn { padding:9px 10px; font-size:12px; }
+  .tabs { gap:2px; }
+  .tab { padding:9px 11px; font-size:12px; }
+  .main { padding:12px 10px 22px; }
+  .toolbar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:9px; margin-bottom:12px; }
+  .search { grid-column:1 / -1; width:100%; min-width:0; }
+  .search input { height:42px; font-size:13px; }
+  .multi-filter { width:100% !important; min-width:0; }
+  .multi-filter-btn { padding-left:10px; padding-right:28px; font-size:12px; }
+  .multi-filter-btn:after { right:10px; }
+  .multi-filter-menu { width:max-content; min-width:100%; max-width:min(88vw,340px); max-height:min(45dvh,320px); }
+  .multi-filter-option { white-space:normal; line-height:1.25; }
+  .toolbar > div[style*="margin-left:auto"] { grid-column:1 / -1; gap:5px !important; }
+  .toolbar > div[style*="margin-left:auto"] span { padding:4px 6px !important; font-size:10px; }
+  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .kpi { min-height:140px; padding:10px; border-radius:9px; }
+  .kpi .label { font-size:10px; line-height:1.25; min-height:25px; }
+  .kpi .value { font-size:23px; }
+  .kpi-split { gap:3px; margin-top:8px; padding-top:7px; }
+  .ks b { font-size:14px; }
+  .ks span { font-size:9px; }
+  .filter-chipbar { flex-wrap:wrap; padding:8px; }
+  .table-card { border-radius:9px; }
+  .table-wrap { height: min(62dvh, 560px); min-height:280px; max-height:560px; overflow:auto; -webkit-overflow-scrolling:touch; }
+  table { min-width:1320px; }
+  th { padding:11px 9px; font-size:11px; }
+  td { padding:9px; font-size:12px; }
+  /* Keep the document reference visible while horizontally scrolling the wide table. */
+  th:first-child, td:first-child { position:sticky; left:0; }
+  th:first-child { z-index:4; background:#eef3ff !important; box-shadow:2px 0 4px rgba(35,50,80,.06); }
+  td:first-child { z-index:1; background:#fff; box-shadow:2px 0 4px rgba(35,50,80,.05); min-width:175px; max-width:175px; }
+  tbody tr:hover td:first-child { background:#f7f9fd; }
+  .footerbar { flex-direction:column; gap:7px; padding:9px 10px; font-size:11px; }
+  .footerbar > :last-child { text-align:left !important; }
+  .data-coverage-note { white-space:normal; }
+  .overlay { padding:8px; align-items:flex-end; }
+  .modal { width:100%; max-width:none; max-height:94dvh; border-radius:14px 14px 8px 8px; }
+  .modal-head { min-height:58px; height:auto; padding:12px 14px; gap:10px; }
+  .modal-title { font-size:15px; line-height:1.25; overflow-wrap:anywhere; }
+  .close { font-size:28px; flex:0 0 auto; }
+  .modal-body { padding:11px; gap:11px; max-height:calc(94dvh - 58px); }
+  .leftgrid { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .card-head { padding:11px 12px; }
+  .card-body { padding:11px 12px; }
+  .detail { grid-template-columns:minmax(95px,.8fr) minmax(0,1.2fr); gap:7px 9px; font-size:12px; }
+  .side-tab { padding:11px 12px; font-size:12px; }
+  .related-item { align-items:flex-start; }
+}
+@media screen and (max-width: 380px) {
+  .logo-soft { width:38px; height:30px; }
+  .brand-title { font-size:12px; }
+  .brand-ltia, .brand-jcjv { font-size:13px; }
+  .actions .btn { padding:8px; font-size:11px; }
+  .kpi { padding:8px; min-height:132px; }
+  .kpi .label { font-size:9px; }
+  .kpi-split { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ks span { font-size:8px; }
+  .detail { grid-template-columns:1fr; gap:3px; }
+  .detail dd { margin-bottom:7px; overflow-wrap:anywhere; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
+
+
+/* Keep desktop layout intact; shared KPI alignment fix applies at every size. */
+.kpi > .label { text-align:center; }
+.kpi .kpi-total { width:100%; text-align:center; align-items:center; }
+@media screen and (max-width:1050px) {
+  .toolbar { align-items:stretch; }
+  .toolbar > div[style*="margin-left:auto"] { display:none !important; }
+}
+@media screen and (max-width:700px) {
+  .toolbar {
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:6px;
+    padding:8px;
+    overflow:visible;
+  }
+  .search { grid-column:1 / -1; }
+  .multi-filter { width:100% !important; min-width:0; }
+  .multi-filter-btn {
+    height:38px; padding:0 18px 0 6px; text-align:center;
+    font-size:clamp(9px,2.7vw,11px); font-weight:750;
+    border-radius:8px; text-overflow:clip;
+  }
+  .multi-filter-btn:after { right:6px; width:5px; height:5px; }
+  .multi-filter-menu { left:auto; right:0; width:max-content; min-width:100%; max-width:88vw; }
+  .kpis { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; margin-bottom:10px; }
+  .kpi { min-width:0; min-height:90px; height:auto; padding:8px 4px; border-radius:8px; border-top-width:3px; }
+  .kpi > .label { min-height:30px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:clamp(8px,2.4vw,10px); line-height:1.15; overflow-wrap:anywhere; }
+  .kpi .kpi-total { margin-top:3px; }
+  .kpi .value { width:auto !important; height:auto !important; margin:0 auto !important; font-size:clamp(16px,4.5vw,22px); line-height:1.2; }
+  .kpi .kpi-total small, .kpi-split { display:none !important; }
+  .table-wrap { overflow:auto; }
+  /* Do not freeze any table column on mobile; horizontal scrolling stays natural. */
+  th:first-child, td:first-child { position:static !important; left:auto !important; box-shadow:none !important; }
+  .footerbar { display:none !important; }
+}
+@media screen and (min-width:701px) and (max-width:1050px) {
+  .kpis { grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
+  .kpi { min-width:0; min-height:112px; height:auto; padding:9px 6px; }
+  .kpi > .label { min-height:30px; text-align:center; display:flex; align-items:center; justify-content:center; font-size:10px; line-height:1.15; }
+  .kpi .kpi-total small, .kpi-split { display:none !important; }
+  .kpi .value { font-size:20px; }
+  .footerbar { display:none !important; }
+  th:first-child, td:first-child { position:static !important; left:auto !important; box-shadow:none !important; }
+}
+
+
+/* Responsive-only alignment polish. Desktop (>1050px) intentionally untouched. */
+@media screen and (min-width:701px) and (max-width:1050px) {
+  .tabs {
+    width:100%; min-width:0; flex:1 1 100%;
+    justify-content:space-evenly;
+    gap:clamp(4px, 1.2vw, 14px);
+  }
+  .tab { flex:0 1 auto; min-width:0; }
+  .toolbar { align-items:stretch; }
+  .toolbar > .multi-filter,
+  #typeFilterMulti, #systemFilterMulti, #keywordFilterMulti,
+  #holderFilterMulti, #statusFilterMulti {
+    width:100% !important; min-width:0; max-width:none;
+    height:42px; flex:1 1 0;
+  }
+  .multi-filter-btn { width:100%; height:42px; }
+  .kpis { grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; }
+  .kpi { width:100%; min-width:0; height:112px; min-height:112px; max-height:112px; }
+  .kpi > .label {
+    min-height:32px; display:flex; align-items:center; justify-content:center;
+    text-align:center; overflow-wrap:normal; word-break:normal; hyphens:manual;
+    text-wrap:balance; line-height:1.15; padding-inline:1px;
+  }
+}
+@media screen and (max-width:700px) {
+  .tabs {
+    display:flex; width:100%; min-width:0; flex:1 1 100%;
+    justify-content:space-evenly; align-items:center;
+    gap:clamp(2px, 1vw, 8px); overflow-x:auto;
+  }
+  .tab { flex:0 1 auto; min-width:0; padding-inline:clamp(6px, 2vw, 12px); }
+  .toolbar {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    align-items:stretch; gap:6px;
+  }
+  .multi-filter,
+  #typeFilterMulti, #systemFilterMulti, #keywordFilterMulti,
+  #holderFilterMulti, #statusFilterMulti {
+    width:100% !important; min-width:0; max-width:none; height:38px;
+  }
+  .multi-filter-btn {
+    width:100%; min-width:0; height:38px; padding-inline:4px 15px;
+    display:block; text-align:center; font-size:clamp(7.5px, 2.15vw, 10px);
+    line-height:1.1; letter-spacing:-.15px;
+  }
+  .multi-filter-btn:after { right:5px; width:4px; height:4px; }
+  .kpis {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    grid-auto-rows:104px; align-items:stretch; gap:5px;
+  }
+  .kpi {
+    width:100%; min-width:0; height:104px; min-height:104px; max-height:104px;
+    padding:7px 3px; display:flex; flex-direction:column; align-items:stretch;
+  }
+  .kpi > .label {
+    width:100%; min-width:0; min-height:42px; max-height:42px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:clamp(7px, 2vw, 9px); line-height:1.12; letter-spacing:-.2px;
+    overflow-wrap:normal; word-break:normal; hyphens:manual; text-wrap:balance;
+    padding:0 1px;
+  }
+  .kpi .kpi-total { width:100%; min-width:0; flex:1; margin-top:2px; justify-content:center; }
+  .kpi .value { font-size:clamp(15px, 4.2vw, 21px); line-height:1.15; }
+}
+@media screen and (max-width:380px) {
+  .tabs { gap:2px; }
+  .tab { padding-inline:5px; font-size:11px; }
+  .toolbar { gap:4px; padding:7px; }
+  .multi-filter-btn { font-size:7px; padding-inline:2px 12px; }
+  .multi-filter-btn:after { right:4px; }
+  .kpis { gap:4px; grid-auto-rows:100px; }
+  .kpi { height:100px; min-height:100px; max-height:100px; padding:6px 2px; }
+  .kpi > .label { font-size:7px; min-height:42px; max-height:42px; }
+}
+
+
+/* Reinstated responsive behavior from the pre-Analysis dashboard, adapted to Documents/Analysis navigation. */
+.period-filter{flex:0 1 150px;min-width:120px;position:relative}
+.period-filter select{
+  appearance:none;-webkit-appearance:none;width:100%;height:42px;min-width:0;
+  border:1px solid #dce3ef;border-radius:10px;background-color:#fff;
+  color:#3e4a60;font:inherit;font-size:12px;font-weight:650;
+  padding:0 34px 0 14px;cursor:pointer;outline:none;
+  background-image:linear-gradient(45deg,transparent 50%,#657187 50%),linear-gradient(135deg,#657187 50%,transparent 50%);
+  background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  box-shadow:0 1px 2px rgba(30,45,80,.025);transition:border-color .16s,box-shadow .16s;
+}
+.period-filter select:hover{border-color:#c4cede}
+.period-filter select:focus{border-color:#7186d8;box-shadow:0 0 0 2px rgba(78,101,197,.10)}
+.donut-layout{display:flex;align-items:center;justify-content:center;gap:12px;min-height:250px;padding:8px 2px 4px;overflow:hidden}
+.donut-layout .apexcharts-canvas{margin:0 auto!important;max-width:100%}
+#workflowChart,#responseChart{min-height:255px;display:flex;align-items:center;justify-content:center}
+.analysis-card{min-width:0;}
+.analysis-card .chart-area,#keywordChart{width:100%;min-width:0;overflow:hidden}
+#keywordChart{min-height:280px}
+.matrix-scroll{width:100%;max-width:100%;overflow:auto;overscroll-behavior:contain}
+.matrix{width:max-content;min-width:100%;border-collapse:separate;border-spacing:3px;table-layout:auto}
+.matrix th,.matrix td{white-space:nowrap}
+.matrix .matrix-sticky,.matrix .matrix-row-label{position:sticky;left:0;z-index:3;background:#f2f5fb}
+.matrix thead .matrix-sticky{z-index:5}
+.matrix-value{min-width:48px;padding:9px 8px;border-radius:6px;text-align:center;background:rgba(91,119,211,var(--cell-alpha,.04));color:#304465;font-weight:800;cursor:pointer;outline:1px solid rgba(255,255,255,.7)}
+.matrix-value.has-value{background:rgba(91,119,211,var(--cell-alpha,.08))}
+.matrix-total{min-width:62px;text-align:center;font-weight:850;color:#3159a6;background:#eef3ff;border-radius:6px;cursor:pointer}
+.matrix-grand-total th,.matrix-grand-total td{font-weight:900}
+.matrix-caption{padding:9px 4px 0;color:#8b95a5;font-size:10px}
+.skeleton-row td:nth-child(1) .sk-line{width:18px}.skeleton-row td:nth-child(2) .sk-line{width:145px}.skeleton-row td:nth-child(3) .sk-line{width:55px}.skeleton-row td:nth-child(4) .sk-line{width:38px}.skeleton-row td:nth-child(5) .sk-line{width:65px}.skeleton-row td:nth-child(6) .sk-line{width:92%}.skeleton-row td:nth-child(n+7) .sk-line{width:64px}
+@media screen and (max-width:1280px){
+ .topbar{padding-inline:16px;gap:12px}.main{padding:16px 16px 28px}
+ .primary-nav{margin-left:8px}.primary-nav-btn{padding-inline:12px}
+ .toolbar-filter-group{flex-wrap:wrap}.toolbar-filter-group .multi-filter{flex:1 1 135px;min-width:120px;max-width:none}
+ .toolbar-filter-group .period-filter{flex:1 1 140px;min-width:120px}
+ .toolbar-legend{flex:1 0 100%;justify-content:flex-start}
+}
+@media screen and (max-width:1050px){
+ .topbar{position:relative;flex-wrap:wrap;gap:10px;padding:12px 16px}
+ .brandwrap{flex:1 1 auto;min-width:0}.primary-nav{margin-left:auto}
+ .actions{margin-left:auto;gap:7px}.clockbox{min-width:120px}
+ .analysis-grid.two-col,.analysis-grid.three-col{grid-template-columns:minmax(0,1fr)}
+ .analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .analysis-card{padding:16px}.analysis-heading{align-items:flex-start;gap:10px}
+ .toolbar-filter-row{align-items:stretch;flex-direction:column;gap:8px}
+ .toolbar-filter-group{width:100%;flex-wrap:wrap}.toolbar-filter-group .multi-filter{flex:1 1 140px;max-width:none}
+ .toolbar-filter-group .period-filter{flex:1 1 140px}
+ .toolbar-legend{justify-content:flex-start}
+ .table-wrap{max-height:620px;overscroll-behavior:contain}
+}
+@media screen and (max-width:700px){
+ body{font-size:13px}.topbar{padding:10px 11px;gap:8px}
+ .brandwrap{gap:7px}.brandlogos{gap:4px}.logo-soft{width:48px;height:34px;border-radius:8px}
+ .brand-ltia,.brand-jcjv{font-size:14px;letter-spacing:0}.brand-title{font-size:12px}
+ .primary-nav{order:3;flex:1 0 100%;width:100%;margin:0;justify-content:center;min-height:42px;border-top:1px solid #edf0f5}
+ .primary-nav-btn{padding:9px 24px;font-size:12px}
+ .actions{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center}
+ .clockbox{min-width:0;text-align:left;padding:0}.clockbox .time{font-size:13px}.clockbox .date{font-size:9px}
+ .actions .btn{padding:8px 9px;font-size:11px}
+ .main{padding:10px 9px 20px}
+ .toolbar{padding:8px;gap:8px}.toolbar-search-row{width:100%}.toolbar .search{width:100%;max-width:none;min-width:0}
+ .toolbar-filter-row{display:flex;flex-direction:column;gap:8px}
+ .toolbar-filter-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+ .toolbar-filter-group .multi-filter,.toolbar-filter-group .period-filter{width:100%;min-width:0;max-width:none;flex:auto}
+ .multi-filter-btn,.period-filter select{height:40px;font-size:11px;padding-left:10px;padding-right:27px}
+ .multi-filter-menu{max-width:min(90vw,360px);max-height:min(58dvh,440px);overscroll-behavior:contain}
+ .multi-filter-option{white-space:normal;line-height:1.25;min-height:40px}
+ .toolbar-legend{display:flex;flex-wrap:wrap;gap:5px}.toolbar-legend span{font-size:9px;padding:4px 6px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .kpi{min-width:0;height:auto;min-height:132px;padding:9px;border-radius:9px}
+ .kpi .label{font-size:9px;line-height:1.2;min-height:24px}.kpi .value{font-size:21px}
+ .kpi-split{gap:3px;margin-top:7px;padding-top:6px}.ks b{font-size:13px}.ks span{font-size:8px}
+ .analysis-heading{flex-direction:column;align-items:flex-start;padding:15px 2px 12px}.analysis-heading h1{font-size:24px}
+ .analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.analysis-kpi{padding:10px}.analysis-kpi strong{font-size:20px}
+ .analysis-card{padding:13px 11px;border-radius:12px}.analysis-card h2{font-size:16px}
+ .chart-area{min-height:250px}#monthlyChart{min-height:270px}#keywordChart{min-height:250px}
+ .donut-layout{min-height:240px;flex-direction:column;gap:4px;padding:0}
+ #workflowChart,#responseChart{min-height:245px}
+ .analysis-drill-overlay{padding:8px}.analysis-drill-modal{width:100%;max-width:100%;max-height:90dvh;overflow:hidden}
+ .analysis-drill-body{max-width:100%;overflow:auto}.analysis-drill-row{grid-template-columns:minmax(0,1fr);gap:5px}
+ .table-wrap{height:min(62dvh,560px);min-height:280px;max-height:560px;overflow:auto}
+ .table-wrap table{min-width:1500px}
+ .table-wrap th.row-no-head,.table-wrap td.row-no{width:42px;min-width:42px;max-width:42px}
+ .table-wrap th.ref-head,.table-wrap td.ref{width:205px;min-width:205px;max-width:205px}
+ .footerbar{display:none}
+ .matrix-scroll{max-width:100%;overflow-x:auto}.matrix{min-width:max-content}
+}
+@media screen and (max-width:380px){
+ .main{padding-inline:7px}.toolbar-filter-group{gap:5px}.multi-filter-btn,.period-filter select{font-size:10px;padding-left:7px;padding-right:22px}
+ .primary-nav-btn{padding-inline:17px}.actions{grid-template-columns:minmax(0,1fr) auto auto auto;gap:5px}
+ .kpi{padding:7px;min-height:124px}.kpi .label{font-size:8px}
+ .analysis-kpis{gap:5px}.analysis-kpi{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .analysis-card,.analysis-kpi,.matrix-value,.hbar-row,.hbar-fill,.donut,.month-group,.month-bar{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body class="is-loading">
 <div class="app">
@@ -422,7 +821,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
             <th>Employer Status</th><th>Employer Hard Copy</th><th>Holder / Workflow</th>
             <th>Response Status</th><th>Delayed Days</th>
           </tr></thead>
-          <tbody id="tbody"><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr><tr class="skeleton-row"><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr></tbody>
+          <tbody id="tbody"><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr></tbody>
         </table>
       </div>
       <div class="footerbar">
@@ -485,6 +884,17 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
 <script src="dashboard-config.js"></script>
 <script src="excel-data-loader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
+<script id="initial-dashboard-loading-control">
+(function(){
+  const body=document.body;
+  const tbody=document.getElementById('tbody');
+  if(tbody){
+    const template=tbody.querySelector('.skeleton-row');
+    while(template && tbody.querySelectorAll('.skeleton-row').length<14) tbody.appendChild(template.cloneNode(true));
+  }
+  body.classList.add('is-loading');
+})();
+</script>
 <script>
 let DATA = [];
 let latest = [];
@@ -601,19 +1011,26 @@ function multiFilterChanged(id){let values=[...document.querySelectorAll(`#${id}
 function clearMultiFilter(id,doRender=true){MULTI_FILTERS[id].values=[];if(id==='workflowFilter')activeTab='all';const root=document.getElementById(id+'Multi');if(root)root.querySelectorAll('input').forEach(i=>i.checked=false);updateMultiLabel(id);if(doRender)render();}
 document.addEventListener('click',()=>document.querySelectorAll('.multi-filter.open').forEach(x=>x.classList.remove('open')));
 
-function populateSystems(){const vals=[...new Set(latest.map(x=>String(x.system||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));setMultiOptions('systemFilter',[{items:vals}]);}
-
-function populateKeywords(){const vals=[...new Set(latest.map(x=>String(x.keyword||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));setMultiOptions('keywordFilter',[{items:vals}]);}
-
-function canonicalResponseStatus(value,party){
-  const v=String(value||'').trim().toUpperCase();
-  if(!v)return '';
-  // Exclude workbook legend/summary text and accept only codes used by each response party.
-  const m=v.match(/^(RFCS|RBE|A|B|C)(?=$|\s|[:/\-])/);
-  if(!m)return '';
-  const allowed=party==='JCJV'?['A','B','C','RFCS']:['A','B','C','RBE','RFCS'];
-  return allowed.includes(m[1])?m[1]:'';
+const NON_SYSTEM_VALUES = new Set([
+  'ABE','RFA','RFA-SDS','RFI','RBE','RFCS','SDS','SUP','LINK','NONE','N/A','NA','-'
+]);
+function systemTokens(value){
+  const raw=String(value||'').replace(/\r/g,'\n');
+  if(!raw.trim()) return [];
+  // The workbook stores multiple systems on separate lines. Split line breaks / semicolons,
+  // not spaces, so a legitimate name such as "Smart Parking" remains intact.
+  const seen=new Set();
+  return raw.split(/[\n;]+/).map(v=>v.trim()).filter(Boolean).filter(v=>{
+    const key=v.toUpperCase().replace(/\s+/g,' ');
+    if(NON_SYSTEM_VALUES.has(key) || seen.has(key)) return false;
+    seen.add(key); return true;
+  });
 }
+function populateSystems(){
+  const vals=[...new Set(latest.flatMap(x=>systemTokens(x.system)))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
+  setMultiOptions('systemFilter',[{items:vals}]);
+}
+
 function populateStatuses(){
   const rank=v=>({A:1,B:2,C:3,RBE:4,RFCS:5}[v]||99),
         sorter=(a,b)=>(rank(a)-rank(b))||a.localeCompare(b,undefined,{sensitivity:'base'}),
@@ -633,12 +1050,12 @@ function filtered(){
   return latest.filter(x=>{
     if(activeKpiFilter&&!kpiMatches(x,activeKpiFilter))return false;
     if(types.length&&!types.includes(x.type))return false;
-    if(systems.length&&!systems.includes(x.system))return false;
+    if(systems.length&&!systems.some(selected=>systemTokens(x.system).some(token=>token.toLowerCase()===selected.toLowerCase())))return false;
     if(keywords.length&&!keywords.includes(String(x.keyword||'').trim()))return false;
     if(holders.length&&!holders.some(h=>h===x.package_owner||h===x.current_holder))return false;
     if(statuses.length&&!statuses.some(st=>{const p=st.indexOf('|'),party=st.slice(0,p),value=st.slice(p+1);return party==='JCJV'?canonicalResponseStatus(x.jcjv_status_display,'JCJV')===value:canonicalResponseStatus(x.employer_status,'EMP')===value;}))return false;
     if(days&&latestDate){const d=activityDate(x);if(!d||d<latestDate-days)return false;}
-    if(q&&!(`${x.ref} ${x.subject} ${x.subject_vi} ${x.system} ${x.keyword} ${x.package} ${x.package_owner} ${x.current_holder}`).toLowerCase().includes(q))return false;
+    if(q&&!(`${x.ref} ${x.subject} ${x.subject_vi} ${systemTokens(x.system).join(' ')} ${x.keyword} ${x.package} ${x.package_owner} ${x.current_holder}`).toLowerCase().includes(q))return false;
     if(activeTab==='timely'&&x.response_assessment!=='Timely response')return false;
     if(activeTab==='late'&&x.response_assessment!=='Late response')return false;
     if(activeTab==='over21'&&!(x.current_holder==='JCJV'&&Number(x.jcjv_days_calc)>21))return false;
@@ -648,7 +1065,7 @@ function filtered(){
 }
 function render(){
   const rows=filtered(),tb=document.getElementById('tbody');
-  tb.innerHTML=rows.length?rows.map((x,index)=>`<tr onclick="openModal('${x.ref.replace(/'/g,"\\'")}')"><td class="row-no">${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.package_owner==='Vietur'?'5.10 · Vietur':x.package_owner==='ETC'?'5.11 · ETC':'—')}</td><td>${esc(x.type)}</td><td><b>${esc(x.system||'—')}</b></td><td class="subject">${esc(x.subject||x.subject_vi||'—')}</td><td>${datev(x.vietur_hard)}</td><td>${isWithdrawnChanged(x)?'':datev(x.deadline_calc)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.jcjv_status_display)}</td><td>${isWithdrawnChanged(x)?'':datev(x.jcjv_hard)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.employer_status)}</td><td>${isWithdrawnChanged(x)?'':datev(x.employer_hard)}</td><td class="holder">${esc(x.current_holder)}</td><td>${isWithdrawnChanged(x)?'':pill(x.response_assessment)}</td><td class="center">${isWithdrawnChanged(x)?'':(rowDelayedDays(x)!==''?(rowDelayedDays(x)==='—'?'—':`<b>${rowDelayedDays(x)}</b>`):'')}</td></tr>`).join(''):'<tr><td colspan="15" class="empty">No documents match the selected filters.</td></tr>';
+  tb.innerHTML=rows.length?rows.map((x,index)=>`<tr onclick="openModal('${x.ref.replace(/'/g,"\\'")}')"><td class="row-no">${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.package_owner==='Vietur'?'5.10 · Vietur':x.package_owner==='ETC'?'5.11 · ETC':'—')}</td><td>${esc(x.type)}</td><td class="system-cell"><b>${esc(systemTokens(x.system).join('\n')||'—')}</b></td><td class="subject">${esc(x.subject||x.subject_vi||'—')}</td><td>${datev(x.vietur_hard)}</td><td>${isWithdrawnChanged(x)?'':datev(x.deadline_calc)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.jcjv_status_display)}</td><td>${isWithdrawnChanged(x)?'':datev(x.jcjv_hard)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.employer_status)}</td><td>${isWithdrawnChanged(x)?'':datev(x.employer_hard)}</td><td class="holder">${esc(x.current_holder)}</td><td>${isWithdrawnChanged(x)?'':pill(x.response_assessment)}</td><td class="center">${isWithdrawnChanged(x)?'':(rowDelayedDays(x)!==''?(rowDelayedDays(x)==='—'?'—':`<b>${rowDelayedDays(x)}</b>`):'')}</td></tr>`).join(''):'<tr><td colspan="15" class="empty">No documents match the selected filters.</td></tr>';
   document.getElementById('countText').textContent=`Showing ${rows.length.toLocaleString()} of ${latest.length.toLocaleString()} latest document chains`;
   updateKpis(rows);renderAnalysis(rows);
 }
@@ -762,7 +1179,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeA
 function getPrintMeta(){const rows=filtered(),parts=[`Printed: ${new Date().toLocaleString('en-GB',{hour12:false})}`,`Records: ${rows.length}`];const add=(id,label)=>{const v=mfState(id);if(v.length)parts.push(`${label}: ${v.join(', ')}`);};add('typeFilter','Type');add('systemFilter','System');add('keywordFilter','Keyword');add('holderFilter','Holder / Package');add('workflowFilter','Workflow');const sv=mfState('statusFilter');if(sv.length)parts.push(`Status: ${sv.map(v=>v.replace('JCJV|','JCJV ').replace('EMP|','Employer ')).join(', ')}`);return {rows,line:parts.join(' | ')};}
 function printRowsHTML(rows){
   return rows.map((x,index)=>`<tr>
-    <td>${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.package_owner||'—')}</td><td>${esc(x.type)}</td><td><b>${esc(x.system||'—')}</b></td>
+    <td>${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.package_owner||'—')}</td><td>${esc(x.type)}</td><td class="system-cell"><b>${esc(systemTokens(x.system).join('\n')||'—')}</b></td>
     <td class="subject">${esc(x.subject||x.subject_vi||'—')}</td><td>${datev(x.vietur_hard)}</td>
     <td>${isWithdrawnChanged(x)?'':datev(x.deadline_calc)}</td>
     <td class="center">${isWithdrawnChanged(x)?'':badge(x.jcjv_status_display)}</td>
@@ -848,7 +1265,7 @@ function monthLabel(k){const [y,m]=k.split('-').map(Number);return new Intl.Date
 function renderDonut(id,items){
  const total=items.reduce((a,x)=>a+x.value,0);
  if(!items.length||!total){analysisChartRoot(id);document.getElementById(id).innerHTML='<div class="empty">No records in this selection.</div>';return;}
- mountAnalysisChart(id,{chart:{type:'donut',height:250,fontFamily:'inherit',toolbar:{show:false},animations:{enabled:true,speed:550},events:{dataPointSelection:(event,ctx,cfg)=>{const item=items[cfg.dataPointIndex];if(item)openAnalysisDrill(item.label,item.key);}}},series:items.map(x=>x.value),labels:items.map(x=>x.label),colors:items.map(x=>x.color),stroke:{width:3,colors:['#fff']},dataLabels:{enabled:false},plotOptions:{pie:{expandOnClick:false,donut:{size:'70%',labels:{show:true,name:{show:true,fontSize:'11px',color:'#7b8798',offsetY:18},value:{show:true,fontSize:'25px',fontWeight:800,color:'#24324a',offsetY:-8},total:{show:true,label:'RECORDS',fontSize:'9px',fontWeight:800,color:'#8a94a3',formatter:()=>total.toLocaleString()}}}}},legend:{position:'right',fontSize:'11px',labels:{colors:'#647187'},markers:{radius:8},itemMargin:{vertical:6},formatter:(name,opts)=>`${name}  ·  ${opts.w.globals.series[opts.seriesIndex].toLocaleString()}`},tooltip:{y:{formatter:v=>`${v.toLocaleString()} records`}},states:{hover:{filter:{type:'lighten',value:.07}},active:{filter:{type:'none'}}},responsive:[{breakpoint:700,options:{chart:{height:260},legend:{position:'bottom',fontSize:'10px',itemMargin:{horizontal:7,vertical:3}}}}]});
+ mountAnalysisChart(id,{chart:{type:'donut',height:270,fontFamily:'inherit',toolbar:{show:false},animations:{enabled:true,speed:550},redrawOnWindowResize:true,redrawOnParentResize:true,events:{dataPointSelection:(event,ctx,cfg)=>{const item=items[cfg.dataPointIndex];if(item)openAnalysisDrill(item.label,item.key);}}},series:items.map(x=>x.value),labels:items.map(x=>x.label),colors:items.map(x=>x.color),stroke:{width:3,colors:['#fff']},dataLabels:{enabled:false},plotOptions:{pie:{expandOnClick:false,donut:{size:'68%',labels:{show:true,name:{show:true,fontSize:'11px',color:'#7b8798',offsetY:18},value:{show:true,fontSize:'25px',fontWeight:800,color:'#24324a',offsetY:-8},total:{show:true,label:'RECORDS',fontSize:'9px',fontWeight:800,color:'#8a94a3',formatter:()=>total.toLocaleString()}}}}},legend:{position:'right',fontSize:'11px',labels:{colors:'#647187'},markers:{radius:8},itemMargin:{vertical:6},formatter:(name,opts)=>`${name}  ·  ${opts.w.globals.series[opts.seriesIndex].toLocaleString()}`},tooltip:{y:{formatter:v=>`${v.toLocaleString()} records`}},states:{hover:{filter:{type:'lighten',value:.07}},active:{filter:{type:'none'}}},responsive:[{breakpoint:700,options:{chart:{height:260},legend:{position:'bottom',fontSize:'10px',itemMargin:{horizontal:7,vertical:3}}}}]});
 }
 
 function analysisChartRoot(id){const root=document.getElementById(id);if(!root)return null;window.__analysisCharts=window.__analysisCharts||{};if(window.__analysisCharts[id]){try{window.__analysisCharts[id].destroy();}catch(e){}delete window.__analysisCharts[id];}root.innerHTML='';return root;}
@@ -862,48 +1279,73 @@ function renderMonthlyChart(rows){
 }
 
 function renderBars(id,items,color){
- if(!items.length){analysisChartRoot(id);document.getElementById(id).innerHTML='<div class="empty">No records in this selection.</div>';return;}
- const sorted=items.slice().sort((a,b)=>b.value-a.value);
- mountAnalysisChart(id,{chart:{type:'bar',height:Math.max(150,sorted.length*42+42),toolbar:{show:false},fontFamily:'inherit',animations:{enabled:true,speed:600},events:{dataPointSelection:(event,ctx,cfg)=>{const item=sorted[cfg.dataPointIndex];if(item)openAnalysisDrill(item.label,item.key);}}},series:[{name:'Documents',data:sorted.map(x=>x.value)}],colors:[color],plotOptions:{bar:{horizontal:true,barHeight:sorted.length>5?'58%':'48%',borderRadius:6,borderRadiusApplication:'end',distributed:sorted.length>4}},dataLabels:{enabled:true,offsetX:5,style:{fontSize:'11px',fontWeight:700,colors:['#344158']},background:{enabled:false}},xaxis:{categories:sorted.map(x=>x.label),min:0,labels:{show:false},axisBorder:{show:false},axisTicks:{show:false}},yaxis:{labels:{maxWidth:135,style:{colors:'#657187',fontSize:'11px'}}},grid:{show:false,padding:{left:2,right:22,top:0,bottom:0}},legend:{show:false},tooltip:{y:{formatter:v=>`${v.toLocaleString()} documents`}},states:{hover:{filter:{type:'lighten',value:.1}},active:{filter:{type:'none'}}}});
+  const root=document.getElementById(id);
+  if(!items.length){analysisChartRoot(id);if(root)root.innerHTML='<div class="empty">No records in this selection.</div>';return;}
+  const sorted=items.slice().sort((a,b)=>b.value-a.value);
+  const palette=sorted.map((item,i)=>item.color||color||analysisPalette()[i%analysisPalette().length]);
+  mountAnalysisChart(id,{chart:{type:'bar',height:Math.max(170,sorted.length*44+48),toolbar:{show:false},fontFamily:'inherit',animations:{enabled:true,speed:620},redrawOnWindowResize:true,redrawOnParentResize:true,events:{dataPointSelection:(event,ctx,cfg)=>{const item=sorted[cfg.dataPointIndex];if(item)openAnalysisDrill(item.label,item.key);}}},series:[{name:'Documents',data:sorted.map(x=>x.value)}],colors:palette,plotOptions:{bar:{horizontal:true,barHeight:sorted.length>5?'60%':'52%',borderRadius:7,borderRadiusApplication:'end',distributed:true}},dataLabels:{enabled:true,offsetX:5,style:{fontSize:'11px',fontWeight:750,colors:['#344158']},background:{enabled:false}},xaxis:{categories:sorted.map(x=>x.label),min:0,labels:{show:false},axisBorder:{show:false},axisTicks:{show:false}},yaxis:{labels:{maxWidth:145,style:{colors:'#657187',fontSize:'11px'}}},grid:{show:false,padding:{left:4,right:24,top:2,bottom:2}},legend:{show:false},tooltip:{y:{formatter:v=>`${v.toLocaleString()} documents`}},states:{hover:{filter:{type:'lighten',value:.12}},active:{filter:{type:'none'}}}});
 }
+
 function renderKeywordTreemap(items){
- if(!items.length){analysisChartRoot('keywordChart');document.getElementById('keywordChart').innerHTML='<div class="empty">No keyword data in this selection.</div>';return;}
- const sorted=items.slice().sort((a,b)=>b.value-a.value);
- const palette=analysisPalette();
- mountAnalysisChart('keywordChart',{chart:{type:'treemap',height:330,toolbar:{show:false},fontFamily:'inherit',animations:{enabled:true,speed:700},events:{dataPointSelection:(event,ctx,cfg)=>{const item=sorted[cfg.dataPointIndex];if(item)openAnalysisDrill(item.label,item.key);}}},series:[{data:sorted.map(x=>({x:x.label,y:x.value}))}],colors:palette,plotOptions:{treemap:{distributed:true,enableShades:false,shadeIntensity:.15,reverseNegativeShade:false,colorScale:{ranges:palette.map((c,i)=>({from:i,to:i+1,color:c}))}}},dataLabels:{enabled:true,style:{fontSize:'12px',fontWeight:700},formatter:(text,opts)=>{const value=opts.value||0;return [text,`${value.toLocaleString()} docs`];},offsetY:0},stroke:{width:3,colors:['#fff']},legend:{show:false},tooltip:{y:{formatter:v=>`${v.toLocaleString()} documents`}},states:{hover:{filter:{type:'lighten',value:.1}},active:{filter:{type:'none'}}},responsive:[{breakpoint:640,options:{chart:{height:300},dataLabels:{style:{fontSize:'10px'}}}}]});
+  const root=document.getElementById('keywordChart');
+  if(!items.length){analysisChartRoot('keywordChart');if(root)root.innerHTML='<div class="empty">No keyword data in this selection.</div>';return;}
+  const sorted=items.slice().sort((a,b)=>b.value-a.value);
+  const palette=analysisPalette();
+  const width=root?.clientWidth||900;
+  const height=width<420?250:width<720?285:Math.max(310,Math.min(390,Math.round(width*.39)));
+  const maxValue=sorted[0]?.value||0;
+  mountAnalysisChart('keywordChart',{chart:{type:'treemap',height,width:'100%',toolbar:{show:false},fontFamily:'inherit',animations:{enabled:true,easing:'easeinout',speed:680},redrawOnWindowResize:true,redrawOnParentResize:true,parentHeightOffset:0,events:{dataPointSelection:(event,ctx,cfg)=>{const item=sorted[cfg.dataPointIndex];if(item)openAnalysisDrill(item.label,item.key);}}},series:[{data:sorted.map(x=>({x:x.label,y:x.value}))}],colors:palette,plotOptions:{treemap:{distributed:true,enableShades:false,reverseNegativeShade:false,useFillColorAsStroke:true,shadeIntensity:.12}},dataLabels:{enabled:true,style:{fontSize:width<420?'10px':'12px',fontWeight:800,colors:['#fff']},formatter:(text,opts)=>{const value=Number(opts.value||0);return value<=Math.max(2,Math.round(maxValue*.035))?text:[text,`${value.toLocaleString()} docs`];},offsetY:0},stroke:{width:3,colors:['#fff']},legend:{show:false},tooltip:{y:{formatter:v=>`${v.toLocaleString()} documents`}},states:{hover:{filter:{type:'lighten',value:.12}},active:{filter:{type:'none'}}}});
 }
 
+
+function matrixHolderGroup(x){
+  const holder=String(x.current_holder||'').trim();
+  if(holder==='JCJV') return 'JCJV';
+  if(holder==='Employer') return 'Employer';
+  if(holder==='Vietur'||holder==='Vietur - Resubmission') return 'Vietur';
+  if(holder==='ETC'||holder==='ETC - Resubmission') return 'ETC';
+  if(holder==='Closed') return 'Closed';
+  if(holder==='Withdrawn / Changed') return 'Other';
+  return holder ? 'Other' : '';
+}
 function renderSystemMatrix(rows){
- const root=document.getElementById('systemMatrix');if(!root)return;
- // The column set is anchored to the complete latest dataset, not the active System filter.
- const systems=[...new Set(latest.map(x=>String(x.system||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
- if(!systems.length){root.innerHTML='<div class="empty">No system data.</div>';return;}
- const groups=[
-  {name:'JCJV',test:x=>x.current_holder==='JCJV',key:'holder:JCJV'},
-  {name:'Employer',test:x=>x.current_holder==='Employer',key:'holder:Employer'},
-  {name:'Vietur',test:x=>x.current_holder==='Vietur - Resubmission'||(x.current_holder==='Vietur'&&x.is_resubmission),key:'holder:Vietur - Resubmission'},
-  {name:'Closed',test:x=>x.current_holder==='Closed',key:'holder:Closed'},
-  {name:'Other',test:x=>!['JCJV','Employer','Vietur - Resubmission','Vietur','Closed'].includes(x.current_holder),key:'holder:Other'}
- ];
- const max=Math.max(1,...systems.flatMap(sys=>groups.map(g=>rows.filter(x=>g.test(x)&&x.system===sys).length)));
- const cells=groups.map(g=>{const vals=systems.map(sys=>rows.filter(x=>g.test(x)&&x.system===sys).length),sum=vals.reduce((a,b)=>a+b,0);return {g,vals,sum};});
- const totals=systems.map((sys,i)=>cells.reduce((n,row)=>n+row.vals[i],0)),grand=totals.reduce((a,b)=>a+b,0);
- const cell=(v,title,key)=>`<td class="matrix-value ${v?'has-value':''}" title="${esc(title)}: ${v}" onclick="openAnalysisDrill('${esc(title)} · ${esc(key.split('|').pop()||'')}','${key}')" style="--cell-alpha:${v?(.10+.42*v/max):.035}">${v||'·'}</td>`;
- root.innerHTML=`<div class="matrix-scroll"><table class="matrix matrix-holder"><thead><tr><th class="matrix-sticky">CURRENT HOLDER</th>${systems.map(x=>`<th>${esc(x)}</th>`).join('')}<th>TOTAL</th></tr></thead><tbody>${cells.map(({g,vals,sum})=>`<tr><th class="matrix-row-label">${g.name}</th>${vals.map((v,i)=>`<td class="matrix-value ${v?'has-value':''}" title="${esc(g.name)} · ${esc(systems[i])}: ${v}" onclick="openAnalysisDrill('${esc(g.name)} · ${esc(systems[i])}','matrixholder:${encodeURIComponent(g.name)}|${encodeURIComponent(systems[i])}')" style="--cell-alpha:${v?(.10+.42*v/max):.035}">${v||'·'}</td>`).join('')}<td class="matrix-total" onclick="openAnalysisDrill('${g.name} · Total','matrixholder:${encodeURIComponent(g.name)}|*')">${sum.toLocaleString()}</td></tr>`).join('')}<tr class="matrix-grand-total"><th class="matrix-sticky">TOTAL</th>${totals.map((v,i)=>`<td class="matrix-total" onclick="openAnalysisDrill('Total · ${esc(systems[i])}','matrixholder:ALL|${encodeURIComponent(systems[i])}')">${v.toLocaleString()}</td>`).join('')}<td class="matrix-total grand">${grand.toLocaleString()}</td></tr></tbody></table></div><div class="matrix-caption">${systems.length} systems · ${rows.length.toLocaleString()} documents in current selection · horizontal scroll for all systems</div>`;
+  const root=document.getElementById('systemMatrix'); if(!root) return;
+  // Keep the complete system axis stable; selected filters only change the values in the matrix.
+  const systems=[...new Set(latest.flatMap(x=>systemTokens(x.system)))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
+  if(!systems.length){root.innerHTML='<div class="empty">No system data.</div>';return;}
+  const groups=['JCJV','Employer','Vietur','ETC','Closed','Other'].map(name=>({name,records:rows.filter(x=>matrixHolderGroup(x)===name)}));
+  const cells=groups.map(g=>({name:g.name,records:g.records,vals:systems.map(sys=>g.records.filter(x=>systemTokens(x.system).some(t=>t.toLowerCase()===sys.toLowerCase())).length)}));
+  const max=Math.max(1,...cells.flatMap(g=>g.vals));
+  const totals=systems.map((sys,i)=>cells.reduce((n,g)=>n+g.vals[i],0));
+  const grand=totals.reduce((a,b)=>a+b,0);
+  const rowHtml=cells.filter(g=>g.records.length||g.name!=='Other').map(g=>{
+    const sum=g.vals.reduce((a,b)=>a+b,0);
+    return `<tr><th class="matrix-row-label">${g.name}</th>${g.vals.map((v,i)=>`<td class="matrix-value ${v?'has-value':''}" title="${esc(g.name)} · ${esc(systems[i])}: ${v}" onclick="openAnalysisDrill('${esc(g.name)} · ${esc(systems[i])}','matrixholder:${encodeURIComponent(g.name)}|${encodeURIComponent(systems[i])}')" style="--cell-alpha:${v?(.10+.42*v/max):.035}">${v||'·'}</td>`).join('')}<td class="matrix-total" onclick="openAnalysisDrill('${g.name} · Total','matrixholder:${encodeURIComponent(g.name)}|*')">${sum.toLocaleString()}</td></tr>`;
+  }).join('');
+  root.innerHTML=`<div class="matrix-scroll"><table class="matrix matrix-holder"><thead><tr><th class="matrix-sticky">CURRENT HOLDER</th>${systems.map(x=>`<th>${esc(x)}</th>`).join('')}<th>TOTAL</th></tr></thead><tbody>${rowHtml}<tr class="matrix-grand-total"><th class="matrix-sticky">TOTAL</th>${totals.map((v,i)=>`<td class="matrix-total" onclick="openAnalysisDrill('Total · ${esc(systems[i])}','matrixholder:ALL|${encodeURIComponent(systems[i])}')">${v.toLocaleString()}</td>`).join('')}<td class="matrix-total grand">${grand.toLocaleString()}</td></tr></tbody></table></div><div class="matrix-caption">${systems.length} systems · ${rows.length.toLocaleString()} documents in current selection · horizontal scroll for all systems</div>`;
 }
 
-function renderAnalysis(rows){if(!document.getElementById('analysisPage'))return;document.getElementById('analysisScope').textContent=`${rows.length.toLocaleString()} records · shared active filters`;const k=document.getElementById('analysisKpis');if(k)k.innerHTML=`<div class="analysis-kpi" onclick="openAnalysisDrill('All latest document chains','all')"><small>LATEST DOCUMENT CHAINS</small><strong>${rows.length}</strong><span>Current filtered selection</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.10 · Vietur','owner:Vietur')"><small>PACKAGE 5.10 · VIETUR</small><strong>${rows.filter(x=>x.package_owner==='Vietur').length}</strong><span>Document chains</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.11 · ETC','owner:ETC')"><small>PACKAGE 5.11 · ETC</small><strong>${rows.filter(x=>x.package_owner==='ETC').length}</strong><span>Document chains</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('All resubmission queues','resub')"><small>RESUBMISSION QUEUE</small><strong>${rows.filter(x=>x.is_resubmission).length}</strong><span>Vietur + ETC</span></div>`;renderMonthlyChart(rows);renderDonut('workflowChart',[{label:'Under Review (JCJV)',key:'holder:JCJV',value:rows.filter(x=>x.current_holder==='JCJV').length,color:'#5d79dc'},{label:'Under Review (Employer)',key:'holder:Employer',value:rows.filter(x=>x.current_holder==='Employer').length,color:'#3eaf9a'},{label:'Vietur - Resubmission',key:'holder:Vietur - Resubmission',value:rows.filter(x=>x.current_holder==='Vietur - Resubmission').length,color:'#e8a05e'},{label:'ETC - Resubmission',key:'holder:ETC - Resubmission',value:rows.filter(x=>x.current_holder==='ETC - Resubmission').length,color:'#d7ad56'},{label:'Closed',key:'holder:Closed',value:rows.filter(x=>x.current_holder==='Closed').length,color:'#98a4b6'},{label:'Withdrawn / Changed',key:'holder:Withdrawn / Changed',value:rows.filter(x=>x.current_holder==='Withdrawn / Changed').length,color:'#c77a70'}]);const responded=rows.filter(x=>['Timely response','Late response'].includes(x.response_assessment));renderDonut('responseChart',[{label:'Timely response',key:'response:Timely response',value:responded.filter(x=>x.response_assessment==='Timely response').length,color:'#3eaf9a'},{label:'Late response',key:'response:Late response',value:responded.filter(x=>x.response_assessment==='Late response').length,color:'#c77a70'}]);const delays=[{label:'1–7 days late',key:'delay:1-7',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=1&&Number(resubDelayedDays(x)||0)<=7).length},{label:'8–14 days late',key:'delay:8-14',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=8&&Number(resubDelayedDays(x)||0)<=14).length},{label:'Over 14 days',key:'delay:15+',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>14).length}];renderBars('resubChart',delays,'#c77a70');const kws=[...new Set(rows.map(x=>String(x.keyword||'').trim()).filter(Boolean))].map(k=>({label:k,key:'keyword:'+encodeURIComponent(k),value:rows.filter(x=>String(x.keyword||'').trim()===k).length})).sort((a,b)=>b.value-a.value);renderKeywordTreemap(kws);const statusOrder={A:1,B:2,C:3,RBE:4,RFCS:5};const es=[...new Set(rows.map(x=>canonicalResponseStatus(x.employer_status,'EMP')).filter(Boolean))].map(k=>({label:k,key:'employer:'+k,value:rows.filter(x=>canonicalResponseStatus(x.employer_status,'EMP')===k).length})).sort((a,b)=>(statusOrder[a.label]||99)-(statusOrder[b.label]||99));renderBars('employerChart',es,'#3eaf9a');renderSystemMatrix(rows);}
-function drillMatches(x,key){if(key.startsWith('holder:'))return x.current_holder===key.slice(7);if(key==='resub')return !!x.is_resubmission;if(key.startsWith('response:'))return x.response_assessment===key.slice(9);if(key.startsWith('keyword:'))return String(x.keyword||'')===decodeURIComponent(key.slice(8));if(key.startsWith('employer:'))return canonicalResponseStatus(x.employer_status,'EMP')===key.slice(9);if(key.startsWith('owner:'))return x.package_owner===key.slice(6);if(key.startsWith('matrixholder:')){const [group,sys]=key.slice(13).split('|');const g=decodeURIComponent(group||'');const match=g==='ALL'||(g==='JCJV'&&x.current_holder==='JCJV')||(g==='Employer'&&x.current_holder==='Employer')||(g==='Vietur'&&(x.current_holder==='Vietur - Resubmission'||(x.current_holder==='Vietur'&&x.is_resubmission)))||(g==='Closed'&&x.current_holder==='Closed')||(g==='Other'&&!['JCJV','Employer','Vietur - Resubmission','Vietur','Closed'].includes(x.current_holder));return match&&(sys==='*'||x.system===decodeURIComponent(sys||''));}if(key.startsWith('matrix:')){const [o,sys]=key.slice(7).split(':');return x.package_owner===o&&x.system===decodeURIComponent(sys||'');}if(key.startsWith('month:')){const m=key.slice(6);return [x.vietur_hard_serial,x.jcjv_hard_serial,x.employer_hard_serial].some(v=>monthKey(v)===m);}if(key.startsWith('delay:')){const d=Number(resubDelayedDays(x)||0),v=key.slice(6);return x.is_resubmission&&(v==='1-7'?d>=1&&d<=7:v==='8-14'?d>=8&&d<=14:d>14);}return true;}
-function openAnalysisDrill(title,key){const rows=filtered().filter(x=>drillMatches(x,key));document.getElementById('analysisDrillTitle').textContent=title;document.getElementById('analysisDrillCount').textContent=`${rows.length} matching document chains`;document.getElementById('analysisDrillList').innerHTML=rows.length?rows.map(x=>`<div class="analysis-drill-row"><button onclick="closeAnalysisDrill();openModal('${String(x.ref).replace(/'/g,"\\'")}')">${esc(x.ref)}<br><span style="font-weight:500;color:#788398">${esc(x.subject||x.subject_vi||'')}</span></button><span>${esc(x.package_owner)} · ${esc(x.current_holder)}</span></div>`).join(''):'<div class="empty">No documents match this chart selection.</div>';document.getElementById('analysisDrillOverlay').classList.add('show');}
-function closeAnalysisDrill(){document.getElementById('analysisDrillOverlay').classList.remove('show');}
 
-function updateClock(){
-  const now=new Date();
-  const time=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
-  const day=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).format(now);
-  document.getElementById('liveTime').textContent=time;
-  document.getElementById('liveDate').textContent=day;
+function renderAnalysis(rows){if(!document.getElementById('analysisPage'))return;document.getElementById('analysisScope').textContent=`${rows.length.toLocaleString()} records · shared active filters`;const k=document.getElementById('analysisKpis');if(k)k.innerHTML=`<div class="analysis-kpi" onclick="openAnalysisDrill('All latest document chains','all')"><small>LATEST DOCUMENT CHAINS</small><strong>${rows.length}</strong><span>Current filtered selection</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.10 · Vietur','owner:Vietur')"><small>PACKAGE 5.10 · VIETUR</small><strong>${rows.filter(x=>x.package_owner==='Vietur').length}</strong><span>Document chains</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.11 · ETC','owner:ETC')"><small>PACKAGE 5.11 · ETC</small><strong>${rows.filter(x=>x.package_owner==='ETC').length}</strong><span>Document chains</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('All resubmission queues','resub')"><small>RESUBMISSION QUEUE</small><strong>${rows.filter(x=>x.is_resubmission).length}</strong><span>Vietur + ETC</span></div>`;renderMonthlyChart(rows);renderDonut('workflowChart',[{label:'Under Review (JCJV)',key:'holder:JCJV',value:rows.filter(x=>x.current_holder==='JCJV').length,color:'#5d79dc'},{label:'Under Review (Employer)',key:'holder:Employer',value:rows.filter(x=>x.current_holder==='Employer').length,color:'#3eaf9a'},{label:'Vietur - Resubmission',key:'holder:Vietur - Resubmission',value:rows.filter(x=>x.current_holder==='Vietur - Resubmission').length,color:'#e8a05e'},{label:'ETC - Resubmission',key:'holder:ETC - Resubmission',value:rows.filter(x=>x.current_holder==='ETC - Resubmission').length,color:'#d7ad56'},{label:'Closed',key:'holder:Closed',value:rows.filter(x=>x.current_holder==='Closed').length,color:'#98a4b6'},{label:'Withdrawn / Changed',key:'holder:Withdrawn / Changed',value:rows.filter(x=>x.current_holder==='Withdrawn / Changed').length,color:'#c77a70'}]);const responded=rows.filter(x=>['Timely response','Late response'].includes(x.response_assessment));renderDonut('responseChart',[{label:'Timely response',key:'response:Timely response',value:responded.filter(x=>x.response_assessment==='Timely response').length,color:'#3eaf9a'},{label:'Late response',key:'response:Late response',value:responded.filter(x=>x.response_assessment==='Late response').length,color:'#c77a70'}]);const delays=[{label:'1–7 days late',key:'delay:1-7',color:'#4cae91',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=1&&Number(resubDelayedDays(x)||0)<=7).length},{label:'8–14 days late',key:'delay:8-14',color:'#e4ad54',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=8&&Number(resubDelayedDays(x)||0)<=14).length},{label:'Over 14 days',key:'delay:15+',color:'#c87972',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>14).length}];renderBars('resubChart',delays,'#c77a70');const kws=[...new Set(rows.map(x=>String(x.keyword||'').trim()).filter(Boolean))].map(k=>({label:k,key:'keyword:'+encodeURIComponent(k),value:rows.filter(x=>String(x.keyword||'').trim()===k).length})).sort((a,b)=>b.value-a.value);renderKeywordTreemap(kws);const statusOrder={A:1,B:2,C:3,RBE:4,RFCS:5};const es=[...new Set(rows.map(x=>canonicalResponseStatus(x.employer_status,'EMP')).filter(Boolean))].map(k=>({label:k,key:'employer:'+k,value:rows.filter(x=>canonicalResponseStatus(x.employer_status,'EMP')===k).length})).sort((a,b)=>(statusOrder[a.label]||99)-(statusOrder[b.label]||99)).map(x=>({...x,color:({A:'#39a88f',B:'#e4ad54',C:'#c87972',RBE:'#5f7fd1',RFCS:'#9a80bb'})[x.label]||'#8b98aa'}));renderBars('employerChart',es,'#3eaf9a');renderSystemMatrix(rows);}
+function drillMatches(x,key){
+  if(key.startsWith('holder:')) return x.current_holder===key.slice(7);
+  if(key==='resub') return !!x.is_resubmission;
+  if(key.startsWith('response:')) return x.response_assessment===key.slice(9);
+  if(key.startsWith('keyword:')) return String(x.keyword||'')===decodeURIComponent(key.slice(8));
+  if(key.startsWith('employer:')) return canonicalResponseStatus(x.employer_status,'EMP')===key.slice(9);
+  if(key.startsWith('owner:')) return x.package_owner===key.slice(6);
+  if(key.startsWith('matrixholder:')){
+    const [groupRaw,sysRaw]=key.slice(13).split('|');
+    const group=decodeURIComponent(groupRaw||'');
+    const system=decodeURIComponent(sysRaw||'');
+    const match=group==='ALL'||matrixHolderGroup(x)===group;
+    return match&&(system==='*'||systemTokens(x.system).some(t=>t.toLowerCase()===system.toLowerCase()));
+  }
+  if(key.startsWith('month:')){const m=key.slice(6);return [x.vietur_hard_serial,x.jcjv_hard_serial,x.employer_hard_serial].some(v=>monthKey(v)===m);}
+  if(key.startsWith('delay:')){const d=Number(resubDelayedDays(x)||0),v=key.slice(6);return x.is_resubmission&&(v==='1-7'?d>=1&&d<=7:v==='8-14'?d>=8&&d<=14:d>14);}
+  return true;
 }
+
 updateClock();
 setInterval(updateClock,1000);
 
@@ -926,11 +1368,13 @@ async function applyPublishedData(payload, force=false){
       render();
     }
     document.body.classList.remove('is-loading');
+    document.body.classList.add('data-ready');
     const status=document.getElementById('dataStatus');
     status.textContent='Excel loaded: '+(payload.source_modified||payload.published_at||'—');
     status.title='Loaded directly from the Excel source file';
   }catch(err){
     document.body.classList.remove('is-loading');
+    const tb=document.getElementById('tbody'); if(tb && tb.querySelector('.skeleton-row')) tb.innerHTML='<tr><td colspan="15" class="empty">Unable to load the published Excel data. Please refresh or check the data source.</td></tr>';
     document.getElementById('dataStatus').textContent='Excel data error';
     console.error(err);
   }
@@ -942,6 +1386,7 @@ async function reloadPublishedData(force=false){
     await applyPublishedData(result.payload, force);
   }catch(err){
     document.body.classList.remove('is-loading');
+    const tb=document.getElementById('tbody'); if(tb && tb.querySelector('.skeleton-row')) tb.innerHTML='<tr><td colspan="15" class="empty">Cannot read Excel data. Please refresh or check the connection.</td></tr>';
     document.getElementById('dataStatus').textContent='Cannot read Excel';
     console.error(err);
   }
