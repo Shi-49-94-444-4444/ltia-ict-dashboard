@@ -211,8 +211,6 @@
 
     const record = {
       type: spec.type,
-      package: text(value(ws, row, 1)),
-      package_holder: text(value(ws, row, 1)) === '5.10' ? 'Vietur' : (text(value(ws, row, 1)) === '5.11' ? 'ETC' : 'Other'),
       system: text(value(ws, row, c.system)),
       keyword: spec.keyword !== undefined ? spec.keyword : text(value(ws, row, c.keyword)),
       ref,
