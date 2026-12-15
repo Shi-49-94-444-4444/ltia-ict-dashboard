@@ -995,10 +995,19 @@ body.data-ready .table-card{animation:ltiaReveal .34s ease-out .05s both}
   </div>
 </div>
 
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+window.__ltiaScriptFailure = function(label){
+  console.error('[LTIA Dashboard] Failed to load dependency:', label);
+  const status = document.getElementById('dataStatus');
+  if (status) status.textContent = label + ' unavailable; retrying / check connection';
+};
+</script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
+ onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';window.__ltiaScriptFailure('SheetJS primary CDN');"></script>
 <script src="dashboard-config.js"></script>
 <script src="excel-data-loader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.1/dist/apexcharts.min.js"
+ onerror="this.onerror=null;this.src='https://unpkg.com/apexcharts@3.54.1/dist/apexcharts.min.js';window.__ltiaScriptFailure('ApexCharts primary CDN');"></script>
 <script id="initial-dashboard-loading-control">
 (function(){
   const body=document.body;
@@ -1475,6 +1484,14 @@ function drillMatches(x,key){
   return true;
 }
 
+function updateClock(){
+  const now=new Date();
+  const time=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+  const day=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).format(now);
+  document.getElementById('liveTime').textContent=time;
+  document.getElementById('liveDate').textContent=day;
+}
+
 updateClock();
 setInterval(updateClock,1000);
 
@@ -1523,7 +1540,7 @@ async function reloadPublishedData(force=false){
 }
 
 reloadPublishedData(true);
-setInterval(()=>reloadPublishedData(false), Number(window.LTIAExcelLoader.config.refreshMs)||15000);
+setInterval(()=>reloadPublishedData(false), Number(window.LTIAExcelLoader?.config?.refreshMs)||15000);
 window.addEventListener('focus',()=>reloadPublishedData(false));
 </script>
 </body>

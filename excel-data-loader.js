@@ -256,7 +256,19 @@
   }
 
   function parseWorkbook(buffer) {
+    if (!window.XLSX || typeof window.XLSX.read !== 'function') {
+      throw new Error('SheetJS is not available. Check the XLSX library CDN.');
+    }
+    const signature = new Uint8Array(buffer, 0, Math.min(4, buffer.byteLength));
+    if (buffer.byteLength < 4 || signature[0] !== 0x50 || signature[1] !== 0x4B) {
+      throw new Error('The data source did not return an XLSX workbook (ZIP signature missing).');
+    }
     const workbook = XLSX.read(buffer, { type: 'array', cellDates: false, cellHTML: false, cellStyles: true });
+    const requiredSheets = ['RFA', 'RFA-SDS', 'RFI'];
+    const missingSheets = requiredSheets.filter(name => !workbook.Sheets[name]);
+    if (missingSheets.length) {
+      throw new Error(`Workbook is missing required sheets: ${missingSheets.join(', ')}`);
+    }
     const records = [];
 
     Object.keys(SHEET_SPECS).forEach(sheetName => {
@@ -291,6 +303,10 @@
         }));
       });
     });
+
+    if (!records.length) {
+      throw new Error('Workbook was opened, but no document records were found in RFA, RFA-SDS or RFI.');
+    }
 
     const sourceDateCell = workbook.Sheets.RFA && workbook.Sheets.RFA['J1'] ? workbook.Sheets.RFA['J1'].v : null;
     const sourceDate = dateText(sourceDateCell);
