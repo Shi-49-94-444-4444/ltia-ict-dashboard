@@ -344,7 +344,6 @@ body.is-loading .analysis-card .horizontal-chart:empty {
   background-size:220% 100%;
   animation:ltiaShimmer 1.35s ease-in-out infinite;
 }
-}
 </style>
 
 <style id="analysis-apex-polish-v1">
@@ -718,6 +717,122 @@ body.is-loading .analysis-card .horizontal-chart:empty {
  .analysis-card,.analysis-kpi,.matrix-value,.hbar-row,.hbar-fill,.donut,.month-group,.month-bar{transition:none!important;animation:none!important}
 }
 </style>
+
+<style id="ltia-restored-loading-and-layout-fixes">
+/* Reserve the dashboard geometry before Excel arrives. Data replacement must not move the page. */
+.table-wrap{height:clamp(420px,calc(100vh - 360px),680px);min-height:360px;max-height:680px;overflow:auto;overscroll-behavior:contain}
+.table-wrap table{min-width:1500px;table-layout:auto}
+body.is-loading .table-card{min-height:480px}
+body.is-loading .table-wrap{height:clamp(420px,calc(100vh - 360px),680px)}
+body.is-loading .kpis{align-items:stretch}
+body.is-loading .kpi{min-height:148px}
+body.is-loading .kpi .value{display:block;width:58px;height:34px;line-height:34px;margin:5px auto 0;color:transparent!important;font-size:0!important;border-radius:5px;background:linear-gradient(100deg,#edf1f7 15%,#f8faff 35%,#e8edf5 55%);background-size:220% 100%;animation:ltiaShimmer 1.35s ease-in-out infinite}
+body.is-loading .ks b{display:block;width:30px;height:20px;line-height:20px;margin:0 auto;color:transparent!important;font-size:0!important;border-radius:4px;background:linear-gradient(100deg,#edf1f7 15%,#f8faff 35%,#e8edf5 55%);background-size:220% 100%;animation:ltiaShimmer 1.35s ease-in-out infinite}
+.skeleton-row td{height:42px!important}
+.skeleton-row .sk-line{display:block;height:10px;width:72%;border-radius:4px}
+.skeleton-row td:nth-child(1) .sk-line{width:24px}
+.skeleton-row td:nth-child(2) .sk-line{width:175px}
+.skeleton-row td:nth-child(3) .sk-line{width:70px}
+.skeleton-row td:nth-child(4) .sk-line{width:55px}
+.skeleton-row td:nth-child(5) .sk-line{width:46px}
+.skeleton-row td:nth-child(6) .sk-line{width:92%}
+.skeleton-row td:nth-child(n+7) .sk-line{width:58px}
+body.is-loading .table-wrap{pointer-events:none}
+body.data-ready .kpi{animation:ltiaReveal .3s ease-out both}
+body.data-ready .table-card{animation:ltiaReveal .34s ease-out .05s both}
+@keyframes ltiaShimmer{0%{background-position:180% 0}100%{background-position:-80% 0}}
+@keyframes ltiaReveal{from{opacity:.45}to{opacity:1}}
+
+/* Period filter uses the same control geometry, typography and focus treatment as other filters. */
+.period-filter{position:relative;flex:1 1 142px;min-width:120px;max-width:190px;height:42px}
+.period-filter select{appearance:none;-webkit-appearance:none;width:100%;height:42px;min-width:0;padding:0 34px 0 14px;border:1px solid #dce3ef;border-radius:10px;background:#fff;color:#3e4a60;font:inherit;font-size:12px;font-weight:650;cursor:pointer;outline:none;box-shadow:0 1px 2px rgba(30,45,80,.025);background-image:linear-gradient(45deg,transparent 50%,#657187 50%),linear-gradient(135deg,#657187 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.period-filter select:hover{border-color:#c4cede}
+.period-filter select:focus{border-color:#7186d8;box-shadow:0 0 0 2px rgba(78,101,197,.10)}
+
+/* Donut charts are centered as a unit. Legend sits below the plot instead of leaving a blank side column. */
+.donut-layout{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:300px;padding:8px 4px 2px;overflow:hidden}
+.donut-layout .apexcharts-canvas{width:100%!important;max-width:100%;margin:0 auto!important}
+.donut-layout .apexcharts-legend{justify-content:center!important;max-width:100%;gap:2px 8px}
+.analysis-card{min-width:0}
+#resubChart,#employerChart{width:100%;min-height:190px}
+#keywordChart{width:100%;min-width:0;min-height:300px;overflow:hidden}
+
+/* Keep the two-column table identity visible on phones, as in the completed responsive version. */
+@media screen and (max-width:1050px){
+  .toolbar-filter-row{align-items:stretch;flex-direction:column;gap:9px}
+  .toolbar-filter-group{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .toolbar-filter-group .multi-filter,.toolbar-filter-group .period-filter{width:100%;min-width:0;max-width:none;flex:1 1 auto}
+  .toolbar-legend{justify-content:flex-start}
+  .analysis-grid.two-col{grid-template-columns:minmax(0,1fr)}
+  .table-wrap{height:clamp(360px,calc(100dvh - 340px),620px);min-height:360px;max-height:620px}
+}
+@media screen and (max-width:700px){
+  .main{padding:12px 10px 22px}
+  .toolbar-stacked{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:9px}
+  .toolbar-filter-row{display:flex;flex-direction:column;gap:8px}
+  .toolbar-filter-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .toolbar-filter-group .multi-filter,.toolbar-filter-group .period-filter{width:100%;min-width:0;max-width:none}
+  .multi-filter-btn,.period-filter select{height:40px;font-size:11px;padding-left:8px;padding-right:24px}
+  .toolbar-legend{gap:5px;justify-content:flex-start}
+  .toolbar-legend span{font-size:9px;padding:5px 6px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{min-width:0;min-height:132px;padding:10px}
+  .table-wrap{height:min(62dvh,560px);min-height:300px;max-height:560px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .table-wrap table{min-width:1500px}
+  .table-wrap th.row-no-head,.table-wrap td.row-no{width:42px;min-width:42px;max-width:42px;padding-left:4px;padding-right:4px}
+  .table-wrap th.ref-head,.table-wrap td.ref{width:205px;min-width:205px;max-width:205px}
+  .table-wrap th.row-no-head,.table-wrap td.row-no{position:sticky!important;left:0!important}
+  .table-wrap th.ref-head,.table-wrap td.ref{position:sticky!important;left:42px!important;box-shadow:3px 0 6px rgba(35,50,80,.08)}
+  .table-wrap th.row-no-head,.table-wrap th.ref-head{top:0!important;z-index:16!important;background:#eef3ff!important}
+  .table-wrap td.row-no,.table-wrap td.ref{z-index:6!important;background:#fff!important}
+  .analysis-heading{align-items:flex-start;flex-direction:column;padding:18px 2px 14px}
+  .analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .analysis-card{padding:15px 13px}
+  .analysis-grid.two-col{grid-template-columns:minmax(0,1fr)}
+  .donut-layout{min-height:285px;padding:2px 0}
+  .donut-layout .apexcharts-legend{font-size:10px!important}
+  #keywordChart{min-height:260px}
+  .analysis-drill-overlay{padding:8px}
+  .analysis-drill-modal{width:100%;max-height:90dvh}
+}
+@media screen and (max-width:380px){
+  .topbar{padding-inline:9px}
+  .brand-title{font-size:12px}
+  .toolbar-filter-group{gap:5px}
+  .multi-filter-btn,.period-filter select{font-size:10px;padding-left:6px;padding-right:19px}
+  .kpis{gap:5px}
+  .kpi{padding:8px;min-height:124px}
+  .kpi .label{font-size:9px}
+  .analysis-kpis{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ltia-skeleton,body.is-loading .kpi .value,body.is-loading .ks b,body.data-ready .kpi,body.data-ready .table-card{animation:none!important}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+
+
+<style id="ltia-responsive-kpi-restore">
+/* Restore the compact five-card KPI row used by the previously approved responsive layout. */
+@media screen and (min-width:701px) and (max-width:1050px){
+  .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;align-items:stretch}
+  .kpi{width:100%;min-width:0;height:112px;min-height:112px;max-height:112px;padding:9px 6px;text-align:center}
+  .kpi>.label{min-height:32px;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;line-height:1.15;overflow-wrap:normal;word-break:normal;text-wrap:balance;padding-inline:1px}
+  .kpi .kpi-total{width:100%;margin:3px auto 0;align-items:center;justify-content:center;text-align:center}
+  .kpi .kpi-total small,.kpi-split{display:none!important}
+  .kpi .value{display:block;text-align:center;margin-inline:auto!important;font-size:20px}
+}
+@media screen and (max-width:700px){
+  .kpis{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:104px;gap:5px;align-items:stretch;margin-bottom:10px}
+  .kpi{width:100%;min-width:0;height:104px;min-height:104px;max-height:104px;padding:8px 4px;border-radius:8px;border-top-width:3px;text-align:center}
+  .kpi>.label{min-height:34px;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(7.5px,2.2vw,9px);line-height:1.12;overflow-wrap:anywhere;word-break:normal;padding-inline:1px}
+  .kpi .kpi-total{width:100%;margin:3px auto 0;align-items:center;justify-content:center;text-align:center}
+  .kpi .kpi-total small,.kpi-split{display:none!important}
+  .kpi .value{width:auto!important;height:auto!important;line-height:1.2!important;margin:0 auto!important;font-size:clamp(15px,4.2vw,20px)!important;background:none!important;color:#26344c!important}
+  body.is-loading .kpi .value{width:48%!important;height:24px!important;line-height:24px!important;margin:3px auto 0!important;background:linear-gradient(100deg,#edf1f7 15%,#f8faff 35%,#e8edf5 55%)!important;background-size:220% 100%!important;color:transparent!important}
+}
+</style>
+
 </head>
 <body class="is-loading">
 <div class="app">
@@ -764,7 +879,7 @@ body.is-loading .analysis-card .horizontal-chart:empty {
     <section class="page-section active" id="documentsPage">
     <div class="kpis">
       <div class="kpi docs">
-        <div class="label">LATEST DOCUMENT CHAINS</div>
+        <div class="label">ALL DOCUMENT RECORDS</div>
         <div class="kpi-total kpi-click" role="button" tabindex="0" onclick="setKpiFilter('all')" onkeydown="if(event.key==='Enter')setKpiFilter('all')"><div class="value" id="kTotal">0</div><small>TOTAL</small></div>
         <div class="kpi-split">
           <div class="ks kpi-click" role="button" tabindex="0" onclick="setKpiFilter('all','RFA')"><b id="kTotalRFA">0</b><span>RFA</span></div>
@@ -834,10 +949,10 @@ body.is-loading .analysis-card .horizontal-chart:empty {
     </div>
     </section>
     <section class="page-section" id="analysisPage" aria-label="Document analysis">
-      <div class="analysis-heading"><div><div class="eyebrow">LTIA · ICT DOCUMENT CONTROL</div><h1>Document Analytics</h1><p>Live analysis of the same filtered document records shown in Documents.</p></div><div class="analysis-scope" id="analysisScope">All latest document chains</div></div>
+      <div class="analysis-heading"><div><div class="eyebrow">LTIA · ICT DOCUMENT CONTROL</div><h1>Document Analytics</h1><p>Live analysis of the same filtered document records shown in Documents.</p></div><div class="analysis-scope" id="analysisScope">All document records</div></div>
       <div class="analysis-kpis" id="analysisKpis"></div>
       <div class="section-label"><span>01</span> DOCUMENT STATUS &amp; ACTIVITY</div>
-      <div class="analysis-grid two-col"><article class="analysis-card"><div class="card-kicker">MONTHLY ACTIVITY</div><h2>Submission &amp; Response</h2><p>Hard-copy submissions and responses recorded in the workbook.</p><div id="monthlyChart" class="chart-area"></div></article><article class="analysis-card"><div class="card-kicker">WORKFLOW STATUS</div><h2>Current Workflow Stage</h2><p>Latest document revisions grouped by current review stage.</p><div id="workflowChart" class="donut-layout"></div></article></div>
+      <div class="analysis-grid two-col"><article class="analysis-card"><div class="card-kicker">MONTHLY ACTIVITY</div><h2>Submission &amp; Response</h2><p>Hard-copy submissions and responses recorded in the workbook.</p><div id="monthlyChart" class="chart-area"></div></article><article class="analysis-card"><div class="card-kicker">WORKFLOW STATUS</div><h2>Current Workflow Stage</h2><p>Document records grouped by current review stage.</p><div id="workflowChart" class="donut-layout"></div></article></div>
       <div class="section-label"><span>02</span> RESPONSE &amp; RESUBMISSION</div>
       <div class="analysis-grid two-col"><article class="analysis-card"><div class="card-kicker">JCJV</div><h2>JCJV Response Performance</h2><p>Timely and late responses calculated against the JCJV deadline.</p><div id="responseChart" class="donut-layout"></div></article><article class="analysis-card"><div class="card-kicker">VIETUR / ETC</div><h2>Resubmission Delay</h2><p>Distribution of overdue resubmissions by elapsed days.</p><div id="resubChart" class="horizontal-chart"></div></article></div>
       <div class="section-label"><span>03</span> DOCUMENT DISTRIBUTION &amp; RESPONSES</div>
@@ -982,7 +1097,7 @@ function kpiMatches(x, f){
 
 function kpiFilterLabel(f){
   if(!f) return '';
-  const names={all:'LATEST DOCUMENT CHAINS',jcjv:'UNDER JCJV REVIEW',employer:'PENDING EMPLOYER',resub:'NEED RESUBMISSION',closed:'CLOSED / EMPLOYER ISSUED'};
+  const names={all:'ALL DOCUMENT RECORDS',jcjv:'UNDER JCJV REVIEW',employer:'PENDING EMPLOYER',resub:'NEED RESUBMISSION',closed:'CLOSED / EMPLOYER ISSUED'};
   return names[f.group]+(f.sub?' > '+f.sub:' > TOTAL');
 }
 
@@ -1012,23 +1127,37 @@ function clearMultiFilter(id,doRender=true){MULTI_FILTERS[id].values=[];if(id===
 document.addEventListener('click',()=>document.querySelectorAll('.multi-filter.open').forEach(x=>x.classList.remove('open')));
 
 const NON_SYSTEM_VALUES = new Set([
-  'ABE','RFA','RFA-SDS','RFI','RBE','RFCS','SDS','SUP','LINK','NONE','N/A','NA','-'
+  'ABE','RBE','RFCS','RFA','RFA-SDS','RFI','SDS','SUP','LINK','NONE','N/A','NA','-'
 ]);
 function systemTokens(value){
-  const raw=String(value||'').replace(/\r/g,'\n');
-  if(!raw.trim()) return [];
-  // The workbook stores multiple systems on separate lines. Split line breaks / semicolons,
-  // not spaces, so a legitimate name such as "Smart Parking" remains intact.
+  const raw=String(value??'').replace(/\r\n?/g,'\n').trim();
+  if(!raw) return [];
   const seen=new Set();
-  return raw.split(/[\n;]+/).map(v=>v.trim()).filter(Boolean).filter(v=>{
+  return raw.split(/[\n;,|]+/).map(v=>v.trim()).filter(Boolean).filter(v=>{
     const key=v.toUpperCase().replace(/\s+/g,' ');
     if(NON_SYSTEM_VALUES.has(key) || seen.has(key)) return false;
-    seen.add(key); return true;
+    seen.add(key);
+    return true;
   });
 }
+
 function populateSystems(){
   const vals=[...new Set(latest.flatMap(x=>systemTokens(x.system)))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
   setMultiOptions('systemFilter',[{items:vals}]);
+}
+
+function canonicalResponseStatus(value, party){
+  const status=String(value??'').trim().toUpperCase().replace(/\s+/g,' ');
+  if(!status || ['-','—','N/A','NA','NONE'].includes(status)) return '';
+  // Keep status domains separate: A/B/C are JCJV codes; Employer may also use RBE/RFCS.
+  if(String(party||'').toUpperCase()==='JCJV') return status;
+  return status;
+}
+
+function populateKeywords(){
+  const values=[...new Set(DATA.map(x=>String(x.keyword||'').trim()).filter(Boolean))]
+    .sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));
+  setMultiOptions('keywordFilter',[{items:values}]);
 }
 
 function populateStatuses(){
@@ -1066,7 +1195,7 @@ function filtered(){
 function render(){
   const rows=filtered(),tb=document.getElementById('tbody');
   tb.innerHTML=rows.length?rows.map((x,index)=>`<tr onclick="openModal('${x.ref.replace(/'/g,"\\'")}')"><td class="row-no">${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.package_owner==='Vietur'?'5.10 · Vietur':x.package_owner==='ETC'?'5.11 · ETC':'—')}</td><td>${esc(x.type)}</td><td class="system-cell"><b>${esc(systemTokens(x.system).join('\n')||'—')}</b></td><td class="subject">${esc(x.subject||x.subject_vi||'—')}</td><td>${datev(x.vietur_hard)}</td><td>${isWithdrawnChanged(x)?'':datev(x.deadline_calc)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.jcjv_status_display)}</td><td>${isWithdrawnChanged(x)?'':datev(x.jcjv_hard)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.employer_status)}</td><td>${isWithdrawnChanged(x)?'':datev(x.employer_hard)}</td><td class="holder">${esc(x.current_holder)}</td><td>${isWithdrawnChanged(x)?'':pill(x.response_assessment)}</td><td class="center">${isWithdrawnChanged(x)?'':(rowDelayedDays(x)!==''?(rowDelayedDays(x)==='—'?'—':`<b>${rowDelayedDays(x)}</b>`):'')}</td></tr>`).join(''):'<tr><td colspan="15" class="empty">No documents match the selected filters.</td></tr>';
-  document.getElementById('countText').textContent=`Showing ${rows.length.toLocaleString()} of ${latest.length.toLocaleString()} latest document chains`;
+  document.getElementById('countText').textContent=`Showing ${rows.length.toLocaleString()} of ${latest.length.toLocaleString()} document records`;
   updateKpis(rows);renderAnalysis(rows);
 }
 function updateKpis(base=latest){
@@ -1265,7 +1394,7 @@ function monthLabel(k){const [y,m]=k.split('-').map(Number);return new Intl.Date
 function renderDonut(id,items){
  const total=items.reduce((a,x)=>a+x.value,0);
  if(!items.length||!total){analysisChartRoot(id);document.getElementById(id).innerHTML='<div class="empty">No records in this selection.</div>';return;}
- mountAnalysisChart(id,{chart:{type:'donut',height:270,fontFamily:'inherit',toolbar:{show:false},animations:{enabled:true,speed:550},redrawOnWindowResize:true,redrawOnParentResize:true,events:{dataPointSelection:(event,ctx,cfg)=>{const item=items[cfg.dataPointIndex];if(item)openAnalysisDrill(item.label,item.key);}}},series:items.map(x=>x.value),labels:items.map(x=>x.label),colors:items.map(x=>x.color),stroke:{width:3,colors:['#fff']},dataLabels:{enabled:false},plotOptions:{pie:{expandOnClick:false,donut:{size:'68%',labels:{show:true,name:{show:true,fontSize:'11px',color:'#7b8798',offsetY:18},value:{show:true,fontSize:'25px',fontWeight:800,color:'#24324a',offsetY:-8},total:{show:true,label:'RECORDS',fontSize:'9px',fontWeight:800,color:'#8a94a3',formatter:()=>total.toLocaleString()}}}}},legend:{position:'right',fontSize:'11px',labels:{colors:'#647187'},markers:{radius:8},itemMargin:{vertical:6},formatter:(name,opts)=>`${name}  ·  ${opts.w.globals.series[opts.seriesIndex].toLocaleString()}`},tooltip:{y:{formatter:v=>`${v.toLocaleString()} records`}},states:{hover:{filter:{type:'lighten',value:.07}},active:{filter:{type:'none'}}},responsive:[{breakpoint:700,options:{chart:{height:260},legend:{position:'bottom',fontSize:'10px',itemMargin:{horizontal:7,vertical:3}}}}]});
+ mountAnalysisChart(id,{chart:{type:'donut',width:'100%',height:300,fontFamily:'inherit',toolbar:{show:false},animations:{enabled:true,speed:550},redrawOnWindowResize:true,redrawOnParentResize:true,events:{dataPointSelection:(event,ctx,cfg)=>{const item=items[cfg.dataPointIndex];if(item)openAnalysisDrill(item.label,item.key);}}},series:items.map(x=>x.value),labels:items.map(x=>x.label),colors:items.map(x=>x.color),stroke:{width:3,colors:['#fff']},dataLabels:{enabled:false},plotOptions:{pie:{expandOnClick:false,donut:{size:'68%',labels:{show:true,name:{show:true,fontSize:'11px',color:'#7b8798',offsetY:18},value:{show:true,fontSize:'25px',fontWeight:800,color:'#24324a',offsetY:-8},total:{show:true,label:'RECORDS',fontSize:'9px',fontWeight:800,color:'#8a94a3',formatter:()=>total.toLocaleString()}}}}},legend:{position:'bottom',horizontalAlign:'center',fontSize:'11px',labels:{colors:'#647187'},markers:{radius:8},itemMargin:{horizontal:12,vertical:5},formatter:(name,opts)=>`${name}  ·  ${opts.w.globals.series[opts.seriesIndex].toLocaleString()}`},tooltip:{y:{formatter:v=>`${v.toLocaleString()} records`}},states:{hover:{filter:{type:'lighten',value:.07}},active:{filter:{type:'none'}}},responsive:[{breakpoint:700,options:{chart:{height:285},legend:{position:'bottom',fontSize:'10px',itemMargin:{horizontal:7,vertical:3}}}}]});
 }
 
 function analysisChartRoot(id){const root=document.getElementById(id);if(!root)return null;window.__analysisCharts=window.__analysisCharts||{};if(window.__analysisCharts[id]){try{window.__analysisCharts[id].destroy();}catch(e){}delete window.__analysisCharts[id];}root.innerHTML='';return root;}
@@ -1326,7 +1455,7 @@ function renderSystemMatrix(rows){
 }
 
 
-function renderAnalysis(rows){if(!document.getElementById('analysisPage'))return;document.getElementById('analysisScope').textContent=`${rows.length.toLocaleString()} records · shared active filters`;const k=document.getElementById('analysisKpis');if(k)k.innerHTML=`<div class="analysis-kpi" onclick="openAnalysisDrill('All latest document chains','all')"><small>LATEST DOCUMENT CHAINS</small><strong>${rows.length}</strong><span>Current filtered selection</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.10 · Vietur','owner:Vietur')"><small>PACKAGE 5.10 · VIETUR</small><strong>${rows.filter(x=>x.package_owner==='Vietur').length}</strong><span>Document chains</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.11 · ETC','owner:ETC')"><small>PACKAGE 5.11 · ETC</small><strong>${rows.filter(x=>x.package_owner==='ETC').length}</strong><span>Document chains</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('All resubmission queues','resub')"><small>RESUBMISSION QUEUE</small><strong>${rows.filter(x=>x.is_resubmission).length}</strong><span>Vietur + ETC</span></div>`;renderMonthlyChart(rows);renderDonut('workflowChart',[{label:'Under Review (JCJV)',key:'holder:JCJV',value:rows.filter(x=>x.current_holder==='JCJV').length,color:'#5d79dc'},{label:'Under Review (Employer)',key:'holder:Employer',value:rows.filter(x=>x.current_holder==='Employer').length,color:'#3eaf9a'},{label:'Vietur - Resubmission',key:'holder:Vietur - Resubmission',value:rows.filter(x=>x.current_holder==='Vietur - Resubmission').length,color:'#e8a05e'},{label:'ETC - Resubmission',key:'holder:ETC - Resubmission',value:rows.filter(x=>x.current_holder==='ETC - Resubmission').length,color:'#d7ad56'},{label:'Closed',key:'holder:Closed',value:rows.filter(x=>x.current_holder==='Closed').length,color:'#98a4b6'},{label:'Withdrawn / Changed',key:'holder:Withdrawn / Changed',value:rows.filter(x=>x.current_holder==='Withdrawn / Changed').length,color:'#c77a70'}]);const responded=rows.filter(x=>['Timely response','Late response'].includes(x.response_assessment));renderDonut('responseChart',[{label:'Timely response',key:'response:Timely response',value:responded.filter(x=>x.response_assessment==='Timely response').length,color:'#3eaf9a'},{label:'Late response',key:'response:Late response',value:responded.filter(x=>x.response_assessment==='Late response').length,color:'#c77a70'}]);const delays=[{label:'1–7 days late',key:'delay:1-7',color:'#4cae91',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=1&&Number(resubDelayedDays(x)||0)<=7).length},{label:'8–14 days late',key:'delay:8-14',color:'#e4ad54',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=8&&Number(resubDelayedDays(x)||0)<=14).length},{label:'Over 14 days',key:'delay:15+',color:'#c87972',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>14).length}];renderBars('resubChart',delays,'#c77a70');const kws=[...new Set(rows.map(x=>String(x.keyword||'').trim()).filter(Boolean))].map(k=>({label:k,key:'keyword:'+encodeURIComponent(k),value:rows.filter(x=>String(x.keyword||'').trim()===k).length})).sort((a,b)=>b.value-a.value);renderKeywordTreemap(kws);const statusOrder={A:1,B:2,C:3,RBE:4,RFCS:5};const es=[...new Set(rows.map(x=>canonicalResponseStatus(x.employer_status,'EMP')).filter(Boolean))].map(k=>({label:k,key:'employer:'+k,value:rows.filter(x=>canonicalResponseStatus(x.employer_status,'EMP')===k).length})).sort((a,b)=>(statusOrder[a.label]||99)-(statusOrder[b.label]||99)).map(x=>({...x,color:({A:'#39a88f',B:'#e4ad54',C:'#c87972',RBE:'#5f7fd1',RFCS:'#9a80bb'})[x.label]||'#8b98aa'}));renderBars('employerChart',es,'#3eaf9a');renderSystemMatrix(rows);}
+function renderAnalysis(rows){if(!document.getElementById('analysisPage'))return;document.getElementById('analysisScope').textContent=`${rows.length.toLocaleString()} records · shared active filters`;const k=document.getElementById('analysisKpis');if(k)k.innerHTML=`<div class="analysis-kpi" onclick="openAnalysisDrill('All document records','all')"><small>ALL DOCUMENT RECORDS</small><strong>${rows.length}</strong><span>Current filtered selection</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.10 · Vietur','owner:Vietur')"><small>PACKAGE 5.10 · VIETUR</small><strong>${rows.filter(x=>x.package_owner==='Vietur').length}</strong><span>Records</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('5.11 · ETC','owner:ETC')"><small>PACKAGE 5.11 · ETC</small><strong>${rows.filter(x=>x.package_owner==='ETC').length}</strong><span>Records</span></div><div class="analysis-kpi" onclick="openAnalysisDrill('All resubmission queues','resub')"><small>RESUBMISSION QUEUE</small><strong>${rows.filter(x=>x.is_resubmission).length}</strong><span>Vietur + ETC</span></div>`;renderMonthlyChart(rows);renderDonut('workflowChart',[{label:'Under Review (JCJV)',key:'holder:JCJV',value:rows.filter(x=>x.current_holder==='JCJV').length,color:'#5d79dc'},{label:'Under Review (Employer)',key:'holder:Employer',value:rows.filter(x=>x.current_holder==='Employer').length,color:'#3eaf9a'},{label:'Vietur - Resubmission',key:'holder:Vietur - Resubmission',value:rows.filter(x=>x.current_holder==='Vietur - Resubmission').length,color:'#e8a05e'},{label:'ETC - Resubmission',key:'holder:ETC - Resubmission',value:rows.filter(x=>x.current_holder==='ETC - Resubmission').length,color:'#d7ad56'},{label:'Closed',key:'holder:Closed',value:rows.filter(x=>x.current_holder==='Closed').length,color:'#98a4b6'},{label:'Withdrawn / Changed',key:'holder:Withdrawn / Changed',value:rows.filter(x=>x.current_holder==='Withdrawn / Changed').length,color:'#c77a70'}]);const responded=rows.filter(x=>['Timely response','Late response'].includes(x.response_assessment));renderDonut('responseChart',[{label:'Timely response',key:'response:Timely response',value:responded.filter(x=>x.response_assessment==='Timely response').length,color:'#3eaf9a'},{label:'Late response',key:'response:Late response',value:responded.filter(x=>x.response_assessment==='Late response').length,color:'#c77a70'}]);const delays=[{label:'1–7 days late',key:'delay:1-7',color:'#269b83',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=1&&Number(resubDelayedDays(x)||0)<=7).length},{label:'8–14 days late',key:'delay:8-14',color:'#e0a13c',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>=8&&Number(resubDelayedDays(x)||0)<=14).length},{label:'Over 14 days',key:'delay:15+',color:'#cf5f66',value:rows.filter(x=>x.is_resubmission&&Number(resubDelayedDays(x)||0)>14).length}];renderBars('resubChart',delays,'#c77a70');const kws=[...new Set(rows.map(x=>String(x.keyword||'').trim()).filter(Boolean))].map(k=>({label:k,key:'keyword:'+encodeURIComponent(k),value:rows.filter(x=>String(x.keyword||'').trim()===k).length})).sort((a,b)=>b.value-a.value);renderKeywordTreemap(kws);const statusOrder={A:1,B:2,C:3,RBE:4,RFCS:5};const es=[...new Set(rows.map(x=>canonicalResponseStatus(x.employer_status,'EMP')).filter(Boolean))].map(k=>({label:k,key:'employer:'+k,value:rows.filter(x=>canonicalResponseStatus(x.employer_status,'EMP')===k).length})).sort((a,b)=>(statusOrder[a.label]||99)-(statusOrder[b.label]||99)).map(x=>({...x,color:({A:'#2e9d78',B:'#e0a13c',C:'#cf5f66',RBE:'#557bd0',RFCS:'#9270bd'})[x.label]||'#8b98aa'}));renderBars('employerChart',es,'#3eaf9a');renderSystemMatrix(rows);}
 function drillMatches(x,key){
   if(key.startsWith('holder:')) return x.current_holder===key.slice(7);
   if(key==='resub') return !!x.is_resubmission;
@@ -1356,7 +1485,8 @@ async function applyPublishedData(payload, force=false){
     if(!payload) throw new Error('Excel payload is empty');
     if(force || payload.version!==lastVersion){
       DATA=payload.records||[];
-      latest=DATA.filter(x=>x.is_latest_calc);
+      // Preserve the full workbook record set. is_latest_calc remains available for revision-chain logic only.
+      latest=DATA;
       byRef=Object.fromEntries(DATA.map(x=>[x.ref,x]));
       lastVersion=payload.version||'';
       setMultiOptions('typeFilter',[{items:['RFA','RFA-SDS','RFI']}]);

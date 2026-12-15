@@ -138,15 +138,16 @@
   }
 
   function resolvePackageOwner(packageValue, ref) {
-    const p = String(packageValue || '').trim();
+    const p = String(packageValue || '').trim().replace(/\s+/g, ' ');
     const r = String(ref || '');
-    if (/^5\.10(?:\b|$)/.test(p) || /LTIA-5\.10-/i.test(r)) return 'Vietur';
-    if (/^5\.11(?:\b|$)/.test(p) || /LTIA-5\.11-/i.test(r)) return 'ETC';
+    if (/^5\.10(?:\b|$)/i.test(p) || /LTIA-5\.10-/i.test(r)) return 'Vietur';
+    if (/^5\.11(?:\b|$)/i.test(p) || /LTIA-5\.11-/i.test(r)) return 'ETC';
     return 'Other';
   }
 
   function currentHolder(record) {
-    if (String(record.withdraw || '').trim().toUpperCase() === 'X') return 'Withdrawn / Changed';
+    const withdrawn = String(record.withdraw || '').trim().toUpperCase();
+    if (withdrawn === 'X' || withdrawn === 'O') return 'Withdrawn / Changed';
     const emp = String(record.employer_status || '').trim().toUpperCase();
     if (record.type === 'RFI') { if (emp === 'RBE') return 'Closed'; }
     else {
@@ -160,7 +161,8 @@
   function buildRecord(ws, row, spec) {
     const c = spec.columns;
     const ref = text(value(ws, row, c.ref));
-    if (!ref || !Number.isFinite(Number(value(ws, row, 0)))) return null;
+    const rowNumber = value(ws, row, 0);
+    if (!ref || String(rowNumber).trim() === '' || !Number.isFinite(Number(rowNumber))) return null;
 
     const record = {
       type: spec.type,
@@ -275,7 +277,10 @@
     });
 
     groups.forEach(group => {
-      const active = group.filter(r => String(r.withdraw || '').trim().toUpperCase() !== 'X');
+      const active = group.filter(r => {
+        const withdrawn = String(r.withdraw || '').trim().toUpperCase();
+        return withdrawn !== 'X' && withdrawn !== 'O';
+      });
       const latest = active.length ? active[active.length - 1] : null;
       if (latest) latest.latest = '1';
       group.forEach(r => {
