@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LTIA TE Document Dashboard - Shared</title>
+<title>LTIA ICT Document Dashboard - Shared</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2064%2064'%3E%3Crect width='64' height='64' rx='14' fill='%233562c9'/%3E%3Cpath d='M49,8c1,-1 3,0 2,2L39,34l-2,12-4,4-3,-13L17,43l-3,-3 13,-10L15,18l4,-2 12,12L49,8Z' fill='%23fff'/%3E%3Cpath d='M9,53c5,-1 10,-4 15,-8' fill='none' stroke='%23b9d0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f4f7fb; --card:#fff; --line:#e4e9f1; --text:#202736; --muted:#7e889b;
@@ -42,7 +43,7 @@
 .main{padding:22px 28px 40px;max-width:1920px;margin:auto}
 .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:17px;padding:10px 12px;background:#f9fbff;border:1px solid #e2e8f4;border-radius:10px}.search{flex:1;max-width:620px;position:relative}.search input{width:100%;height:42px;border:1px solid #dce2eb;border-radius:9px;padding:0 40px 0 14px;background:#fff;outline:none}.search input:focus{border-color:#8da9ec;box-shadow:0 0 0 3px #eaf0ff}
 .select{height:42px;border:1px solid #dce2eb;border-radius:9px;padding:0 34px 0 11px;background:#fff;color:#4f5969;font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:12px;margin-bottom:18px}.kpi{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;box-shadow:0 1px 2px rgba(20,40,70,.02)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:12px;margin-bottom:18px}.kpi{height:162px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;box-shadow:0 1px 2px rgba(20,40,70,.02)}
 .kpi.docs{border-top:4px solid #5f82d8}
 .kpi.jcjv-review{border-top:4px solid #e5a448}
 .kpi.employer-pending{border-top:4px solid #d5bf48}
@@ -64,7 +65,7 @@
 .filter-chipbar{display:none;align-items:center;gap:8px;margin:0 0 12px;padding:8px 11px;border:1px solid #dfe6f2;background:#fff;border-radius:9px;color:#596579;font-size:12px}
 .filter-chipbar.show{display:flex}.filter-chipbar b{color:#30415f}.filter-clear{margin-left:auto;border:0;background:#eef3fb;color:#50617d;border-radius:6px;padding:5px 9px;font-weight:750;cursor:pointer}
 .table-card{background:#fff;border:1px solid #dfe5ef;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(20,40,70,.02);border-top:4px solid #6f86b8}
-.table-wrap{overflow:auto;max-height:calc(100vh - 260px)} table{border-collapse:separate;border-spacing:0;width:100%;min-width:1450px}
+.table-wrap{overflow:auto;height:clamp(320px, calc(100vh - 260px), 640px);max-height:640px} table{border-collapse:separate;border-spacing:0;width:100%;min-width:1450px}
 th{position:sticky;top:0;background:#f8fafc;z-index:2;text-align:left;color:#566174;font-size:12px;padding:12px 11px;border-bottom:1px solid var(--line);white-space:nowrap}
 th:nth-child(1),th:nth-child(2),th:nth-child(3),th:nth-child(4){background:#eef3ff;color:#405b96}
     th:nth-child(1),th:nth-child(4){text-align:left}
@@ -87,7 +88,35 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
 .related-list{padding-top:8px}.related-item{display:flex;align-items:center;gap:9px;padding:10px 2px;border-bottom:1px solid #edf0f5}.related-item .doc{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.notes{white-space:pre-wrap;color:#586477;padding:12px 2px}
 .small-link{display:inline-block;margin-right:9px;margin-bottom:4px}
 .empty{padding:40px;text-align:center;color:#8c96a6}
-@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.modal-body{grid-template-columns:1fr}.leftgrid{grid-template-columns:1fr}.tabs{display:none}.actions .hide-sm{display:none}}
+.system-cell{
+  white-space:pre-line;
+  line-height:1.25;
+}
+.sortable{
+  cursor:pointer;
+  user-select:none;
+}
+.sortable:hover{
+  filter:brightness(.94);
+}
+.sort-icon{
+  display:inline-block;
+  margin-left:5px;
+  font-size:11px;
+  font-weight:900;
+  opacity:.45;
+  vertical-align:middle;
+}
+.sortable.active .sort-icon{
+  opacity:1;
+}
+.sortable.active.desc .sort-icon{
+  color:#3159a6;
+}
+.sortable.active.asc .sort-icon{
+  color:#3159a6;
+}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi{height:auto;min-height:162px}.table-wrap{height:clamp(300px, calc(100vh - 300px), 640px)}.modal-body{grid-template-columns:1fr}.leftgrid{grid-template-columns:1fr}.tabs{display:none}.actions .hide-sm{display:none}}
 
 
 /* Action buttons - clean neutral style */
@@ -101,7 +130,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
   .kpis{grid-template-columns:repeat(5,1fr)!important;gap:6px!important;margin-bottom:10px!important}
   .kpi{box-shadow:none!important;border:1px solid #cfd6e3!important;break-inside:avoid}
   .table-card{overflow:visible!important;border:1px solid #bcc6d6!important;box-shadow:none!important}
-  .table-wrap{overflow:visible!important;max-height:none!important}
+  .table-wrap{overflow:visible!important;height:auto!important;min-height:0!important;max-height:none!important}
   table{font-size:8.5pt!important;width:100%!important}
   th{position:static!important}
   td,th{white-space:normal!important;padding:6px 5px!important}
@@ -135,7 +164,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
     outline:0!important;
     box-shadow:none!important;
     overflow:visible!important;
-    max-height:none!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
     width:100%!important;
   }
   table{
@@ -223,9 +252,328 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
 }
 </style>
 
+
+<style id="initial-dashboard-loading-style">
+  @keyframes ltiaShimmer {
+    0% { background-position: 180% 0; }
+    100% { background-position: -80% 0; }
+  }
+  @keyframes ltiaReveal {
+    from { opacity: .35; }
+    to { opacity: 1; }
+  }
+  .ltia-skeleton {
+    background: linear-gradient(100deg, #edf1f7 15%, #f8faff 35%, #e8edf5 55%);
+    background-size: 220% 100%;
+    animation: ltiaShimmer 1.35s ease-in-out infinite;
+    border-radius: 5px;
+  }
+  /* KPI titles are fixed UI labels, so keep them visible during initial data loading. */
+  body.is-loading .kpi .value {
+    width: 52px; height: 35px; line-height: 35px; margin: 4px auto 0; color: transparent !important;
+    background: linear-gradient(100deg, #edf1f7 15%, #f8faff 35%, #e8edf5 55%);
+    background-size: 220% 100%; animation: ltiaShimmer 1.35s ease-in-out infinite;
+    border-radius: 5px; font-size: 0 !important;
+  }
+  /* TOTAL/RFA/RFA-SDS/RFI labels are static; shimmer only their numeric values. */
+  body.is-loading .ks b {
+    display:block; width: 28px; height: 22px; line-height: 22px; margin: 0 auto; color: transparent !important;
+    background: linear-gradient(100deg, #edf1f7 15%, #f8faff 35%, #e8edf5 55%);
+    background-size: 220% 100%; animation: ltiaShimmer 1.35s ease-in-out infinite;
+    border-radius: 4px; font-size: 0 !important;
+  }
+  body.is-loading .table-wrap { pointer-events: none; }
+  .skeleton-row td { height: 42px; }
+  .skeleton-row .sk-line { display:block; height:10px; width:72%; }
+  .skeleton-row td:nth-child(1) .sk-line { width:88%; }
+  .skeleton-row td:nth-child(2) .sk-line { width:35px; }
+  .skeleton-row td:nth-child(3) .sk-line { width:55px; }
+  .skeleton-row td:nth-child(4) .sk-line { width:92%; }
+  .skeleton-row td:nth-child(5) .sk-line,
+  .skeleton-row td:nth-child(6) .sk-line { width:68px; }
+  .skeleton-row td:nth-child(7) .sk-line,
+  .skeleton-row td:nth-child(9) .sk-line { width:30px; }
+  .skeleton-row td:nth-child(11) .sk-line { width:64px; }
+  .skeleton-row td:nth-child(12) .sk-line { width:76px; }
+  body.data-ready .kpi { animation: ltiaReveal .34s ease-out both; }
+  body.data-ready .kpi:nth-child(2) { animation-delay:.035s; }
+  body.data-ready .kpi:nth-child(3) { animation-delay:.07s; }
+  body.data-ready .kpi:nth-child(4) { animation-delay:.105s; }
+  body.data-ready .kpi:nth-child(5) { animation-delay:.14s; }
+  body.data-ready .table-card { animation: ltiaReveal .38s ease-out .08s both; }
+  @media (prefers-reduced-motion: reduce) {
+    .ltia-skeleton,
+    body.is-loading .kpi .value,
+    body.is-loading .ks b { animation:none !important; }
+    body.data-ready .kpi, body.data-ready .table-card { animation:none !important; }
+  }
+</style>
+
+
+<style id="responsive-ux-v1">
+/* Responsive refinements: desktop layout is intentionally unchanged. */
+@media screen and (max-width: 1280px) {
+  .topbar { padding-inline: 18px; gap: 16px; }
+  .main { padding: 18px 18px 32px; }
+  .brand-title { font-size: 15px; }
+  .brand-ltia, .brand-jcjv { font-size: 16px; }
+  .logo-soft { width: 72px; height: 40px; }
+  .tab { padding-inline: 12px; }
+  .clockbox { min-width: 135px; }
+  .toolbar { flex-wrap: wrap; }
+  .search { flex: 1 1 320px; max-width: none; }
+  #typeFilterMulti, #systemFilterMulti, #keywordFilterMulti, #statusFilterMulti { flex: 1 1 135px; width:auto; }
+  #holderFilterMulti { flex: 1 1 165px; width:auto; }
+  .toolbar > div[style*="margin-left:auto"] { margin-left: 0 !important; flex: 1 0 100%; justify-content:flex-start; flex-wrap:wrap; }
+}
+@media screen and (max-width: 1050px) {
+  .topbar { position:relative; flex-wrap:wrap; gap:12px; padding:14px 18px; }
+  .brandwrap { flex:1 1 auto; min-width:0; }
+  .tabs { display:flex; order:3; flex:1 0 100%; height:auto; align-items:center; overflow-x:auto; gap:5px; padding-bottom:1px; }
+  .tab { flex:0 0 auto; padding:10px 13px; border-bottom-width:2px; white-space:nowrap; }
+  .actions { margin-left:auto; gap:7px; }
+  .clockbox { min-width:120px; }
+  .main { padding:16px 16px 28px; }
+  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .kpi { height:auto; min-height:148px; padding:13px; }
+  .table-wrap { height:clamp(320px, calc(100dvh - 330px), 620px); max-height:620px; overscroll-behavior:contain; }
+  .modal { width:min(900px,96vw); max-height:92dvh; }
+  .modal-body { grid-template-columns:minmax(0,1fr); padding:16px; max-height:calc(92dvh - 68px); }
+  .leftgrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .detail { grid-template-columns:minmax(110px, .7fr) minmax(0,1.3fr); }
+}
+@media screen and (max-width: 700px) {
+  body { font-size:13px; }
+  .topbar { padding:11px 12px; gap:10px; }
+  .brandwrap { gap:8px; }
+  .brandlogos { gap:5px; }
+  .logo-soft { width:48px; height:34px; border-radius:8px; }
+  .brandline { gap:5px; }
+  .brand-ltia, .brand-jcjv { font-size:14px; letter-spacing:0; }
+  .brand-title { font-size:13px; line-height:1.15; }
+  .actions { width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; }
+  .clockbox { min-width:0; text-align:left; padding:0; }
+  .clockbox .time { font-size:14px; }
+  .clockbox .date { font-size:10px; }
+  .actions .btn { padding:9px 10px; font-size:12px; }
+  .tabs { gap:2px; }
+  .tab { padding:9px 11px; font-size:12px; }
+  .main { padding:12px 10px 22px; }
+  .toolbar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:9px; margin-bottom:12px; }
+  .search { grid-column:1 / -1; width:100%; min-width:0; }
+  .search input { height:42px; font-size:13px; }
+  .multi-filter { width:100% !important; min-width:0; }
+  .multi-filter-btn { padding-left:10px; padding-right:28px; font-size:12px; }
+  .multi-filter-btn:after { right:10px; }
+  .multi-filter-menu { width:max-content; min-width:100%; max-width:min(88vw,340px); max-height:min(45dvh,320px); }
+  .multi-filter-option { white-space:normal; line-height:1.25; }
+  .toolbar > div[style*="margin-left:auto"] { grid-column:1 / -1; gap:5px !important; }
+  .toolbar > div[style*="margin-left:auto"] span { padding:4px 6px !important; font-size:10px; }
+  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .kpi { min-height:140px; padding:10px; border-radius:9px; }
+  .kpi .label { font-size:10px; line-height:1.25; min-height:25px; }
+  .kpi .value { font-size:23px; }
+  .kpi-split { gap:3px; margin-top:8px; padding-top:7px; }
+  .ks b { font-size:14px; }
+  .ks span { font-size:9px; }
+  .filter-chipbar { flex-wrap:wrap; padding:8px; }
+  .table-card { border-radius:9px; }
+  .table-wrap { height: min(62dvh, 560px); min-height:280px; max-height:560px; overflow:auto; -webkit-overflow-scrolling:touch; }
+  table { min-width:1320px; }
+  th { padding:11px 9px; font-size:11px; }
+  td { padding:9px; font-size:12px; }
+  /* Keep the document reference visible while horizontally scrolling the wide table. */
+  th:first-child, td:first-child { position:sticky; left:0; }
+  th:first-child { z-index:4; background:#eef3ff !important; box-shadow:2px 0 4px rgba(35,50,80,.06); }
+  td:first-child { z-index:1; background:#fff; box-shadow:2px 0 4px rgba(35,50,80,.05); min-width:175px; max-width:175px; }
+  tbody tr:hover td:first-child { background:#f7f9fd; }
+  .footerbar { flex-direction:column; gap:7px; padding:9px 10px; font-size:11px; }
+  .footerbar > :last-child { text-align:left !important; }
+  .data-coverage-note { white-space:normal; }
+  .overlay { padding:8px; align-items:flex-end; }
+  .modal { width:100%; max-width:none; max-height:94dvh; border-radius:14px 14px 8px 8px; }
+  .modal-head { min-height:58px; height:auto; padding:12px 14px; gap:10px; }
+  .modal-title { font-size:15px; line-height:1.25; overflow-wrap:anywhere; }
+  .close { font-size:28px; flex:0 0 auto; }
+  .modal-body { padding:11px; gap:11px; max-height:calc(94dvh - 58px); }
+  .leftgrid { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .card-head { padding:11px 12px; }
+  .card-body { padding:11px 12px; }
+  .detail { grid-template-columns:minmax(95px,.8fr) minmax(0,1.2fr); gap:7px 9px; font-size:12px; }
+  .side-tab { padding:11px 12px; font-size:12px; }
+  .related-item { align-items:flex-start; }
+}
+@media screen and (max-width: 380px) {
+  .logo-soft { width:38px; height:30px; }
+  .brand-title { font-size:12px; }
+  .brand-ltia, .brand-jcjv { font-size:13px; }
+  .actions .btn { padding:8px; font-size:11px; }
+  .kpi { padding:8px; min-height:132px; }
+  .kpi .label { font-size:9px; }
+  .kpi-split { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ks span { font-size:8px; }
+  .detail { grid-template-columns:1fr; gap:3px; }
+  .detail dd { margin-bottom:7px; overflow-wrap:anywhere; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
+</style>
+
+<style id="responsive-ux-v2">
+/* Keep desktop layout intact; shared KPI alignment fix applies at every size. */
+.kpi > .label { text-align:center; }
+.kpi .kpi-total { width:100%; text-align:center; align-items:center; }
+@media screen and (max-width:1050px) {
+  .toolbar { align-items:stretch; }
+  .toolbar > div[style*="margin-left:auto"] { display:none !important; }
+}
+@media screen and (max-width:700px) {
+  .toolbar {
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:6px;
+    padding:8px;
+    overflow:visible;
+  }
+  .search { grid-column:1 / -1; }
+  .multi-filter { width:100% !important; min-width:0; }
+  .multi-filter-btn {
+    height:38px; padding:0 18px 0 6px; text-align:center;
+    font-size:clamp(9px,2.7vw,11px); font-weight:750;
+    border-radius:8px; text-overflow:clip;
+  }
+  .multi-filter-btn:after { right:6px; width:5px; height:5px; }
+  .multi-filter-menu { left:auto; right:0; width:max-content; min-width:100%; max-width:88vw; }
+  .kpis { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; margin-bottom:10px; }
+  .kpi { min-width:0; min-height:90px; height:auto; padding:8px 4px; border-radius:8px; border-top-width:3px; }
+  .kpi > .label { min-height:30px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:clamp(8px,2.4vw,10px); line-height:1.15; overflow-wrap:anywhere; }
+  .kpi .kpi-total { margin-top:3px; }
+  .kpi .value { width:auto !important; height:auto !important; margin:0 auto !important; font-size:clamp(16px,4.5vw,22px); line-height:1.2; }
+  .kpi .kpi-total small, .kpi-split { display:none !important; }
+  .table-wrap { overflow:auto; }
+  /* The final mobile rule below freezes the row-number column only. */
+  th:first-child, td:first-child { position:static !important; left:auto !important; box-shadow:none !important; }
+  .footerbar { display:none !important; }
+}
+@media screen and (min-width:701px) and (max-width:1050px) {
+  .kpis { grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
+  .kpi { min-width:0; min-height:112px; height:auto; padding:9px 6px; }
+  .kpi > .label { min-height:30px; text-align:center; display:flex; align-items:center; justify-content:center; font-size:10px; line-height:1.15; }
+  .kpi .kpi-total small, .kpi-split { display:none !important; }
+  .kpi .value { font-size:20px; }
+  .footerbar { display:none !important; }
+  th:first-child, td:first-child { position:static !important; left:auto !important; box-shadow:none !important; }
+}
+</style>
+
+<style id="responsive-ux-v3">
+/* Responsive-only alignment polish. Desktop (>1050px) intentionally untouched. */
+@media screen and (min-width:701px) and (max-width:1050px) {
+  .tabs {
+    width:100%; min-width:0; flex:1 1 100%;
+    justify-content:space-evenly;
+    gap:clamp(4px, 1.2vw, 14px);
+  }
+  .tab { flex:0 1 auto; min-width:0; }
+  .toolbar { align-items:stretch; }
+  .toolbar > .multi-filter,
+  #typeFilterMulti, #systemFilterMulti, #keywordFilterMulti,
+  #holderFilterMulti, #statusFilterMulti {
+    width:100% !important; min-width:0; max-width:none;
+    height:42px; flex:1 1 0;
+  }
+  .multi-filter-btn { width:100%; height:42px; }
+  .kpis { grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; }
+  .kpi { width:100%; min-width:0; height:112px; min-height:112px; max-height:112px; }
+  .kpi > .label {
+    min-height:32px; display:flex; align-items:center; justify-content:center;
+    text-align:center; overflow-wrap:normal; word-break:normal; hyphens:manual;
+    text-wrap:balance; line-height:1.15; padding-inline:1px;
+  }
+}
+@media screen and (max-width:700px) {
+  .tabs {
+    display:flex; width:100%; min-width:0; flex:1 1 100%;
+    justify-content:space-evenly; align-items:center;
+    gap:clamp(2px, 1vw, 8px); overflow-x:auto;
+  }
+  .tab { flex:0 1 auto; min-width:0; padding-inline:clamp(6px, 2vw, 12px); }
+  .toolbar {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    align-items:stretch; gap:6px;
+  }
+  .multi-filter,
+  #typeFilterMulti, #systemFilterMulti, #keywordFilterMulti,
+  #holderFilterMulti, #statusFilterMulti {
+    width:100% !important; min-width:0; max-width:none; height:38px;
+  }
+  .multi-filter-btn {
+    width:100%; min-width:0; height:38px; padding-inline:4px 15px;
+    display:block; text-align:center; font-size:clamp(7.5px, 2.15vw, 10px);
+    line-height:1.1; letter-spacing:-.15px;
+  }
+  .multi-filter-btn:after { right:5px; width:4px; height:4px; }
+  .kpis {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    grid-auto-rows:104px; align-items:stretch; gap:5px;
+  }
+  .kpi {
+    width:100%; min-width:0; height:104px; min-height:104px; max-height:104px;
+    padding:7px 3px; display:flex; flex-direction:column; align-items:stretch;
+  }
+  .kpi > .label {
+    width:100%; min-width:0; min-height:42px; max-height:42px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:clamp(7px, 2vw, 9px); line-height:1.12; letter-spacing:-.2px;
+    overflow-wrap:normal; word-break:normal; hyphens:manual; text-wrap:balance;
+    padding:0 1px;
+  }
+  .kpi .kpi-total { width:100%; min-width:0; flex:1; margin-top:2px; justify-content:center; }
+  .kpi .value { font-size:clamp(15px, 4.2vw, 21px); line-height:1.15; }
+}
+@media screen and (max-width:380px) {
+  .tabs { gap:2px; }
+  .tab { padding-inline:5px; font-size:11px; }
+  .toolbar { gap:4px; padding:7px; }
+  .multi-filter-btn { font-size:7px; padding-inline:2px 12px; }
+  .multi-filter-btn:after { right:4px; }
+  .kpis { gap:4px; grid-auto-rows:100px; }
+  .kpi { height:100px; min-height:100px; max-height:100px; padding:6px 2px; }
+  .kpi > .label { font-size:7px; min-height:42px; max-height:42px; }
+}
+</style>
+
+
+<style id="kpi-loading-responsive-polish-v1">
+/* Fixed KPI labels stay visible; dynamic numbers alone use shimmer placeholders. */
+@media screen and (max-width:1050px) {
+  .kpi { text-align:center; }
+  .kpi > .label {
+    width:100%; text-align:center; margin-inline:auto;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .kpi .kpi-total {
+    width:100%; min-width:0; margin-inline:auto;
+    align-items:center; justify-content:center; text-align:center;
+  }
+  .kpi .value { display:block; text-align:center; margin-left:auto !important; margin-right:auto !important; }
+  /* Responsive sizing above overrides the loading placeholder dimensions; restore them only while loading. */
+  body.is-loading .kpi .value {
+    width:52px !important; height:35px !important; line-height:35px !important;
+    margin:4px auto 0 !important;
+  }
+  .kpi-split { width:100%; }
+  .ks { min-width:0; text-align:center; }
+  .ks b, .ks span { margin-left:auto; margin-right:auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.data-ready .kpi, body.data-ready .table-card { animation:none !important; }
+}
+</style>
+
 </head>
-<body>
-<div id="initialDataLoading" class="initial-data-loading"><div class="loading-panel"><div class="loading-brand">LTIA · ICT DOCUMENT TRACKER</div><div class="loading-title">Loading published documents</div><div class="loading-line loading-shimmer"></div><div class="loading-line short loading-shimmer"></div><div class="loading-note">Connecting to the latest published workbook…</div></div></div>
+<body class="is-loading">
 <div class="app">
   <div class="topbar">
     <div class="brandwrap">
@@ -235,7 +583,7 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
       </div>
       <div class="brandstack">
         <div class="brandline"><span class="brand-ltia">LTIA</span><span class="brand-jcjv">JCJV</span></div>
-        <div class="brand-title">TE Document Tracker</div>
+        <div class="brand-title">ICT Document Tracker</div>
       </div>
     </div>
     <div class="tabs">
@@ -246,8 +594,10 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
       <button class="tab" data-tab="late">L.R</button>
     </div>
     <div class="actions">
-      <div class="clockbox"><div class="time" id="liveTime">--:--:--</div><div class="date" id="liveDate">--/--/----</div><div class="date" id="dataStatus">Loading published data…</div></div>
+      <div class="clockbox"><div class="time" id="liveTime">--:--:--</div><div class="date" id="liveDate">--/--/----</div><div class="date" id="dataStatus">Loading Excel data…</div></div>
+      <button class="btn analysis-link" type="button" onclick="window.location.href='analysis.html'">Analysis</button>
       <button class="btn hide-sm btn-print" onclick="printCurrentView()">Print</button>
+      <button type="button" class="btn hide-sm freeze-column-btn" id="freezeColumnBtn" onclick="toggleFreezeFirstColumn()" aria-pressed="false">Freeze</button>
       <button class="btn primary" onclick="resetFilters()">Default</button>
     </div>
   </div>
@@ -255,11 +605,11 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
   <div class="main">
     <div class="toolbar">
       <div class="search"><input id="search" placeholder="Search Document No., subject, system..." oninput="render()"></div>
-      <div class="multi-filter" id="typeFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('typeFilter',event)">All types</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('typeFilter')">Clear selection</div></div></div>
-      <div class="multi-filter" id="systemFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('systemFilter',event)">All systems</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('systemFilter')">Clear selection</div></div></div>
-      <div class="multi-filter" id="keywordFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('keywordFilter',event)">All keywords</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('keywordFilter')">Clear selection</div></div></div>
-      <div class="multi-filter" id="holderFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('holderFilter',event)">All holders</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('holderFilter')">Clear selection</div></div></div>
-      <div class="multi-filter" id="statusFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('statusFilter',event)">All statuses</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('statusFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="typeFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('typeFilter',event)">Types</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('typeFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="systemFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('systemFilter',event)">Systems</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('systemFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="keywordFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('keywordFilter',event)">Keywords</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('keywordFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="holderFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('holderFilter',event)">Holders</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('holderFilter')">Clear selection</div></div></div>
+      <div class="multi-filter" id="statusFilterMulti"><button type="button" class="multi-filter-btn" onclick="toggleMultiFilter('statusFilter',event)">Statuses</button><div class="multi-filter-menu" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('statusFilter')">Clear selection</div></div></div>
       <div style="margin-left:auto;display:flex;gap:7px;align-items:center;font-size:11px;font-weight:750;color:#6e7889">
         <span style="padding:5px 8px;border-radius:6px;background:#eef3ff;color:#4869ad">Document</span>
         <span style="padding:5px 8px;border-radius:6px;background:#eef8e9;color:#4f753b">Vietur</span>
@@ -323,12 +673,22 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
       <div class="table-wrap">
         <table>
           <thead><tr>
-            <th>Document Reference No.</th><th>Type</th><th>System</th><th>Subject</th>
-            <th>Vietur Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th>
-            <th>Employer Status</th><th>Employer Hard Copy</th><th>Package Holder / Workflow</th>
-            <th>Response Status</th><th>Delayed Days</th>
+            <th class="row-number-heading"><span class="row-number-desktop">No.</span><span class="row-number-mobile">#</span></th>
+            <th class="sortable" onclick="toggleSort('ref')">Document Reference No. <span class="sort-icon" data-sort="ref">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('type')">Type <span class="sort-icon" data-sort="type">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('system')">System <span class="sort-icon" data-sort="system">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('subject')">Subject <span class="sort-icon" data-sort="subject">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('vietur_hard')">Vietur Hard Copy <span class="sort-icon" data-sort="vietur_hard">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('deadline_calc')">JCJV Deadline <span class="sort-icon" data-sort="deadline_calc">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('jcjv_status')">JCJV Status <span class="sort-icon" data-sort="jcjv_status">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('jcjv_hard')">JCJV Hard Copy <span class="sort-icon" data-sort="jcjv_hard">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('employer_status')">Employer Status <span class="sort-icon" data-sort="employer_status">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('employer_hard')">Employer Hard Copy <span class="sort-icon" data-sort="employer_hard">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('current_holder')">Current Holder <span class="sort-icon" data-sort="current_holder">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('response')">Response Status <span class="sort-icon" data-sort="response">⇅</span></th>
+            <th class="sortable" onclick="toggleSort('delayed')">Delayed Days <span class="sort-icon" data-sort="delayed">⇅</span></th>
           </tr></thead>
-          <tbody id="tbody"></tbody>
+          <tbody id="tbody"><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr><tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr></tbody>
         </table>
       </div>
       <div class="footerbar">
@@ -339,48 +699,6 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
         <span>Read-only shared dashboard • KPI numbers are clickable filters • Click a row to view history and links</span>
       </div>
     </div>
-
-  </div>
-</div>
-
-<!-- ICT-native analytics view. Uses the same published data.js payload as the tracker. -->
-<section id="analysisView" class="analysis-view" hidden>
-  <div class="analysis-head">
-    <div><div class="eyebrow">LTIA · ICT DOCUMENT TRACKER</div><h1>Document Analytics</h1><p>Live analysis from the same published ICT document records.</p></div>
-    <div class="analysis-meta" id="analysisMeta">Waiting for published data…</div>
-  </div>
-  <div class="analysis-kpis" id="analysisKpis"></div>
-  <section class="analysis-section">
-    <div class="section-title"><span>01</span><b>Document Status & Activity</b></div>
-    <div class="analysis-grid two">
-      <article class="chart-card"><div class="chart-overline">MONTHLY ACTIVITY</div><h3>Submission & Response</h3><p>Hard-copy dates recorded in the ICT workbook.</p><div id="monthlyChart" class="chart-body"></div></article>
-      <article class="chart-card"><div class="chart-overline">WORKFLOW STATUS</div><h3>Current Workflow Stage</h3><p>Latest active revision, separated from package ownership.</p><div id="workflowChart" class="chart-body"></div></article>
-    </div>
-  </section>
-  <section class="analysis-section">
-    <div class="section-title"><span>02</span><b>Response & Resubmission</b></div>
-    <div class="analysis-grid two">
-      <article class="chart-card"><div class="chart-overline">JCJV</div><h3>JCJV Response Performance</h3><p>Timely and late response based on deadline and hard-copy response date.</p><div id="responseChart" class="chart-body"></div></article>
-      <article class="chart-card"><div class="chart-overline">PACKAGE 5.10 / 5.11</div><h3>Resubmission Delay</h3><p>Distribution based on the resubmission deadline and actual resubmission date.</p><div id="resubChart" class="chart-body"></div></article>
-    </div>
-  </section>
-  <section class="analysis-section">
-    <div class="section-title"><span>03</span><b>Document Distribution & Responses</b></div>
-    <div class="analysis-grid two">
-      <article class="chart-card"><div class="chart-overline">DOCUMENT KEYWORDS</div><h3>Documents by Keyword</h3><p>Click a keyword to inspect matching document chains.</p><div id="keywordChart" class="chart-body"></div></article>
-      <article class="chart-card"><div class="chart-overline">EMPLOYER RESPONSE</div><h3>Employer Status Overview</h3><p>Distribution of A / B / C / RBE / RFCS responses.</p><div id="employerChart" class="chart-body"></div></article>
-    </div>
-  </section>
-  <section class="analysis-section">
-    <div class="section-title"><span>04</span><b>Documents by System</b></div>
-    <article class="chart-card"><div class="chart-overline">ALL ICT DOCUMENTS</div><h3>Documents by System</h3><p>Click a system to view its document chains.</p><div id="systemChart" class="chart-body"></div></article>
-  </section>
-</section>
-
-<div class="analysis-drill-overlay" id="analysisDrill" aria-hidden="true">
-  <div class="analysis-drill-dialog" role="dialog" aria-modal="true" aria-labelledby="analysisDrillTitle">
-    <div class="analysis-drill-head"><div><div class="chart-overline">DOCUMENT DETAILS</div><h3 id="analysisDrillTitle">Matching documents</h3><p id="analysisDrillMeta"></p></div><button type="button" class="analysis-close" onclick="closeAnalysisDrill()" aria-label="Close">×</button></div>
-    <div class="analysis-drill-list" id="analysisDrillList"></div>
   </div>
 </div>
 
@@ -414,11 +732,59 @@ td{padding:10px 11px;border-bottom:1px solid #edf0f5;vertical-align:middle} tbod
   </div>
 </div>
 
+
+<script id="initial-dashboard-loading-control">
+(function () {
+  // Fill the fixed-height table viewport with placeholders before requesting Excel.
+  var skeletonBody = document.getElementById('tbody');
+  if (skeletonBody) {
+    var skeletonTemplate = skeletonBody.querySelector('.skeleton-row');
+    while (skeletonTemplate && skeletonBody.querySelectorAll('.skeleton-row').length < 14) {
+      skeletonBody.appendChild(skeletonTemplate.cloneNode(true));
+    }
+  }
+  window.__ltiaInitialLoadDone = false;
+  window.__ltiaFinishInitialLoad = function (ok, message) {
+    // Ignore duplicate failures, but allow a late successful response to recover after timeout.
+    if (window.__ltiaInitialLoadDone && !ok) return;
+    window.__ltiaInitialLoadDone = true;
+    document.body.classList.remove('is-loading');
+    document.body.classList.toggle('data-error', !ok);
+    document.body.classList.toggle('data-ready', !!ok);
+    if (!ok) {
+      var status = document.getElementById('dataStatus');
+      if (status && message) status.textContent = message;
+      var body = document.getElementById('tbody');
+      if (body && body.querySelector('.skeleton-row')) {
+        body.innerHTML = '<tr><td colspan="13" class="empty">' +
+          (message || 'Unable to load Excel data. Please refresh the page.') +
+          '</td></tr>';
+      }
+    }
+  };
+  window.setTimeout(function () {
+    if (!window.__ltiaInitialLoadDone) {
+      var status = document.getElementById('dataStatus');
+      if (status) status.textContent = 'Still loading Excel…';
+    }
+  }, 12000);
+  window.setTimeout(function () {
+    if (!window.__ltiaInitialLoadDone) {
+      window.__ltiaFinishInitialLoad(false, 'Excel load timed out. Please refresh the page.');
+    }
+  }, 45000);
+})();
+</script>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="dashboard-config.js"></script>
+<script src="excel-data-loader.js"></script>
 <script>
 let DATA = [];
 let latest = [];
 let byRef = {};
 let activeTab='all';
+let activeSort={key:null,direction:null};
 let activeKpiFilter=null;
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
@@ -520,7 +886,7 @@ function clearKpiFilter(){
   render();
 }
 
-const MULTI_FILTERS={typeFilter:{label:'All types',values:[]},systemFilter:{label:'All systems',values:[]},keywordFilter:{label:'All keywords',values:[]},holderFilter:{label:'All holders',values:[]},statusFilter:{label:'All statuses',values:[]}};
+const MULTI_FILTERS={typeFilter:{label:'Types',values:[]},systemFilter:{label:'Systems',values:[]},keywordFilter:{label:'Keywords',values:[]},holderFilter:{label:'Holders',values:[]},statusFilter:{label:'Statuses',values:[]}};
 function mfState(id){return MULTI_FILTERS[id].values;}
 function mfEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setMultiOptions(id,groups){const root=document.getElementById(id+'Multi');if(!root)return;const box=root.querySelector('.multi-filter-options'),selected=new Set(mfState(id));let html='';groups.forEach(g=>{if(g.label)html+=`<div class="multi-filter-group">${mfEsc(g.label)}</div>`;g.items.forEach(it=>{const val=typeof it==='string'?it:it.value,text=typeof it==='string'?it:it.text;html+=`<label class="multi-filter-option"><input type="checkbox" value="${mfEsc(val)}" ${selected.has(val)?'checked':''} onchange="multiFilterChanged('${id}',this)"><span>${mfEsc(text)}</span></label>`;});});box.innerHTML=html;MULTI_FILTERS[id].values=[...selected].filter(v=>[...box.querySelectorAll('input')].some(i=>i.value===v));box.querySelectorAll('input').forEach(i=>i.checked=mfState(id).includes(i.value));updateMultiLabel(id);}
@@ -530,7 +896,23 @@ function multiFilterChanged(id){MULTI_FILTERS[id].values=[...document.querySelec
 function clearMultiFilter(id,doRender=true){MULTI_FILTERS[id].values=[];const root=document.getElementById(id+'Multi');if(root)root.querySelectorAll('input').forEach(i=>i.checked=false);updateMultiLabel(id);if(doRender)render();}
 document.addEventListener('click',()=>document.querySelectorAll('.multi-filter.open').forEach(x=>x.classList.remove('open')));
 
-function populateSystems(){const vals=[...new Set(latest.map(x=>String(x.system||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));setMultiOptions('systemFilter',[{items:vals}]);}
+function systemTokens(value){
+  const text = String(value || '').trim();
+  if (!text) return [];
+
+  return (text.match(/Smart\s+Parking|[^\s]+/gi) || [])
+    .map(s => /^smart\s+parking$/i.test(s) ? 'Smart Parking' : s);
+}
+
+function populateSystems(){
+  const vals = [...new Set(
+    latest.flatMap(x => systemTokens(x.system))
+  )].sort((a, b) =>
+    a.localeCompare(b, undefined, { sensitivity: 'base' })
+  );
+
+  setMultiOptions('systemFilter', [{ items: vals }]);
+}
 
 function populateKeywords(){const vals=[...new Set(latest.map(x=>String(x.keyword||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base'}));setMultiOptions('keywordFilter',[{items:vals}]);}
 
@@ -541,12 +923,90 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   activeTab=b.dataset.tab; render();
 });
 
+function toggleSort(key){
+  if(activeSort.key!==key){
+    activeSort={key,direction:'desc'};
+  }else if(activeSort.direction==='desc'){
+    activeSort={key,direction:'asc'};
+  }else{
+    activeSort={key:null,direction:null};
+  }
+
+  render();
+}
+
+function sortValue(x,key){
+  switch(key){
+    case 'ref': return String(x.ref||'').trim();
+    case 'type': return String(x.type||'').trim();
+    case 'system': return String(x.system||'').trim();
+    case 'subject': return String(x.subject||x.subject_vi||'').trim();
+    case 'vietur_hard': return Number(x.vietur_hard_serial||0);
+    case 'deadline_calc': return Number(x.deadline_serial||0);
+    case 'jcjv_status': return String(x.jcjv_status_display||'').trim();
+    case 'jcjv_hard': return Number(x.jcjv_hard_serial||0);
+    case 'employer_status': return String(x.employer_status||'').trim();
+    case 'employer_hard': return Number(x.employer_hard_serial||0);
+    case 'current_holder': return String(x.current_holder||'').trim();
+    case 'response': return String(x.response_assessment||'').trim();
+    case 'delayed': {
+      const v=rowDelayedDays(x);
+      return v==='' || v==='—' ? -Infinity : Number(v);
+    }
+    default: return '';
+  }
+}
+
+function sortRows(rows){
+  // Default view: newest Vietur hard-copy date first, same as the original dashboard.
+  if(!activeSort.key){
+    return [...rows].sort((a,b)=>{
+      const av=Number(a.vietur_hard_serial||0);
+      const bv=Number(b.vietur_hard_serial||0);
+      if(bv!==av) return bv-av;
+      return String(b.ref||'').localeCompare(String(a.ref||''));
+    });
+  }
+
+  const key=activeSort.key;
+  const direction=activeSort.direction==='asc' ? 1 : -1;
+  return [...rows].sort((a,b)=>{
+    const av=sortValue(a,key);
+    const bv=sortValue(b,key);
+    if(typeof av==='number' && typeof bv==='number') return (av-bv)*direction;
+    return String(av).localeCompare(String(bv),undefined,{numeric:true,sensitivity:'base'})*direction;
+  });
+}
+
+function updateSortHeaders(){
+  document.querySelectorAll('.sortable').forEach(th=>{
+    const icon=th.querySelector('.sort-icon');
+    const key=icon?.dataset.sort;
+
+    th.classList.remove('active','asc','desc');
+
+    if(key===activeSort.key){
+      th.classList.add('active',activeSort.direction);
+      icon.textContent=activeSort.direction==='desc'?'↓':'↑';
+    }else{
+      icon.textContent='⇅';
+    }
+  });
+}
+
 function filtered(){
   const q=document.getElementById('search').value.trim().toLowerCase(),types=mfState('typeFilter'),systems=mfState('systemFilter'),keywords=mfState('keywordFilter'),holders=mfState('holderFilter'),statuses=mfState('statusFilter');
   return latest.filter(x=>{
     if(activeKpiFilter && !kpiMatches(x,activeKpiFilter)) return false;
     if(types.length && !types.includes(x.type)) return false;
-    if(systems.length && !systems.includes(x.system)) return false;
+    if (
+      systems.length &&
+      !systems.some(s =>
+        systemTokens(x.system).some(
+          token => token.toLowerCase() === s.toLowerCase()
+        )
+      )
+    ) return false;
     if(keywords.length && !keywords.includes(String(x.keyword||'').trim())) return false;
     if(holders.length && !holders.includes(x.current_holder)) return false;
     if(statuses.length && !statuses.some(st=>{const p=st.indexOf('|'),party=st.slice(0,p),value=st.slice(p+1);return party==='JCJV'?String(x.jcjv_status_display||'').trim()===value:String(x.employer_status||'').trim()===value;})) return false;
@@ -556,20 +1016,21 @@ function filtered(){
     if(activeTab==='over21' && !(x.current_holder==='JCJV' && Number(x.jcjv_days_calc)>21)) return false;
     if(activeTab==='under21' && !(x.current_holder==='JCJV' && Number(x.jcjv_days_calc)<=21)) return false;
     return true;
-  }).sort((a,b)=>{const av=Number(a.vietur_hard_serial||0),bv=Number(b.vietur_hard_serial||0);if(bv!==av)return bv-av;return String(b.ref||'').localeCompare(String(a.ref||''));});
+  });
 }
 
 function render(){
-  const rows=filtered();
+  const rows=sortRows(filtered());
+  updateSortHeaders();
   const tb=document.getElementById('tbody');
-  tb.innerHTML=rows.length?rows.map(x=>`<tr onclick="openModal('${x.ref.replace(/'/g,"\\'")}')">
-    <td class="ref">${esc(x.ref)}</td><td>${esc(x.type)}</td><td><b>${esc(x.system||'—')}</b></td>
+  tb.innerHTML=rows.length?rows.map((x,index)=>`<tr onclick="openModal('${x.ref.replace(/'/g,"\\'")}')">
+    <td class="row-number-cell">${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.type)}</td><td class="system-cell"><b>${esc(systemTokens(x.system).join('\n') || '—')}</b></td>
     <td class="subject">${esc(x.subject||x.subject_vi||'—')}</td>
     <td>${datev(x.vietur_hard)}</td><td>${isWithdrawnChanged(x)?'':datev(x.deadline_calc)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.jcjv_status_display)}</td>
     <td>${isWithdrawnChanged(x)?'':datev(x.jcjv_hard)}</td><td class="center">${isWithdrawnChanged(x)?'':badge(x.employer_status)}</td><td>${isWithdrawnChanged(x)?'':datev(x.employer_hard)}</td>
     <td class="holder">${esc(x.current_holder)}</td><td>${isWithdrawnChanged(x)?'':pill(x.response_assessment)}</td>
     <td class="center">${isWithdrawnChanged(x)?'':(rowDelayedDays(x)!==''?(rowDelayedDays(x)==='—'?'—':`<b>${rowDelayedDays(x)}</b>`):'')}</td></tr>`).join(''):
-    '<tr><td colspan="13" class="empty">No documents match the selected filters.</td></tr>';
+    '<tr><td colspan="14" class="empty">No documents match the selected filters.</td></tr>';
   document.getElementById('countText').textContent=`Showing ${rows.length.toLocaleString()} of ${latest.length.toLocaleString()} latest document chains`;
   updateKpis();
 }
@@ -708,8 +1169,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 function getPrintMeta(){const rows=filtered(),parts=[`Printed: ${new Date().toLocaleString('en-GB',{hour12:false})}`,`Records: ${rows.length}`];const add=(id,label)=>{const v=mfState(id);if(v.length)parts.push(`${label}: ${v.join(', ')}`);};add('typeFilter','Type');add('systemFilter','System');add('keywordFilter','Keyword');add('holderFilter','Holder');const sv=mfState('statusFilter');if(sv.length)parts.push(`Status: ${sv.map(v=>v.replace('JCJV|','JCJV ').replace('EMP|','Employer ')).join(', ')}`);return {rows,line:parts.join(' | ')};}
 function printRowsHTML(rows){
-  return rows.map(x=>`<tr>
-    <td class="ref">${esc(x.ref)}</td><td>${esc(x.type)}</td><td><b>${esc(x.system||'—')}</b></td>
+  return rows.map((x,index)=>`<tr>
+    <td class="row-number-cell">${index+1}</td><td class="ref">${esc(x.ref)}</td><td>${esc(x.type)}</td><td class="system-cell"><b>${esc(systemTokens(x.system).join('\n') || '—')}</b></td>
     <td class="subject">${esc(x.subject||x.subject_vi||'—')}</td><td>${datev(x.vietur_hard)}</td>
     <td>${isWithdrawnChanged(x)?'':datev(x.deadline_calc)}</td>
     <td class="center">${isWithdrawnChanged(x)?'':badge(x.jcjv_status_display)}</td>
@@ -723,7 +1184,7 @@ function printRowsHTML(rows){
 }
 function buildPrintDocument(){
   const {rows,line}=getPrintMeta();
-  const heads='<tr><th>Document Reference No.</th><th>Type</th><th>System</th><th>Subject</th><th>Vietur Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th><th>Employer Status</th><th>Employer Hard Copy</th><th>Package Holder / Workflow</th><th>Response Status</th><th>Delayed Days</th></tr>';
+  const heads='<tr><th>No.</th><th>Document Reference No.</th><th>Type</th><th>System</th><th>Subject</th><th>Vietur Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th><th>Employer Status</th><th>Employer Hard Copy</th><th>Current Holder</th><th>Response Status</th><th>Delayed Days</th></tr>';
   const css=`
     @page{size:A4 landscape;margin:9mm 8mm 12mm}
     *{box-sizing:border-box}
@@ -767,297 +1228,20 @@ function buildPrintDocument(){
       .head,.rule{break-after:avoid-page!important;page-break-after:avoid!important}
     }
   `;
-  return `<!doctype html><html><head><meta charset="utf-8"><title>JCJV - LTIA Document Tracking List</title><style>${css}</style></head><body><div class="head"><div class="a">JCJV – LTIA TERMINAL EQUIPMENT</div><div class="b">DOCUMENT TRACKING LIST</div><div class="c">RFA / RFA-SDS / RFI</div><div class="meta">${esc(line)}</div></div><div class="rule"></div><table><thead>${heads}</thead><tbody>${printRowsHTML(rows)}</tbody></table>
-<style id="ict-redesign-v1">
-/* Navigation and filter hierarchy */
-.initial-data-loading{position:fixed;inset:0;z-index:2000;background:rgba(244,247,252,.96);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .25s ease,visibility .25s ease}
-.initial-data-loading.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.loading-panel{width:min(420px,92vw);background:#fff;border:1px solid #e5eaf2;border-radius:16px;padding:26px;box-shadow:0 14px 40px rgba(34,53,90,.10)}
-.loading-brand{font-size:10px;letter-spacing:1.1px;font-weight:850;color:#6880b8}
-.loading-title{font-size:18px;font-weight:800;color:#26344c;margin:10px 0 18px}
-.loading-line{height:11px;margin:9px 0}.loading-line.short{width:68%}.loading-note{margin-top:16px;font-size:11px;color:#8a94a4}
-
-.topbar{gap:18px;padding:0 22px;flex-wrap:wrap}
-.topbar .tabs{display:none!important}
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
-.toolbar .search{flex:1 1 260px;min-width:220px}
-#workflowFilterBar{display:flex;align-items:center;gap:5px;flex:0 1 auto;flex-wrap:wrap;padding:4px 6px;border:1px solid #e3e8f1;border-radius:11px;background:#f8faff}
-#workflowFilterBar .workflow-chip{border:0;background:transparent;border-radius:7px;padding:8px 10px;color:#596477;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
-#workflowFilterBar .workflow-chip.active{background:#eaf0ff;color:#3159b7;box-shadow:inset 0 0 0 1px #dbe5ff}
-#viewNav{display:flex;align-items:center;gap:4px;margin-left:auto;flex:0 0 auto}
-#viewNav button{border:0;background:transparent;color:#5d687a;padding:10px 13px;font-weight:750;border-bottom:3px solid transparent;cursor:pointer}
-#viewNav button.active{color:#315fc5;border-bottom-color:#315fc5}
-#viewNav button:hover{background:#f4f7ff;border-radius:8px 8px 0 0}
-#trackerView[hidden],#analysisView[hidden]{display:none!important}
-.holder-cell{display:flex;flex-direction:column;gap:3px;min-width:112px}
-.holder-cell strong{font-size:11px;color:#34445d}
-.holder-cell small{font-size:10px;color:#8b95a5;font-weight:600}
-.analysis-view{padding:20px clamp(12px,2vw,28px) 34px;background:var(--bg,#f3f6fc);min-height:calc(100vh - 80px)}
-.analysis-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;background:#fff;border:1px solid #e5eaf2;border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 3px 14px rgba(31,51,88,.035)}
-.analysis-head .eyebrow,.chart-overline{font-size:10px;letter-spacing:1.1px;font-weight:850;color:#6880b8}
-.analysis-head h1{font-size:clamp(24px,3vw,34px);margin:7px 0 4px;color:#202d45}
-.analysis-head p,.chart-card p{margin:0;color:#8791a2;font-size:12px}
-.analysis-meta{font-size:11px;color:#8b95a5;text-align:right}
-.analysis-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.analysis-kpi{background:#fff;border:1px solid #e5eaf2;border-radius:13px;padding:16px 18px;box-shadow:0 3px 14px rgba(31,51,88,.035);border-top:3px solid #6b83ce}
-.analysis-kpi:nth-child(2){border-top-color:#35a98d}.analysis-kpi:nth-child(3){border-top-color:#e2a34d}.analysis-kpi:nth-child(4){border-top-color:#c47d73}
-.analysis-kpi span{display:block;color:#7c8798;font-size:10px;font-weight:800;letter-spacing:.6px}
-.analysis-kpi strong{display:block;color:#202d45;font-size:27px;margin-top:5px}
-.analysis-section{margin:18px 0 22px}
-.section-title{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:#68758b;font-size:11px;letter-spacing:1.25px;text-transform:uppercase}
-.section-title span{display:grid;place-items:center;width:25px;height:23px;border-radius:7px;background:#e7edff;color:#4e6fc2;font-weight:850}
-.section-title:after{content:"";height:1px;background:#dfe5ef;flex:1}
-.analysis-grid{display:grid;gap:14px}
-.analysis-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.chart-card{min-width:0;background:#fff;border:1px solid #e4e9f1;border-radius:15px;padding:18px 19px 16px;box-shadow:0 3px 14px rgba(31,51,88,.035)}
-.chart-card h3{font-size:16px;color:#202d45;margin:5px 0 4px}
-.chart-body{margin-top:14px;min-height:210px;overflow:hidden}
-.chart-empty{padding:38px 12px;text-align:center;color:#9aa3b1;font-size:12px}
-.chart-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px;color:#737f91;font-size:10px}
-.legend-item{display:flex;align-items:center;gap:5px}.legend-dot{width:8px;height:8px;border-radius:3px;display:inline-block}
-.chart-bars{display:flex;align-items:flex-end;gap:clamp(5px,1.2vw,16px);height:190px;padding:10px 4px 0;border-bottom:1px solid #e8edf4}
-.chart-month{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;position:relative}
-.chart-bar{width:min(22px,28%);min-height:2px;border-radius:4px 4px 0 0;cursor:pointer;transition:filter .15s,transform .15s}
-.chart-bar:hover,.chart-click:hover{filter:brightness(.92);transform:translateY(-2px)}
-.chart-month label{position:absolute;bottom:-22px;font-size:9px;color:#8993a2;white-space:nowrap}
-.chart-bars-wrap{padding-bottom:24px}
-.chart-donut-layout{display:flex;align-items:center;gap:24px;min-height:205px}
-.chart-donut{width:148px;height:148px;flex:0 0 148px}
-.chart-donut-center{font-size:18px;font-weight:850;fill:#26354d}.chart-donut-sub{font-size:8px;fill:#8993a2}
-.chart-list{flex:1;min-width:0;display:grid;gap:11px}
-.chart-list-row{display:grid;grid-template-columns:minmax(95px,1fr) minmax(60px,2fr) 35px;gap:8px;align-items:center;font-size:11px;color:#657185;cursor:pointer}
-.chart-list-row b{text-align:right;color:#26354d;font-size:12px}
-.chart-track{height:9px;background:#edf1f6;border-radius:20px;overflow:hidden}
-.chart-fill{height:100%;border-radius:20px}
-.chart-click{cursor:pointer;transition:filter .15s,transform .15s}
-.chart-drill-hint{margin-top:9px;color:#a0a8b5;font-size:10px}
-.analysis-drill-overlay{position:fixed;inset:0;background:rgba(20,30,48,.42);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px}
-.analysis-drill-overlay.show{display:flex}
-.analysis-drill-dialog{background:#fff;border-radius:16px;width:min(760px,96vw);max-height:min(80vh,760px);display:flex;flex-direction:column;box-shadow:0 20px 70px rgba(20,30,48,.25);overflow:hidden}
-.analysis-drill-head{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;border-bottom:1px solid #edf0f5}
-.analysis-drill-head h3{margin:5px 0;color:#26344c;font-size:18px}.analysis-drill-head p{margin:0;color:#8b95a5;font-size:11px}
-.analysis-close{border:0;background:#f1f4f9;border-radius:9px;width:34px;height:34px;font-size:23px;color:#68758a;cursor:pointer}
-.analysis-drill-list{overflow:auto;padding:6px 18px 14px}
-.analysis-doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 4px;border-bottom:1px solid #eef1f5;cursor:pointer}
-.analysis-doc:hover{background:#f7f9fd}
-.analysis-doc strong{display:block;color:#3a5d9f;font-size:11px}.analysis-doc span{display:block;color:#677386;font-size:11px;margin-top:4px}
-.analysis-doc em{align-self:center;font-style:normal;font-size:10px;color:#788497;background:#f0f3f8;border-radius:6px;padding:5px 7px}
-.loading-shimmer{background:linear-gradient(90deg,#f1f3f7 25%,#e7ebf2 38%,#f1f3f7 62%);background-size:400% 100%;animation:ictShimmer 1.3s ease infinite;border-radius:8px}
-@keyframes ictShimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
-@media(max-width:1050px){.analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-grid.two{grid-template-columns:1fr}}
-@media(max-width:680px){.topbar{padding:9px 12px;gap:8px}.brandwrap{max-width:100%}#viewNav{margin-left:0;width:100%;order:3;border-top:1px solid #edf0f5}#viewNav button{flex:1}.toolbar{align-items:stretch}.toolbar .search{flex-basis:100%;min-width:0}#workflowFilterBar{width:100%;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}#workflowFilterBar .workflow-chip{flex:0 0 auto}.analysis-view{padding:12px 10px 24px}.analysis-head{padding:16px;align-items:flex-start;flex-direction:column}.analysis-meta{text-align:left}.analysis-kpis{gap:8px}.analysis-kpi{padding:12px}.analysis-kpi strong{font-size:22px}.chart-card{padding:15px 13px}.chart-donut-layout{gap:12px;flex-wrap:wrap}.chart-donut{width:120px;height:120px;flex-basis:120px}.chart-list-row{grid-template-columns:minmax(80px,1fr) minmax(40px,1.5fr) 28px}.analysis-doc{grid-template-columns:1fr}.analysis-doc em{justify-self:start}}
-</style>
-
-<script id="ict-redesign-v1-js">
-(function(){
-  'use strict';
-  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-  let activeView='tracker', analysisReady=false, drillRows=[];
-  const colors=['#5c79d8','#36a88d','#e3a14f','#c77c72','#9aa5b5','#9277bd','#4ca5bd'];
-
-  function packageCode(x){
-    const ref=String(x.ref||'');
-    if(/^LTIA-5\.10(?:-|$)/i.test(ref)) return '5.10';
-    if(/^LTIA-5\.11(?:-|$)/i.test(ref)) return '5.11';
-    return 'Other';
-  }
-  function packageName(x){const p=packageCode(x);return p==='5.10'?'Vietur':p==='5.11'?'ETC':'Unassigned';}
-  function resub(x){return /resubmission/i.test(String(x.current_holder||'')) || String(x.need_submission||'').toUpperCase()==='YES';}
-  function holderFilterKeys(x){
-    const p=packageCode(x), stage=String(x.current_holder||'').trim();
-    const keys=[`PKG|${p}`,`OWNER|${packageName(x)}`];
-    if(resub(x)) keys.push(`RESUB|${p}`);
-    if(stage) keys.push(`STAGE|${stage}`);
-    return keys;
-  }
-  function holderDisplay(x){
-    const p=packageCode(x), owner=packageName(x), stage=String(x.current_holder||'').trim();
-    if(stage==='Withdrawn / Changed') return `<strong>Withdrawn / Changed</strong><small>${owner} · ${p}</small>`;
-    if(stage==='Closed') return `<strong>Closed</strong><small>${owner} · ${p}</small>`;
-    if(resub(x)) return `<strong>${owner} - Resubmission</strong><small>Package ${p}</small>`;
-    return `<strong>${owner}</strong><small>${stage||'Workflow not classified'} · ${p}</small>`;
-  }
-  function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function getLatest(){return Array.isArray(latest)?latest:[];}
-  function setView(v){
-    activeView=v;
-    const main=$('.main');
-    if(main) main.hidden=v!=='tracker';
-    const av=$('#analysisView'); if(av) av.hidden=v!=='analysis';
-    $$('#viewNav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
-    if(v==='analysis') renderAnalysis();
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  window.setDashboardView=setView;
-
-  function workflowMatches(x){
-    if(activeTab==='timely') return x.response_assessment==='Timely response';
-    if(activeTab==='late') return x.response_assessment==='Late response';
-    if(activeTab==='over21') return x.current_holder==='JCJV' && Number(x.jcjv_days_calc)>21;
-    if(activeTab==='under21') return x.current_holder==='JCJV' && Number(x.jcjv_days_calc)<=21;
-    return true;
-  }
-  function newFiltered(){
-    const q=($('#search')?.value||'').trim().toLowerCase();
-    const types=window.mfState?mfState('typeFilter'):[];
-    const systems=window.mfState?mfState('systemFilter'):[];
-    const keywords=window.mfState?mfState('keywordFilter'):[];
-    const holders=window.mfState?mfState('holderFilter'):[];
-    const statuses=window.mfState?mfState('statusFilter'):[];
-    return getLatest().filter(x=>{
-      if(activeKpiFilter && !kpiMatches(x,activeKpiFilter)) return false;
-      if(types.length&&!types.includes(x.type))return false;
-      if(systems.length&&!systems.includes(x.system))return false;
-      if(keywords.length&&!keywords.includes(String(x.keyword||'').trim()))return false;
-      if(holders.length&&!holders.some(h=>holderFilterKeys(x).includes(h)))return false;
-      if(statuses.length&&!statuses.some(st=>{const p=st.indexOf('|'),party=st.slice(0,p),value=st.slice(p+1);return party==='JCJV'?String(x.jcjv_status_display||'').trim()===value:String(x.employer_status||'').trim()===value;}))return false;
-      if(q&&!(`${x.ref} ${x.subject} ${x.subject_vi} ${x.system} ${x.keyword}`).toLowerCase().includes(q))return false;
-      if(!workflowMatches(x))return false;
-      return true;
-    }).sort((a,b)=>(Number(b.vietur_hard_serial||0)-Number(a.vietur_hard_serial||0))||String(b.ref||'').localeCompare(String(a.ref||'')));
-  }
-
-  function makeHolderOptions(){
-    if(!window.setMultiOptions)return;
-    const options=[
-      {label:'PACKAGE OWNER',items:[{value:'PKG|5.10',text:'Vietur · Package 5.10'},{value:'PKG|5.11',text:'ETC · Package 5.11'}]},
-      {label:'RESUBMISSION QUEUE',items:[{value:'RESUB|5.10',text:'Vietur - Resubmission'},{value:'RESUB|5.11',text:'ETC - Resubmission'}]},
-      {label:'WORKFLOW STAGE',items:['JCJV','Employer','Closed','Withdrawn / Changed'].map(v=>({value:'STAGE|'+v,text:v}))}
-    ];
-    setMultiOptions('holderFilter',options);
-  }
-  function updateHolderCells(){
-    const rows=$$('#tbody tr');
-    const latestRows=newFiltered();
-    rows.forEach((tr,i)=>{
-      const x=latestRows[i]; if(!x)return;
-      const cell=tr.querySelector('td.holder')||tr.children[10];
-      if(cell){cell.classList.add('holder-cell');cell.innerHTML=holderDisplay(x);}
-    });
-  }
-  function replaceTableHeader(){
-    const th=$$('thead th');
-    const holder=th.find(x=>/current holder/i.test(x.textContent));
-    if(holder) holder.textContent='Package Holder / Workflow';
-  }
-
-  function parseDate(v){
-    if(!v)return null;
-    if(typeof v==='number') return new Date((v-25569)*86400000);
-    const s=String(v).trim();
-    let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    if(m)return new Date(+m[3],+m[2]-1,+m[1]);
-    const d=new Date(s);return Number.isNaN(d.getTime())?null:d;
-  }
-  function ym(v){const d=parseDate(v);return d?`${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getFullYear()).slice(-2)}`:'';}
-  function docRows(title,rows){
-    drillRows=rows||[];
-    $('#analysisDrillTitle').textContent=title;
-    $('#analysisDrillMeta').textContent=`${drillRows.length.toLocaleString()} matching document chains`;
-    $('#analysisDrillList').innerHTML=drillRows.length?drillRows.map((x,i)=>`<div class="analysis-doc" data-index="${i}"><div><strong>${escHtml(x.ref)}</strong><span>${escHtml(x.subject||x.subject_vi||'No subject')} · ${escHtml(x.system||'Unspecified')}</span></div><em>${escHtml(x.current_holder||'—')}</em></div>`).join(''):'<div class="chart-empty">No matching documents.</div>';
-    $('#analysisDrill').classList.add('show');$('#analysisDrill').setAttribute('aria-hidden','false');
-  }
-  window.closeAnalysisDrill=()=>{$('#analysisDrill').classList.remove('show');$('#analysisDrill').setAttribute('aria-hidden','true');};
-  $('#analysisDrill')?.addEventListener('click',e=>{if(e.target.id==='analysisDrill')window.closeAnalysisDrill();});
-  $('#analysisDrillList')?.addEventListener('click',e=>{const row=e.target.closest('.analysis-doc');if(!row)return;const x=drillRows[Number(row.dataset.index)];if(x&&window.openModal){window.closeAnalysisDrill();setView('tracker');window.openModal(x.ref);}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closeAnalysisDrill?.();});
-
-  function donut(rows,total,label){
-    const sum=rows.reduce((s,r)=>s+r.value,0)||1;let a=-90,parts='';
-    rows.forEach((r,i)=>{const angle=r.value/sum*360;const rad=d=>d*Math.PI/180;const x1=74+58*Math.cos(rad(a)),y1=74+58*Math.sin(rad(a));a+=angle;const x2=74+58*Math.cos(rad(a)),y2=74+58*Math.sin(rad(a));const large=angle>180?1:0;parts+=`<path d="M 74 74 L ${x1} ${y1} A 58 58 0 ${large} 1 ${x2} ${y2} Z" fill="${r.color||colors[i%colors.length]}" class="chart-click" data-k="${i}"/>`;});
-    return `<div class="chart-donut-layout"><svg class="chart-donut" viewBox="0 0 148 148" role="img">${parts}<circle cx="74" cy="74" r="39" fill="#fff"/><text x="74" y="72" text-anchor="middle" class="chart-donut-center">${total}</text><text x="74" y="85" text-anchor="middle" class="chart-donut-sub">${label||'RECORDS'}</text></svg><div class="chart-list">${rows.map((r,i)=>`<div class="chart-list-row chart-click" data-k="${i}"><span><i class="legend-dot" style="background:${r.color||colors[i%colors.length]}"></i> ${escHtml(r.label)}</span><div class="chart-track"><div class="chart-fill" style="width:${sum?r.value/sum*100:0}%;background:${r.color||colors[i%colors.length]}"></div></div><b>${r.value}</b></div>`).join('')}</div></div>`;
-  }
-  function bars(items,max=8){
-    const top=items.slice(0,max),m=Math.max(1,...top.map(x=>x.value));
-    return `<div class="chart-list">${top.map((x,i)=>`<div class="chart-list-row chart-click" data-k="${i}"><span>${escHtml(x.label)}</span><div class="chart-track"><div class="chart-fill" style="width:${x.value/m*100}%;background:${colors[i%colors.length]}"></div></div><b>${x.value}</b></div>`).join('')}</div>`;
-  }
-  function monthlyChart(rows){
-    const map=new Map();
-    rows.forEach(x=>{
-      [['Package submission',x.vietur_hard,colors[0]],['JCJV response',x.jcjv_hard,colors[2]],['Employer response',x.employer_hard,colors[1]]].forEach(([k,v])=>{const key=ym(v);if(!key)return;if(!map.has(key))map.set(key,{key,vals:{}});map.get(key).vals[k]=(map.get(key).vals[k]||0)+1;});
-    });
-    const months=[...map.values()].sort((a,b)=>{const [am,ay]=a.key.split('/'),[bm,by]=b.key.split('/');return (+ay*12 + +am)-(+by*12 + +bm);}).slice(-12);
-    if(!months.length)return '<div class="chart-empty">No dated submission or response records.</div>';
-    const max=Math.max(1,...months.flatMap(m=>Object.values(m.vals)));
-    return `<div class="chart-bars-wrap"><div class="chart-bars">${months.map(m=>`<div class="chart-month">${[['Package submission',colors[0]],['JCJV response',colors[2]],['Employer response',colors[1]]].map(([k,c])=>`<div class="chart-bar" title="${k}: ${m.vals[k]||0}" style="height:${(m.vals[k]||0)/max*100}%;background:${c}" data-month="${m.key}" data-kind="${k}"></div>`).join('')}<label>${m.key}</label></div>`).join('')}</div><div class="chart-legend">${[['Package submission',colors[0]],['JCJV response',colors[2]],['Employer response',colors[1]]].map(([k,c])=>`<span class="legend-item"><i class="legend-dot" style="background:${c}"></i>${k}</span>`).join('')}</div></div>`;
-  }
-  function renderAnalysis(){
-    const rows=getLatest();if(!rows.length){$('#analysisMeta').textContent='Waiting for published data…';return;}
-    analysisReady=true;
-    const counts={total:rows.length,active:rows.filter(x=>!['Closed','Withdrawn / Changed'].includes(x.current_holder)).length,closed:rows.filter(x=>x.current_holder==='Closed').length,resub:rows.filter(resub).length};
-    $('#analysisMeta').textContent=`${rows.length.toLocaleString()} latest document chains · updated from the published workbook`;
-    $('#analysisKpis').innerHTML=[['LATEST DOCUMENT CHAINS',counts.total],['ACTIVE WORKFLOW',counts.active],['RESUBMISSION QUEUE',counts.resub],['CLOSED',counts.closed]].map(([l,v])=>`<div class="analysis-kpi"><span>${l}</span><strong>${v.toLocaleString()}</strong></div>`).join('');
-    const stages=['JCJV','Employer','Closed','Withdrawn / Changed','Vietur - Resubmission'];
-    const workflow=stages.map((s,i)=>({label:s,value:rows.filter(x=>x.current_holder===s).length,color:colors[i],filter:x=>x.current_holder===s}));
-    $('#workflowChart').innerHTML=donut(workflow,rows.length,'LATEST');
-    const timely=rows.filter(x=>x.response_assessment==='Timely response'),late=rows.filter(x=>x.response_assessment==='Late response');
-    const response=[{label:'Timely response',value:timely.length,color:colors[1]},{label:'Late response',value:late.length,color:colors[3]},{label:'No recorded response date',value:rows.length-timely.length-late.length,color:colors[4]}];
-    $('#responseChart').innerHTML=donut(response,timely.length+late.length,'WITH DATES');
-    const delayGroups=[['Within deadline',x=>resub(x)&&Number(x.resub_delay||0)<=0],['1–7 days late',x=>resub(x)&&Number(x.resub_delay||0)>=1&&Number(x.resub_delay||0)<=7],['8–14 days late',x=>resub(x)&&Number(x.resub_delay||0)>=8&&Number(x.resub_delay||0)<=14],['Over 14 days',x=>resub(x)&&Number(x.resub_delay||0)>14]];
-    const delayItems=delayGroups.map((g,i)=>({label:g[0],value:rows.filter(g[1]).length,color:colors[i]}));
-    $('#resubChart').innerHTML=bars(delayItems,4)+`<div class="chart-drill-hint">${counts.resub} records in the resubmission queue. Click a bar to inspect the matching documents.</div>`;
-    const kwMap=new Map();rows.forEach(x=>{const k=String(x.keyword||'Unspecified').trim()||'Unspecified';kwMap.set(k,(kwMap.get(k)||0)+1);});
-    const kwItems=[...kwMap].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
-    $('#keywordChart').innerHTML=bars(kwItems,12);
-    const empMap=new Map();rows.forEach(x=>{const s=String(x.employer_status||'No response').trim()||'No response';empMap.set(s,(empMap.get(s)||0)+1);});
-    const empItems=[...empMap].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
-    $('#employerChart').innerHTML=bars(empItems,8);
-    const sysMap=new Map();rows.forEach(x=>{const s=String(x.system||'Unspecified').trim()||'Unspecified';sysMap.set(s,(sysMap.get(s)||0)+1);});
-    const sysItems=[...sysMap].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
-    $('#systemChart').innerHTML=bars(sysItems,18);
-    // Wire charts to drill-down lists using the same latest-record source.
-    const wireDonut=(id,items,matcher)=>{$('#'+id).onclick=e=>{const node=e.target.closest('[data-k]');if(!node)return;const item=items[Number(node.dataset.k)];if(!item)return;docRows(item.label,rows.filter(matcher(item)));};};
-    wireDonut('workflowChart',workflow,item=>x=>x.current_holder===item.label);
-    wireDonut('responseChart',response,item=>x=>item.label==='Timely response'?x.response_assessment==='Timely response':item.label==='Late response'?x.response_assessment==='Late response':!['Timely response','Late response'].includes(x.response_assessment));
-    const wireBars=(id,items,field)=>{$('#'+id).onclick=e=>{const node=e.target.closest('[data-k]');if(!node)return;const item=items[Number(node.dataset.k)];if(!item)return;docRows(item.label,rows.filter(x=>String(x[field]||'Unspecified').trim()===item.label));};};
-    wireBars('keywordChart',kwItems,'keyword');wireBars('employerChart',empItems,'employer_status');wireBars('systemChart',sysItems,'system');
-    $('#resubChart').onclick=e=>{const node=e.target.closest('[data-k]');if(!node)return;const i=Number(node.dataset.k),g=delayGroups[i];if(g)docRows(g[0],rows.filter(g[1]));};
-    $('#monthlyChart').innerHTML=monthlyChart(rows);
-    $('#monthlyChart').onclick=e=>{const node=e.target.closest('[data-month]');if(!node)return;const [mm,yy]=node.dataset.month.split('/');const field=node.dataset.kind==='Package submission'?'vietur_hard':node.dataset.kind==='JCJV response'?'jcjv_hard':'employer_hard';docRows(`${node.dataset.kind} · ${node.dataset.month}`,rows.filter(x=>{const d=ym(x[field]);return d===node.dataset.month;}));};
-  }
-
-  function hideInitialLoading(){const el=$('#initialDataLoading');if(el)el.classList.add('is-hidden');}
-  setTimeout(hideInitialLoading,12000);
-  function addNavAndWorkflow(){
-    const top=$('.topbar'), main=$('.main'), toolbar=$('.main .toolbar');
-    if(!top||!main||!toolbar)return;
-    top.insertAdjacentElement('afterend',toolbar);
-    const nav=document.createElement('nav');nav.id='viewNav';nav.innerHTML='<button type="button" class="active" data-view="tracker">Documents</button><button type="button" data-view="analysis">Analysis</button>';
-    const actions=$('.actions');if(actions)top.insertBefore(nav,actions);else top.appendChild(nav);
-    nav.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view);});
-    const tabs=$('.topbar .tabs');if(tabs){tabs.id='workflowFilterBar';toolbar.appendChild(tabs);tabs.querySelectorAll('.tab').forEach(b=>b.classList.add('workflow-chip'));}
-    // Rename the five old tabs as workflow filters; keep the existing filter logic.
-    // Search and all filters remain shared by Documents and Analysis views.
-    const filterTail=toolbar.lastElementChild;
-    if(filterTail&&filterTail.id!=='workflowFilterBar')toolbar.insertBefore($('#workflowFilterBar'),filterTail);
-    replaceTableHeader();
-  }
-
-  // Override the holder filtering without replacing the user's published-data loader.
-  window.filtered=newFiltered;
-  const originalRender=window.render;
-  window.render=function(){
-    if(typeof originalRender==='function')originalRender();
-    updateHolderCells();
-    if(analysisReady)renderAnalysis();
-  };
-  const originalApply=window.applyPublishedData;
-  if(typeof originalApply==='function'){
-    window.applyPublishedData=function(force){const r=originalApply(force);makeHolderOptions();window.render();hideInitialLoading();return r;};
-  }
-  const originalReset=window.resetFilters;
-  window.resetFilters=function(){if(originalReset)originalReset();window.activeTab='all';makeHolderOptions();window.render();};
-  // Ensure holder dropdown is rebuilt after the current payload is available.
-  addNavAndWorkflow();
-  const holderValues=()=>makeHolderOptions();
-  holderValues();
-  const waitForData=setInterval(()=>{if(getLatest().length){makeHolderOptions();renderAnalysis();updateHolderCells();clearInterval(waitForData);}},250);
-  // The publisher polls data.js every 15 seconds; refresh analytics after the payload changes.
-})();
-</script>
-
-</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><title>JCJV - LTIA Document Tracking List</title><style>${css}</style></head><body><div class="head"><div class="a">JCJV – LTIA TERMINAL EQUIPMENT</div><div class="b">DOCUMENT TRACKING LIST</div><div class="c">RFA / RFA-SDS / RFI</div><div class="meta">${esc(line)}</div></div><div class="rule"></div><table><thead>${heads}</thead><tbody>${printRowsHTML(rows)}</tbody></table></body></html>`;
 }
+function toggleFreezeFirstColumn(){
+  // The button is desktop-only; mobile keeps the first column frozen automatically.
+  const enabled = !document.body.classList.contains('freeze-first-column');
+  document.body.classList.toggle('freeze-first-column', enabled);
+  const button = document.getElementById('freezeColumnBtn');
+  if (button) {
+    button.setAttribute('aria-pressed', String(enabled));
+    button.textContent = enabled ? 'Unfreeze' : 'Freeze';
+    button.title = enabled ? 'Unfreeze the No. and Document Reference columns' : 'Freeze the No. and Document Reference columns';
+  }
+}
+
 function printCurrentView(){
   const old=document.getElementById('ltiaPrintFrame'); if(old) old.remove();
   const frame=document.createElement('iframe');
@@ -1068,9 +1252,11 @@ function printCurrentView(){
   const doPrint=()=>{try{frame.contentWindow.focus();frame.contentWindow.print();}catch(e){alert('Print could not start. '+e.message);}setTimeout(()=>frame.remove(),2000);};
   if(d.readyState==='complete') setTimeout(doPrint,180); else frame.onload=()=>setTimeout(doPrint,180);
 }
-function resetFilters(){document.getElementById('search').value='';['typeFilter','systemFilter','keywordFilter','holderFilter','statusFilter'].forEach(id=>clearMultiFilter(id,false));activeTab='all';activeKpiFilter=null;document.getElementById('kpiFilterBar').classList.remove('show');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='all'));render();}
+function resetFilters(){document.getElementById('search').value='';['typeFilter','systemFilter','keywordFilter','holderFilter','statusFilter'].forEach(id=>clearMultiFilter(id,false));activeTab='all';activeKpiFilter=null;activeSort={key:null,direction:null};document.getElementById('kpiFilterBar').classList.remove('show');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab==='all'));render();}
 function downloadCSV(){
-  const rows=filtered(); const headers=['Document Reference No.','Type','System','Subject','Vietur Hard Copy','JCJV Deadline','JCJV Status','JCJV Hard Copy','Employer Status','Employer Hard Copy','Current Holder','Response Status','Delayed Days'];
+  const rows=sortRows(filtered());
+  updateSortHeaders(); 
+  const headers=['Document Reference No.','Type','System','Subject','Vietur Hard Copy','JCJV Deadline','JCJV Status','JCJV Hard Copy','Employer Status','Employer Hard Copy','Current Holder','Response Status','Delayed Days'];
   const body=rows.map(x=>[x.ref,x.type,x.system,x.subject,x.vietur_hard,x.deadline_calc,x.jcjv_status_display,x.jcjv_hard,x.employer_status,x.employer_hard,x.current_holder,x.response_assessment,rowDelayedDays(x)]);
   const csv=[headers,...body].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob=new Blob(["\ufeff"+csv],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LTIA_TE_Dashboard_Filtered.csv';a.click();URL.revokeObjectURL(a.href);
@@ -1087,15 +1273,14 @@ updateClock();
 setInterval(updateClock,1000);
 
 let lastVersion='';
-let dataScript=null;
 
-function applyPublishedData(force=false){
+async function applyPublishedData(payload, force=false){
   try{
-    const payload=window.LTIA_DASHBOARD_PAYLOAD;
-    if(!payload) throw new Error('data.js has not loaded');
+    if(!payload) throw new Error('Excel payload is empty');
     if(force || payload.version!==lastVersion){
       DATA=payload.records||[];
-      latest=DATA.filter(x=>x.is_latest_calc);
+      // latest=DATA.filter(x=>x.is_latest_calc);
+      latest=DATA;
       byRef=Object.fromEntries(DATA.map(x=>[x.ref,x]));
       lastVersion=payload.version||'';
       setMultiOptions('typeFilter',[{items:['RFA','RFA-SDS','RFI']}]);
@@ -1106,311 +1291,195 @@ function applyPublishedData(force=false){
       render();
     }
     const status=document.getElementById('dataStatus');
-    status.textContent='Data last published: '+(payload.published_at||payload.source_modified||'—');
-    status.title='Published from the Master Excel file on the shared drive';
+    status.textContent='Excel loaded: '+(payload.source_modified||payload.published_at||'—');
+    status.title='Loaded directly from the Excel source file';
+    if(window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(true);
   }catch(err){
-    document.getElementById('dataStatus').textContent='Waiting for published data…';
+    document.getElementById('dataStatus').textContent='Excel data error';
+    if(window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(false,'Excel data error. Please refresh the page.');
     console.error(err);
   }
 }
 
-function reloadPublishedData(force=false){
-  const s=document.createElement('script');
-  s.src='data.js?t='+Date.now();
-  s.onload=()=>{
-    applyPublishedData(force);
-    if(dataScript) dataScript.remove();
-    dataScript=s;
-  };
-  s.onerror=()=>{
-    document.getElementById('dataStatus').textContent='Cannot read data.js';
-    s.remove();
-  };
-  document.head.appendChild(s);
+async function reloadPublishedData(force=false){
+  try{
+    const result=await window.LTIAExcelLoader.load();
+    await applyPublishedData(result.payload, force);
+  }catch(err){
+    document.getElementById('dataStatus').textContent='Cannot read Excel';
+    if(window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(false,'Cannot read Excel. Please refresh the page.');
+    console.error(err);
+  }
 }
 
 reloadPublishedData(true);
-setInterval(()=>reloadPublishedData(false),15000);
+setInterval(()=>reloadPublishedData(false), Number(window.LTIAExcelLoader.config.refreshMs)||15000);
 window.addEventListener('focus',()=>reloadPublishedData(false));
 </script>
-
-<style id="ict-redesign-v1">
-/* Navigation and filter hierarchy */
-.topbar{gap:18px;padding:0 22px;flex-wrap:wrap}
-.topbar .tabs{display:none!important}
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
-.toolbar .search{flex:1 1 260px;min-width:220px}
-#workflowFilterBar{display:flex;align-items:center;gap:5px;flex:0 1 auto;flex-wrap:wrap;padding:4px 6px;border:1px solid #e3e8f1;border-radius:11px;background:#f8faff}
-#workflowFilterBar .workflow-chip{border:0;background:transparent;border-radius:7px;padding:8px 10px;color:#596477;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
-#workflowFilterBar .workflow-chip.active{background:#eaf0ff;color:#3159b7;box-shadow:inset 0 0 0 1px #dbe5ff}
-#viewNav{display:flex;align-items:center;gap:4px;margin-left:auto;flex:0 0 auto}
-#viewNav button{border:0;background:transparent;color:#5d687a;padding:10px 13px;font-weight:750;border-bottom:3px solid transparent;cursor:pointer}
-#viewNav button.active{color:#315fc5;border-bottom-color:#315fc5}
-#viewNav button:hover{background:#f4f7ff;border-radius:8px 8px 0 0}
-#trackerView[hidden],#analysisView[hidden]{display:none!important}
-.holder-cell{display:flex;flex-direction:column;gap:3px;min-width:112px}
-.holder-cell strong{font-size:11px;color:#34445d}
-.holder-cell small{font-size:10px;color:#8b95a5;font-weight:600}
-.analysis-view{padding:20px clamp(12px,2vw,28px) 34px;background:var(--bg,#f3f6fc);min-height:calc(100vh - 80px)}
-.analysis-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;background:#fff;border:1px solid #e5eaf2;border-radius:16px;padding:22px 24px;margin-bottom:16px;box-shadow:0 3px 14px rgba(31,51,88,.035)}
-.analysis-head .eyebrow,.chart-overline{font-size:10px;letter-spacing:1.1px;font-weight:850;color:#6880b8}
-.analysis-head h1{font-size:clamp(24px,3vw,34px);margin:7px 0 4px;color:#202d45}
-.analysis-head p,.chart-card p{margin:0;color:#8791a2;font-size:12px}
-.analysis-meta{font-size:11px;color:#8b95a5;text-align:right}
-.analysis-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.analysis-kpi{background:#fff;border:1px solid #e5eaf2;border-radius:13px;padding:16px 18px;box-shadow:0 3px 14px rgba(31,51,88,.035);border-top:3px solid #6b83ce}
-.analysis-kpi:nth-child(2){border-top-color:#35a98d}.analysis-kpi:nth-child(3){border-top-color:#e2a34d}.analysis-kpi:nth-child(4){border-top-color:#c47d73}
-.analysis-kpi span{display:block;color:#7c8798;font-size:10px;font-weight:800;letter-spacing:.6px}
-.analysis-kpi strong{display:block;color:#202d45;font-size:27px;margin-top:5px}
-.analysis-section{margin:18px 0 22px}
-.section-title{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:#68758b;font-size:11px;letter-spacing:1.25px;text-transform:uppercase}
-.section-title span{display:grid;place-items:center;width:25px;height:23px;border-radius:7px;background:#e7edff;color:#4e6fc2;font-weight:850}
-.section-title:after{content:"";height:1px;background:#dfe5ef;flex:1}
-.analysis-grid{display:grid;gap:14px}
-.analysis-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.chart-card{min-width:0;background:#fff;border:1px solid #e4e9f1;border-radius:15px;padding:18px 19px 16px;box-shadow:0 3px 14px rgba(31,51,88,.035)}
-.chart-card h3{font-size:16px;color:#202d45;margin:5px 0 4px}
-.chart-body{margin-top:14px;min-height:210px;overflow:hidden}
-.chart-empty{padding:38px 12px;text-align:center;color:#9aa3b1;font-size:12px}
-.chart-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px;color:#737f91;font-size:10px}
-.legend-item{display:flex;align-items:center;gap:5px}.legend-dot{width:8px;height:8px;border-radius:3px;display:inline-block}
-.chart-bars{display:flex;align-items:flex-end;gap:clamp(5px,1.2vw,16px);height:190px;padding:10px 4px 0;border-bottom:1px solid #e8edf4}
-.chart-month{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;position:relative}
-.chart-bar{width:min(22px,28%);min-height:2px;border-radius:4px 4px 0 0;cursor:pointer;transition:filter .15s,transform .15s}
-.chart-bar:hover,.chart-click:hover{filter:brightness(.92);transform:translateY(-2px)}
-.chart-month label{position:absolute;bottom:-22px;font-size:9px;color:#8993a2;white-space:nowrap}
-.chart-bars-wrap{padding-bottom:24px}
-.chart-donut-layout{display:flex;align-items:center;gap:24px;min-height:205px}
-.chart-donut{width:148px;height:148px;flex:0 0 148px}
-.chart-donut-center{font-size:18px;font-weight:850;fill:#26354d}.chart-donut-sub{font-size:8px;fill:#8993a2}
-.chart-list{flex:1;min-width:0;display:grid;gap:11px}
-.chart-list-row{display:grid;grid-template-columns:minmax(95px,1fr) minmax(60px,2fr) 35px;gap:8px;align-items:center;font-size:11px;color:#657185;cursor:pointer}
-.chart-list-row b{text-align:right;color:#26354d;font-size:12px}
-.chart-track{height:9px;background:#edf1f6;border-radius:20px;overflow:hidden}
-.chart-fill{height:100%;border-radius:20px}
-.chart-click{cursor:pointer;transition:filter .15s,transform .15s}
-.chart-drill-hint{margin-top:9px;color:#a0a8b5;font-size:10px}
-.analysis-drill-overlay{position:fixed;inset:0;background:rgba(20,30,48,.42);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px}
-.analysis-drill-overlay.show{display:flex}
-.analysis-drill-dialog{background:#fff;border-radius:16px;width:min(760px,96vw);max-height:min(80vh,760px);display:flex;flex-direction:column;box-shadow:0 20px 70px rgba(20,30,48,.25);overflow:hidden}
-.analysis-drill-head{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;border-bottom:1px solid #edf0f5}
-.analysis-drill-head h3{margin:5px 0;color:#26344c;font-size:18px}.analysis-drill-head p{margin:0;color:#8b95a5;font-size:11px}
-.analysis-close{border:0;background:#f1f4f9;border-radius:9px;width:34px;height:34px;font-size:23px;color:#68758a;cursor:pointer}
-.analysis-drill-list{overflow:auto;padding:6px 18px 14px}
-.analysis-doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 4px;border-bottom:1px solid #eef1f5;cursor:pointer}
-.analysis-doc:hover{background:#f7f9fd}
-.analysis-doc strong{display:block;color:#3a5d9f;font-size:11px}.analysis-doc span{display:block;color:#677386;font-size:11px;margin-top:4px}
-.analysis-doc em{align-self:center;font-style:normal;font-size:10px;color:#788497;background:#f0f3f8;border-radius:6px;padding:5px 7px}
-.loading-shimmer{background:linear-gradient(90deg,#f1f3f7 25%,#e7ebf2 38%,#f1f3f7 62%);background-size:400% 100%;animation:ictShimmer 1.3s ease infinite;border-radius:8px}
-@keyframes ictShimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
-@media(max-width:1050px){.analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-grid.two{grid-template-columns:1fr}}
-@media(max-width:680px){.topbar{padding:9px 12px;gap:8px}.brandwrap{max-width:100%}#viewNav{margin-left:0;width:100%;order:3;border-top:1px solid #edf0f5}#viewNav button{flex:1}.toolbar{align-items:stretch}.toolbar .search{flex-basis:100%;min-width:0}#workflowFilterBar{width:100%;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}#workflowFilterBar .workflow-chip{flex:0 0 auto}.analysis-view{padding:12px 10px 24px}.analysis-head{padding:16px;align-items:flex-start;flex-direction:column}.analysis-meta{text-align:left}.analysis-kpis{gap:8px}.analysis-kpi{padding:12px}.analysis-kpi strong{font-size:22px}.chart-card{padding:15px 13px}.chart-donut-layout{gap:12px;flex-wrap:wrap}.chart-donut{width:120px;height:120px;flex-basis:120px}.chart-list-row{grid-template-columns:minmax(80px,1fr) minmax(40px,1.5fr) 28px}.analysis-doc{grid-template-columns:1fr}.analysis-doc em{justify-self:start}}
-</style>
-
-<script id="ict-redesign-v1-js">
-(function(){
-  'use strict';
-  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-  let activeView='tracker', analysisReady=false, drillRows=[];
-  const colors=['#5c79d8','#36a88d','#e3a14f','#c77c72','#9aa5b5','#9277bd','#4ca5bd'];
-
-  function packageCode(x){
-    const ref=String(x.ref||'');
-    if(/^LTIA-5\.10(?:-|$)/i.test(ref)) return '5.10';
-    if(/^LTIA-5\.11(?:-|$)/i.test(ref)) return '5.11';
-    return 'Other';
-  }
-  function packageName(x){const p=packageCode(x);return p==='5.10'?'Vietur':p==='5.11'?'ETC':'Unassigned';}
-  function resub(x){return /resubmission/i.test(String(x.current_holder||'')) || String(x.need_submission||'').toUpperCase()==='YES';}
-  function holderFilterKeys(x){
-    const p=packageCode(x), stage=String(x.current_holder||'').trim();
-    const keys=[`PKG|${p}`,`OWNER|${packageName(x)}`];
-    if(resub(x)) keys.push(`RESUB|${p}`);
-    if(stage) keys.push(`STAGE|${stage}`);
-    return keys;
-  }
-  function holderDisplay(x){
-    const p=packageCode(x), owner=packageName(x), stage=String(x.current_holder||'').trim();
-    if(stage==='Withdrawn / Changed') return `<strong>Withdrawn / Changed</strong><small>${owner} · ${p}</small>`;
-    if(stage==='Closed') return `<strong>Closed</strong><small>${owner} · ${p}</small>`;
-    if(resub(x)) return `<strong>${owner} - Resubmission</strong><small>Package ${p}</small>`;
-    return `<strong>${owner}</strong><small>${stage||'Workflow not classified'} · ${p}</small>`;
-  }
-  function escHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function getLatest(){return Array.isArray(latest)?latest:[];}
-  function setView(v){
-    activeView=v;
-    const main=$('.main');
-    if(main) main.hidden=v!=='tracker';
-    const av=$('#analysisView'); if(av) av.hidden=v!=='analysis';
-    $$('#viewNav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
-    if(v==='analysis') renderAnalysis();
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  window.setDashboardView=setView;
-
-  function workflowMatches(x){
-    if(activeTab==='timely') return x.response_assessment==='Timely response';
-    if(activeTab==='late') return x.response_assessment==='Late response';
-    if(activeTab==='over21') return x.current_holder==='JCJV' && Number(x.jcjv_days_calc)>21;
-    if(activeTab==='under21') return x.current_holder==='JCJV' && Number(x.jcjv_days_calc)<=21;
-    return true;
-  }
-  function newFiltered(){
-    const q=($('#search')?.value||'').trim().toLowerCase();
-    const types=window.mfState?mfState('typeFilter'):[];
-    const systems=window.mfState?mfState('systemFilter'):[];
-    const keywords=window.mfState?mfState('keywordFilter'):[];
-    const holders=window.mfState?mfState('holderFilter'):[];
-    const statuses=window.mfState?mfState('statusFilter'):[];
-    return getLatest().filter(x=>{
-      if(activeKpiFilter && !kpiMatches(x,activeKpiFilter)) return false;
-      if(types.length&&!types.includes(x.type))return false;
-      if(systems.length&&!systems.includes(x.system))return false;
-      if(keywords.length&&!keywords.includes(String(x.keyword||'').trim()))return false;
-      if(holders.length&&!holders.some(h=>holderFilterKeys(x).includes(h)))return false;
-      if(statuses.length&&!statuses.some(st=>{const p=st.indexOf('|'),party=st.slice(0,p),value=st.slice(p+1);return party==='JCJV'?String(x.jcjv_status_display||'').trim()===value:String(x.employer_status||'').trim()===value;}))return false;
-      if(q&&!(`${x.ref} ${x.subject} ${x.subject_vi} ${x.system} ${x.keyword}`).toLowerCase().includes(q))return false;
-      if(!workflowMatches(x))return false;
-      return true;
-    }).sort((a,b)=>(Number(b.vietur_hard_serial||0)-Number(a.vietur_hard_serial||0))||String(b.ref||'').localeCompare(String(a.ref||'')));
-  }
-
-  function makeHolderOptions(){
-    if(!window.setMultiOptions)return;
-    const options=[
-      {label:'PACKAGE OWNER',items:[{value:'PKG|5.10',text:'Vietur · Package 5.10'},{value:'PKG|5.11',text:'ETC · Package 5.11'}]},
-      {label:'RESUBMISSION QUEUE',items:[{value:'RESUB|5.10',text:'Vietur - Resubmission'},{value:'RESUB|5.11',text:'ETC - Resubmission'}]},
-      {label:'WORKFLOW STAGE',items:['JCJV','Employer','Closed','Withdrawn / Changed'].map(v=>({value:'STAGE|'+v,text:v}))}
-    ];
-    setMultiOptions('holderFilter',options);
-  }
-  function updateHolderCells(){
-    const rows=$$('#tbody tr');
-    const latestRows=newFiltered();
-    rows.forEach((tr,i)=>{
-      const x=latestRows[i]; if(!x)return;
-      const cell=tr.querySelector('td.holder')||tr.children[10];
-      if(cell){cell.classList.add('holder-cell');cell.innerHTML=holderDisplay(x);}
-    });
-  }
-  function replaceTableHeader(){
-    const th=$$('thead th');
-    const holder=th.find(x=>/current holder/i.test(x.textContent));
-    if(holder) holder.textContent='Package Holder / Workflow';
-  }
-
-  function parseDate(v){
-    if(!v)return null;
-    if(typeof v==='number') return new Date((v-25569)*86400000);
-    const s=String(v).trim();
-    let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    if(m)return new Date(+m[3],+m[2]-1,+m[1]);
-    const d=new Date(s);return Number.isNaN(d.getTime())?null:d;
-  }
-  function ym(v){const d=parseDate(v);return d?`${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getFullYear()).slice(-2)}`:'';}
-  function docRows(title,rows){
-    drillRows=rows||[];
-    $('#analysisDrillTitle').textContent=title;
-    $('#analysisDrillMeta').textContent=`${drillRows.length.toLocaleString()} matching document chains`;
-    $('#analysisDrillList').innerHTML=drillRows.length?drillRows.map((x,i)=>`<div class="analysis-doc" data-index="${i}"><div><strong>${escHtml(x.ref)}</strong><span>${escHtml(x.subject||x.subject_vi||'No subject')} · ${escHtml(x.system||'Unspecified')}</span></div><em>${escHtml(x.current_holder||'—')}</em></div>`).join(''):'<div class="chart-empty">No matching documents.</div>';
-    $('#analysisDrill').classList.add('show');$('#analysisDrill').setAttribute('aria-hidden','false');
-  }
-  window.closeAnalysisDrill=()=>{$('#analysisDrill').classList.remove('show');$('#analysisDrill').setAttribute('aria-hidden','true');};
-  $('#analysisDrill')?.addEventListener('click',e=>{if(e.target.id==='analysisDrill')window.closeAnalysisDrill();});
-  $('#analysisDrillList')?.addEventListener('click',e=>{const row=e.target.closest('.analysis-doc');if(!row)return;const x=drillRows[Number(row.dataset.index)];if(x&&window.openModal){window.closeAnalysisDrill();setView('tracker');window.openModal(x.ref);}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closeAnalysisDrill?.();});
-
-  function donut(rows,total,label){
-    const sum=rows.reduce((s,r)=>s+r.value,0)||1;let a=-90,parts='';
-    rows.forEach((r,i)=>{const angle=r.value/sum*360;const rad=d=>d*Math.PI/180;const x1=74+58*Math.cos(rad(a)),y1=74+58*Math.sin(rad(a));a+=angle;const x2=74+58*Math.cos(rad(a)),y2=74+58*Math.sin(rad(a));const large=angle>180?1:0;parts+=`<path d="M 74 74 L ${x1} ${y1} A 58 58 0 ${large} 1 ${x2} ${y2} Z" fill="${r.color||colors[i%colors.length]}" class="chart-click" data-k="${i}"/>`;});
-    return `<div class="chart-donut-layout"><svg class="chart-donut" viewBox="0 0 148 148" role="img">${parts}<circle cx="74" cy="74" r="39" fill="#fff"/><text x="74" y="72" text-anchor="middle" class="chart-donut-center">${total}</text><text x="74" y="85" text-anchor="middle" class="chart-donut-sub">${label||'RECORDS'}</text></svg><div class="chart-list">${rows.map((r,i)=>`<div class="chart-list-row chart-click" data-k="${i}"><span><i class="legend-dot" style="background:${r.color||colors[i%colors.length]}"></i> ${escHtml(r.label)}</span><div class="chart-track"><div class="chart-fill" style="width:${sum?r.value/sum*100:0}%;background:${r.color||colors[i%colors.length]}"></div></div><b>${r.value}</b></div>`).join('')}</div></div>`;
-  }
-  function bars(items,max=8){
-    const top=items.slice(0,max),m=Math.max(1,...top.map(x=>x.value));
-    return `<div class="chart-list">${top.map((x,i)=>`<div class="chart-list-row chart-click" data-k="${i}"><span>${escHtml(x.label)}</span><div class="chart-track"><div class="chart-fill" style="width:${x.value/m*100}%;background:${colors[i%colors.length]}"></div></div><b>${x.value}</b></div>`).join('')}</div>`;
-  }
-  function monthlyChart(rows){
-    const map=new Map();
-    rows.forEach(x=>{
-      [['Package submission',x.vietur_hard,colors[0]],['JCJV response',x.jcjv_hard,colors[2]],['Employer response',x.employer_hard,colors[1]]].forEach(([k,v])=>{const key=ym(v);if(!key)return;if(!map.has(key))map.set(key,{key,vals:{}});map.get(key).vals[k]=(map.get(key).vals[k]||0)+1;});
-    });
-    const months=[...map.values()].sort((a,b)=>{const [am,ay]=a.key.split('/'),[bm,by]=b.key.split('/');return (+ay*12 + +am)-(+by*12 + +bm);}).slice(-12);
-    if(!months.length)return '<div class="chart-empty">No dated submission or response records.</div>';
-    const max=Math.max(1,...months.flatMap(m=>Object.values(m.vals)));
-    return `<div class="chart-bars-wrap"><div class="chart-bars">${months.map(m=>`<div class="chart-month">${[['Package submission',colors[0]],['JCJV response',colors[2]],['Employer response',colors[1]]].map(([k,c])=>`<div class="chart-bar" title="${k}: ${m.vals[k]||0}" style="height:${(m.vals[k]||0)/max*100}%;background:${c}" data-month="${m.key}" data-kind="${k}"></div>`).join('')}<label>${m.key}</label></div>`).join('')}</div><div class="chart-legend">${[['Package submission',colors[0]],['JCJV response',colors[2]],['Employer response',colors[1]]].map(([k,c])=>`<span class="legend-item"><i class="legend-dot" style="background:${c}"></i>${k}</span>`).join('')}</div></div>`;
-  }
-  function renderAnalysis(){
-    const rows=getLatest();if(!rows.length){$('#analysisMeta').textContent='Waiting for published data…';return;}
-    analysisReady=true;
-    const counts={total:rows.length,active:rows.filter(x=>!['Closed','Withdrawn / Changed'].includes(x.current_holder)).length,closed:rows.filter(x=>x.current_holder==='Closed').length,resub:rows.filter(resub).length};
-    $('#analysisMeta').textContent=`${rows.length.toLocaleString()} latest document chains · updated from the published workbook`;
-    $('#analysisKpis').innerHTML=[['LATEST DOCUMENT CHAINS',counts.total],['ACTIVE WORKFLOW',counts.active],['RESUBMISSION QUEUE',counts.resub],['CLOSED',counts.closed]].map(([l,v])=>`<div class="analysis-kpi"><span>${l}</span><strong>${v.toLocaleString()}</strong></div>`).join('');
-    const stages=['JCJV','Employer','Closed','Withdrawn / Changed','Vietur - Resubmission'];
-    const workflow=stages.map((s,i)=>({label:s,value:rows.filter(x=>x.current_holder===s).length,color:colors[i],filter:x=>x.current_holder===s}));
-    $('#workflowChart').innerHTML=donut(workflow,rows.length,'LATEST');
-    const timely=rows.filter(x=>x.response_assessment==='Timely response'),late=rows.filter(x=>x.response_assessment==='Late response');
-    const response=[{label:'Timely response',value:timely.length,color:colors[1]},{label:'Late response',value:late.length,color:colors[3]},{label:'No recorded response date',value:rows.length-timely.length-late.length,color:colors[4]}];
-    $('#responseChart').innerHTML=donut(response,timely.length+late.length,'WITH DATES');
-    const delayGroups=[['Within deadline',x=>resub(x)&&Number(x.resub_delay||0)<=0],['1–7 days late',x=>resub(x)&&Number(x.resub_delay||0)>=1&&Number(x.resub_delay||0)<=7],['8–14 days late',x=>resub(x)&&Number(x.resub_delay||0)>=8&&Number(x.resub_delay||0)<=14],['Over 14 days',x=>resub(x)&&Number(x.resub_delay||0)>14]];
-    const delayItems=delayGroups.map((g,i)=>({label:g[0],value:rows.filter(g[1]).length,color:colors[i]}));
-    $('#resubChart').innerHTML=bars(delayItems,4)+`<div class="chart-drill-hint">${counts.resub} records in the resubmission queue. Click a bar to inspect the matching documents.</div>`;
-    const kwMap=new Map();rows.forEach(x=>{const k=String(x.keyword||'Unspecified').trim()||'Unspecified';kwMap.set(k,(kwMap.get(k)||0)+1);});
-    const kwItems=[...kwMap].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
-    $('#keywordChart').innerHTML=bars(kwItems,12);
-    const empMap=new Map();rows.forEach(x=>{const s=String(x.employer_status||'No response').trim()||'No response';empMap.set(s,(empMap.get(s)||0)+1);});
-    const empItems=[...empMap].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
-    $('#employerChart').innerHTML=bars(empItems,8);
-    const sysMap=new Map();rows.forEach(x=>{const s=String(x.system||'Unspecified').trim()||'Unspecified';sysMap.set(s,(sysMap.get(s)||0)+1);});
-    const sysItems=[...sysMap].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
-    $('#systemChart').innerHTML=bars(sysItems,18);
-    // Wire charts to drill-down lists using the same latest-record source.
-    const wireDonut=(id,items,matcher)=>{$('#'+id).onclick=e=>{const node=e.target.closest('[data-k]');if(!node)return;const item=items[Number(node.dataset.k)];if(!item)return;docRows(item.label,rows.filter(matcher(item)));};};
-    wireDonut('workflowChart',workflow,item=>x=>x.current_holder===item.label);
-    wireDonut('responseChart',response,item=>x=>item.label==='Timely response'?x.response_assessment==='Timely response':item.label==='Late response'?x.response_assessment==='Late response':!['Timely response','Late response'].includes(x.response_assessment));
-    const wireBars=(id,items,field)=>{$('#'+id).onclick=e=>{const node=e.target.closest('[data-k]');if(!node)return;const item=items[Number(node.dataset.k)];if(!item)return;docRows(item.label,rows.filter(x=>String(x[field]||'Unspecified').trim()===item.label));};};
-    wireBars('keywordChart',kwItems,'keyword');wireBars('employerChart',empItems,'employer_status');wireBars('systemChart',sysItems,'system');
-    $('#resubChart').onclick=e=>{const node=e.target.closest('[data-k]');if(!node)return;const i=Number(node.dataset.k),g=delayGroups[i];if(g)docRows(g[0],rows.filter(g[1]));};
-    $('#monthlyChart').innerHTML=monthlyChart(rows);
-    $('#monthlyChart').onclick=e=>{const node=e.target.closest('[data-month]');if(!node)return;const [mm,yy]=node.dataset.month.split('/');const field=node.dataset.kind==='Package submission'?'vietur_hard':node.dataset.kind==='JCJV response'?'jcjv_hard':'employer_hard';docRows(`${node.dataset.kind} · ${node.dataset.month}`,rows.filter(x=>{const d=ym(x[field]);return d===node.dataset.month;}));};
-  }
-
-  function addNavAndWorkflow(){
-    const top=$('.topbar'), main=$('.main'), toolbar=$('.main .toolbar');
-    if(!top||!main||!toolbar)return;
-    const nav=document.createElement('nav');nav.id='viewNav';nav.innerHTML='<button type="button" class="active" data-view="tracker">Documents</button><button type="button" data-view="analysis">Analysis</button>';
-    const actions=$('.actions');if(actions)top.insertBefore(nav,actions);else top.appendChild(nav);
-    nav.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)setView(b.dataset.view);});
-    const tabs=$('.topbar .tabs');if(tabs){tabs.id='workflowFilterBar';toolbar.appendChild(tabs);tabs.querySelectorAll('.tab').forEach(b=>b.classList.add('workflow-chip'));}
-    // Rename the five old tabs as workflow filters; keep the existing filter logic.
-    // Search and all filters remain shared by Documents and Analysis views.
-    const filterTail=toolbar.lastElementChild;
-    if(filterTail&&filterTail.id!=='workflowFilterBar')toolbar.insertBefore($('#workflowFilterBar'),filterTail);
-    replaceTableHeader();
-  }
-
-  // Override the holder filtering without replacing the user's published-data loader.
-  window.filtered=newFiltered;
-  const originalRender=window.render;
-  window.render=function(){
-    if(typeof originalRender==='function')originalRender();
-    updateHolderCells();
-    if(analysisReady)renderAnalysis();
-  };
-  const originalApply=window.applyPublishedData;
-  if(typeof originalApply==='function'){
-    window.applyPublishedData=function(force){const r=originalApply(force);makeHolderOptions();window.render();return r;};
-  }
-  const originalReset=window.resetFilters;
-  window.resetFilters=function(){if(originalReset)originalReset();window.activeTab='all';makeHolderOptions();window.render();};
-  // Ensure holder dropdown is rebuilt after the current payload is available.
-  addNavAndWorkflow();
-  const holderValues=()=>makeHolderOptions();
-  holderValues();
-  const waitForData=setInterval(()=>{if(getLatest().length){makeHolderOptions();renderAnalysis();updateHolderCells();clearInterval(waitForData);}},250);
-  // The publisher polls data.js every 15 seconds; refresh analytics after the payload changes.
-})();
-</script>
-
 </body>
 </html>
+<style id="responsive-ux-v4-mobile-fixes">
+/* Mobile/tablet only: keep the desktop layout and dropdowns unchanged. */
+@media screen and (max-width:700px) {
+  /* Every table heading, including the first one, shares the same sticky top edge.
+     The first body column remains horizontally scrollable (not frozen). */
+  .table-wrap thead th,
+  .table-wrap th:first-child {
+    position:sticky !important;
+    top:0 !important;
+    left:auto !important;
+    z-index:3 !important;
+  }
+  /* On phones, keep the dynamic No./# column visible while scrolling horizontally. */
+  .table-wrap th:first-child,
+  .table-wrap td:first-child {
+    position:sticky !important;
+    left:0 !important;
+    box-shadow:2px 0 4px rgba(35,50,80,.08) !important;
+  }
+  .table-wrap th:first-child {
+    top:0 !important;
+    z-index:5 !important;
+    background:#eef3ff !important;
+  }
+  .table-wrap td:first-child {
+    z-index:2 !important;
+    min-width:42px !important;
+    max-width:42px !important;
+    width:42px !important;
+    background:#fff !important;
+  }
+  .table-wrap th:nth-child(2),
+  .table-wrap td:nth-child(2) {
+    min-width:175px !important;
+    max-width:175px !important;
+  }
+  .table-wrap tbody tr:hover td:first-child { background:#f7f9fd !important; }
+
+  /* Equal-width compact filters: center labels without a decorative chevron. */
+  .multi-filter-btn {
+    padding-left:3px !important;
+    padding-right:3px !important;
+    text-align:center !important;
+  }
+  .multi-filter-btn::after { display:none !important; content:none !important; }
+
+  /* Phone-friendly bottom-sheet menu; existing checkbox/filter logic is unchanged. */
+  .multi-filter.open .multi-filter-menu {
+    position:fixed !important;
+    top:auto !important;
+    right:8px !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    left:8px !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    max-height:min(62dvh, 520px) !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch;
+    padding:10px 10px calc(10px + env(safe-area-inset-bottom)) !important;
+    border:1px solid #dce3ef !important;
+    border-radius:16px !important;
+    box-shadow:0 16px 48px rgba(20,30,55,.24) !important;
+    z-index:1000 !important;
+  }
+  .multi-filter-option {
+    min-height:42px !important;
+    padding:9px 10px !important;
+    gap:11px !important;
+    white-space:normal !important;
+    font-size:14px !important;
+    line-height:1.3 !important;
+  }
+  .multi-filter-option input { flex:0 0 18px; width:18px !important; height:18px !important; }
+  .multi-filter-group { padding:10px 10px 5px !important; font-size:11px !important; }
+  .multi-filter-clear {
+    bottom:-10px !important;
+    margin:8px -10px -10px !important;
+    padding:13px 10px !important;
+    font-size:13px !important;
+  }
+}
+</style>
+
+<style id="analysis-navigation-responsive">
+@media screen and (max-width:700px) {
+  .actions .analysis-link { grid-column:2; }
+  .actions .btn.primary { grid-column:3; }
+}
+</style>
+
+<style id="dynamic-row-number-style">
+  .row-number-heading, .row-number-cell { text-align:center !important; white-space:nowrap; }
+  .row-number-heading { min-width:54px; width:54px; }
+  .row-number-cell { min-width:54px; width:54px; font-variant-numeric:tabular-nums; color:#69758a; font-weight:700; }
+  .row-number-mobile { display:none; }
+  @media screen and (max-width:700px) {
+    .row-number-desktop { display:none; }
+    .row-number-mobile { display:inline; }
+    .table-wrap th.row-number-heading, .table-wrap td.row-number-cell { min-width:42px !important; max-width:42px !important; width:42px !important; padding-left:4px !important; padding-right:4px !important; }
+    .table-wrap th:nth-child(2), .table-wrap td:nth-child(2) { min-width:175px; max-width:175px; }
+  }
+</style>
+
+<style id="freeze-first-two-columns-feature">
+/* Desktop: the Freeze control pins both the row number and document reference columns. */
+@media screen and (min-width:1051px) {
+  body.freeze-first-column .table-wrap th:first-child,
+  body.freeze-first-column .table-wrap td:first-child {
+    position:sticky !important;
+    left:0 !important;
+    box-shadow:2px 0 5px rgba(35,50,80,.10) !important;
+  }
+  body.freeze-first-column .table-wrap th:nth-child(2),
+  body.freeze-first-column .table-wrap td:nth-child(2) {
+    position:sticky !important;
+    left:54px !important;
+    box-shadow:2px 0 5px rgba(35,50,80,.10) !important;
+  }
+  body.freeze-first-column .table-wrap th:first-child,
+  body.freeze-first-column .table-wrap th:nth-child(2) {
+    z-index:6 !important;
+    background:#eef3ff !important;
+  }
+  body.freeze-first-column .table-wrap td:first-child,
+  body.freeze-first-column .table-wrap td:nth-child(2) {
+    z-index:3 !important;
+    background:#fff !important;
+  }
+  body.freeze-first-column .table-wrap tbody tr:hover td:first-child,
+  body.freeze-first-column .table-wrap tbody tr:hover td:nth-child(2) {
+    background:#f7f9fd !important;
+  }
+}
+.freeze-column-btn[aria-pressed="true"] {
+  background:#e8efff !important;
+  border-color:#9eb3ed !important;
+  color:#3159a6 !important;
+}
+/* On mobile, both No./# and Document Reference remain pinned automatically. */
+@media screen and (max-width:700px) {
+  .table-wrap th:nth-child(2),
+  .table-wrap td:nth-child(2) {
+    position:sticky !important;
+    left:42px !important;
+    box-shadow:2px 0 5px rgba(35,50,80,.10) !important;
+  }
+  .table-wrap th:nth-child(2) { z-index:5 !important; background:#eef3ff !important; }
+  .table-wrap td:nth-child(2) { z-index:2 !important; background:#fff !important; }
+  .table-wrap tbody tr:hover td:nth-child(2) { background:#f7f9fd !important; }
+}
+@media print {
+  body.freeze-first-column .table-wrap th:first-child,
+  body.freeze-first-column .table-wrap td:first-child,
+  body.freeze-first-column .table-wrap th:nth-child(2),
+  body.freeze-first-column .table-wrap td:nth-child(2),
+  .table-wrap th:nth-child(2),
+  .table-wrap td:nth-child(2) {
+    position:static !important;
+    left:auto !important;
+    box-shadow:none !important;
+  }
+}
+</style>
