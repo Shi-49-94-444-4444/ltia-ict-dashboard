@@ -399,8 +399,7 @@ button,input{font-family:inherit}
   line-height:1.1;
 }
 .legend-document{background:#eef3ff;color:#2f5094}
-.legend-vietur{background:#e9f6e5;color:#2c5e21}
-.legend-etc{background:#e6f4f5;color:#1b5968}
+.legend-package{background:#e9f6e5;color:#2c5e21}
 .legend-jcjv{background:#fff0e0;color:#7a4b10}
 .legend-employer{background:#fff7d6;color:#6c570c}
 .legend-status{background:#eef1f6;color:#394760}
@@ -586,7 +585,7 @@ body.view-analysis .toolbar-legend{display:none}
 .filter-clear:hover{background:#eaf1ff}
 
 /* =========================================================
-   4. DOCUMENTS DATA TABLE (15 COLUMNS, SORTABLE, FREEZABLE)
+   4. DOCUMENTS DATA TABLE (14 COLUMNS, SORTABLE, FREEZABLE)
    ========================================================= */
 .table-card{
   background:var(--card);
@@ -597,8 +596,8 @@ body.view-analysis .toolbar-legend{display:none}
 }
 .table-wrap{
   overflow:auto;
-  height:clamp(380px, calc(100vh - 340px), 640px);
-  max-height:640px;
+  height:clamp(400px, calc(100vh - 332px), 660px);
+  max-height:660px;
   overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
 }
@@ -606,70 +605,87 @@ body.view-analysis .toolbar-legend{display:none}
   border-collapse:separate;
   border-spacing:0;
   width:100%;
-  min-width:1540px;
+  min-width:1300px;
 }
 .table-wrap thead th{
   position:sticky;
   top:0;
   z-index:6;
   text-align:left;
-  font-size:12px;
+  font-size:11.5px;
   font-weight:750;
-  padding:11px 10px;
-  border-bottom:1px solid #d9e2f0;
+  line-height:1.18;
+  padding:9px 5px;
+  border-bottom:1px solid #d5dfef;
+  vertical-align:middle;
   white-space:nowrap;
   background:#f8fafc;
   color:#414e64;
 }
-/* Accurate 15-column color coding matching the legend:
-   1-6: Document (No, Ref, Package, Type, System, Subject)
-   7:   Package Hard Copy (Vietur / ETC submission)
-   8-10: JCJV (Deadline, Status, Hard Copy)
-   11-12: Employer (Status, Hard Copy)
-   13-15: Status (Holder/Workflow, Response Status, Delayed Days) */
+.table-wrap thead th.th-center{text-align:center}
+.table-wrap thead th.th-right{text-align:right;padding-right:10px}
+.th-inner{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.th-lbl{display:inline-block;line-height:1.18;white-space:normal}
+.nowrap{white-space:nowrap}
+/* 14-column phase color coding matching the legend:
+   1-5:   Document (No, Ref, Type, System, Subject)
+   6:     Package Hard Copy
+   7-9:   JCJV (Deadline, Status, Hard Copy)
+   10-11: Employer (Status, Hard Copy)
+   12-14: Status (Holder / Workflow, Response Status, Delayed Days) */
 .table-wrap thead th:nth-child(1),
 .table-wrap thead th:nth-child(2),
 .table-wrap thead th:nth-child(3),
 .table-wrap thead th:nth-child(4),
-.table-wrap thead th:nth-child(5),
-.table-wrap thead th:nth-child(6){background:#eef3ff;color:#2f5094}
-.table-wrap thead th:nth-child(7){background:#e9f6e5;color:#2c5e21}
+.table-wrap thead th:nth-child(5){background:#eef3ff;color:#2f5094}
+.table-wrap thead th:nth-child(6){background:#e9f6e5;color:#2c5e21}
+.table-wrap thead th:nth-child(7),
 .table-wrap thead th:nth-child(8),
-.table-wrap thead th:nth-child(9),
-.table-wrap thead th:nth-child(10){background:#fff0e0;color:#7a4b10}
-.table-wrap thead th:nth-child(11),
-.table-wrap thead th:nth-child(12){background:#fff7d6;color:#6c570c}
+.table-wrap thead th:nth-child(9){background:#fff0e0;color:#7a4b10}
+.table-wrap thead th:nth-child(10),
+.table-wrap thead th:nth-child(11){background:#fff7d6;color:#6c570c}
+.table-wrap thead th:nth-child(12),
 .table-wrap thead th:nth-child(13),
-.table-wrap thead th:nth-child(14),
-.table-wrap thead th:nth-child(15){background:#eef1f6;color:#394760}
+.table-wrap thead th:nth-child(14){background:#eef1f6;color:#394760}
+
+/* Subtle phase-group boundary dividers */
+.table-wrap thead th:nth-child(6),
+.table-wrap thead th:nth-child(7),
+.table-wrap thead th:nth-child(10),
+.table-wrap thead th:nth-child(12){border-left:1px solid rgba(35,55,95,.09)}
+.table-wrap tbody td:nth-child(6),
+.table-wrap tbody td:nth-child(7),
+.table-wrap tbody td:nth-child(10),
+.table-wrap tbody td:nth-child(12){border-left:1px solid #eef2f8}
 
 .sortable{cursor:pointer;user-select:none}
 .sortable:hover{filter:brightness(.96)}
 .sort-icon{
   display:inline-block;
-  margin-left:4px;
-  font-size:11px;
+  flex:0 0 auto;
+  font-size:10.5px;
   font-weight:800;
-  opacity:.48;
+  opacity:.36;
   vertical-align:middle;
 }
+.sortable:hover .sort-icon{opacity:.72}
 .sortable.active .sort-icon{opacity:1;color:#244da9}
 
 .table-wrap td{
-  padding:10px 10px;
-  border-bottom:1px solid #edf0f5;
+  padding:9px 5px;
+  border-bottom:1px solid #edf1f7;
   vertical-align:middle;
   font-size:13px;
   font-variant-numeric:tabular-nums;
 }
 .table-wrap tbody tr{cursor:pointer;transition:background-color .1s ease}
-.table-wrap tbody tr:hover td{background:#f5f8fd}
+.table-wrap tbody tr:hover td{background:#f5f8fe}
 .table-wrap tbody tr.row-superseded td{color:#5e6a7e;background:#fafbfd}
 .table-wrap tbody tr.row-superseded:hover td{background:#f2f5fa}
 .sup-tag{
   display:inline-flex;
   align-items:center;
-  margin-left:6px;
+  margin-left:5px;
   padding:1px 5px;
   border-radius:4px;
   background:#e9edf5;
@@ -680,47 +696,146 @@ body.view-analysis .toolbar-legend{display:none}
 }
 
 .row-no-head,.row-no{
-  width:52px;min-width:52px;max-width:52px;
+  width:38px;min-width:38px;max-width:38px;
   text-align:center !important;
   white-space:nowrap;
+  padding-left:4px !important;
+  padding-right:4px !important;
 }
 .row-no{font-weight:700;color:var(--muted);background:#fff}
 .desktop-label{display:inline}
 .mobile-label{display:none}
-.ref-head,.ref{width:245px;min-width:225px;max-width:265px}
-.ref{font-weight:750;color:#243552;background:#fff;overflow-wrap:anywhere}
-.pkg-cell{white-space:nowrap}
+.ref-head,.ref{width:196px;min-width:178px;max-width:232px;padding-left:8px !important;padding-right:8px !important}
+.ref{font-weight:700;color:#1f3354;background:#fff;line-height:1.35;overflow-wrap:anywhere}
+.type-head,.type-cell{width:70px;min-width:68px;text-align:center;white-space:nowrap}
+.sys-head,.system-cell{width:82px;min-width:76px;text-align:center}
+.subject-head,.subject{min-width:185px;max-width:540px;white-space:normal;color:#364357;line-height:1.42;word-break:break-word;padding-left:8px !important;padding-right:9px !important}
+.date-head,.date-col{width:80px;min-width:76px;text-align:center;white-space:nowrap;color:#36445a;font-size:12px !important}
+.status-head{width:58px;min-width:56px;text-align:center}
+.holder-head,.holder-cell{width:144px;min-width:136px;text-align:center;white-space:nowrap}
+.resp-head,.resp-cell{width:114px;min-width:108px;text-align:center;white-space:nowrap}
+.delay-head,.delay-cell{width:56px;min-width:54px;text-align:right;padding-right:10px !important;white-space:nowrap}
+.delay-val{font-weight:750;color:#b4332a}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.num-col{text-align:right;white-space:nowrap}
+
+/* Package pill (used in Detail Modal & Drill-down) */
 .pkg-pill{
   display:inline-flex;
   align-items:center;
-  padding:3px 8px;
+  padding:2px 8px;
   border-radius:6px;
   font-size:11.5px;
   font-weight:700;
   white-space:nowrap;
 }
-.pkg-pill.vietur{background:#e9f6e5;color:#24541a}
-.pkg-pill.etc{background:#e6f4f5;color:#1b5968}
-.pkg-pill.other{background:#eef1f6;color:#4f5a6d}
-.system-cell{white-space:pre-line;line-height:1.3;font-weight:700;color:#223047}
-.subject{min-width:280px;max-width:480px;white-space:normal;color:#3d4a5f;line-height:1.42;word-break:break-word}
-.muted{color:var(--muted)}
-.center{text-align:center}
-.num-col{text-align:right;white-space:nowrap}
-.date-col{white-space:nowrap;color:#344156}
-.holder{font-weight:700;color:#38465e;white-space:nowrap}
+.pkg-pill.vietur{background:#e9f6e5;color:#24541a;border:1px solid #cae6c3}
+.pkg-pill.etc{background:#e6f4f5;color:#1b5968;border:1px solid #c2e3e6}
+.pkg-pill.other{background:#eef1f6;color:#4f5a6d;border:1px solid #d9e0ea}
+
+/* Type colored block tags */
+.type-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:22px;
+  padding:0 7px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.1px;
+  white-space:nowrap;
+  border:1px solid transparent;
+}
+.type-pill.rfa{background:#eaf1ff;color:#204696;border-color:#cddcfb}
+.type-pill.rfa-sds{background:#e6f5f3;color:#155c56;border-color:#bfe3de}
+.type-pill.rfi{background:#f0ecfb;color:#4d358c;border-color:#dcd3f5}
+.type-pill.other{background:#eef2f7;color:#425068;border-color:#d8e0ec}
+
+/* System colored chip blocks (deterministic 6-tone soft palette) */
+.system-chips{
+  display:inline-flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:3px;
+  max-width:96px;
+}
+@media screen and (min-width:1600px){
+  .system-chips{max-width:124px;gap:4px}
+  .sys-head,.system-cell{width:96px}
+  .ref-head,.ref{width:214px}
+}
+@media screen and (max-width:1520px) and (min-width:1360px){
+  .table-wrap table{min-width:1260px}
+  .ref-head,.ref{width:172px;min-width:164px}
+  .sys-head,.system-cell{width:76px;min-width:72px}
+  .system-chips{max-width:76px}
+  .subject-head,.subject{min-width:170px}
+}
+.watch-table .system-chips,
+.watch-m-meta .system-chips,
+.analysis-drill-top .system-chips,
+.detail .system-chips{justify-content:flex-start;max-width:none}
+.sys-tag{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:21px;
+  padding:1px 6px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.15px;
+  line-height:1.25;
+  white-space:nowrap;
+  border:1px solid transparent;
+}
+.sys-tag.s0{background:#ebf3ff;color:#1e4b8f;border-color:#cfe0fa}
+.sys-tag.s1{background:#e6f5f4;color:#155c59;border-color:#c1e4e1}
+.sys-tag.s2{background:#eaf6ec;color:#1f5c31;border-color:#c6e5cc}
+.sys-tag.s3{background:#fdf4e3;color:#7d4e10;border-color:#f0dcb5}
+.sys-tag.s4{background:#eff0fc;color:#3e428a;border-color:#d6d8f5}
+.sys-tag.s5{background:#fcedeb;color:#8a352d;border-color:#f1cfc9}
+
+/* Holder / Workflow semantic colored blocks */
+.holder-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:23px;
+  padding:0 7px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+  border:1px solid transparent;
+}
+.holder-dot{width:6px;height:6px;border-radius:50%;flex:0 0 6px}
+.holder-pill.h-jcjv{background:#fff3df;color:#8a4c09;border-color:#f3d29e}
+.holder-pill.h-jcjv .holder-dot{background:#d98212}
+.holder-pill.h-employer{background:#e5f5f2;color:#135d53;border-color:#bce2db}
+.holder-pill.h-employer .holder-dot{background:#218f80}
+.holder-pill.h-resub-vietur{background:#fdeceb;color:#992c24;border-color:#f2c7c3}
+.holder-pill.h-resub-vietur .holder-dot{background:#cf4a40}
+.holder-pill.h-resub-etc{background:#fff0e5;color:#964112;border-color:#f4ccae}
+.holder-pill.h-resub-etc .holder-dot{background:#d96b27}
+.holder-pill.h-closed{background:#e8f7ec;color:#1a6432;border-color:#bee3c8}
+.holder-pill.h-closed .holder-dot{background:#28944c}
+.holder-pill.h-withdrawn{background:#eef1f6;color:#515e73;border-color:#d5dde9}
+.holder-pill.h-withdrawn .holder-dot{background:#828fa4}
 
 .badge{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:28px;
-  height:24px;
-  padding:0 8px;
+  min-width:25px;
+  height:22px;
+  padding:0 6px;
   border-radius:6px;
   color:#fff;
   font-weight:800;
-  font-size:12px;
+  font-size:11px;
 }
 .badge.A{background:#238746}
 .badge.B{background:#b77209}
@@ -728,18 +843,21 @@ body.view-analysis .toolbar-legend{display:none}
 .badge.other{background:#5d6b82}
 
 .pill{
-  display:inline-block;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:22px;
   border-radius:6px;
-  padding:4px 9px;
+  padding:0 7px;
   font-weight:700;
-  font-size:11.5px;
+  font-size:11px;
   white-space:nowrap;
 }
-.pill.timely{background:#e3f3f8;color:#145c77}
-.pill.late{background:#fceae8;color:#992e26}
-.pill.overdue{background:#ffebe8;color:#a62b22;box-shadow:inset 0 0 0 1px #f3c1bc}
-.pill.neardue{background:#fff8e6;color:#854d0e;box-shadow:inset 0 0 0 1px #f2d59b}
-.pill.pending{background:#eef2f8;color:#425068}
+.pill.timely{background:#e3f3f8;color:#145c77;border:1px solid #c2e2ec}
+.pill.late{background:#fceae8;color:#992e26;border:1px solid #f2c8c4}
+.pill.overdue{background:#ffebe8;color:#a62b22;border:1px solid #f0bbb6}
+.pill.neardue{background:#fff8e6;color:#854d0e;border:1px solid #f0d399}
+.pill.pending{background:#eef2f8;color:#425068;border:1px solid #dbe2ee}
 
 .footerbar{
   padding:10px 14px;
@@ -782,7 +900,7 @@ body.view-analysis .toolbar-legend{display:none}
   }
   body.freeze-columns .table-wrap th.ref-head,
   body.freeze-columns .table-wrap td.ref{
-    position:sticky;left:52px;
+    position:sticky;left:38px;
     box-shadow:3px 0 6px -2px rgba(25,40,70,.12);
   }
   body.freeze-columns .table-wrap th.row-no-head,
@@ -790,7 +908,7 @@ body.view-analysis .toolbar-legend{display:none}
   body.freeze-columns .table-wrap td.row-no,
   body.freeze-columns .table-wrap td.ref{z-index:5;background:#fff}
   body.freeze-columns .table-wrap tbody tr:hover td.row-no,
-  body.freeze-columns .table-wrap tbody tr:hover td.ref{background:#f5f8fd}
+  body.freeze-columns .table-wrap tbody tr:hover td.ref{background:#f5f8fe}
 }
 
 /* =========================================================
@@ -1507,21 +1625,20 @@ body.is-loading .analysis-card .matrix-wrap:empty{
 body.is-loading .table-wrap{pointer-events:none}
 .skeleton-row td{height:43px}
 .skeleton-row .sk-line{display:block;height:10px;width:70%}
-.skeleton-row td:nth-child(1) .sk-line{width:22px;margin:0 auto}
-.skeleton-row td:nth-child(2) .sk-line{width:170px}
-.skeleton-row td:nth-child(3) .sk-line{width:76px}
-.skeleton-row td:nth-child(4) .sk-line{width:42px}
-.skeleton-row td:nth-child(5) .sk-line{width:54px}
-.skeleton-row td:nth-child(6) .sk-line{width:92%}
+.skeleton-row td:nth-child(1) .sk-line{width:20px;margin:0 auto}
+.skeleton-row td:nth-child(2) .sk-line{width:160px}
+.skeleton-row td:nth-child(3) .sk-line{width:44px;margin:0 auto}
+.skeleton-row td:nth-child(4) .sk-line{width:50px;margin:0 auto}
+.skeleton-row td:nth-child(5) .sk-line{width:92%}
+.skeleton-row td:nth-child(6) .sk-line,
 .skeleton-row td:nth-child(7) .sk-line,
+.skeleton-row td:nth-child(9) .sk-line,
+.skeleton-row td:nth-child(11) .sk-line{width:64px;margin:0 auto}
 .skeleton-row td:nth-child(8) .sk-line,
 .skeleton-row td:nth-child(10) .sk-line,
-.skeleton-row td:nth-child(12) .sk-line{width:68px}
-.skeleton-row td:nth-child(9) .sk-line,
-.skeleton-row td:nth-child(11) .sk-line,
-.skeleton-row td:nth-child(15) .sk-line{width:28px;margin:0 auto}
-.skeleton-row td:nth-child(13) .sk-line{width:88px}
-.skeleton-row td:nth-child(14) .sk-line{width:82px}
+.skeleton-row td:nth-child(14) .sk-line{width:26px;margin:0 auto}
+.skeleton-row td:nth-child(12) .sk-line{width:88px;margin:0 auto}
+.skeleton-row td:nth-child(13) .sk-line{width:78px;margin:0 auto}
 
 body.data-ready .kpi{animation:ltiaReveal .28s ease-out both}
 body.data-ready .kpi:nth-child(2){animation-delay:.03s}
@@ -1751,9 +1868,9 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   /* Mobile Table: automatically freeze # + Document Reference No. */
   .table-card{border-radius:9px}
   .table-wrap{height:min(60dvh,540px);min-height:280px;max-height:540px}
-  .table-wrap table{min-width:1460px}
-  .table-wrap thead th{padding:10px 8px;font-size:11.5px}
-  .table-wrap td{padding:9px 8px;font-size:12.5px}
+  .table-wrap table{min-width:1280px}
+  .table-wrap thead th{padding:9px 6px;font-size:11.5px}
+  .table-wrap td{padding:8px 6px;font-size:13px}
   .desktop-label{display:none}
   .mobile-label{display:inline}
   .table-wrap th.row-no-head,
@@ -1937,8 +2054,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
         </div>
         <div class="toolbar-legend" aria-label="Column legend">
           <span class="legend-document">Document</span>
-          <span class="legend-vietur">5.10 · Vietur</span>
-          <span class="legend-etc">5.11 · ETC</span>
+          <span class="legend-package">Package</span>
           <span class="legend-jcjv">JCJV</span>
           <span class="legend-employer">Employer</span>
           <span class="legend-status">Status</span>
@@ -2018,24 +2134,23 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
             <thead>
               <tr>
                 <th class="row-no-head"><span class="desktop-label">No.</span><span class="mobile-label">#</span></th>
-                <th class="ref-head sortable" onclick="toggleSort('ref')">Document Reference No. <span class="sort-icon" data-sort="ref">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('package')">Package <span class="sort-icon" data-sort="package">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('type')">Type <span class="sort-icon" data-sort="type">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('system')">System <span class="sort-icon" data-sort="system">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('subject')">Subject <span class="sort-icon" data-sort="subject">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('vietur_hard')">Package Hard Copy <span class="sort-icon" data-sort="vietur_hard">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('deadline_calc')">JCJV Deadline <span class="sort-icon" data-sort="deadline_calc">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('jcjv_status')">JCJV Status <span class="sort-icon" data-sort="jcjv_status">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('jcjv_hard')">JCJV Hard Copy <span class="sort-icon" data-sort="jcjv_hard">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('employer_status')">Employer Status <span class="sort-icon" data-sort="employer_status">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('employer_hard')">Employer Hard Copy <span class="sort-icon" data-sort="employer_hard">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('current_holder')">Holder / Workflow <span class="sort-icon" data-sort="current_holder">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('response')">Response Status <span class="sort-icon" data-sort="response">⇅</span></th>
-                <th class="sortable" onclick="toggleSort('delayed')">Delayed Days <span class="sort-icon" data-sort="delayed">⇅</span></th>
+                <th class="ref-head sortable" onclick="toggleSort('ref')"><span class="th-inner"><span class="th-lbl">Document Reference No.</span><span class="sort-icon" data-sort="ref">⇅</span></span></th>
+                <th class="type-head th-center sortable" onclick="toggleSort('type')"><span class="th-inner"><span class="th-lbl">Type</span><span class="sort-icon" data-sort="type">⇅</span></span></th>
+                <th class="sys-head th-center sortable" onclick="toggleSort('system')"><span class="th-inner"><span class="th-lbl">System</span><span class="sort-icon" data-sort="system">⇅</span></span></th>
+                <th class="subject-head sortable" onclick="toggleSort('subject')"><span class="th-inner"><span class="th-lbl">Subject</span><span class="sort-icon" data-sort="subject">⇅</span></span></th>
+                <th class="date-head th-center sortable" onclick="toggleSort('vietur_hard')"><span class="th-inner"><span class="th-lbl">Package<br><span class="nowrap">Hard Copy</span></span><span class="sort-icon" data-sort="vietur_hard">⇅</span></span></th>
+                <th class="date-head th-center sortable" onclick="toggleSort('deadline_calc')"><span class="th-inner"><span class="th-lbl">JCJV<br>Deadline</span><span class="sort-icon" data-sort="deadline_calc">⇅</span></span></th>
+                <th class="status-head th-center sortable" onclick="toggleSort('jcjv_status')"><span class="th-inner"><span class="th-lbl">JCJV<br>Status</span><span class="sort-icon" data-sort="jcjv_status">⇅</span></span></th>
+                <th class="date-head th-center sortable" onclick="toggleSort('jcjv_hard')"><span class="th-inner"><span class="th-lbl">JCJV<br><span class="nowrap">Hard Copy</span></span><span class="sort-icon" data-sort="jcjv_hard">⇅</span></span></th>
+                <th class="status-head th-center sortable" onclick="toggleSort('employer_status')"><span class="th-inner"><span class="th-lbl">Employer<br>Status</span><span class="sort-icon" data-sort="employer_status">⇅</span></span></th>
+                <th class="date-head th-center sortable" onclick="toggleSort('employer_hard')"><span class="th-inner"><span class="th-lbl">Employer<br><span class="nowrap">Hard Copy</span></span><span class="sort-icon" data-sort="employer_hard">⇅</span></span></th>
+                <th class="holder-head th-center sortable" onclick="toggleSort('current_holder')"><span class="th-inner"><span class="th-lbl">Holder /<br>Workflow</span><span class="sort-icon" data-sort="current_holder">⇅</span></span></th>
+                <th class="resp-head th-center sortable" onclick="toggleSort('response')"><span class="th-inner"><span class="th-lbl">Response<br>Status</span><span class="sort-icon" data-sort="response">⇅</span></span></th>
+                <th class="delay-head th-right sortable" onclick="toggleSort('delayed')"><span class="th-inner"><span class="th-lbl">Delayed<br>Days</span><span class="sort-icon" data-sort="delayed">⇅</span></span></th>
               </tr>
             </thead>
             <tbody id="tbody">
-              <tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr>
+              <tr class="skeleton-row"><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td><td><span class="sk-line ltia-skeleton"></span></td></tr>
             </tbody>
           </table>
         </div>
@@ -2266,7 +2381,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
       if (status && message) status.textContent = message;
       var body = document.getElementById('tbody');
       if (body && body.querySelector('.skeleton-row')) {
-        body.innerHTML = '<tr><td colspan="15" class="empty">' +
+        body.innerHTML = '<tr><td colspan="14" class="empty">' +
           (message || 'Unable to load Excel data. Please refresh the page.') +
           '</td></tr>';
       }
@@ -2354,6 +2469,39 @@ function packagePill(x) {
   if (x.package_owner === 'Vietur') return '<span class="pkg-pill vietur">5.10 · Vietur</span>';
   if (x.package_owner === 'ETC') return '<span class="pkg-pill etc">5.11 · ETC</span>';
   return '<span class="pkg-pill other">—</span>';
+}
+function typeBadge(t) {
+  const s = String(t || '').trim();
+  if (!s) return '<span class="muted">—</span>';
+  const cls = s === 'RFA' ? 'rfa' : s === 'RFA-SDS' ? 'rfa-sds' : s === 'RFI' ? 'rfi' : 'other';
+  return `<span class="type-pill ${cls}">${esc(s)}</span>`;
+}
+function systemToneIndex(tok) {
+  const s = String(tok || '').toUpperCase();
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h) % 6;
+}
+function systemBadges(raw, limit = 0) {
+  const toks = systemTokens(raw);
+  if (!toks.length) return '<span class="muted">—</span>';
+  const shown = limit > 0 ? toks.slice(0, limit) : toks;
+  const extra = limit > 0 && toks.length > limit ? `<span class="sys-tag s4">+${toks.length - limit}</span>` : '';
+  return `<div class="system-chips">${shown.map(t => `<span class="sys-tag s${systemToneIndex(t)}">${esc(t)}</span>`).join('')}${extra}</div>`;
+}
+function holderBadge(h) {
+  const s = String(h || '').trim();
+  if (!s) return '<span class="muted">—</span>';
+  let cls = 'h-withdrawn';
+  if (s === 'JCJV') cls = 'h-jcjv';
+  else if (s === 'Employer') cls = 'h-employer';
+  else if (s === 'Vietur - Resubmission') cls = 'h-resub-vietur';
+  else if (s === 'ETC - Resubmission') cls = 'h-resub-etc';
+  else if (s === 'Closed') cls = 'h-closed';
+  return `<span class="holder-pill ${cls}"><span class="holder-dot"></span>${esc(s)}</span>`;
 }
 function datev(s) { return s || '—'; }
 function employerResponseDays(x) {
@@ -3006,12 +3154,14 @@ function render() {
     const supClass = scopeMode === 'all' && x.is_superseded ? ' class="row-superseded"' : '';
     const supBadge = scopeMode === 'all' && x.is_superseded ? '<span class="sup-tag" title="Superseded by newer revision">SUP</span>' : '';
     const dval = rowDelayedDays(x);
+    const delayHtml = isWithdrawnChanged(x)
+      ? ''
+      : (dval !== '' ? (dval === '—' ? '<span class="muted">—</span>' : `<span class="delay-val">${dval}</span>`) : '');
     return `<tr${supClass} onclick="openModalById('${esc(x._id)}')">
       <td class="row-no">${index + 1}</td>
       <td class="ref">${esc(x.ref)}${supBadge}</td>
-      <td class="pkg-cell">${packagePill(x)}</td>
-      <td>${esc(x.type)}</td>
-      <td class="system-cell">${esc(systemTokens(x.system).join('\n') || '—')}</td>
+      <td class="type-cell">${typeBadge(x.type)}</td>
+      <td class="system-cell">${systemBadges(x.system)}</td>
       <td class="subject">${esc(subjectText(x))}</td>
       <td class="date-col">${datev(x.vietur_hard)}</td>
       <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.deadline_calc)}</td>
@@ -3019,11 +3169,11 @@ function render() {
       <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.jcjv_hard)}</td>
       <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.employer_status)}</td>
       <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.employer_hard)}</td>
-      <td class="holder">${esc(x.current_holder)}</td>
-      <td>${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
-      <td class="center">${isWithdrawnChanged(x) ? '' : (dval !== '' ? (dval === '—' ? '—' : `<b>${dval}</b>`) : '')}</td>
+      <td class="holder-cell">${holderBadge(x.current_holder)}</td>
+      <td class="resp-cell">${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
+      <td class="delay-cell">${delayHtml}</td>
     </tr>`;
-  }).join('') : '<tr><td colspan="15" class="empty">No documents match the selected filters.</td></tr>';
+  }).join('') : '<tr><td colspan="14" class="empty">No documents match the selected filters.</td></tr>';
 
   const unitLabel = scopeMode === 'latest' ? 'active documents' : 'document records';
   document.getElementById('countText').textContent = `Showing ${tableRows.length.toLocaleString()} of ${latest.length.toLocaleString()} ${unitLabel}`;
@@ -3126,7 +3276,7 @@ function openModalRecord(x) {
   document.getElementById('vieturDetails').innerHTML =
     drow('Document Reference No.', esc(x.ref)) +
     drow('Package / Owner', packagePill(x)) +
-    drow('System / Type', esc(`${systemTokens(x.system).join(', ') || '—'} / ${x.type}`)) +
+    drow('Type / System', `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">${typeBadge(x.type)}${systemBadges(x.system)}</div>`) +
     drow(showBothSubj ? 'Subject (EN)' : 'Subject', esc(x.subject || x.subject_vi)) +
     (showBothSubj ? drow('Tiêu đề (VI)', esc(x.subject_vi)) : '') +
     drow('Soft copy', datev(x.vietur_soft)) +
@@ -3168,7 +3318,7 @@ function openModalRecord(x) {
     drow('Resubmit deadline', datev(x.resub_deadline)) +
     drow('Actual resubmission', datev(x.actual_resub)) +
     drow('Delayed days', resubDelayedDays(x) !== '' ? `<b>${resubDelayedDays(x)}d</b>` : '—') +
-    drow('Current holder', esc(x.current_holder));
+    drow('Current holder', holderBadge(x.current_holder));
 
   const related = Array.isArray(x.related) ? x.related : [];
   document.getElementById('relatedPanel').innerHTML = related.length
@@ -3327,27 +3477,29 @@ function getPrintMeta() {
   return { rows, line: parts.join(' | ') };
 }
 function printRowsHTML(rows) {
-  return rows.map((x, index) => `<tr>
-    <td class="center">${index + 1}</td>
-    <td class="ref">${esc(x.ref)}</td>
-    <td>${esc(x.package_owner === 'Vietur' ? '5.10 · Vietur' : x.package_owner === 'ETC' ? '5.11 · ETC' : '—')}</td>
-    <td>${esc(x.type)}</td>
-    <td class="system-cell"><b>${esc(systemTokens(x.system).join('\n') || '—')}</b></td>
-    <td class="subject">${esc(subjectText(x))}</td>
-    <td>${datev(x.vietur_hard)}</td>
-    <td>${isWithdrawnChanged(x) ? '' : datev(x.deadline_calc)}</td>
-    <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.jcjv_status_display)}</td>
-    <td>${isWithdrawnChanged(x) ? '' : datev(x.jcjv_hard)}</td>
-    <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.employer_status)}</td>
-    <td>${isWithdrawnChanged(x) ? '' : datev(x.employer_hard)}</td>
-    <td class="holder">${esc(x.current_holder || '—')}</td>
-    <td>${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
-    <td class="center">${isWithdrawnChanged(x) ? '' : (rowDelayedDays(x) !== '' ? (rowDelayedDays(x) === '—' ? '—' : `<b>${rowDelayedDays(x)}</b>`) : '')}</td>
-  </tr>`).join('');
+  return rows.map((x, index) => {
+    const dval = rowDelayedDays(x);
+    return `<tr>
+      <td class="center">${index + 1}</td>
+      <td class="ref">${esc(x.ref)}</td>
+      <td class="center">${typeBadge(x.type)}</td>
+      <td class="center">${systemBadges(x.system)}</td>
+      <td class="subject">${esc(subjectText(x))}</td>
+      <td class="center">${datev(x.vietur_hard)}</td>
+      <td class="center">${isWithdrawnChanged(x) ? '' : datev(x.deadline_calc)}</td>
+      <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.jcjv_status_display)}</td>
+      <td class="center">${isWithdrawnChanged(x) ? '' : datev(x.jcjv_hard)}</td>
+      <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.employer_status)}</td>
+      <td class="center">${isWithdrawnChanged(x) ? '' : datev(x.employer_hard)}</td>
+      <td class="center">${holderBadge(x.current_holder)}</td>
+      <td class="center">${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
+      <td class="right">${isWithdrawnChanged(x) ? '' : (dval !== '' ? (dval === '—' ? '—' : `<b>${dval}</b>`) : '')}</td>
+    </tr>`;
+  }).join('');
 }
 function buildPrintDocument() {
   const { rows, line } = getPrintMeta();
-  const heads = '<tr><th>No.</th><th>Document Reference No.</th><th>Package</th><th>Type</th><th>System</th><th>Subject</th><th>Package Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th><th>Employer Status</th><th>Employer Hard Copy</th><th>Holder / Workflow</th><th>Response Status</th><th>Delayed Days</th></tr>';
+  const heads = '<tr><th>No.</th><th>Document Reference No.</th><th>Type</th><th>System</th><th>Subject</th><th>Package Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th><th>Employer Status</th><th>Employer Hard Copy</th><th>Holder / Workflow</th><th>Response Status</th><th>Delayed Days</th></tr>';
   const css = `
     @page{size:A4 landscape;margin:9mm 8mm 11mm}
     *{box-sizing:border-box}
@@ -3362,18 +3514,25 @@ function buildPrintDocument() {
     thead{display:table-header-group}
     tr{break-inside:avoid}
     th,td{border-bottom:1px solid #e4e8ef;padding:3.4px 3.5px;vertical-align:middle;line-height:1.22}
-    th{font-size:6.1pt;font-weight:780;text-align:left;border-bottom:1px solid #cfd6e3;white-space:normal}
-    th:nth-child(1),th:nth-child(2),th:nth-child(3),th:nth-child(4),th:nth-child(5),th:nth-child(6){background:#eef3ff;color:#2f5094}
-    th:nth-child(7){background:#e9f6e5;color:#2c5e21}
-    th:nth-child(8),th:nth-child(9),th:nth-child(10){background:#fff0e0;color:#7a4b10}
-    th:nth-child(11),th:nth-child(12){background:#fff7d6;color:#6c570c}
-    th:nth-child(13),th:nth-child(14),th:nth-child(15){background:#eef1f6;color:#394760}
-    th:nth-child(1){width:3.2%} th:nth-child(2){width:14.8%} th:nth-child(3){width:6.2%} th:nth-child(4){width:4.2%} th:nth-child(5){width:5.2%} th:nth-child(6){width:20.8%}
-    th:nth-child(7){width:6.2%} th:nth-child(8){width:6.2%} th:nth-child(9){width:5.0%} th:nth-child(10){width:6.2%}
-    th:nth-child(11){width:5.2%} th:nth-child(12){width:6.2%} th:nth-child(13){width:7.2%} th:nth-child(14){width:7.2%} th:nth-child(15){width:5.0%}
+    th{font-size:6.1pt;font-weight:780;text-align:center;border-bottom:1px solid #cfd6e3;white-space:normal}
+    th:nth-child(2),th:nth-child(5){text-align:left}
+    th:nth-child(1),th:nth-child(2),th:nth-child(3),th:nth-child(4),th:nth-child(5){background:#eef3ff;color:#2f5094}
+    th:nth-child(6){background:#e9f6e5;color:#2c5e21}
+    th:nth-child(7),th:nth-child(8),th:nth-child(9){background:#fff0e0;color:#7a4b10}
+    th:nth-child(10),th:nth-child(11){background:#fff7d6;color:#6c570c}
+    th:nth-child(12),th:nth-child(13),th:nth-child(14){background:#eef1f6;color:#394760}
+    th:nth-child(1){width:3.0%} th:nth-child(2){width:15.2%} th:nth-child(3){width:4.8%} th:nth-child(4){width:5.6%} th:nth-child(5){width:24.2%}
+    th:nth-child(6){width:6.2%} th:nth-child(7){width:6.2%} th:nth-child(8){width:4.8%} th:nth-child(9){width:6.2%}
+    th:nth-child(10){width:5.0%} th:nth-child(11){width:6.2%} th:nth-child(12){width:8.0%} th:nth-child(13){width:7.2%} th:nth-child(14){width:4.4%}
     td{white-space:nowrap;overflow:hidden;text-overflow:clip}
-    td:nth-child(2),td:nth-child(5),td:nth-child(6),td:nth-child(13),td:nth-child(14){white-space:normal;overflow:visible;overflow-wrap:anywhere}
-    .ref{font-weight:750;color:#243552}.subject{color:#3d4a5f}.holder{font-weight:700;color:#38465e}.center{text-align:center}
+    td:nth-child(2),td:nth-child(4),td:nth-child(5),td:nth-child(12),td:nth-child(13){white-space:normal;overflow:visible;overflow-wrap:anywhere}
+    .ref{font-weight:750;color:#1f3354}.subject{color:#3d4a5f}.center{text-align:center}.right{text-align:right}
+    .system-chips{display:inline-flex;flex-wrap:wrap;gap:2px;justify-content:center}
+    .type-pill,.sys-tag,.holder-pill{display:inline-flex;align-items:center;gap:3px;border-radius:3px;padding:1px 4px;font-weight:750;font-size:5.8pt;line-height:1.15;border:1px solid #d5dde9}
+    .type-pill.rfa{background:#eaf1ff;color:#204696}.type-pill.rfa-sds{background:#e6f5f3;color:#155c56}.type-pill.rfi{background:#f0ecfb;color:#4d358c}
+    .sys-tag.s0{background:#ebf3ff;color:#1e4b8f}.sys-tag.s1{background:#e6f5f4;color:#155c59}.sys-tag.s2{background:#eaf6ec;color:#1f5c31}.sys-tag.s3{background:#fdf4e3;color:#7d4e10}.sys-tag.s4{background:#eff0fc;color:#3e428a}.sys-tag.s5{background:#fcedeb;color:#8a352d}
+    .holder-dot{display:none}
+    .holder-pill.h-jcjv{background:#fff3df;color:#8a4c09}.holder-pill.h-employer{background:#e5f5f2;color:#135d53}.holder-pill.h-resub-vietur{background:#fdeceb;color:#992c24}.holder-pill.h-resub-etc{background:#fff0e5;color:#964112}.holder-pill.h-closed{background:#e8f7ec;color:#1a6432}.holder-pill.h-withdrawn{background:#eef1f6;color:#515e73}
     .badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:4px;color:#fff;font-weight:800;font-size:6.2pt}
     .badge.A{background:#238746}.badge.B{background:#b77209}.badge.C{background:#c23f35}.badge.other{background:#5d6b82}
     .pill{display:inline-block;border-radius:4px;padding:2px 5px;font-weight:750;font-size:6pt;line-height:1.15}
@@ -3519,7 +3678,7 @@ function renderWatchlist(rows) {
   panel.innerHTML = `<table class="watch-table">
     <thead><tr>
       <th>Document Reference No.</th>
-      <th>Package</th>
+      <th>Type</th>
       <th>System</th>
       <th class="watch-col-subj">Subject</th>
       <th>${statusColHead}</th>
@@ -3527,15 +3686,15 @@ function renderWatchlist(rows) {
     </tr></thead>
     <tbody>
       ${shown.map(x => {
-        const sysTxt = systemTokens(x.system).slice(0, 2).join(', ') + (systemTokens(x.system).length > 2 ? '…' : '') || '—';
+        const sysHtml = systemBadges(x.system, 2);
         if (watchTab === 'jcjv') {
           const metric = x.jcjv_sla_band === 'overdue'
             ? `<span class="kpi-warn-text">+${x.response_delay_calc}d late</span>`
             : `<span class="kpi-amber-text">${x.jcjv_days_calc}d / 21d</span>`;
           return `<tr onclick="openModalById('${esc(x._id)}')">
             <td class="watch-ref">${esc(x.ref)}</td>
-            <td>${packagePill(x)}</td>
-            <td><b>${esc(sysTxt)}</b></td>
+            <td>${typeBadge(x.type)}</td>
+            <td>${sysHtml}</td>
             <td class="watch-subj watch-col-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
             <td>${datev(x.deadline_calc)} &nbsp; ${responsePill(x)}</td>
             <td class="num-col">${metric}</td>
@@ -3544,8 +3703,8 @@ function renderWatchlist(rows) {
         const d = Number(resubDelayedDays(x) || 0);
         return `<tr onclick="openModalById('${esc(x._id)}')">
           <td class="watch-ref">${esc(x.ref)}</td>
-          <td>${packagePill(x)}</td>
-          <td><b>${esc(sysTxt)}</b></td>
+          <td>${typeBadge(x.type)}</td>
+          <td>${sysHtml}</td>
           <td class="watch-subj watch-col-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
           <td>${badge(x.employer_status)} &nbsp; <span class="muted">Due ${datev(x.resub_deadline)}</span></td>
           <td class="num-col">${d > 0 ? `<span class="kpi-warn-text">${d}d</span>` : '—'}</td>
@@ -3555,7 +3714,7 @@ function renderWatchlist(rows) {
   </table>
   <div class="watch-mobile-list">
     ${shown.map(x => {
-      const sysTxt = systemTokens(x.system).slice(0, 2).join(', ') + (systemTokens(x.system).length > 2 ? '…' : '') || '—';
+      const sysHtml = systemBadges(x.system, 2);
       if (watchTab === 'jcjv') {
         const metric = x.jcjv_sla_band === 'overdue'
           ? `<span class="kpi-warn-text">+${x.response_delay_calc}d late</span>`
@@ -3563,14 +3722,14 @@ function renderWatchlist(rows) {
         return `<div class="watch-m-row" onclick="openModalById('${esc(x._id)}')">
           <div class="watch-m-top"><span class="watch-m-ref">${esc(x.ref)}</span><span class="watch-m-metric">${metric}</span></div>
           <div class="watch-m-sub">${esc(subjectText(x))}</div>
-          <div class="watch-m-meta">${packagePill(x)}<span><b>${esc(sysTxt)}</b></span><span>${datev(x.deadline_calc)}</span>${responsePill(x)}</div>
+          <div class="watch-m-meta">${typeBadge(x.type)}${sysHtml}<span>${datev(x.deadline_calc)}</span>${responsePill(x)}</div>
         </div>`;
       }
       const d = Number(resubDelayedDays(x) || 0);
       return `<div class="watch-m-row" onclick="openModalById('${esc(x._id)}')">
         <div class="watch-m-top"><span class="watch-m-ref">${esc(x.ref)}</span><span class="watch-m-metric">${d > 0 ? `<span class="kpi-warn-text">${d}d late</span>` : '—'}</span></div>
         <div class="watch-m-sub">${esc(subjectText(x))}</div>
-        <div class="watch-m-meta">${packagePill(x)}<span><b>${esc(sysTxt)}</b></span>${badge(x.employer_status)}<span>Due ${datev(x.resub_deadline)}</span></div>
+        <div class="watch-m-meta">${typeBadge(x.type)}${sysHtml}${badge(x.employer_status)}<span>Due ${datev(x.resub_deadline)}</span></div>
       </div>`;
     }).join('')}
   </div>
@@ -4235,14 +4394,13 @@ function renderAnalysisDrillRows() {
     <div class="analysis-drill-main">
       <div class="analysis-drill-top">
         <span class="analysis-drill-ref">${esc(x.ref)}</span>
-        ${packagePill(x)}
-        <span class="pill pending">${esc(x.type)}</span>
-        ${systemTokens(x.system).length ? `<span class="muted" style="font-size:11.5px;font-weight:700">${esc(systemTokens(x.system).join(' · '))}</span>` : ''}
+        ${typeBadge(x.type)}
+        ${systemBadges(x.system, 3)}
       </div>
       <div class="analysis-drill-sub">${esc(subjectText(x))}</div>
     </div>
     <div class="analysis-drill-meta">
-      <span class="analysis-drill-holder">${esc(x.current_holder)}</span>
+      ${holderBadge(x.current_holder)}
       <div class="analysis-drill-badges">
         ${x.jcjv_status_display ? badge(x.jcjv_status_display) : ''}
         ${x.employer_status ? badge(x.employer_status) : ''}
