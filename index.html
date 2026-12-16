@@ -902,7 +902,7 @@ body.view-analysis .toolbar-legend{display:none}
   min-width:0;
   align-items:stretch;
 }
-.analysis-grid.ratio-wide{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+.analysis-grid.ratio-wide{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}
 .analysis-grid.equal-col{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .analysis-card{
@@ -922,12 +922,14 @@ body.view-analysis .toolbar-legend{display:none}
   justify-content:space-between;
   gap:12px;
   flex-wrap:wrap;
+  flex:0 0 auto;
 }
-.card-header-copy{min-width:0;flex:1 1 220px}
+.card-header-copy{min-width:0;flex:0 0 auto}
+.card-header-row > .card-header-copy{flex:1 1 220px}
 .analysis-card h3{
   font-size:16.5px;
   color:#1f2b3d;
-  margin:2px 0 3px;
+  margin:0 0 3px;
   font-weight:800;
   line-height:1.25;
 }
@@ -943,13 +945,19 @@ body.view-analysis .toolbar-legend{display:none}
   min-width:0;
   margin-top:12px;
   flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
 }
-#monthlyChart{min-height:285px}
-#resubChart,#employerChart{min-height:215px}
-#keywordChart{min-height:295px}
+.chart-area > .apex-mount,
+.horizontal-chart > .apex-mount{width:100%;min-width:0}
+#monthlyChart{min-height:275px}
+#resubChart{min-height:190px}
+#employerChart{min-height:220px}
+#keywordChart{min-height:275px}
 .chart-summary-line{
-  margin-top:auto;
-  padding-top:10px;
+  margin-top:10px;
+  padding-top:9px;
   border-top:1px solid #edf0f5;
   display:flex;
   justify-content:space-between;
@@ -959,6 +967,7 @@ body.view-analysis .toolbar-legend{display:none}
   font-size:12px;
   color:var(--muted);
   font-variant-numeric:tabular-nums;
+  flex:0 0 auto;
 }
 .chart-summary-line strong{color:#243552}
 
@@ -999,6 +1008,51 @@ body.view-analysis .toolbar-legend{display:none}
 .watch-table tbody tr:last-child td{border-bottom:0}
 .watch-ref{font-weight:750;color:#244894;white-space:nowrap}
 .watch-subj{color:#3f4d64;max-width:440px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watch-mobile-list{display:none}
+.watch-m-row{
+  padding:10px 12px;
+  border-bottom:1px solid #eef1f7;
+  cursor:pointer;
+  transition:background-color .1s ease;
+}
+.watch-m-row:last-child{border-bottom:0}
+.watch-m-row:hover{background:#f3f7ff}
+.watch-m-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+}
+.watch-m-ref{
+  font-size:12.5px;
+  font-weight:750;
+  color:#244894;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.watch-m-metric{
+  font-size:12px;
+  white-space:nowrap;
+  flex:0 0 auto;
+  font-variant-numeric:tabular-nums;
+}
+.watch-m-sub{
+  margin-top:3px;
+  font-size:12px;
+  color:#4a586f;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.watch-m-meta{
+  margin-top:6px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  font-size:11.5px;
+  color:var(--muted);
+}
 .watch-foot{
   padding:8px 12px;
   background:#fafcff;
@@ -1057,12 +1111,12 @@ body.view-analysis .toolbar-legend{display:none}
 /* Balanced Donut + Interactive Breakdown Layout (eliminates empty side voids & clipping) */
 .donut-split{
   display:grid;
-  grid-template-columns:220px minmax(0,1fr);
+  grid-template-columns:224px minmax(0,1fr);
   align-items:center;
-  gap:18px;
+  gap:22px;
   margin-top:14px;
   flex:1 1 auto;
-  min-height:245px;
+  min-height:224px;
 }
 .donut-ring-box{
   width:220px;
@@ -1496,6 +1550,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .toolbar-legend{justify-content:flex-start;flex-wrap:wrap}
   .toolbar-search-row{flex-wrap:wrap}
   .toolbar-controls{flex-wrap:wrap}
+  .donut-split{grid-template-columns:196px minmax(0,1fr);gap:14px}
+  .donut-ring-box{width:196px;min-height:196px}
 }
 
 @media screen and (max-width:1050px){
@@ -1536,6 +1592,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .multi-filter-btn:after{right:8px;width:5px;height:5px}
   .qf-hint{display:none}
   .watch-table th,.watch-table td{padding:8px 8px;font-size:12px}
+  .watch-table .watch-col-subj{display:none}
   .watch-subj{max-width:155px}
 
   /* Compact 5-column KPI row on tablet (matching .backup baseline) */
@@ -1727,9 +1784,9 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .analysis-kpi strong{font-size:22px}
   .analysis-card{padding:14px 13px;border-radius:10px}
   .analysis-card h3{font-size:15.5px}
-  .watch-wrap{overflow-x:auto}
-  .watch-table{min-width:560px}
-  .watch-subj{max-width:170px}
+  .watch-wrap{overflow:hidden}
+  .watch-table{display:none}
+  .watch-mobile-list{display:block}
   .donut-split{grid-template-columns:minmax(0,1fr);gap:12px;min-height:auto}
   .donut-ring-box{width:200px;min-height:200px}
   #monthlyChart{min-height:260px}
@@ -3464,7 +3521,7 @@ function renderWatchlist(rows) {
       <th>Document Reference No.</th>
       <th>Package</th>
       <th>System</th>
-      <th>Subject</th>
+      <th class="watch-col-subj">Subject</th>
       <th>${statusColHead}</th>
       <th class="num-col">${lastColHead}</th>
     </tr></thead>
@@ -3479,7 +3536,7 @@ function renderWatchlist(rows) {
             <td class="watch-ref">${esc(x.ref)}</td>
             <td>${packagePill(x)}</td>
             <td><b>${esc(sysTxt)}</b></td>
-            <td class="watch-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
+            <td class="watch-subj watch-col-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
             <td>${datev(x.deadline_calc)} &nbsp; ${responsePill(x)}</td>
             <td class="num-col">${metric}</td>
           </tr>`;
@@ -3489,13 +3546,34 @@ function renderWatchlist(rows) {
           <td class="watch-ref">${esc(x.ref)}</td>
           <td>${packagePill(x)}</td>
           <td><b>${esc(sysTxt)}</b></td>
-          <td class="watch-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
+          <td class="watch-subj watch-col-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
           <td>${badge(x.employer_status)} &nbsp; <span class="muted">Due ${datev(x.resub_deadline)}</span></td>
           <td class="num-col">${d > 0 ? `<span class="kpi-warn-text">${d}d</span>` : '—'}</td>
         </tr>`;
       }).join('')}
     </tbody>
   </table>
+  <div class="watch-mobile-list">
+    ${shown.map(x => {
+      const sysTxt = systemTokens(x.system).slice(0, 2).join(', ') + (systemTokens(x.system).length > 2 ? '…' : '') || '—';
+      if (watchTab === 'jcjv') {
+        const metric = x.jcjv_sla_band === 'overdue'
+          ? `<span class="kpi-warn-text">+${x.response_delay_calc}d late</span>`
+          : `<span class="kpi-amber-text">${x.jcjv_days_calc}d / 21d</span>`;
+        return `<div class="watch-m-row" onclick="openModalById('${esc(x._id)}')">
+          <div class="watch-m-top"><span class="watch-m-ref">${esc(x.ref)}</span><span class="watch-m-metric">${metric}</span></div>
+          <div class="watch-m-sub">${esc(subjectText(x))}</div>
+          <div class="watch-m-meta">${packagePill(x)}<span><b>${esc(sysTxt)}</b></span><span>${datev(x.deadline_calc)}</span>${responsePill(x)}</div>
+        </div>`;
+      }
+      const d = Number(resubDelayedDays(x) || 0);
+      return `<div class="watch-m-row" onclick="openModalById('${esc(x._id)}')">
+        <div class="watch-m-top"><span class="watch-m-ref">${esc(x.ref)}</span><span class="watch-m-metric">${d > 0 ? `<span class="kpi-warn-text">${d}d late</span>` : '—'}</span></div>
+        <div class="watch-m-sub">${esc(subjectText(x))}</div>
+        <div class="watch-m-meta">${packagePill(x)}<span><b>${esc(sysTxt)}</b></span>${badge(x.employer_status)}<span>Due ${datev(x.resub_deadline)}</span></div>
+      </div>`;
+    }).join('')}
+  </div>
   <div class="watch-foot">
     <span>Showing ${shown.length} of ${list.length.toLocaleString()} priority item${list.length === 1 ? '' : 's'}</span>
     ${list.length > CAP ? `<button type="button" class="watch-more-btn" onclick="openAnalysisDrill('${watchTab === 'jcjv' ? 'JCJV Overdue & Due Soon (15–21d)' : 'Open Resubmissions (Not Submitted)'}', '${watchTab === 'jcjv' ? 'watch:jcjv' : 'watch:resub'}')">View all ${list.length.toLocaleString()}</button>` : ''}
@@ -3526,7 +3604,7 @@ function renderMonthlyChart(rows) {
   mountAnalysisChart('monthlyChart', {
     chart: {
       type: 'bar',
-      height: window.innerWidth <= 640 ? 255 : 290,
+      height: window.innerWidth <= 640 ? 250 : 275,
       toolbar: { show: false },
       fontFamily: 'inherit',
       animations: { enabled: true, easing: 'easeinout', speed: 400 },
@@ -3596,7 +3674,7 @@ function renderDonut(id, items, opts = {}) {
   }).join('')}${noteHtml}</div>`;
 
   const ringEl = document.getElementById(id + 'Ring');
-  const ringSize = window.innerWidth <= 700 ? 200 : 216;
+  const ringSize = window.innerWidth <= 700 ? 196 : window.innerWidth <= 1340 ? 196 : 216;
   mountAnalysisChart(id, {
     chart: {
       type: 'donut',
@@ -3684,7 +3762,7 @@ function renderBars(id, items, fallbackColor, opts = {}) {
   mountAnalysisChart(id, {
     chart: {
       type: 'bar',
-      height: Math.max(200, ordered.length * 46 + 32),
+      height: Math.max(opts.minHeight || 190, ordered.length * (opts.rowHeight || 46) + 28),
       toolbar: { show: false },
       fontFamily: 'inherit',
       animations: { enabled: true, speed: 350 },
@@ -3771,7 +3849,7 @@ function renderEmployerPanel(rows) {
       { label: '15–30 days', key: 'empwait:15-30', color: '#3d82a8', value: empWait.filter(x => x.employer_wait_days >= 15 && x.employer_wait_days <= 30).length },
       { label: '≤ 14 days', key: 'empwait:0-14', color: '#2b9c8c', value: empWait.filter(x => x.employer_wait_days <= 14).length }
     ];
-    renderBars('employerChart', buckets, '#297499', { preserveOrder: true, emptyText: 'No documents currently awaiting Employer decision.' });
+    renderBars('employerChart', buckets, '#297499', { preserveOrder: true, minHeight: 235, rowHeight: 44, emptyText: 'No documents currently awaiting Employer decision.' });
     if (sumEl) {
       if (empWait.length) {
         const vals = empWait.map(x => x.employer_wait_days);
@@ -3797,7 +3875,7 @@ function renderEmployerPanel(rows) {
       value: rows.filter(x => canonicalResponseStatus(x.employer_status) === code).length
     }))
     .sort((a, b) => (statusOrder[a.code] || 99) - (statusOrder[b.code] || 99));
-  renderBars('employerChart', es, '#248f68');
+  renderBars('employerChart', es, '#248f68', { minHeight: 235, rowHeight: 50 });
   if (sumEl) {
     const issued = es.reduce((a, b) => a + b.value, 0);
     const awaiting = rows.filter(x => x.current_holder === 'Employer').length;
@@ -3817,7 +3895,7 @@ function renderKeywordTreemap(items) {
   const sorted = items.slice().sort((a, b) => b.value - a.value);
   const palette = analysisPalette();
   const width = root.clientWidth || 640;
-  const height = width < 420 ? 260 : width < 720 ? 285 : 300;
+  const height = width < 420 ? 250 : width < 720 ? 270 : 280;
 
   mountAnalysisChart('keywordChart', {
     chart: {
@@ -4059,7 +4137,7 @@ function renderAnalysis(rows) {
     { label: '8–14 days late', key: 'delay:8-14', color: '#d88c2c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 8 && Number(resubDelayedDays(x) || 0) <= 14).length },
     { label: '1–7 days late', key: 'delay:1-7', color: '#2b9c8c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 1 && Number(resubDelayedDays(x) || 0) <= 7).length }
   ];
-  renderBars('resubChart', delays, '#c45047', { preserveOrder: true, emptyText: 'No overdue resubmissions in this selection.' });
+  renderBars('resubChart', delays, '#c45047', { preserveOrder: true, minHeight: 190, rowHeight: 50, emptyText: 'No overdue resubmissions in this selection.' });
   const resubSumEl = document.getElementById('resubSummaryLine');
   if (resubSumEl) {
     const validDelays = resubPool.map(x => Number(resubDelayedDays(x) || 0)).filter(d => d > 0);
