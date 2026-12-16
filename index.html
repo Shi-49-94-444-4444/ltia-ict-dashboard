@@ -1274,8 +1274,15 @@ body.table-compact .pic-tag{height:18px;font-size:10.5px;padding:0 5px}
 .horizontal-chart > .apex-mount{width:100%;min-width:0}
 #monthlyChart{min-height:275px}
 #resubChart{min-height:190px}
-#employerChart{min-height:220px}
-#keywordChart{min-height:275px}
+#employerChart{height:248px;min-height:248px}
+#keywordChart{min-height:286px;justify-content:flex-start}
+@media screen and (max-width:720px){
+  #keywordChart{min-height:270px}
+}
+@media screen and (max-width:640px){
+  #monthlyChart{min-height:250px}
+  #keywordChart{min-height:250px}
+}
 .chart-summary-line{
   margin-top:10px;
   padding-top:9px;
@@ -2758,6 +2765,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 
 <script id="initial-dashboard-loading-control">
 (function () {
+  var isViInit = false;
+  try { isViInit = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
   var skeletonBody = document.getElementById('tbody');
   if (skeletonBody) {
     var skeletonTemplate = skeletonBody.querySelector('.skeleton-row');
@@ -2773,25 +2782,31 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     document.body.classList.toggle('data-error', !ok);
     document.body.classList.toggle('data-ready', !!ok);
     if (!ok) {
+      var viNow = isViInit;
+      try { viNow = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
       var status = document.getElementById('dataStatus');
       if (status && message) status.textContent = message;
       var body = document.getElementById('tbody');
       if (body && body.querySelector('.skeleton-row')) {
         body.innerHTML = '<tr><td colspan="14" class="empty">' +
-          (message || 'Unable to load Excel data. Please refresh the page.') +
+          (message || (viNow ? 'Không thể tải dữ liệu Excel. Vui lòng tải lại trang.' : 'Unable to load Excel data. Please refresh the page.')) +
           '</td></tr>';
       }
     }
   };
   window.setTimeout(function () {
     if (!window.__ltiaInitialLoadDone) {
+      var viNow = isViInit;
+      try { viNow = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
       var status = document.getElementById('dataStatus');
-      if (status) status.textContent = 'Still loading Excel…';
+      if (status) status.textContent = viNow ? 'Vẫn đang tải Excel…' : 'Still loading Excel…';
     }
   }, 12000);
   window.setTimeout(function () {
     if (!window.__ltiaInitialLoadDone) {
-      window.__ltiaFinishInitialLoad(false, 'Excel load timed out. Please refresh the page.');
+      var viNow = isViInit;
+      try { viNow = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
+      window.__ltiaFinishInitialLoad(false, viNow ? 'Quá thời gian tải Excel. Vui lòng tải lại trang.' : 'Excel load timed out. Please refresh the page.');
     }
   }, 45000);
 })();
@@ -2800,8 +2815,10 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 <script>
 window.__ltiaScriptFailure = function (label) {
   console.error('[LTIA Dashboard] Failed to load dependency:', label);
+  var viNow = false;
+  try { viNow = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
   var status = document.getElementById('dataStatus');
-  if (status) status.textContent = label + ' unavailable; retrying…';
+  if (status) status.textContent = viNow ? (label + ' tạm gián đoạn; đang thử lại…') : (label + ' unavailable; retrying…');
 };
 </script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
@@ -3308,6 +3325,11 @@ function applyLanguageUI() {
     populatePeriodOptions();
     render();
     if (document.getElementById('analysisDrillOverlay')?.classList.contains('show')) {
+      const titleEl = document.getElementById('analysisDrillTitle');
+      if (titleEl && currentDrillKey) {
+        currentDrillTitle = drillTitleForKey(currentDrillKey, currentDrillTitle);
+        titleEl.textContent = currentDrillTitle;
+      }
       renderAnalysisDrillRows();
     }
     if (document.getElementById('qualityOverlay')?.classList.contains('show')) {
@@ -3318,6 +3340,32 @@ function applyLanguageUI() {
     }
   } else {
     updateAllMultiLabels();
+    const vi = isVi();
+    if (document.body.classList.contains('is-loading')) {
+      const ds = document.getElementById('dataStatus');
+      if (ds) ds.textContent = t('loading_excel');
+    }
+    const ct = document.getElementById('countText');
+    if (ct) ct.textContent = vi ? 'Đang tải danh sách hồ sơ từ Excel…' : 'Loading workbook records…';
+    const cn = document.getElementById('dataCoverageNote');
+    if (cn) cn.textContent = vi ? 'Phạm vi dữ liệu: đang đọc ngày từ Excel…' : 'Data coverage: reading workbook dates…';
+    const af = document.getElementById('analysisFinding');
+    if (af) af.textContent = vi ? 'Đang tổng hợp dữ liệu Excel…' : 'Loading workbook summary…';
+    const as = document.getElementById('analysisScope');
+    if (as) as.textContent = vi ? 'Đang tải dữ liệu…' : 'Loading dataset…';
+    const ak = document.getElementById('analysisKpis');
+    if (ak) {
+      const skTitles = vi
+        ? ['HỒ SƠ HIỆN HÀNH', 'ĐANG CHỜ JCJV', 'ĐANG CHỜ CĐT', 'CHƯA NỘP LẠI']
+        : ['ACTIVE DOCUMENTS', 'UNDER JCJV REVIEW', 'PENDING EMPLOYER', 'OPEN RESUBMISSION'];
+      const skLoad = vi ? 'Đang tải…' : 'Loading…';
+      ak.querySelectorAll('.analysis-kpi').forEach((card, i) => {
+        const sm = card.querySelector('small');
+        const sp = card.querySelector('span');
+        if (sm && skTitles[i]) sm.textContent = skTitles[i];
+        if (sp) sp.textContent = skLoad;
+      });
+    }
   }
 }
 
@@ -3416,6 +3464,38 @@ function responseLabel(a) {
   if (s === 'Pending hard copy') return 'Chờ bản cứng';
   if (s.includes('Overdue')) return 'Quá hạn / Chờ';
   return s;
+}
+function resubAssessmentText(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const low = s.toLowerCase();
+  if (low.includes('not submit') || low.includes('not yet submit')) {
+    return isVi() ? 'Chưa nộp lại' : 'Not submitted yet';
+  }
+  if (low.includes('late')) {
+    return isVi() ? 'Nộp lại trễ hạn' : 'Late resubmission';
+  }
+  if (low.includes('timely')) {
+    return isVi() ? 'Nộp lại đúng hạn' : 'Timely resubmission';
+  }
+  if (low.includes('pending')) {
+    return isVi() ? 'Đang chờ' : 'Pending';
+  }
+  return s;
+}
+function resubAssessmentPill(x) {
+  const raw = String(x?.resub_assessment || '').trim();
+  if (!raw) return '<span class="muted">—</span>';
+  const lbl = resubAssessmentText(raw);
+  const low = raw.toLowerCase();
+  let cls = 'pending';
+  if (low.includes('timely')) cls = 'timely';
+  else if (low.includes('late')) cls = 'late';
+  else if (low.includes('not submit') || low.includes('not yet submit')) {
+    const d = Number(resubDelayedDays(x) || 0);
+    cls = d > 0 ? 'overdue' : 'neardue';
+  }
+  return `<span class="pill ${cls}">${esc(lbl)}</span>`;
 }
 function responsePill(x) {
   const a = x.response_assessment;
@@ -4477,7 +4557,7 @@ function renderLifecycleBar(x) {
     s2Sub = `${dt}${jcCode ? ` · ${codeWord} ${jcCode}` : ''}`;
   } else if (hasEmpDecision || closed || resub) {
     s2Cls = 'done';
-    s2Sub = jcCode ? `${vi ? 'Đã phát hành' : 'Issued'} · ${codeWord} ${jcCode}` : (vi ? 'Hoàn tất' : 'Completed');
+    s2Sub = jcCode ? `${vi ? 'Phát hành' : 'Issued'} · ${codeWord} ${jcCode}` : (vi ? 'Hoàn tất' : 'Completed');
   }
 
   if (x.pic) s2Sub = `${s2Sub} · ${picLabel(x.pic)}`;
@@ -4487,14 +4567,14 @@ function renderLifecycleBar(x) {
   if (wd) {
     s3Cls = hasEmpDecision ? 'done' : 'pending';
     s3Sub = hasEmpDecision
-      ? `${x.employer_hard || x.employer_email || (vi ? 'Đã phát hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`
+      ? `${x.employer_hard || x.employer_email || (vi ? 'Phát hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`
       : (vi ? 'Ngoài phạm vi' : 'Out of scope');
   } else if (x.current_holder === 'JCJV') {
     s3Cls = 'pending';
     s3Sub = vi ? 'Chờ JCJV' : 'Waiting for JCJV';
   } else if (hasEmpDecision && x.current_holder !== 'Employer') {
     s3Cls = 'done';
-    s3Sub = `${x.employer_hard || x.employer_email || (vi ? 'Đã phát hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`;
+    s3Sub = `${x.employer_hard || x.employer_email || (vi ? 'Phát hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`;
   } else if (x.current_holder === 'Employer') {
     s3Cls = isSuperseded ? 'pending' : 'active';
     s3Sub = isSuperseded
@@ -4589,7 +4669,7 @@ function openModalRecord(x) {
     drow(vi ? 'Gói thầu / Nhà thầu' : 'Package / Owner', packagePill(x)) +
     drow(vi ? 'Loại / Hệ thống' : 'Type / System', `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">${typeBadge(x.type)}${systemBadges(x.system)}</div>`) +
     drow(showBothSubj ? (vi ? 'Tiêu đề (EN)' : 'Subject (EN)') : (vi ? 'Tiêu đề' : 'Subject'), esc(x.subject || x.subject_vi)) +
-    (showBothSubj ? drow('Tiêu đề (VI)', esc(x.subject_vi)) : '') +
+    (showBothSubj ? drow(vi ? 'Tiêu đề (VI)' : 'Subject (VI)', esc(x.subject_vi)) : '') +
     drow(vi ? 'Bản mềm' : 'Soft copy', datev(x.vietur_soft)) +
     drow(vi ? 'Qua Email' : 'By Email', datev(x.vietur_email)) +
     drow(vi ? 'Nhận bản cứng' : 'Hard copy', datev(x.vietur_hard)) +
@@ -4643,7 +4723,7 @@ function openModalRecord(x) {
   document.getElementById('assessmentDetails').innerHTML =
     drow(vi ? 'Từ khóa' : 'Keyword', keywordExplanation(x)) +
     drow(vi ? 'Trạng thái phiên bản' : 'Revision state', revStateHtml) +
-    drow(vi ? 'Trạng thái nộp lại' : 'Resubmission status', esc(x.resub_assessment || '—')) +
+    drow(vi ? 'Trạng thái nộp lại' : 'Resubmission status', resubAssessmentPill(x)) +
     drow(vi ? 'Hạn nộp lại' : 'Resubmit deadline', datev(x.resub_deadline)) +
     drow(vi ? 'Ngày nộp lại thực tế' : 'Actual resubmission', datev(x.actual_resub)) +
     drow(vi ? 'Số ngày trễ' : 'Delayed days', resubDelayedDays(x) !== '' ? `<b>${resubDelayedDays(x)}${dayUnit}</b>` : '—') +
@@ -4766,7 +4846,7 @@ function openQualityModal() {
         <div class="dq-item" onclick="openModalById('${esc(it._id)}')">
           <div>
             <div class="dq-item-ref">${esc(it.ref)}</div>
-            <div class="dq-item-detail">${esc(it.detail)}</div>
+            <div class="dq-item-detail">${esc(vi ? (it.detail_vi || it.detail) : it.detail)}</div>
           </div>
           <div class="dq-item-loc">${esc(it.sheet)} · ${esc(String(it.row))}</div>
         </div>
@@ -4997,12 +5077,20 @@ function exportFilteredCsv() {
     showToast(t('toast_no_export'));
     return;
   }
-  const headers = [
-    'No.', 'Document Reference No.', 'Package', 'Type', 'System', 'Subject',
-    'Package Hard Copy', 'JCJV Deadline', 'JCJV Status', 'JCJV Hard Copy',
-    'Employer Status', 'Employer Hard Copy', 'Holder / Workflow', 'JCJV Assignee',
-    'Response Status', 'Delayed Days'
-  ];
+  const vi = isVi();
+  const headers = vi
+    ? [
+        'STT', 'Số hiệu hồ sơ', 'Gói thầu', 'Loại', 'Hệ thống', 'Tiêu đề',
+        'Nhận bản cứng', 'JCJV - Hạn trả lời', 'JCJV - Trạng thái', 'JCJV - Phát hành',
+        'CĐT - Trạng thái', 'CĐT - Phát hành', 'Đơn vị xử lý / Luồng', 'Phụ trách JCJV',
+        'Tiến độ phản hồi', 'Trễ (ngày)'
+      ]
+    : [
+        'No.', 'Document Reference No.', 'Package', 'Type', 'System', 'Subject',
+        'Package Hard Copy', 'JCJV Deadline', 'JCJV Status', 'JCJV Hard Copy',
+        'Employer Status', 'Employer Hard Copy', 'Holder / Workflow', 'JCJV Assignee',
+        'Response Status', 'Delayed Days'
+      ];
   const body = rows.map((x, idx) => [
     idx + 1,
     x.ref || '',
@@ -5016,9 +5104,9 @@ function exportFilteredCsv() {
     isWithdrawnChanged(x) ? '' : (x.jcjv_hard || ''),
     isWithdrawnChanged(x) ? '' : (x.employer_status || ''),
     isWithdrawnChanged(x) ? '' : (x.employer_hard || ''),
-    x.current_holder || '',
+    holderText(x.current_holder || ''),
     picLabel(x.pic),
-    isWithdrawnChanged(x) ? '' : (x.response_assessment || ''),
+    isWithdrawnChanged(x) ? '' : responseLabel(x.response_assessment || ''),
     isWithdrawnChanged(x) ? '' : (rowDelayedDays(x) === '—' ? '' : rowDelayedDays(x))
   ]);
   const csv = [headers, ...body]
@@ -5050,11 +5138,16 @@ function getPrintMeta() {
   if (activePackage !== 'all') parts.push(`${vi ? 'Gói thầu' : 'Package'}: ${activePackage === 'Vietur' ? '5.10 · Vietur' : '5.11 · ETC'}`);
   const add = (id, label, fmt = v => v) => { const v = mfState(id); if (v.length && !(id === 'periodFilter' && v[0] === 'all')) parts.push(`${label}: ${v.map(fmt).join(', ')}`); };
   add('typeFilter', vi ? 'Loại' : 'Type');
-  add('systemFilter', vi ? 'Hệ thống' : 'System');
+  add('systemFilter', vi ? 'Hệ thống' : 'System', v => v === UNASSIGNED_SYSTEM ? t('unassigned') : v);
   add('keywordFilter', vi ? 'Từ khóa' : 'Keyword');
   add('holderFilter', vi ? 'Đơn vị' : 'Holder', holderText);
-  add('workflowFilter', vi ? 'Tiến độ' : 'Workflow');
-  add('periodFilter', vi ? 'Thời gian' : 'Period');
+  const wfNames = vi
+    ? { over21: 'Đang xử lý (>21 ngày)', under21: 'Đang xử lý (≤21 ngày)', timely: 'Đúng hạn', late: 'Trễ hạn' }
+    : { over21: 'UR (>21D)', under21: 'UR (<=21D)', timely: 'Timely', late: 'Late' };
+  add('workflowFilter', vi ? 'Tiến độ' : 'Workflow', v => wfNames[v] || v);
+  add('periodFilter', vi ? 'Thời gian' : 'Period', v => vi
+    ? (v === '6' ? '6 tháng gần đây' : '12 tháng gần đây')
+    : (v === '6' ? 'Last 6 months' : 'Last 12 months'));
   const sv = mfState('statusFilter');
   if (sv.length) parts.push(`${vi ? 'Trạng thái' : 'Status'}: ${sv.map(v => v.replace('JCJV|', 'JCJV ').replace('EMP|', vi ? 'CĐT ' : 'Employer ')).join(', ')}`);
   if (activeQuickFocus) parts.push(quickFocusLabel(activeQuickFocus));
@@ -5144,7 +5237,7 @@ function printCurrentView() {
   d.open(); d.write(buildPrintDocument()); d.close();
   const doPrint = () => {
     try { frame.contentWindow.focus(); frame.contentWindow.print(); }
-    catch (e) { alert('Print could not start. ' + e.message); }
+    catch (e) { alert((isVi() ? 'Không thể bắt đầu in. ' : 'Print could not start. ') + e.message); }
     setTimeout(() => frame.remove(), 2000);
   };
   if (d.readyState === 'complete') setTimeout(doPrint, 180);
@@ -5561,7 +5654,7 @@ function renderBars(id, items, fallbackColor, opts = {}) {
   mountAnalysisChart(id, {
     chart: {
       type: 'bar',
-      height: Math.max(opts.minHeight || 190, ordered.length * (opts.rowHeight || 46) + 28),
+      height: opts.height || Math.max(opts.minHeight || 190, ordered.length * (opts.rowHeight || 46) + 28),
       toolbar: { show: false },
       fontFamily: 'inherit',
       animations: { enabled: true, speed: 350 },
@@ -5641,8 +5734,8 @@ function renderEmployerPanel(rows) {
   if (employerChartMode === 'aging') {
     if (titleEl) titleEl.textContent = vi ? 'Thời gian chờ phản hồi CĐT' : 'Employer Waiting Aging';
     if (descEl) descEl.textContent = vi
-      ? 'Số ngày chờ kể từ khi JCJV phản hồi đối với các hồ sơ đang đợi Chủ đầu tư (CĐT) quyết định.'
-      : 'Elapsed waiting days since JCJV issued response for documents currently pending Employer decision.';
+      ? 'Số ngày chờ từ lúc JCJV phản hồi với các hồ sơ đang đợi CĐT quyết định.'
+      : 'Elapsed waiting days since JCJV response for pending Employer records.';
     const empWait = rows.filter(x => x.current_holder === 'Employer' && x.employer_wait_days !== null);
     const buckets = [
       { label: vi ? '> 180 ngày' : '> 180 days', key: 'empwait:181+', color: '#c45047', value: empWait.filter(x => x.employer_wait_days > 180).length },
@@ -5653,8 +5746,7 @@ function renderEmployerPanel(rows) {
     ];
     renderBars('employerChart', buckets, '#297499', {
       preserveOrder: true,
-      minHeight: 235,
-      rowHeight: 44,
+      height: 248,
       emptyText: vi ? 'Không có hồ sơ nào đang chờ CĐT quyết định.' : 'No documents currently awaiting Employer decision.'
     });
     if (sumEl) {
@@ -5672,8 +5764,8 @@ function renderEmployerPanel(rows) {
 
   if (titleEl) titleEl.textContent = vi ? 'Tổng quan phản hồi CĐT' : 'Employer Response Overview';
   if (descEl) descEl.textContent = vi
-    ? 'Các mã phản hồi CĐT đã phát hành (A / B / C / RBE). Bấm vào từng cột để xem hồ sơ tương ứng.'
-    : 'Issued Employer response codes (A / B / C / RBE). Click a bar to inspect matching records.';
+    ? 'Các mã phản hồi CĐT đã phát hành (A / B / C / RBE). Bấm vào cột để xem hồ sơ.'
+    : 'Issued Employer response codes (A / B / C / RBE). Click a bar to inspect.';
   const statusOrder = { A: 1, B: 2, C: 3, RBE: 4, RFCS: 5 };
   const statusColors = { A: '#248f68', B: '#d88c2c', C: '#c45047', RBE: '#3562c9', RFCS: '#527796' };
   const statusNames = vi
@@ -5688,7 +5780,7 @@ function renderEmployerPanel(rows) {
       value: rows.filter(x => canonicalResponseStatus(x.employer_status) === code).length
     }))
     .sort((a, b) => (statusOrder[a.code] || 99) - (statusOrder[b.code] || 99));
-  renderBars('employerChart', es, '#248f68', { minHeight: 235, rowHeight: 50 });
+  renderBars('employerChart', es, '#248f68', { height: 248 });
   if (sumEl) {
     const issued = es.reduce((a, b) => a + b.value, 0);
     const awaiting = rows.filter(x => x.current_holder === 'Employer').length;
@@ -5711,7 +5803,7 @@ function renderKeywordTreemap(items) {
   const sorted = items.slice().sort((a, b) => b.value - a.value);
   const palette = analysisPalette();
   const width = root.clientWidth || 640;
-  const height = width < 420 ? 250 : width < 720 ? 270 : 280;
+  const height = width < 420 ? 250 : width < 720 ? 270 : 286;
   const unit = vi ? 'hồ sơ' : 'docs';
 
   mountAnalysisChart('keywordChart', {
@@ -6066,6 +6158,64 @@ function drillMatches(x, key) {
     return inPool && (v === '1-7' ? d >= 1 && d <= 7 : v === '8-14' ? d >= 8 && d <= 14 : d > 14);
   }
   return true;
+}
+
+function drillTitleForKey(key, fallback = '') {
+  const vi = isVi();
+  if (!key) return fallback;
+  if (key === 'all') return scopeMode === 'latest' ? t('kpi_active_full') : t('kpi_all_full');
+  if (key === 'watch:jcjv') return vi ? 'JCJV quá hạn & sắp hết hạn (15–21 ngày)' : 'JCJV Overdue & Due Soon (15–21d)';
+  if (key === 'watch:resub') return vi ? 'Hồ sơ chưa nộp lại' : 'Open Resubmissions (Not Submitted)';
+  if (key === 'resub') return vi ? 'Hàng đợi nộp lại' : 'Resubmission queue';
+  if (key === 'empjcjv:bc') return vi ? 'Đang chờ CĐT (JCJV đề xuất B/C)' : 'Pending Employer (JCJV B/C proposed)';
+  if (key === 'response:within14') return vi ? 'JCJV đạt mục tiêu nội bộ ≤14 ngày' : 'JCJV Internal 14-Day Target Met';
+  if (key === 'response:pending') return vi ? 'Đang chờ / Chưa đánh giá hạn JCJV' : 'Pending / Unassessed JCJV Response';
+  if (key === 'response:Timely response') return vi ? 'Đúng hạn (≤21 ngày)' : 'Timely response (≤21d)';
+  if (key === 'response:Late response') return vi ? 'Trễ hạn (>21 ngày)' : 'Late response (>21d)';
+  if (key.startsWith('holder:')) {
+    const h = key.slice(7);
+    if (h === 'JCJV') return vi ? 'Đang xem xét (JCJV)' : 'Under Review (JCJV)';
+    if (h === 'Employer') return vi ? 'Đang xem xét (CĐT)' : 'Under Review (Employer)';
+    return holderText(h);
+  }
+  if (key.startsWith('keyword:')) {
+    const kw = decodeURIComponent(key.slice(8));
+    const full = codeDesc(kw);
+    return full ? `${kw} · ${full}` : kw;
+  }
+  if (key.startsWith('employer:')) {
+    const code = key.slice(9);
+    const statusNames = vi
+      ? { A: 'A · Phê duyệt', B: 'B · Kèm ý kiến', C: 'C · Trả lại (Nộp lại)', RBE: 'RBE · Đã trả lời', RFCS: 'RFCS · JCJV' }
+      : { A: 'A · Approved', B: 'B · Comments', C: 'C · Revise (Reject)', RBE: 'RBE · Answered', RFCS: 'RFCS · JCJV' };
+    return statusNames[code] || code;
+  }
+  if (key.startsWith('empwait:')) {
+    const v = key.slice(8);
+    const map = vi
+      ? { '181+': '> 180 ngày', '91-180': '91–180 ngày', '31-90': '31–90 ngày', '15-30': '15–30 ngày', '0-14': '≤ 14 ngày' }
+      : { '181+': '> 180 days', '91-180': '91–180 days', '31-90': '31–90 days', '15-30': '15–30 days', '0-14': '≤ 14 days' };
+    return map[v] || fallback;
+  }
+  if (key.startsWith('delay:')) {
+    const v = key.slice(6);
+    const map = vi
+      ? { '15+': 'Quá 14 ngày', '8-14': 'Trễ 8–14 ngày', '1-7': 'Trễ 1–7 ngày' }
+      : { '15+': 'Over 14 days', '8-14': '8–14 days late', '1-7': '1–7 days late' };
+    return map[v] || fallback;
+  }
+  if (key.startsWith('month:sub:')) return `${vi ? 'Nhà thầu nộp' : 'Package submitted'} · ${monthLabel(key.slice(10))}`;
+  if (key.startsWith('month:jcjv:')) return `${vi ? 'JCJV phản hồi' : 'JCJV responded'} · ${monthLabel(key.slice(11))}`;
+  if (key.startsWith('month:emp:')) return `${vi ? 'CĐT phản hồi' : 'Employer responded'} · ${monthLabel(key.slice(10))}`;
+  if (key.startsWith('matrixholder:')) {
+    const [groupRaw, sysRaw] = key.slice(13).split('|');
+    const group = decodeURIComponent(groupRaw || '');
+    const sys = decodeURIComponent(sysRaw || '');
+    const gLbl = group === 'ALL' ? (vi ? 'Tất cả đơn vị' : 'All holders') : matrixGroupLabel(group);
+    const sLbl = sys === '*' ? (vi ? 'Tất cả hệ thống' : 'All systems') : (sys === UNASSIGNED_SYSTEM ? t('unassigned_short') : sys);
+    return `${gLbl} · ${sLbl}`;
+  }
+  return fallback;
 }
 
 function openAnalysisDrill(title, key) {

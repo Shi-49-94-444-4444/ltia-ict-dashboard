@@ -236,22 +236,26 @@
     if (!ref || String(rowNumber).trim() === '' || !Number.isFinite(Number(rowNumber))) return null;
 
     const dateChecks = [
-      ['Deadline', c.deadline],
-      ['Soft copy', c.vietur_soft],
-      ['Email sub.', c.vietur_email],
-      ['Hard copy', c.vietur_hard],
-      ['JCJV response', c.jcjv_response],
-      ['JCJV hard copy', c.jcjv_hard],
-      ['Employer email', c.employer_email],
-      ['Employer hard copy', c.employer_hard],
-      ['Resub. deadline', c.resub_deadline],
-      ['Actual resub.', c.actual_resub]
+      ['Deadline', 'Hạn trả lời', c.deadline],
+      ['Soft copy', 'Bản mềm', c.vietur_soft],
+      ['Email sub.', 'Nộp qua Email', c.vietur_email],
+      ['Hard copy', 'Nhận bản cứng', c.vietur_hard],
+      ['JCJV response', 'Ngày JCJV phản hồi', c.jcjv_response],
+      ['JCJV hard copy', 'JCJV - Phát hành', c.jcjv_hard],
+      ['Employer email', 'CĐT phản hồi Email', c.employer_email],
+      ['Employer hard copy', 'CĐT - Phát hành', c.employer_hard],
+      ['Resub. deadline', 'Hạn nộp lại', c.resub_deadline],
+      ['Actual resub.', 'Ngày nộp lại thực tế', c.actual_resub]
     ];
     const badDates = [];
-    dateChecks.forEach(([label, col]) => {
+    const badDatesVi = [];
+    dateChecks.forEach(([labelEn, labelVi, col]) => {
       if (col === undefined) return;
       const v = value(ws, row, col);
-      if (isInvalidDateCell(v)) badDates.push(`${label}: ${String(v).trim()}`);
+      if (isInvalidDateCell(v)) {
+        badDates.push(`${labelEn}: ${String(v).trim()}`);
+        badDatesVi.push(`${labelVi}: ${String(v).trim()}`);
+      }
     });
 
     const record = {
@@ -292,7 +296,8 @@
         jcjv_internal: getLink(ws, row, c.links[3]),
         employer_official: getLink(ws, row, c.links[4])
       },
-      _bad_dates: badDates
+      _bad_dates: badDates,
+      _bad_dates_vi: badDatesVi
     };
 
     record.package_owner = resolvePackageOwner(record.package, record.ref);
@@ -378,6 +383,26 @@
     return record;
   }
 
+  function holderVi(h) {
+    if (h === 'Employer') return 'Chủ đầu tư (CĐT)';
+    if (h === 'Vietur - Resubmission') return 'Vietur - Nộp lại';
+    if (h === 'ETC - Resubmission') return 'ETC - Nộp lại';
+    if (h === 'Closed') return 'Đã đóng';
+    if (h === 'Withdrawn / Changed') return 'Thu hồi / Khác';
+    return h || '';
+  }
+
+  function linkLabel(key, vi) {
+    const map = {
+      vietur_official: vi ? 'Liên kết chính thức (Nhà thầu)' : 'Contractor Official Link',
+      vietur_internal: vi ? 'Liên kết nội bộ (Nhà thầu)' : 'Contractor Internal Link',
+      jcjv_official: vi ? 'Liên kết chính thức (JCJV)' : 'JCJV Official Link',
+      jcjv_internal: vi ? 'Liên kết nội bộ (JCJV)' : 'JCJV Internal Link',
+      employer_official: vi ? 'Liên kết chính thức (CĐT)' : 'Employer Official Link'
+    };
+    return map[key] || key;
+  }
+
   function buildQualityReport(records) {
     const refMap = new Map();
     const whitespaceRefs = [];
@@ -393,33 +418,62 @@
       refMap.get(key).push(r);
 
       if (r.ref_raw !== r.ref || /[\s\u00a0\u202f\u200b]/.test(r.ref_raw)) {
-        whitespaceRefs.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: JSON.stringify(r.ref_raw) });
+        const rawQuoted = JSON.stringify(r.ref_raw);
+        whitespaceRefs.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: rawQuoted, detail_vi: rawQuoted });
       }
       if (!r.system) {
-        blankSystems.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `${r.type} · ${r.current_holder}` });
+        blankSystems.push({
+          _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
+          detail: `${r.type} · ${r.current_holder}`,
+          detail_vi: `${r.type} · ${holderVi(r.current_holder)}`
+        });
       } else if (/\bAOBD\b/i.test(r.system)) {
-        systemTypos.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `"AOBD" → nên là "AODB"` });
+        systemTypos.push({
+          _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
+          detail: `"AOBD" → should be "AODB"`,
+          detail_vi: `"AOBD" → nên là "AODB"`
+        });
       }
       if (r._bad_dates && r._bad_dates.length) {
-        dateAnomalies.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: r._bad_dates.join('; ') });
+        dateAnomalies.push({
+          _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
+          detail: r._bad_dates.join('; '),
+          detail_vi: (r._bad_dates_vi && r._bad_dates_vi.length ? r._bad_dates_vi : r._bad_dates).join('; ')
+        });
       }
       if (r.vietur_hard_serial && r.jcjv_hard_serial && r.jcjv_hard_serial < r.vietur_hard_serial) {
-        dateAnomalies.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `JCJV hard (${r.jcjv_hard}) < Package hard (${r.vietur_hard})` });
+        dateAnomalies.push({
+          _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
+          detail: `JCJV Hard Copy (${r.jcjv_hard}) < Package Hard Copy (${r.vietur_hard})`,
+          detail_vi: `JCJV - Phát hành (${r.jcjv_hard}) < Nhận bản cứng (${r.vietur_hard})`
+        });
       }
       if (r.jcjv_hard_serial && r.employer_hard_serial && r.employer_hard_serial < r.jcjv_hard_serial) {
-        dateAnomalies.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `Employer hard (${r.employer_hard}) < JCJV hard (${r.jcjv_hard})` });
+        dateAnomalies.push({
+          _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
+          detail: `Employer Hard Copy (${r.employer_hard}) < JCJV Hard Copy (${r.jcjv_hard})`,
+          detail_vi: `CĐT - Phát hành (${r.employer_hard}) < JCJV - Phát hành (${r.jcjv_hard})`
+        });
       }
       const linkObj = r.links || {};
       Object.keys(linkObj).forEach(k => {
         const u = linkObj[k];
         if (u && !/^https?:\/\//i.test(u)) {
-          brokenLinks.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `${k}: ${u.slice(0, 60)}` });
+          brokenLinks.push({
+            _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
+            detail: `${linkLabel(k, false)}: ${u.slice(0, 60)}`,
+            detail_vi: `${linkLabel(k, true)}: ${u.slice(0, 60)}`
+          });
         }
       });
       const wd = String(r.withdraw || '').trim().toUpperCase();
       const es = String(r.employer_status || '').trim().toUpperCase();
       if ((wd === 'X' || wd === 'O') && ((r.type === 'RFI' && es === 'RBE') || (r.type !== 'RFI' && es === 'A'))) {
-        closedWithdrawn.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `Employer=${es} nhưng Withdraw=${wd}` });
+        closedWithdrawn.push({
+          _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
+          detail: `Employer=${es} while Withdraw=${wd}`,
+          detail_vi: `CĐT=${es} nhưng Thu hồi=${wd}`
+        });
       }
     });
 
@@ -431,7 +485,8 @@
           ref,
           sheet: items[0].sheet,
           row: items.map(i => `R${i.excel_row}`).join(', '),
-          detail: `${items.length} dòng trùng mã (${items.map(i => i.current_holder).join(' / ')})`
+          detail: `${items.length} duplicate rows (${items.map(i => i.current_holder).join(' · ')})`,
+          detail_vi: `${items.length} dòng trùng mã (${items.map(i => holderVi(i.current_holder)).join(' · ')})`
         });
       }
     });
