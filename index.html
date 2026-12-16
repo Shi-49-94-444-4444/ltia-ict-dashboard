@@ -1546,6 +1546,7 @@ body.table-compact .subject{line-height:1.3}
   overflow-x:hidden;
   padding:6px 14px 14px;
   flex:1 1 auto;
+  min-height:0;
 }
 .analysis-drill-row{
   display:grid;
@@ -1601,7 +1602,9 @@ body.table-compact .subject{line-height:1.3}
 .overlay.show{display:flex;animation:ltiaOverlayIn .15s ease}
 .modal{
   width:min(1160px,96vw);
-  max-height:92vh;
+  max-height:94vh;
+  display:flex;
+  flex-direction:column;
   background:#fff;
   border-radius:12px;
   box-shadow:0 24px 64px rgba(12,25,48,.28);
@@ -1609,8 +1612,9 @@ body.table-compact .subject{line-height:1.3}
   animation:ltiaModalIn .18s cubic-bezier(.2,.8,.2,1);
 }
 .modal-head{
-  min-height:60px;
-  padding:12px 20px;
+  flex:0 0 auto;
+  min-height:56px;
+  padding:11px 20px;
   display:flex;
   align-items:center;
   flex-wrap:wrap;
@@ -1650,10 +1654,11 @@ body.table-compact .subject{line-height:1.3}
 .modal-nav-btn:disabled{opacity:.38;cursor:not-allowed}
 .modal-nav-btn svg{width:15px;height:15px}
 .lifecycle-bar{
+  flex:0 0 auto;
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:8px;
-  padding:11px 22px;
+  padding:9px 20px;
   background:#f8fafd;
   border-bottom:1px solid #e6ebf2;
 }
@@ -1711,23 +1716,24 @@ body.table-compact .subject{line-height:1.3}
 }
 .close:hover{background:#eef2f8;color:#1f293b}
 .modal-body{
+  flex:1 1 auto;
+  min-height:0;
   display:grid;
-  grid-template-columns:1.4fr .8fr;
-  gap:16px;
-  padding:18px 22px 22px;
+  grid-template-columns:1.45fr .75fr;
+  gap:14px;
+  padding:14px 20px 18px;
   overflow:auto;
-  max-height:calc(92vh - 64px);
 }
-.leftgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.leftgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
 .card{border:1px solid #dfe5ee;border-radius:9px;overflow:hidden;background:#fff}
-.card-head{padding:12px 15px;border-bottom:1px solid #e7ebf1;font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:8px;color:#1f2b3d}
+.card-head{padding:10px 14px;border-bottom:1px solid #e7ebf1;font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:8px;color:#1f2b3d}
 .icon{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900}
 .icon.v{background:#e7f4dc;color:#2c611e}
 .icon.j{background:#ffefdb;color:#824f10}
 .icon.e{background:#fff6c7;color:#6d590d}
 .icon.r{background:#e8eef7;color:#33508a}
-.card-body{padding:13px 15px}
-.detail{display:grid;grid-template-columns:145px 1fr;gap:8px 10px;margin:0;font-size:13px}
+.card-body{padding:11px 14px}
+.detail{display:grid;grid-template-columns:128px 1fr;gap:6px 10px;margin:0;font-size:12.8px}
 .detail dt{color:var(--muted);font-weight:600}
 .detail dd{margin:0;color:#2c394f;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .detail a{color:var(--primary);text-decoration:none;font-weight:700}
@@ -1911,7 +1917,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 
   /* Modals on Tablet */
   .modal{width:min(900px,96vw);max-height:92dvh}
-  .modal-body{grid-template-columns:minmax(0,1fr);padding:16px;max-height:calc(92dvh - 64px)}
+  .modal-body{grid-template-columns:minmax(0,1fr);padding:14px 16px 18px}
   .leftgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .detail{grid-template-columns:minmax(115px,.72fr) minmax(0,1.28fr)}
 }
@@ -1936,7 +1942,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .sync-copy{flex:1 1 auto}
   .actions .btn{height:36px;padding:0 12px;font-size:12.5px}
   .ref-copy-btn{display:none}
-  .lifecycle-bar{grid-template-columns:minmax(0,1fr);gap:6px;padding:9px 12px}
+  .lifecycle-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 12px}
   .modal-nav{margin-left:0}
   .primary-nav{min-height:40px;gap:8px}
   .primary-nav-btn{padding:8px 20px;font-size:13px}
@@ -2097,9 +2103,11 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 
   .overlay{padding:8px;align-items:flex-end}
   .modal{width:100%;max-height:94dvh;border-radius:14px 14px 8px 8px}
-  .modal-head{min-height:56px;padding:10px 14px}
-  .modal-title{font-size:15px}
-  .modal-body{padding:12px;gap:12px;max-height:calc(94dvh - 56px)}
+  .modal-head{min-height:0;padding:10px 12px;gap:6px 8px}
+  .modal-title-group{flex:1 1 100%;justify-content:space-between;gap:6px}
+  .modal-title{font-size:14.5px;flex:1 1 auto}
+  .modal-head .close{margin-left:auto}
+  .modal-body{padding:12px 12px 16px;gap:12px}
   .leftgrid{grid-template-columns:minmax(0,1fr);gap:10px}
   .detail{grid-template-columns:minmax(100px,.78fr) minmax(0,1.22fr);gap:6px 8px;font-size:12.5px}
 }
@@ -3634,50 +3642,93 @@ function renderLifecycleBar(x) {
   const bar = document.getElementById('modalLifecycle');
   if (!bar) return;
   const wd = isWithdrawnChanged(x);
-  const hasJcjv = Boolean(x.jcjv_hard_serial || x.jcjv_response_serial || canonicalResponseStatus(x.jcjv_status_display));
-  const hasEmp = Boolean(x.employer_hard_serial || canonicalResponseStatus(x.employer_status));
+  const jcCode = canonicalResponseStatus(x.jcjv_status_display);
+  const empCode = canonicalResponseStatus(x.employer_status);
+  const jcjvIssued = Boolean(x.jcjv_hard_serial || x.jcjv_response_serial);
+  const hasEmpDecision = Boolean(x.employer_hard_serial || x.employer_email_serial || empCode);
   const closed = isClosedRecord(x);
   const resub = Boolean(x.is_resubmission);
+  const isSuperseded = !wd && !x.is_latest_calc;
 
-  const s1Cls = x.vietur_hard_serial ? 'done' : 'active';
-  const s1Sub = x.vietur_hard ? `${x.package_owner || 'Pkg'} · ${x.vietur_hard}` : 'Pending hard copy';
+  const s1Done = Boolean(x.vietur_hard_serial || jcjvIssued || hasEmpDecision);
+  const s1Cls = s1Done ? 'done' : (wd ? 'pending' : 'active');
+  const s1Sub = x.vietur_hard
+    ? `${x.package_owner || 'Pkg'} · ${x.vietur_hard}`
+    : (x.vietur_email || x.vietur_soft ? `${x.package_owner || 'Pkg'} · Soft/Email` : 'Pending hard copy');
 
   let s2Cls = 'pending';
   let s2Sub = 'Awaiting submission';
-  if (wd) { s2Cls = 'pending'; s2Sub = 'Withdrawn / Changed'; }
-  else if (hasJcjv) {
-    s2Cls = 'done';
-    const st = canonicalResponseStatus(x.jcjv_status_display);
-    s2Sub = `${x.jcjv_hard || x.jcjv_response || 'Issued'}${st ? ` · Code ${st}` : ''}`;
+  if (wd) {
+    s2Cls = jcjvIssued ? 'done' : 'pending';
+    s2Sub = jcjvIssued
+      ? `${x.jcjv_hard || x.jcjv_response}${jcCode ? ` · Code ${jcCode}` : ''}`
+      : (jcCode ? `Draft ${jcCode} · Withdrawn` : 'Withdrawn before issue');
   } else if (x.current_holder === 'JCJV') {
     s2Cls = x.jcjv_sla_band === 'overdue' ? 'warn' : 'active';
-    s2Sub = x.jcjv_sla_band === 'overdue'
-      ? `Overdue +${x.response_delay_calc}d (due ${datev(x.deadline_calc)})`
-      : `In review (${x.jcjv_days_calc || 0}d · due ${datev(x.deadline_calc)})`;
+    const draftPrefix = jcCode ? `Draft ${jcCode} · ` : '';
+    if (x.jcjv_sla_band === 'overdue') {
+      s2Sub = `${draftPrefix}Overdue +${x.response_delay_calc}d`;
+    } else if (x.jcjv_sla_band === 'neardue') {
+      s2Sub = `${draftPrefix}Due soon (${x.jcjv_days_calc || 0}d / 21d)`;
+    } else {
+      s2Sub = `${draftPrefix}In review (${x.jcjv_days_calc || 0}d / 21d)`;
+    }
+  } else if (jcjvIssued) {
+    s2Cls = 'done';
+    const dt = x.jcjv_hard ? x.jcjv_hard : `Email ${x.jcjv_response}`;
+    s2Sub = `${dt}${jcCode ? ` · Code ${jcCode}` : ''}`;
+  } else if (hasEmpDecision || closed || resub) {
+    s2Cls = 'done';
+    s2Sub = jcCode ? `Issued · Code ${jcCode}` : 'Completed';
   }
 
   let s3Cls = 'pending';
-  let s3Sub = 'Pending JCJV';
-  if (wd) { s3Cls = 'pending'; s3Sub = 'Out of scope'; }
-  else if (hasEmp) {
+  let s3Sub = 'Waiting for JCJV';
+  if (wd) {
+    s3Cls = hasEmpDecision ? 'done' : 'pending';
+    s3Sub = hasEmpDecision
+      ? `${x.employer_hard || x.employer_email || 'Issued'}${empCode ? ` · Code ${empCode}` : ''}`
+      : 'Out of scope';
+  } else if (x.current_holder === 'JCJV') {
+    s3Cls = 'pending';
+    s3Sub = 'Waiting for JCJV';
+  } else if (hasEmpDecision && x.current_holder !== 'Employer') {
     s3Cls = 'done';
-    const es = canonicalResponseStatus(x.employer_status);
-    s3Sub = `${x.employer_hard || x.employer_email || 'Issued'}${es ? ` · Code ${es}` : ''}`;
+    s3Sub = `${x.employer_hard || x.employer_email || 'Issued'}${empCode ? ` · Code ${empCode}` : ''}`;
   } else if (x.current_holder === 'Employer') {
-    s3Cls = 'active';
-    s3Sub = x.employer_wait_days !== null ? `Awaiting ACV (${x.employer_wait_days}d)` : 'Awaiting ACV';
+    s3Cls = isSuperseded ? 'pending' : 'active';
+    s3Sub = isSuperseded
+      ? 'Superseded before ACV'
+      : (x.employer_wait_days !== null ? `Awaiting ACV (${x.employer_wait_days}d)` : 'Awaiting ACV');
   }
 
   let s4Title = 'Final outcome';
   let s4Cls = 'pending';
   let s4Sub = 'In progress';
-  if (wd) { s4Title = 'Withdrawn'; s4Cls = 'pending'; s4Sub = 'Withdrawn / Changed'; }
-  else if (closed) { s4Title = 'Closed'; s4Cls = 'done'; s4Sub = `Employer ${canonicalResponseStatus(x.employer_status)}`; }
-  else if (resub) {
+  if (wd) {
+    s4Title = 'Withdrawn';
+    s4Cls = 'pending';
+    s4Sub = 'Withdrawn / Changed';
+  } else if (closed) {
+    s4Title = 'Closed';
+    s4Cls = 'done';
+    s4Sub = `Employer ${empCode || 'Approved'}${isSuperseded ? ' · Prior rev' : ''}`;
+  } else if (resub) {
     s4Title = 'Resubmission';
     const d = Number(resubDelayedDays(x) || 0);
-    s4Cls = d > 0 ? 'warn' : 'active';
-    s4Sub = x.actual_resub ? `Resubmitted ${x.actual_resub}` : (d > 0 ? `Overdue +${d}d` : `Due ${datev(x.resub_deadline)}`);
+    if (x.actual_resub_serial || isSuperseded) {
+      s4Cls = 'done';
+      s4Sub = x.actual_resub
+        ? `Resubmitted ${x.actual_resub}${d > 0 ? ` (+${d}d)` : ''}`
+        : 'Superseded by newer rev';
+    } else {
+      s4Cls = d > 0 ? 'warn' : 'active';
+      s4Sub = d > 0 ? `Overdue +${d}d (due ${datev(x.resub_deadline)})` : `Due ${datev(x.resub_deadline)}`;
+    }
+  } else if (isSuperseded) {
+    s4Title = 'Superseded';
+    s4Cls = 'done';
+    s4Sub = x.actual_resub ? `Replaced ${x.actual_resub}` : 'Replaced by newer rev';
   }
 
   const steps = [
@@ -3686,7 +3737,7 @@ function renderLifecycleBar(x) {
     { n: 3, title: 'Employer review', sub: s3Sub, cls: s3Cls },
     { n: 4, title: s4Title, sub: s4Sub, cls: s4Cls }
   ];
-  bar.innerHTML = steps.map(st => `<div class="lc-step ${st.cls}"><span class="lc-num">${st.cls === 'done' ? '✓' : st.n}</span><div class="lc-copy"><strong>${esc(st.title)}</strong><span title="${esc(st.sub)}">${esc(st.sub)}</span></div></div>`).join('');
+  bar.innerHTML = steps.map(st => `<div class="lc-step ${st.cls}"><span class="lc-num">${st.cls === 'done' ? '✓' : (st.cls === 'warn' ? '!' : st.n)}</span><div class="lc-copy"><strong>${esc(st.title)}</strong><span title="${esc(st.sub)}">${esc(st.sub)}</span></div></div>`).join('');
 }
 
 function openModalRecord(x) {
@@ -3720,13 +3771,16 @@ function openModalRecord(x) {
     drow('Hard copy', datev(x.vietur_hard)) +
     drow('Link', vl);
 
+  const jcjvDraftTag = x.current_holder === 'JCJV' && canonicalResponseStatus(x.jcjv_status_display)
+    ? ' <span class="muted" style="font-size:11.5px;margin-left:4px">(draft · not issued)</span>'
+    : '';
   document.getElementById('jcjvDetails').innerHTML = isWithdrawnChanged(x)
     ? drow('Response Date', '—') + drow('Hard copy', '—') + drow('Status', '—') +
       drow('Signed by', '—') + drow('Deadline to respond', '—') + drow('JCJV response days', '—') +
       drow('Response assessment', '—') + drow('Delayed days', '—') + drow('Link', maskedLinkOnly(jl))
     : drow('Response Date', datev(x.jcjv_response)) +
       drow('Hard copy', datev(x.jcjv_hard)) +
-      drow('Status', badge(x.jcjv_status_display)) +
+      drow('Status', badge(x.jcjv_status_display) + jcjvDraftTag) +
       drow('Signed by', esc(x.signed_by || '—')) +
       drow('Deadline to respond', datev(x.deadline_calc)) +
       drow('JCJV response days', x.jcjv_days_calc !== undefined && x.vietur_hard_serial ? `${x.jcjv_days_calc}d` : '—') +
@@ -3771,14 +3825,16 @@ function openModalRecord(x) {
             <div class="related-item-meta">${esc(metaParts.join(' · ') || r.holder || '—')}</div>
           </div>
           <div class="related-item-badges">
-            ${r.status && r.status !== '—' ? badge(r.status) : ''}
-            ${r.employer_status ? badge(r.employer_status) : ''}
+            ${r.status && r.status !== '—' ? `<span title="${esc(r.holder === 'JCJV' ? `JCJV draft: ${r.status} (not issued)` : `JCJV status: ${r.status}`)}">${badge(r.status)}</span>` : ''}
+            ${r.employer_status ? `<span title="${esc(`Employer status: ${r.employer_status}`)}">${badge(r.employer_status)}</span>` : ''}
           </div>
         </div>`;
       }).join('') + '</div>'
     : '<div class="empty">No related revisions.</div>';
   document.getElementById('notesPanel').innerHTML = `<div class="notes">${esc(x.notes || 'No notes in the source file.')}</div>`;
   showSide('related');
+  const mBody = document.querySelector('#overlay .modal-body');
+  if (mBody) mBody.scrollTop = 0;
   document.getElementById('overlay').classList.add('show');
 }
 function showSide(which) {
