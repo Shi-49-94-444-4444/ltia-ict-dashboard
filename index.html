@@ -3872,9 +3872,21 @@ document.addEventListener('keydown', e => {
 /* =========================================================
    PRINT, FREEZE, RESET, PAGE SWITCH
    ========================================================= */
+let analysisRenderRaf = 0;
+let resizeTimer = null;
+
 function switchPage(page) {
   activePage = page === 'analysis' ? 'analysis' : 'documents';
   const docs = activePage === 'documents';
+  if (analysisRenderRaf) {
+    cancelAnimationFrame(analysisRenderRaf);
+    analysisRenderRaf = 0;
+  }
+  if (resizeTimer) {
+    clearTimeout(resizeTimer);
+    resizeTimer = null;
+  }
+  if (docs) destroyAllAnalysisCharts();
   document.body.classList.toggle('view-documents', docs);
   document.body.classList.toggle('view-analysis', !docs);
   document.getElementById('documentsPage').classList.toggle('active', docs);
@@ -3883,7 +3895,10 @@ function switchPage(page) {
   const freezeBtn = document.getElementById('freezeBtn');
   if (freezeBtn) freezeBtn.style.display = docs ? '' : 'none';
   if (!docs && DATA.length) {
-    requestAnimationFrame(() => renderAnalysis(filtered()));
+    analysisRenderRaf = requestAnimationFrame(() => {
+      analysisRenderRaf = 0;
+      if (activePage === 'analysis') renderAnalysis(filtered());
+    });
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -4128,6 +4143,11 @@ function destroyAnalysisChart(id) {
   }
 }
 
+function destroyAllAnalysisCharts() {
+  window.__analysisCharts = window.__analysisCharts || {};
+  Object.keys(window.__analysisCharts).forEach(destroyAnalysisChart);
+}
+
 function mountAnalysisChart(id, options, targetEl = null) {
   const root = targetEl || document.getElementById(id);
   if (!root) return;
@@ -4137,10 +4157,19 @@ function mountAnalysisChart(id, options, targetEl = null) {
     root.innerHTML = '<div class="chart-library-fallback">Chart library is unavailable. Reload when network is available.</div>';
     return;
   }
+  if (root.offsetWidth === 0 || root.getBoundingClientRect().width === 0) return;
   const mount = document.createElement('div');
   mount.className = 'apex-mount';
   root.appendChild(mount);
-  const chart = new ApexCharts(mount, options);
+  const safeOptions = {
+    ...options,
+    chart: {
+      ...(options.chart || {}),
+      redrawOnWindowResize: false,
+      redrawOnParentResize: false
+    }
+  };
+  const chart = new ApexCharts(mount, safeOptions);
   window.__analysisCharts[id] = chart;
   chart.render();
 }
@@ -4280,6 +4309,8 @@ function renderMonthlyChart(rows) {
       toolbar: { show: false },
       fontFamily: 'inherit',
       animations: { enabled: true, easing: 'easeinout', speed: 400 },
+      redrawOnWindowResize: false,
+      redrawOnParentResize: false,
       events: {
         dataPointSelection: (event, ctx, cfg) => {
           const d = data[cfg.dataPointIndex];
@@ -4355,6 +4386,8 @@ function renderDonut(id, items, opts = {}) {
       fontFamily: 'inherit',
       toolbar: { show: false },
       animations: { enabled: true, speed: 400 },
+      redrawOnWindowResize: false,
+      redrawOnParentResize: false,
       events: {
         dataPointSelection: (event, ctx, cfg) => {
           const item = visible[cfg.dataPointIndex];
@@ -4711,7 +4744,8 @@ function renderSystemMatrix(rows) {
 }
 
 function renderAnalysis(rows) {
-  if (!document.getElementById('analysisPage')) return;
+  const page = document.getElementById('analysisPage');
+  if (!page || activePage !== 'analysis' || !page.classList.contains('active') || page.offsetWidth === 0) return;
   const scopeLabel = scopeMode === 'latest' ? 'Active Latest' : 'All History';
   document.getElementById('analysisScope').textContent = `${scopeLabel} · ${rows.length.toLocaleString()} docs`;
 
@@ -4948,12 +4982,14 @@ async function manualRefreshData() {
   showToast('Excel workbook refreshed');
 }
 
-let resizeTimer = null;
 window.addEventListener('resize', () => {
   updateAllMultiLabels();
   if (activePage === 'analysis' && DATA.length) {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => renderAnalysis(filtered()), 180);
+    resizeTimer = setTimeout(() => {
+      resizeTimer = null;
+      if (activePage === 'analysis') renderAnalysis(filtered());
+    }, 180);
   }
 });
 
