@@ -4,31 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LTIA ICT Document Dashboard - Shared</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2064%2064'%3E%3Crect width='64' height='64' rx='14' fill='%233562c9'/%3E%3Cpath d='M49,8c1,-1 3,0 2,2L39,34l-2,12-4,4-3,-13L17,43l-3,-3 13,-10L15,18l4,-2 12,12L49,8Z' fill='%23fff'/%3E%3Cpath d='M9,53c5,-1 10,-4 15,-8' fill='none' stroke='%23b9d0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f4f7fb;
   --card:#ffffff;
   --surface-subtle:#f8fafd;
-  --line:#e3e8f1;
-  --line-control:#d4dce9;
-  --text:#1f293b;
-  --text-secondary:#4a5568;
-  --muted:#5b667a;
-  --primary:#3562c9;
-  --primary-dark:#244da9;
+  --line:#e2e8f2;
+  --line-control:#d1dbe9;
+  --text:#182438;
+  --text-secondary:#445166;
+  --muted:#566378;
+  --primary:#2754c5;
+  --primary-dark:#1d42a3;
   --primary-soft:#eef3ff;
-  --green:#248f68;
-  --amber:#c47e12;
-  --red:#c6453c;
-  --cyan:#297499;
+  --green:#1e8259;
+  --amber:#c47a10;
+  --red:#c23f36;
+  --cyan:#226f94;
   --shadow-float:0 14px 36px rgba(20,34,62,.16);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:14px/1.45 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input{font-family:inherit}
 .num{font-variant-numeric:tabular-nums}
 .app{min-height:100vh}
+.skip-link{
+  position:fixed;left:12px;top:-48px;z-index:20000;
+  background:var(--primary);color:#fff;padding:8px 14px;border-radius:8px;
+  font-size:13px;font-weight:600;text-decoration:none;
+  transition:top .15s ease;
+}
+.skip-link:focus{top:12px;outline:2px solid #fff;outline-offset:2px}
 
 /* =========================================================
    1. TOPBAR & NAVIGATION
@@ -97,33 +107,76 @@ button,input{font-family:inherit}
 .primary-nav-btn:focus-visible{outline:2px solid var(--primary);outline-offset:-3px;border-radius:6px}
 
 .actions{margin-left:auto;display:flex;gap:8px;align-items:center}
-.clockbox{min-width:168px;text-align:right;padding-right:4px;font-variant-numeric:tabular-nums}
-.clockbox .time{font-size:16px;font-weight:800;color:#223047;line-height:1.2}
-.clockbox .date{font-size:11px;color:var(--muted);line-height:1.3;margin-top:1px}
+.sync-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  height:36px;
+  padding:0 6px 0 10px;
+  background:#f7f9fd;
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-variant-numeric:tabular-nums;
+}
+.sync-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#23915a;flex:0 0 7px;
+}
+body.is-loading .sync-dot{background:#d48617}
+body.data-error .sync-dot{background:#c23f36}
+.sync-copy{display:flex;flex-direction:column;line-height:1.18;min-width:0}
+.sync-primary{font-size:11.5px;font-weight:600;color:#25344d;white-space:nowrap}
+.sync-secondary{font-size:11px;color:var(--muted);white-space:nowrap}
+.icon-btn{
+  width:26px;height:26px;
+  border:0;border-radius:6px;
+  background:transparent;
+  color:#4c5a70;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;flex:0 0 auto;
+  transition:background-color .14s ease,color .14s ease,transform .2s ease;
+}
+.icon-btn:hover{background:#e8eef8;color:var(--primary)}
+.icon-btn:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.icon-btn.spinning svg{animation:ltiaSpin .7s linear infinite}
+@keyframes ltiaSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .btn{
-  height:38px;
+  height:36px;
   border:1px solid var(--line-control);
   background:#fff;
   border-radius:8px;
-  padding:0 13px;
+  padding:0 12px;
   font-size:13px;
-  font-weight:700;
+  font-weight:600;
   cursor:pointer;
-  color:#344156;
+  color:#313f55;
   display:inline-flex;
   align-items:center;
   justify-content:center;
+  gap:6px;
   white-space:nowrap;
   transition:background-color .14s ease,border-color .14s ease,color .14s ease;
 }
-.btn:hover{background:#f5f8fc;border-color:#bcc7db}
+.btn svg{width:15px;height:15px;flex:0 0 15px;stroke-width:1.8}
+.btn:hover{background:#f5f8fc;border-color:#b8c5da;color:#182438}
 .btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
-.btn.primary:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+.btn.primary:hover{background:var(--primary-dark);border-color:var(--primary-dark);color:#fff}
+.btn.reset-btn.has-filters{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.reset-btn.has-filters:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+.reset-badge{
+  display:none;
+  min-width:18px;height:18px;padding:0 5px;
+  border-radius:999px;background:rgba(255,255,255,.22);
+  color:#fff;font-size:11px;font-weight:700;
+  align-items:center;justify-content:center;
+  font-variant-numeric:tabular-nums;
+}
+.btn.reset-btn.has-filters .reset-badge{display:inline-flex}
 .freeze-column-btn[aria-pressed="true"]{
   background:#e8efff;
   border-color:#8aa4e6;
-  color:#264c9e;
+  color:#204596;
 }
 
 /* =========================================================
@@ -204,21 +257,41 @@ button,input{font-family:inherit}
 .seg-btn.active .seg-count{background:#eaf1ff;color:#234696}
 .seg-short{display:none}
 .seg-full{display:inline}
+.search-ico{
+  position:absolute;
+  left:12px;top:50%;
+  transform:translateY(-50%);
+  width:15px;height:15px;
+  color:#647288;
+  pointer-events:none;
+}
 .search input{
   width:100%;
   height:40px;
   border:1px solid var(--line-control);
   border-radius:8px;
-  padding:0 36px 0 14px;
+  padding:0 42px 0 36px;
   background:#fff;
   color:var(--text);
   font-size:13.5px;
   outline:none;
   transition:border-color .15s ease,box-shadow .15s ease;
 }
-.search input::placeholder{color:#626e82}
+.search input::placeholder{color:#5e6b80}
 .search input:hover{border-color:#b8c4d9}
-.search input:focus{border-color:#6884d8;box-shadow:0 0 0 3px rgba(53,98,201,.12)}
+.search input:focus{border-color:#5a7bd8;box-shadow:0 0 0 3px rgba(39,84,197,.12)}
+.search-kbd{
+  position:absolute;
+  right:10px;top:50%;
+  transform:translateY(-50%);
+  height:22px;min-width:22px;padding:0 6px;
+  border:1px solid #d7dfec;border-radius:5px;
+  background:#f4f7fc;color:#5a677d;
+  font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+.search.has-value .search-kbd{display:none}
 .search-clear{
   display:none;
   position:absolute;
@@ -236,17 +309,14 @@ button,input{font-family:inherit}
 .search-clear:hover{background:#dfe6f2;color:#1f293b}
 
 .toolbar-filter-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+  display:block;
   min-width:0;
 }
 .toolbar-filter-group{
   display:grid;
   grid-template-columns:repeat(7,minmax(0,1fr));
   gap:8px;
-  flex:1 1 auto;
+  width:100%;
   min-width:0;
 }
 
@@ -382,29 +452,6 @@ button,input{font-family:inherit}
 }
 .filter-backdrop.show{display:block}
 
-/* Legend chips beside desktop filters (hidden on Analysis & <=1050px) */
-.toolbar-legend{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:5px;
-  flex:0 0 auto;
-  font-size:11px;
-  font-weight:750;
-}
-.toolbar-legend span{
-  padding:5px 8px;
-  border-radius:6px;
-  white-space:nowrap;
-  line-height:1.1;
-}
-.legend-document{background:#eef3ff;color:#2f5094}
-.legend-package{background:#e9f6e5;color:#2c5e21}
-.legend-jcjv{background:#fff0e0;color:#7a4b10}
-.legend-employer{background:#fff7d6;color:#6c570c}
-.legend-status{background:#eef1f6;color:#394760}
-body.view-analysis .toolbar-legend{display:none}
-
 /* Quick Operational Focus Chips (thin 1-line strip above Documents KPIs) */
 .quick-focus-bar{
   display:flex;
@@ -477,35 +524,39 @@ body.view-analysis .toolbar-legend{display:none}
   align-items:stretch;
 }
 .kpi{
-  height:162px;
+  height:158px;
   background:var(--card);
   border:1px solid var(--line);
-  border-top:3px solid #5f82d8;
   border-radius:10px;
   padding:13px 14px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   min-width:0;
+  transition:border-color .15s ease;
 }
-.kpi.docs{border-top-color:#4b72cf}
-.kpi.jcjv-review{border-top-color:#d8912d}
-.kpi.employer-pending{border-top-color:#c6a926}
-.kpi.resub{border-top-color:#b8584e}
-.kpi.closed{border-top-color:#3a9a5c}
-
+.kpi:hover{border-color:#cdd8ea}
 .kpi > .label{
-  font-size:12px;
-  font-weight:750;
+  font-size:12.5px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
   text-align:center;
-  letter-spacing:.2px;
   line-height:1.2;
 }
-.kpi.docs > .label{color:#3559a6}
-.kpi.jcjv-review > .label{color:#885610}
-.kpi.employer-pending > .label{color:#75600f}
-.kpi.resub > .label{color:#944038}
-.kpi.closed > .label{color:#2e7045}
+.kpi-dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+.kpi.docs > .label{color:#294c96}
+.kpi.docs .kpi-dot{background:#3b66cc}
+.kpi.jcjv-review > .label{color:#8a520c}
+.kpi.jcjv-review .kpi-dot{background:#d88a1e}
+.kpi.employer-pending > .label{color:#155e54}
+.kpi.employer-pending .kpi-dot{background:#239484}
+.kpi.resub > .label{color:#96352c}
+.kpi.resub .kpi-dot{background:#c64a40}
+.kpi.closed > .label{color:#1d6936}
+.kpi.closed .kpi-dot{background:#2a964f}
 .kpi-lbl-short{display:none}
 
 .kpi-total{
@@ -560,27 +611,45 @@ body.view-analysis .toolbar-legend{display:none}
 .filter-chipbar{
   display:none;
   align-items:center;
-  gap:8px;
+  flex-wrap:wrap;
+  gap:6px;
   margin:0 0 12px;
-  padding:8px 12px;
+  padding:8px 11px;
   border:1px solid #d5e0f5;
   background:#f4f8ff;
   border-radius:8px;
   color:#3c4a62;
-  font-size:12.5px;
+  font-size:12px;
 }
 .filter-chipbar.show{display:flex}
-.filter-chipbar b{color:#203661}
+.af-title{font-weight:700;color:#4a5870;margin-right:2px;white-space:nowrap}
+.af-chips{display:flex;align-items:center;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
+.af-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  height:26px;padding:0 6px 0 9px;
+  border:1px solid #c9d9f6;border-radius:6px;
+  background:#fff;color:#1f3f85;
+  font-size:12px;font-weight:600;
+  white-space:nowrap;
+}
+.af-chip-x{
+  border:0;background:transparent;color:#5a6b89;
+  width:18px;height:18px;border-radius:4px;
+  font-size:14px;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.af-chip-x:hover{background:#e8effd;color:#1a3673}
 .filter-clear{
   margin-left:auto;
   border:1px solid #cfdcf2;
   background:#fff;
-  color:#315299;
+  color:#274da1;
   border-radius:6px;
-  padding:5px 10px;
+  padding:4px 10px;
   font-size:12px;
   font-weight:700;
   cursor:pointer;
+  white-space:nowrap;
 }
 .filter-clear:hover{background:#eaf1ff}
 
@@ -590,7 +659,6 @@ body.view-analysis .toolbar-legend{display:none}
 .table-card{
   background:var(--card);
   border:1px solid var(--line);
-  border-top:3px solid #5f7bb8;
   border-radius:10px;
   overflow:hidden;
 }
@@ -706,7 +774,33 @@ body.view-analysis .toolbar-legend{display:none}
 .desktop-label{display:inline}
 .mobile-label{display:none}
 .ref-head,.ref{width:196px;min-width:178px;max-width:232px;padding-left:8px !important;padding-right:8px !important}
-.ref{font-weight:700;color:#1f3354;background:#fff;line-height:1.35;overflow-wrap:anywhere}
+.ref{font-weight:600;color:#1d3152;background:#fff;line-height:1.35;overflow-wrap:anywhere}
+.ref-wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:4px}
+.ref-text{min-width:0;flex:1 1 auto}
+.ref-copy-btn{
+  opacity:0;
+  flex:0 0 22px;width:22px;height:22px;
+  border:1px solid transparent;border-radius:5px;
+  background:transparent;color:#627189;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;margin-top:-1px;
+  transition:opacity .12s ease,background-color .12s ease,color .12s ease;
+}
+.table-wrap tbody tr:hover .ref-copy-btn,
+.ref-copy-btn:focus-visible{opacity:1}
+.ref-copy-btn:hover{background:#e7effe;border-color:#c9dafb;color:var(--primary)}
+.ref-copy-btn svg{width:13px;height:13px}
+mark.hl{background:#fef0b3;color:#182438;padding:0 1px;border-radius:2px}
+body.table-compact .table-wrap td{padding-top:5px;padding-bottom:5px}
+body.table-compact .subject{line-height:1.3}
+.empty-state{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty-state strong{display:block;color:var(--text);font-size:14px;margin-bottom:4px}
+.empty-state p{margin:0 0 12px;font-size:13px}
+.empty-reset-btn{
+  border:1px solid #c9d8f2;background:#f4f8ff;color:var(--primary);
+  border-radius:7px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;
+}
+.empty-reset-btn:hover{background:#e7f0ff}
 .type-head,.type-cell{width:70px;min-width:68px;text-align:center;white-space:nowrap}
 .sys-head,.system-cell{width:82px;min-width:76px;text-align:center}
 .subject-head,.subject{min-width:185px;max-width:540px;white-space:normal;color:#364357;line-height:1.42;word-break:break-word;padding-left:8px !important;padding-right:9px !important}
@@ -963,25 +1057,31 @@ body.view-analysis .toolbar-legend{display:none}
 .analysis-kpi{
   background:var(--card);
   border:1px solid var(--line);
-  border-top:3px solid var(--kpi-accent,#4b72cf);
   border-radius:10px;
   padding:14px 16px;
   min-height:102px;
   cursor:pointer;
-  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+  transition:border-color .16s ease,background-color .16s ease;
 }
-.analysis-kpi:nth-child(4n+1){--kpi-accent:#3562c9}
+.analysis-kpi:nth-child(4n+1){--kpi-accent:#2754c5}
 .analysis-kpi:nth-child(4n+2){--kpi-accent:#d48617}
-.analysis-kpi:nth-child(4n+3){--kpi-accent:#297499}
-.analysis-kpi:nth-child(4n){--kpi-accent:#c45047}
-.analysis-kpi:hover{border-color:#c6d4ec;background:#fcfdff}
+.analysis-kpi:nth-child(4n+3){--kpi-accent:#239484}
+.analysis-kpi:nth-child(4n){--kpi-accent:#c23f36}
+.analysis-kpi:hover{border-color:#c4d2ea;background:#fcfdff}
 .analysis-kpi:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .analysis-kpi small{
-  display:block;
+  display:flex;
+  align-items:center;
+  gap:6px;
   color:var(--muted);
-  font-size:11.5px;
-  font-weight:750;
-  letter-spacing:.3px;
+  font-size:12px;
+  font-weight:700;
+}
+.analysis-kpi small:before{
+  content:"";
+  width:7px;height:7px;border-radius:50%;
+  background:var(--kpi-accent,#2754c5);
+  flex:0 0 7px;
 }
 .analysis-kpi strong{
   display:block;
@@ -1509,17 +1609,93 @@ body.view-analysis .toolbar-legend{display:none}
   animation:ltiaModalIn .18s cubic-bezier(.2,.8,.2,1);
 }
 .modal-head{
-  min-height:64px;
-  padding:12px 22px;
+  min-height:60px;
+  padding:12px 20px;
   display:flex;
   align-items:center;
-  gap:12px;
+  flex-wrap:wrap;
+  gap:10px;
   border-bottom:1px solid #e6ebf2;
   background:#fafcff;
 }
-.modal-title{font-size:18px;font-weight:800;color:#1f2b3d;overflow-wrap:anywhere}
+.modal-title-group{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;flex:1 1 280px}
+.modal-title{font-size:17px;font-weight:700;color:#182438;overflow-wrap:anywhere}
+.modal-copy-btn{
+  height:28px;padding:0 9px;
+  border:1px solid var(--line-control);border-radius:6px;
+  background:#fff;color:#34445c;
+  font-size:12px;font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;
+  cursor:pointer;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+.modal-copy-btn:hover{background:#eef3ff;border-color:#a8bef0;color:var(--primary)}
+.modal-copy-btn svg{width:13px;height:13px}
+.modal-nav{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-left:auto;flex:0 0 auto;
+}
+.modal-nav-pos{
+  font-size:12px;font-weight:600;color:var(--muted);
+  padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.modal-nav-btn{
+  width:30px;height:30px;
+  border:1px solid var(--line-control);border-radius:7px;
+  background:#fff;color:#34445c;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;
+}
+.modal-nav-btn:hover:not(:disabled){background:#f2f6fd;border-color:#b3c4e0;color:#182438}
+.modal-nav-btn:disabled{opacity:.38;cursor:not-allowed}
+.modal-nav-btn svg{width:15px;height:15px}
+.lifecycle-bar{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  padding:11px 22px;
+  background:#f8fafd;
+  border-bottom:1px solid #e6ebf2;
+}
+.lc-step{
+  display:flex;align-items:center;gap:9px;
+  padding:7px 10px;
+  border-radius:8px;
+  border:1px solid #e4eaf3;
+  background:#fff;
+  min-width:0;
+}
+.lc-step.done{background:#f5fbf7;border-color:#cde7d6}
+.lc-step.active{background:#f1f6ff;border-color:#adc4f2}
+.lc-step.warn{background:#fff6f5;border-color:#f0c7c3}
+.lc-num{
+  width:22px;height:22px;border-radius:50%;
+  flex:0 0 22px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+  background:#eef2f8;color:#556278;
+}
+.lc-step.done .lc-num{background:#238746;color:#fff}
+.lc-step.active .lc-num{background:var(--primary);color:#fff}
+.lc-step.warn .lc-num{background:#c23f35;color:#fff}
+.lc-copy{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.lc-copy strong{font-size:12px;color:#1c2940;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc-copy span{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast-host{
+  position:fixed;
+  right:20px;bottom:20px;
+  z-index:12000;
+  display:flex;flex-direction:column;gap:8px;
+  pointer-events:none;
+}
+.toast{
+  background:#182438;color:#fff;
+  padding:9px 14px;border-radius:8px;
+  font-size:12.5px;font-weight:600;
+  box-shadow:0 12px 30px rgba(15,24,42,.24);
+  animation:ltiaModalIn .18s ease;
+}
 .close{
-  margin-left:auto;
   border:0;
   background:transparent;
   width:34px;height:34px;
@@ -1662,9 +1838,6 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .brand-ltia,.brand-jcjv{font-size:15px}
   .primary-nav{margin-left:6px}
   .primary-nav-btn{padding:0 13px;font-size:13.5px}
-  .clockbox{min-width:140px}
-  .toolbar-filter-row{flex-direction:column;align-items:stretch;gap:8px}
-  .toolbar-legend{justify-content:flex-start;flex-wrap:wrap}
   .toolbar-search-row{flex-wrap:wrap}
   .toolbar-controls{flex-wrap:wrap}
   .donut-split{grid-template-columns:196px minmax(0,1fr);gap:14px}
@@ -1682,7 +1855,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .brandwrap{flex:1 1 auto;min-width:0}
   .actions{margin-left:auto;gap:8px}
   .actions .hide-sm{display:none !important}
-  .clockbox{min-width:128px}
+  .search-kbd{display:none !important}
   .primary-nav{
     order:3;
     flex:1 0 100%;
@@ -1702,7 +1875,6 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .toolbar-controls{width:100%;justify-content:space-between;flex-wrap:wrap;gap:6px}
   .seg-control{height:36px}
   .seg-btn{height:28px;padding:0 9px;font-size:11.5px}
-  .toolbar-legend{display:none !important}
   .toolbar-filter-group{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
   .multi-filter{height:38px}
   .multi-filter-btn{height:38px;font-size:11.5px;padding:0 21px 0 8px}
@@ -1711,6 +1883,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .watch-table th,.watch-table td{padding:8px 8px;font-size:12px}
   .watch-table .watch-col-subj{display:none}
   .watch-subj{max-width:155px}
+  .lifecycle-bar{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 16px}
 
   /* Compact 5-column KPI row on tablet (matching .backup baseline) */
   .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
@@ -1757,12 +1930,14 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     display:grid;
     grid-template-columns:minmax(0,1fr) auto;
     align-items:center;
-    gap:10px;
+    gap:8px;
   }
-  .clockbox{min-width:0;text-align:left;padding:0}
-  .clockbox .time{font-size:14px}
-  .clockbox .date{font-size:11px}
-  .actions .btn{height:36px;padding:0 14px;font-size:12.5px}
+  .sync-pill{min-width:0;width:100%;justify-content:flex-start}
+  .sync-copy{flex:1 1 auto}
+  .actions .btn{height:36px;padding:0 12px;font-size:12.5px}
+  .ref-copy-btn{display:none}
+  .lifecycle-bar{grid-template-columns:minmax(0,1fr);gap:6px;padding:9px 12px}
+  .modal-nav{margin-left:0}
   .primary-nav{min-height:40px;gap:8px}
   .primary-nav-btn{padding:8px 20px;font-size:13px}
 
@@ -1846,12 +2021,12 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   /* Compact 5-column KPI strip on Mobile with crisp short labels (no mid-word breaks) */
   .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:12px}
   .kpi{
-    height:92px;
-    padding:8px 3px;
+    height:88px;
+    padding:7px 3px;
     border-radius:8px;
-    border-top-width:3px;
     gap:3px;
   }
+  .kpi-dot{display:none}
   .kpi-lbl-full{display:none}
   .kpi-lbl-short{display:inline}
   .kpi > .label{
@@ -1964,6 +2139,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 </style>
 </head>
 <body class="is-loading view-documents">
+<a class="skip-link" href="#mainContent">Skip to content</a>
 <div class="app">
   <header class="topbar">
     <div class="brandwrap">
@@ -1981,22 +2157,43 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
       <button type="button" class="primary-nav-btn" data-page="analysis" onclick="switchPage('analysis')">Analysis</button>
     </nav>
     <div class="actions">
-      <div class="clockbox">
-        <div class="time" id="liveTime">--:--:--</div>
-        <div class="date" id="liveDate">--/--/----</div>
-        <div class="date" id="dataStatus">Loading Excel data…</div>
+      <div class="sync-pill" id="syncPill" title="Auto-synced with ICT-RFA-RFI-lists-New.xlsx">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <div class="sync-copy">
+          <span class="sync-primary" id="dataStatus">Loading Excel…</span>
+          <span class="sync-secondary" id="liveDate">--/--/----</span>
+        </div>
+        <button type="button" class="icon-btn" id="refreshBtn" onclick="manualRefreshData()" aria-label="Reload Excel data" title="Reload Excel now">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
       </div>
-      <button type="button" class="btn hide-sm" onclick="printCurrentView()">Print</button>
-      <button type="button" class="btn hide-sm freeze-column-btn" id="freezeBtn" onclick="toggleFreezeColumns()" aria-pressed="false" title="Freeze the No. and Document Reference columns">Freeze</button>
-      <button type="button" class="btn primary" onclick="resetFilters()">Default</button>
+      <button type="button" class="btn hide-sm" onclick="exportFilteredCsv()" title="Export currently filtered rows to Excel-ready CSV">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Export CSV</span>
+      </button>
+      <button type="button" class="btn hide-sm" onclick="printCurrentView()" title="Print filtered document list">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Print</span>
+      </button>
+      <button type="button" class="btn hide-sm freeze-column-btn" id="freezeBtn" onclick="toggleFreezeColumns()" aria-pressed="false" title="Freeze the No. and Document Reference columns">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        <span id="freezeBtnLabel">Freeze</span>
+      </button>
+      <button type="button" class="btn reset-btn" id="resetBtn" onclick="resetFilters()" title="Reset all filters and sorting">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+        <span>Reset</span>
+        <span class="reset-badge" id="resetBadge">0</span>
+      </button>
     </div>
   </header>
 
-  <main class="main">
+  <main class="main" id="mainContent">
     <div class="toolbar">
       <div class="toolbar-search-row">
-        <div class="search">
-          <input id="search" type="search" placeholder="Search Document No., subject (EN/VI), system, keyword, package..." oninput="onSearchInput()">
+        <div class="search" id="searchBox">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search" type="search" aria-label="Search documents" placeholder="Search Ref No., subject (EN/VI), system, keyword, reviewer..." oninput="onSearchInput()">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
           <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" onclick="clearSearchInput()">×</button>
         </div>
         <div class="toolbar-controls">
@@ -2052,13 +2249,6 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
             <div class="multi-filter-menu align-right" onclick="event.stopPropagation()"><div class="multi-filter-options"></div><div class="multi-filter-clear" onclick="clearMultiFilter('periodFilter')">Reset to All time</div></div>
           </div>
         </div>
-        <div class="toolbar-legend" aria-label="Column legend">
-          <span class="legend-document">Document</span>
-          <span class="legend-package">Package</span>
-          <span class="legend-jcjv">JCJV</span>
-          <span class="legend-employer">Employer</span>
-          <span class="legend-status">Status</span>
-        </div>
       </div>
     </div>
 
@@ -2079,8 +2269,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 
       <div class="kpis">
         <div class="kpi docs">
-          <div class="label"><span class="kpi-lbl-full" id="kpiTotalLabelFull">ACTIVE DOCUMENTS</span><span class="kpi-lbl-short" id="kpiTotalLabelShort">ACTIVE</span></div>
-          <div class="kpi-total kpi-click" data-kpi="all|" role="button" tabindex="0" onclick="setKpiFilter('all')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('all')}"><div class="value" id="kTotal">0</div><small>TOTAL</small></div>
+          <div class="label"><span class="kpi-dot" aria-hidden="true"></span><span class="kpi-lbl-full" id="kpiTotalLabelFull">Active documents</span><span class="kpi-lbl-short" id="kpiTotalLabelShort">Active</span></div>
+          <div class="kpi-total kpi-click" data-kpi="all|" role="button" tabindex="0" onclick="setKpiFilter('all')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('all')}"><div class="value" id="kTotal">0</div><small>Total</small></div>
           <div class="kpi-split">
             <div class="ks kpi-click" data-kpi="all|RFA" role="button" tabindex="0" onclick="setKpiFilter('all','RFA')" onkeydown="if(event.key==='Enter')setKpiFilter('all','RFA')"><b id="kTotalRFA">0</b><span>RFA</span></div>
             <div class="ks kpi-click" data-kpi="all|RFA-SDS" role="button" tabindex="0" onclick="setKpiFilter('all','RFA-SDS')" onkeydown="if(event.key==='Enter')setKpiFilter('all','RFA-SDS')"><b id="kTotalSDS">0</b><span>RFA-SDS</span></div>
@@ -2088,8 +2278,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
           </div>
         </div>
         <div class="kpi jcjv-review">
-          <div class="label"><span class="kpi-lbl-full">UNDER JCJV REVIEW</span><span class="kpi-lbl-short">JCJV</span></div>
-          <div class="kpi-total kpi-click" data-kpi="jcjv|" role="button" tabindex="0" onclick="setKpiFilter('jcjv')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('jcjv')}"><div class="value" id="kJCJV">0</div><small>TOTAL</small></div>
+          <div class="label"><span class="kpi-dot" aria-hidden="true"></span><span class="kpi-lbl-full">Under JCJV review</span><span class="kpi-lbl-short">JCJV</span></div>
+          <div class="kpi-total kpi-click" data-kpi="jcjv|" role="button" tabindex="0" onclick="setKpiFilter('jcjv')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('jcjv')}"><div class="value" id="kJCJV">0</div><small>Total</small></div>
           <div class="kpi-split">
             <div class="ks kpi-click" data-kpi="jcjv|RFA" role="button" tabindex="0" onclick="setKpiFilter('jcjv','RFA')" onkeydown="if(event.key==='Enter')setKpiFilter('jcjv','RFA')"><b id="kJCJVRFA">0</b><span>RFA</span></div>
             <div class="ks kpi-click" data-kpi="jcjv|RFA-SDS" role="button" tabindex="0" onclick="setKpiFilter('jcjv','RFA-SDS')" onkeydown="if(event.key==='Enter')setKpiFilter('jcjv','RFA-SDS')"><b id="kJCJVSDS">0</b><span>RFA-SDS</span></div>
@@ -2097,8 +2287,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
           </div>
         </div>
         <div class="kpi employer-pending">
-          <div class="label"><span class="kpi-lbl-full">PENDING EMPLOYER</span><span class="kpi-lbl-short">EMPLOYER</span></div>
-          <div class="kpi-total kpi-click" data-kpi="employer|" role="button" tabindex="0" onclick="setKpiFilter('employer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('employer')}"><div class="value" id="kEmployer">0</div><small>TOTAL</small></div>
+          <div class="label"><span class="kpi-dot" aria-hidden="true"></span><span class="kpi-lbl-full">Pending Employer</span><span class="kpi-lbl-short">Employer</span></div>
+          <div class="kpi-total kpi-click" data-kpi="employer|" role="button" tabindex="0" onclick="setKpiFilter('employer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('employer')}"><div class="value" id="kEmployer">0</div><small>Total</small></div>
           <div class="kpi-split">
             <div class="ks kpi-click" data-kpi="employer|RFA" role="button" tabindex="0" onclick="setKpiFilter('employer','RFA')" onkeydown="if(event.key==='Enter')setKpiFilter('employer','RFA')"><b id="kEmployerRFA">0</b><span>RFA</span></div>
             <div class="ks kpi-click" data-kpi="employer|RFA-SDS" role="button" tabindex="0" onclick="setKpiFilter('employer','RFA-SDS')" onkeydown="if(event.key==='Enter')setKpiFilter('employer','RFA-SDS')"><b id="kEmployerSDS">0</b><span>RFA-SDS</span></div>
@@ -2106,16 +2296,16 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
           </div>
         </div>
         <div class="kpi resub">
-          <div class="label"><span class="kpi-lbl-full">NEED RESUBMISSION</span><span class="kpi-lbl-short">RESUBMIT</span></div>
-          <div class="kpi-total kpi-click" data-kpi="resub|" role="button" tabindex="0" onclick="setKpiFilter('resub')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('resub')}"><div class="value" id="kResub">0</div><small>TOTAL</small></div>
+          <div class="label"><span class="kpi-dot" aria-hidden="true"></span><span class="kpi-lbl-full">Need resubmission</span><span class="kpi-lbl-short">Resubmit</span></div>
+          <div class="kpi-total kpi-click" data-kpi="resub|" role="button" tabindex="0" onclick="setKpiFilter('resub')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('resub')}"><div class="value" id="kResub">0</div><small>Total</small></div>
           <div class="kpi-split two">
             <div class="ks kpi-click" data-kpi="resub|RFA" role="button" tabindex="0" onclick="setKpiFilter('resub','RFA')" onkeydown="if(event.key==='Enter')setKpiFilter('resub','RFA')"><b id="kResubRFA">0</b><span>RFA</span></div>
             <div class="ks kpi-click" data-kpi="resub|RFA-SDS" role="button" tabindex="0" onclick="setKpiFilter('resub','RFA-SDS')" onkeydown="if(event.key==='Enter')setKpiFilter('resub','RFA-SDS')"><b id="kResubSDS">0</b><span>RFA-SDS</span></div>
           </div>
         </div>
         <div class="kpi closed">
-          <div class="label"><span class="kpi-lbl-full">CLOSED / EMPLOYER ISSUED</span><span class="kpi-lbl-short">CLOSED</span></div>
-          <div class="kpi-total kpi-click" data-kpi="closed|" role="button" tabindex="0" onclick="setKpiFilter('closed')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('closed')}"><div class="value" id="kClosed">0</div><small>TOTAL</small></div>
+          <div class="label"><span class="kpi-dot" aria-hidden="true"></span><span class="kpi-lbl-full">Closed / Issued</span><span class="kpi-lbl-short">Closed</span></div>
+          <div class="kpi-total kpi-click" data-kpi="closed|" role="button" tabindex="0" onclick="setKpiFilter('closed')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('closed')}"><div class="value" id="kClosed">0</div><small>Total</small></div>
           <div class="kpi-split two">
             <div class="ks kpi-click" data-kpi="closed|ABE" role="button" tabindex="0" onclick="setKpiFilter('closed','ABE')" onkeydown="if(event.key==='Enter')setKpiFilter('closed','ABE')"><b id="kABE">0</b><span>ABE</span></div>
             <div class="ks kpi-click" data-kpi="closed|RBE" role="button" tabindex="0" onclick="setKpiFilter('closed','RBE')" onkeydown="if(event.key==='Enter')setKpiFilter('closed','RBE')"><b id="kRBE">0</b><span>RBE</span></div>
@@ -2123,9 +2313,10 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
         </div>
       </div>
 
-      <div class="filter-chipbar" id="kpiFilterBar">
-        <span>Active KPI filter:</span><b id="kpiFilterText"></b>
-        <button type="button" class="filter-clear" onclick="clearKpiFilter()">Clear</button>
+      <div class="filter-chipbar" id="kpiFilterBar" aria-label="Active filters">
+        <span class="af-title">Active filters</span>
+        <div class="af-chips" id="activeFilterChips"></div>
+        <button type="button" class="filter-clear" onclick="resetFilters()">Clear all</button>
       </div>
 
       <div class="table-card">
@@ -2160,10 +2351,14 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
             <span class="data-coverage-note" id="dataCoverageNote">Data coverage: reading workbook dates…</span>
           </div>
           <div class="footer-right">
+            <div class="seg-control compact" id="densityControl" role="group" aria-label="Table row density">
+              <button type="button" class="seg-btn active" data-density="normal" onclick="setTableDensity('normal')">Normal</button>
+              <button type="button" class="seg-btn" data-density="compact" onclick="setTableDensity('compact')">Compact</button>
+            </div>
             <button type="button" class="dq-trigger" id="dqTriggerBtn" style="display:none" onclick="openQualityModal()" title="Inspect Excel source data hygiene notes">
               <span class="dq-dot"></span><span id="dqTriggerText">Data check</span>
             </button>
-            <span>Click a row to inspect revision history &amp; document links</span>
+            <span>Click a row for timeline &amp; links</span>
           </div>
         </div>
       </div>
@@ -2324,9 +2519,25 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="modal-head">
-      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-title-group">
+        <div class="modal-title" id="mTitle"></div>
+        <button type="button" class="modal-copy-btn" id="modalCopyRefBtn" onclick="copyCurrentModalRef()" title="Copy Document Reference No.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy Ref</span>
+        </button>
+      </div>
+      <div class="modal-nav" id="modalNav" aria-label="Navigate documents">
+        <button type="button" class="modal-nav-btn" id="modalPrevBtn" onclick="stepModal(-1)" aria-label="Previous document" title="Previous document (←)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="modal-nav-pos" id="modalNavPos"></span>
+        <button type="button" class="modal-nav-btn" id="modalNextBtn" onclick="stepModal(1)" aria-label="Next document" title="Next document (→)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
       <button type="button" class="close" aria-label="Close document details" onclick="closeModal()">×</button>
     </div>
+    <div class="lifecycle-bar" id="modalLifecycle" aria-label="Document workflow progress"></div>
     <div class="modal-body">
       <div class="leftgrid">
         <div class="card vietur">
@@ -2359,6 +2570,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     </div>
   </div>
 </div>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
 
 <script id="initial-dashboard-loading-control">
 (function () {
@@ -2423,6 +2636,7 @@ let byId = {};
 let byRef = {};
 let activePage = 'documents';
 let scopeMode = 'latest';        // 'latest' | 'all'
+let activePackage = 'all';       // 'all' | 'Vietur' | 'ETC'
 let subjectLang = 'en';          // 'en' | 'vi'
 let activeTab = 'all';
 let activePeriod = 'all';
@@ -2433,12 +2647,89 @@ let watchTab = 'jcjv';           // 'jcjv' | 'resub'
 let monthlyRange = '12';         // '12' | 'all'
 let employerChartMode = 'status';// 'status' | 'aging'
 let matrixSort = 'az';           // 'az' | 'total' | 'open'
+let currentTableRows = [];
 let currentDrillRows = [];
 let currentDrillTitle = '';
+let currentModalId = null;
+let lastFocusedBeforeModal = null;
+let searchDebounceTimer = null;
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
+function escapeRegex(s) {
+  return String(s ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function highlightMatch(text, query) {
+  const safe = esc(text);
+  const q = String(query || '').trim();
+  if (!q || q.length < 2) return safe;
+  try {
+    const re = new RegExp(`(${escapeRegex(q)})`, 'gi');
+    return safe.replace(re, '<mark class="hl">$1</mark>');
+  } catch {
+    return safe;
+  }
+}
+function showToast(message) {
+  const host = document.getElementById('toastHost');
+  if (!host || !message) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = message;
+  host.appendChild(el);
+  window.setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity .18s ease';
+    window.setTimeout(() => el.remove(), 200);
+  }, 2200);
+}
+async function copyTextToClipboard(text, label = 'Copied to clipboard') {
+  const val = String(text || '').trim();
+  if (!val) return;
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(val);
+      ok = true;
+    }
+  } catch {}
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch {}
+  }
+  showToast(ok ? label : 'Unable to copy automatically');
+}
+function copyRefInline(ev, ref) {
+  if (ev) ev.stopPropagation();
+  copyTextToClipboard(ref, `Copied ${ref}`);
+}
+function copyCurrentModalRef() {
+  const x = currentModalId ? byId[currentModalId] : null;
+  if (x) copyTextToClipboard(x.ref, `Copied ${x.ref}`);
+}
+function setTableDensity(mode, persist = true) {
+  const compact = mode === 'compact';
+  document.body.classList.toggle('table-compact', compact);
+  document.querySelectorAll('#densityControl .seg-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.density === (compact ? 'compact' : 'normal'));
+  });
+  if (persist) {
+    try { localStorage.setItem('ltia_table_density', compact ? 'compact' : 'normal'); } catch {}
+  }
+}
+try {
+  const savedDensity = localStorage.getItem('ltia_table_density');
+  if (savedDensity === 'compact') setTableDensity('compact', false);
+} catch {}
 function badge(s) {
   const x = (s || '').trim();
   const c = ['A', 'B', 'C'].includes(x) ? x : 'other';
@@ -2619,8 +2910,8 @@ function updateScopeUI() {
   });
   const fullLbl = document.getElementById('kpiTotalLabelFull');
   const shortLbl = document.getElementById('kpiTotalLabelShort');
-  if (fullLbl) fullLbl.textContent = scopeMode === 'latest' ? 'ACTIVE DOCUMENTS' : 'ALL DOCUMENT RECORDS';
-  if (shortLbl) shortLbl.textContent = scopeMode === 'latest' ? 'ACTIVE' : 'ALL DOCS';
+  if (fullLbl) fullLbl.textContent = scopeMode === 'latest' ? 'Active documents' : 'All document records';
+  if (shortLbl) shortLbl.textContent = scopeMode === 'latest' ? 'Active' : 'All docs';
 }
 
 function setScopeMode(mode) {
@@ -2633,23 +2924,15 @@ function setScopeMode(mode) {
 }
 
 function updateQuickPackageUI() {
-  const holders = mfState('holderFilter');
-  const pkgs = holders.filter(h => h === 'Vietur' || h === 'ETC');
-  const active = pkgs.length === 1 ? pkgs[0] : 'all';
   document.querySelectorAll('#packageControl .seg-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.pkg === active);
+    btn.classList.toggle('active', btn.dataset.pkg === activePackage);
   });
 }
 
 function setQuickPackage(pkg) {
-  const root = document.getElementById('holderFilterMulti');
-  const stages = mfState('holderFilter').filter(h => h !== 'Vietur' && h !== 'ETC');
-  const next = pkg === 'all' ? stages : [pkg, ...stages];
-  MULTI_FILTERS.holderFilter.values = next;
-  if (root) {
-    root.querySelectorAll('input').forEach(i => { i.checked = next.includes(i.value); });
-  }
-  updateMultiLabel('holderFilter');
+  const next = ['Vietur', 'ETC'].includes(pkg) ? pkg : 'all';
+  if (activePackage === next) return;
+  activePackage = next;
   updateQuickPackageUI();
   render();
 }
@@ -2716,19 +2999,67 @@ function updateQuickFocusUI(base = null) {
   }
 }
 
+function collectActiveChips() {
+  const chips = [];
+  const q = (document.getElementById('search')?.value || '').trim();
+  if (q) chips.push({ label: `Search: "${q}"`, kind: 'search', val: '' });
+  if (scopeMode === 'all') chips.push({ label: 'Scope: All History', kind: 'scope', val: '' });
+  if (activePackage !== 'all') chips.push({ label: `Package: ${activePackage === 'Vietur' ? '5.10 · Vietur' : '5.11 · ETC'}`, kind: 'package', val: '' });
+  if (activeQuickFocus) chips.push({ label: quickFocusLabel(activeQuickFocus).replace(/^QUICK FOCUS > /, ''), kind: 'quick', val: '' });
+  if (activeKpiFilter) chips.push({ label: kpiFilterLabel(activeKpiFilter), kind: 'kpi', val: '' });
+  const pushFilter = (id, prefix, fmt = v => v) => {
+    const vals = mfState(id);
+    if (!vals.length) return;
+    if (id === 'periodFilter' && vals[0] === 'all') return;
+    vals.forEach(v => chips.push({ label: `${prefix}: ${fmt(v)}`, kind: id, val: v }));
+  };
+  pushFilter('typeFilter', 'Type');
+  pushFilter('systemFilter', 'System');
+  pushFilter('keywordFilter', 'Keyword');
+  pushFilter('holderFilter', 'Holder');
+  pushFilter('statusFilter', 'Status', v => v.replace('JCJV|', 'JCJV ').replace('EMP|', 'Employer '));
+  const wfNames = { over21: 'UR (>21D)', under21: 'UR (<=21D)', timely: 'Timely', late: 'Late' };
+  pushFilter('workflowFilter', 'Workflow', v => wfNames[v] || v);
+  pushFilter('periodFilter', 'Period', v => v === '6' ? 'Last 6 months' : 'Last 12 months');
+  return chips;
+}
+
+function removeFilterChip(kind, val) {
+  if (kind === 'search') { clearSearchInput(); return; }
+  if (kind === 'scope') { setScopeMode('latest'); return; }
+  if (kind === 'package') { setQuickPackage('all'); return; }
+  if (kind === 'quick' || kind === 'kpi') { clearKpiFilter(); return; }
+  if (MULTI_FILTERS[kind]) {
+    if (MULTI_FILTERS[kind].single) {
+      clearMultiFilter(kind, true);
+      return;
+    }
+    const next = mfState(kind).filter(v => v !== val);
+    MULTI_FILTERS[kind].values = next;
+    const root = document.getElementById(kind + 'Multi');
+    if (root) root.querySelectorAll('input').forEach(i => { i.checked = next.includes(i.value); });
+    updateMultiLabel(kind);
+    render();
+  }
+}
+
 function syncFilterChipBar() {
   const bar = document.getElementById('kpiFilterBar');
-  const txt = document.getElementById('kpiFilterText');
-  if (!bar || !txt) return;
-  if (activeKpiFilter) {
-    txt.textContent = kpiFilterLabel(activeKpiFilter);
-    bar.classList.add('show');
-  } else if (activeQuickFocus) {
-    txt.textContent = quickFocusLabel(activeQuickFocus);
-    bar.classList.add('show');
-  } else {
+  const box = document.getElementById('activeFilterChips');
+  const chips = collectActiveChips();
+  const totalActive = chips.length + (activeSort.key ? 1 : 0);
+  const resetBtn = document.getElementById('resetBtn');
+  const resetBadge = document.getElementById('resetBadge');
+  if (resetBtn) resetBtn.classList.toggle('has-filters', totalActive > 0);
+  if (resetBadge) resetBadge.textContent = String(totalActive);
+  if (!bar || !box) return;
+  if (!chips.length) {
     bar.classList.remove('show');
+    box.innerHTML = '';
+    return;
   }
+  box.innerHTML = chips.map(c => `<span class="af-chip"><span>${esc(c.label)}</span><button type="button" class="af-chip-x" aria-label="Remove ${esc(c.label)}" onclick="removeFilterChip('${esc(c.kind)}','${esc(c.val).replace(/'/g, "\\'")}')">×</button></span>`).join('');
+  bar.classList.add('show');
 }
 
 /* =========================================================
@@ -2850,7 +3181,6 @@ function multiFilterChanged(id, changedInput) {
   cfg.values = values;
   if (id === 'workflowFilter') activeTab = values[0] || 'all';
   if (id === 'periodFilter') activePeriod = values[0] || 'all';
-  if (id === 'holderFilter') updateQuickPackageUI();
   updateMultiLabel(id);
   if (cfg.single) closeAllMultiFilters();
   render();
@@ -2866,7 +3196,6 @@ function clearMultiFilter(id, doRender = true) {
     MULTI_FILTERS[id].values = [];
     if (id === 'workflowFilter') activeTab = 'all';
     if (root) root.querySelectorAll('input').forEach(i => { i.checked = false; });
-    if (id === 'holderFilter') updateQuickPackageUI();
   }
   updateMultiLabel(id);
   if (doRender) render();
@@ -2877,13 +3206,22 @@ document.addEventListener('click', () => closeAllMultiFilters());
 function onSearchInput() {
   const inp = document.getElementById('search');
   const btn = document.getElementById('searchClearBtn');
-  if (btn) btn.classList.toggle('show', Boolean(inp && inp.value));
-  render();
+  const box = document.getElementById('searchBox');
+  const hasVal = Boolean(inp && inp.value);
+  if (btn) btn.classList.toggle('show', hasVal);
+  if (box) box.classList.toggle('has-value', hasVal);
+  clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = window.setTimeout(() => render(), 110);
 }
 function clearSearchInput() {
   const inp = document.getElementById('search');
   if (inp) { inp.value = ''; inp.focus(); }
-  onSearchInput();
+  const btn = document.getElementById('searchClearBtn');
+  const box = document.getElementById('searchBox');
+  if (btn) btn.classList.remove('show');
+  if (box) box.classList.remove('has-value');
+  clearTimeout(searchDebounceTimer);
+  render();
 }
 
 /* =========================================================
@@ -2912,9 +3250,9 @@ function populateStatuses() {
 }
 function populateHolderOptions() {
   setMultiOptions('holderFilter', [
-    { label: 'Package owner', items: [{ value: 'Vietur', text: '5.10 · Vietur' }, { value: 'ETC', text: '5.11 · ETC' }] },
+    { label: 'Active review', items: ['JCJV', 'Employer'] },
     { label: 'Resubmission queue', items: [{ value: 'Vietur - Resubmission', text: 'Vietur - Resubmission' }, { value: 'ETC - Resubmission', text: 'ETC - Resubmission' }] },
-    { label: 'Workflow stage', items: ['JCJV', 'Employer', 'Closed', 'Withdrawn / Changed'] }
+    { label: 'Completed / closed', items: ['Closed', 'Withdrawn / Changed'] }
   ]);
   updateQuickPackageUI();
 }
@@ -2972,13 +3310,13 @@ function kpiMatches(x, f) {
 function kpiFilterLabel(f) {
   if (!f) return '';
   const names = {
-    all: scopeMode === 'latest' ? 'ACTIVE DOCUMENTS' : 'ALL DOCUMENT RECORDS',
-    jcjv: 'UNDER JCJV REVIEW',
-    employer: 'PENDING EMPLOYER',
-    resub: 'NEED RESUBMISSION',
-    closed: 'CLOSED / EMPLOYER ISSUED'
+    all: scopeMode === 'latest' ? 'Active documents' : 'All document records',
+    jcjv: 'Under JCJV review',
+    employer: 'Pending Employer',
+    resub: 'Need resubmission',
+    closed: 'Closed / Issued'
   };
-  return names[f.group] + (f.sub ? ' > ' + f.sub : ' > TOTAL');
+  return names[f.group] + (f.sub ? ' · ' + f.sub : '');
 }
 
 function updateActiveKpiHighlight() {
@@ -3021,7 +3359,6 @@ function toggleSort(key) {
 function sortValue(x, key) {
   switch (key) {
     case 'ref': return String(x.ref || '').trim();
-    case 'package': return String(x.package || x.package_owner || '').trim();
     case 'type': return String(x.type || '').trim();
     case 'system': return systemTokens(x.system).join(' ');
     case 'subject': return String(subjectText(x) || '').trim();
@@ -3083,10 +3420,10 @@ function matchesSystemSelection(x, selectedSystems) {
 }
 
 function matchesToolbarFilters(x, ctx) {
+  if (ctx.pkg !== 'all' && x.package_owner !== ctx.pkg) return false;
   if (ctx.types.length && !ctx.types.includes(x.type)) return false;
   if (ctx.systems.length && !matchesSystemSelection(x, ctx.systems)) return false;
   if (ctx.keywords.length && !ctx.keywords.includes(String(x.keyword || '').trim())) return false;
-  if (ctx.pkgHolders.length && !ctx.pkgHolders.includes(x.package_owner)) return false;
   if (ctx.stageHolders.length && !ctx.stageHolders.includes(x.current_holder)) return false;
   if (ctx.statuses.length && !ctx.statuses.some(st => {
     const p = st.indexOf('|');
@@ -3112,17 +3449,16 @@ function matchesToolbarFilters(x, ctx) {
 }
 
 function getFilterContext() {
-  const holders = mfState('holderFilter');
   const activityDate = x => Math.max(0, ...[x.vietur_hard_serial, x.jcjv_hard_serial, x.employer_hard_serial].map(v => Number(v || 0)));
   const latestDate = DATA.reduce((m, x) => Math.max(m, activityDate(x)), 0);
   const days = activePeriod === '6' ? 183 : activePeriod === '12' ? 366 : 0;
   return {
     q: (document.getElementById('search')?.value || '').trim().toLowerCase(),
+    pkg: activePackage,
     types: mfState('typeFilter'),
     systems: mfState('systemFilter'),
     keywords: mfState('keywordFilter'),
-    pkgHolders: holders.filter(h => h === 'Vietur' || h === 'ETC'),
-    stageHolders: holders.filter(h => h !== 'Vietur' && h !== 'ETC'),
+    stageHolders: mfState('holderFilter'),
     statuses: mfState('statusFilter'),
     activityDate,
     latestDate,
@@ -3148,7 +3484,12 @@ function render() {
   else if (activeKpiFilter) viewRows = baseRows.filter(x => kpiMatches(x, activeKpiFilter));
 
   const tableRows = sortRows(viewRows);
+  currentTableRows = tableRows;
+  const searchQuery = (document.getElementById('search')?.value || '').trim();
+  const copySvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   updateSortHeaders();
+  syncFilterChipBar();
+
   const tb = document.getElementById('tbody');
   tb.innerHTML = tableRows.length ? tableRows.map((x, index) => {
     const supClass = scopeMode === 'all' && x.is_superseded ? ' class="row-superseded"' : '';
@@ -3157,12 +3498,13 @@ function render() {
     const delayHtml = isWithdrawnChanged(x)
       ? ''
       : (dval !== '' ? (dval === '—' ? '<span class="muted">—</span>' : `<span class="delay-val">${dval}</span>`) : '');
+    const safeRefArg = String(x.ref || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     return `<tr${supClass} onclick="openModalById('${esc(x._id)}')">
       <td class="row-no">${index + 1}</td>
-      <td class="ref">${esc(x.ref)}${supBadge}</td>
+      <td class="ref"><div class="ref-wrap"><span class="ref-text">${highlightMatch(x.ref, searchQuery)}${supBadge}</span><button type="button" class="ref-copy-btn" aria-label="Copy ${esc(x.ref)}" title="Copy Ref No." onclick="copyRefInline(event,'${safeRefArg}')">${copySvg}</button></div></td>
       <td class="type-cell">${typeBadge(x.type)}</td>
       <td class="system-cell">${systemBadges(x.system)}</td>
-      <td class="subject">${esc(subjectText(x))}</td>
+      <td class="subject">${highlightMatch(subjectText(x), searchQuery)}</td>
       <td class="date-col">${datev(x.vietur_hard)}</td>
       <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.deadline_calc)}</td>
       <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.jcjv_status_display)}</td>
@@ -3173,7 +3515,7 @@ function render() {
       <td class="resp-cell">${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
       <td class="delay-cell">${delayHtml}</td>
     </tr>`;
-  }).join('') : '<tr><td colspan="14" class="empty">No documents match the selected filters.</td></tr>';
+  }).join('') : `<tr><td colspan="14"><div class="empty-state"><strong>No matching documents</strong><p>Try widening your search query or clearing one of the active filters.</p><button type="button" class="empty-reset-btn" onclick="resetFilters()">Reset all filters</button></div></td></tr>`;
 
   const unitLabel = scopeMode === 'latest' ? 'active documents' : 'document records';
   document.getElementById('countText').textContent = `Showing ${tableRows.length.toLocaleString()} of ${latest.length.toLocaleString()} ${unitLabel}`;
@@ -3259,9 +3601,103 @@ function openModalById(id) {
   const x = byId[id] || byRef[id];
   if (x) openModalRecord(x);
 }
+function activeModalPool() {
+  const drillOpen = document.getElementById('analysisDrillOverlay')?.classList.contains('show');
+  if (drillOpen && currentDrillRows.length) return currentDrillRows;
+  return currentTableRows;
+}
+function updateModalNav(x) {
+  const nav = document.getElementById('modalNav');
+  const posEl = document.getElementById('modalNavPos');
+  const prevBtn = document.getElementById('modalPrevBtn');
+  const nextBtn = document.getElementById('modalNextBtn');
+  if (!nav || !posEl || !prevBtn || !nextBtn) return;
+  const pool = activeModalPool();
+  const idx = pool.findIndex(r => r._id === x._id);
+  if (idx < 0 || pool.length <= 1) {
+    nav.style.display = 'none';
+    return;
+  }
+  nav.style.display = 'inline-flex';
+  posEl.textContent = `${idx + 1} / ${pool.length}`;
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx >= pool.length - 1;
+}
+function stepModal(delta) {
+  const pool = activeModalPool();
+  const idx = pool.findIndex(r => r._id === currentModalId);
+  if (idx < 0) return;
+  const next = pool[idx + delta];
+  if (next) openModalRecord(next);
+}
+function renderLifecycleBar(x) {
+  const bar = document.getElementById('modalLifecycle');
+  if (!bar) return;
+  const wd = isWithdrawnChanged(x);
+  const hasJcjv = Boolean(x.jcjv_hard_serial || x.jcjv_response_serial || canonicalResponseStatus(x.jcjv_status_display));
+  const hasEmp = Boolean(x.employer_hard_serial || canonicalResponseStatus(x.employer_status));
+  const closed = isClosedRecord(x);
+  const resub = Boolean(x.is_resubmission);
+
+  const s1Cls = x.vietur_hard_serial ? 'done' : 'active';
+  const s1Sub = x.vietur_hard ? `${x.package_owner || 'Pkg'} · ${x.vietur_hard}` : 'Pending hard copy';
+
+  let s2Cls = 'pending';
+  let s2Sub = 'Awaiting submission';
+  if (wd) { s2Cls = 'pending'; s2Sub = 'Withdrawn / Changed'; }
+  else if (hasJcjv) {
+    s2Cls = 'done';
+    const st = canonicalResponseStatus(x.jcjv_status_display);
+    s2Sub = `${x.jcjv_hard || x.jcjv_response || 'Issued'}${st ? ` · Code ${st}` : ''}`;
+  } else if (x.current_holder === 'JCJV') {
+    s2Cls = x.jcjv_sla_band === 'overdue' ? 'warn' : 'active';
+    s2Sub = x.jcjv_sla_band === 'overdue'
+      ? `Overdue +${x.response_delay_calc}d (due ${datev(x.deadline_calc)})`
+      : `In review (${x.jcjv_days_calc || 0}d · due ${datev(x.deadline_calc)})`;
+  }
+
+  let s3Cls = 'pending';
+  let s3Sub = 'Pending JCJV';
+  if (wd) { s3Cls = 'pending'; s3Sub = 'Out of scope'; }
+  else if (hasEmp) {
+    s3Cls = 'done';
+    const es = canonicalResponseStatus(x.employer_status);
+    s3Sub = `${x.employer_hard || x.employer_email || 'Issued'}${es ? ` · Code ${es}` : ''}`;
+  } else if (x.current_holder === 'Employer') {
+    s3Cls = 'active';
+    s3Sub = x.employer_wait_days !== null ? `Awaiting ACV (${x.employer_wait_days}d)` : 'Awaiting ACV';
+  }
+
+  let s4Title = 'Final outcome';
+  let s4Cls = 'pending';
+  let s4Sub = 'In progress';
+  if (wd) { s4Title = 'Withdrawn'; s4Cls = 'pending'; s4Sub = 'Withdrawn / Changed'; }
+  else if (closed) { s4Title = 'Closed'; s4Cls = 'done'; s4Sub = `Employer ${canonicalResponseStatus(x.employer_status)}`; }
+  else if (resub) {
+    s4Title = 'Resubmission';
+    const d = Number(resubDelayedDays(x) || 0);
+    s4Cls = d > 0 ? 'warn' : 'active';
+    s4Sub = x.actual_resub ? `Resubmitted ${x.actual_resub}` : (d > 0 ? `Overdue +${d}d` : `Due ${datev(x.resub_deadline)}`);
+  }
+
+  const steps = [
+    { n: 1, title: 'Submitted', sub: s1Sub, cls: s1Cls },
+    { n: 2, title: 'JCJV review', sub: s2Sub, cls: s2Cls },
+    { n: 3, title: 'Employer review', sub: s3Sub, cls: s3Cls },
+    { n: 4, title: s4Title, sub: s4Sub, cls: s4Cls }
+  ];
+  bar.innerHTML = steps.map(st => `<div class="lc-step ${st.cls}"><span class="lc-num">${st.cls === 'done' ? '✓' : st.n}</span><div class="lc-copy"><strong>${esc(st.title)}</strong><span title="${esc(st.sub)}">${esc(st.sub)}</span></div></div>`).join('');
+}
+
 function openModalRecord(x) {
   if (!x) return;
+  if (!document.getElementById('overlay').classList.contains('show')) {
+    lastFocusedBeforeModal = document.activeElement;
+  }
+  currentModalId = x._id;
   document.getElementById('mTitle').textContent = x.ref;
+  updateModalNav(x);
+  renderLifecycleBar(x);
   const owner = x.package_owner === 'ETC' ? 'ETC' : 'Vietur';
   document.getElementById('packageOwnerTitle').textContent = `${owner} (${x.package || '—'}) Submission`;
   const ownerIcon = document.getElementById('packageOwnerIcon');
@@ -3351,7 +3787,14 @@ function showSide(which) {
   document.getElementById('relatedPanel').style.display = which === 'related' ? 'block' : 'none';
   document.getElementById('notesPanel').style.display = which === 'notes' ? 'block' : 'none';
 }
-function closeModal() { document.getElementById('overlay').classList.remove('show'); }
+function closeModal() {
+  document.getElementById('overlay').classList.remove('show');
+  currentModalId = null;
+  if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+    try { lastFocusedBeforeModal.focus(); } catch {}
+  }
+  lastFocusedBeforeModal = null;
+}
 
 function updateQualityTrigger() {
   const btn = document.getElementById('dqTriggerBtn');
@@ -3400,11 +3843,30 @@ function openQualityModal() {
 function closeQualityModal() { document.getElementById('qualityOverlay').classList.remove('show'); }
 
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  if (document.getElementById('overlay').classList.contains('show')) { closeModal(); return; }
-  if (document.getElementById('qualityOverlay').classList.contains('show')) { closeQualityModal(); return; }
-  if (document.getElementById('analysisDrillOverlay').classList.contains('show')) { closeAnalysisDrill(); return; }
-  closeAllMultiFilters();
+  const modalOpen = document.getElementById('overlay').classList.contains('show');
+  if (e.key === 'Escape') {
+    if (modalOpen) { closeModal(); return; }
+    if (document.getElementById('qualityOverlay').classList.contains('show')) { closeQualityModal(); return; }
+    if (document.getElementById('analysisDrillOverlay').classList.contains('show')) { closeAnalysisDrill(); return; }
+    closeAllMultiFilters();
+    return;
+  }
+  if (modalOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea') {
+      e.preventDefault();
+      stepModal(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+    return;
+  }
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea' && !modalOpen) {
+      e.preventDefault();
+      const searchEl = document.getElementById('search');
+      if (searchEl) { searchEl.focus(); searchEl.select(); }
+    }
+  }
 });
 
 /* =========================================================
@@ -3430,8 +3892,9 @@ function toggleFreezeColumns() {
   const on = !document.body.classList.contains('freeze-columns');
   document.body.classList.toggle('freeze-columns', on);
   const b = document.getElementById('freezeBtn');
+  const lbl = document.getElementById('freezeBtnLabel');
+  if (lbl) lbl.textContent = on ? 'Unfreeze' : 'Freeze';
   if (b) {
-    b.textContent = on ? 'Unfreeze' : 'Freeze';
     b.setAttribute('aria-pressed', String(on));
     b.title = on ? 'Unfreeze the No. and Document Reference columns' : 'Freeze the No. and Document Reference columns';
   }
@@ -3442,8 +3905,12 @@ function resetFilters() {
   if (searchEl) searchEl.value = '';
   const clearBtn = document.getElementById('searchClearBtn');
   if (clearBtn) clearBtn.classList.remove('show');
+  const searchBox = document.getElementById('searchBox');
+  if (searchBox) searchBox.classList.remove('has-value');
+  clearTimeout(searchDebounceTimer);
   Object.keys(MULTI_FILTERS).forEach(id => clearMultiFilter(id, false));
   scopeMode = 'latest';
+  activePackage = 'all';
   latest = scopeDataset();
   activeTab = 'all';
   activePeriod = 'all';
@@ -3457,6 +3924,51 @@ function resetFilters() {
   render();
 }
 
+function exportFilteredCsv() {
+  const rows = sortRows(filtered());
+  if (!rows.length) {
+    showToast('No matching documents to export');
+    return;
+  }
+  const headers = [
+    'No.', 'Document Reference No.', 'Package', 'Type', 'System', 'Subject',
+    'Package Hard Copy', 'JCJV Deadline', 'JCJV Status', 'JCJV Hard Copy',
+    'Employer Status', 'Employer Hard Copy', 'Holder / Workflow',
+    'Response Status', 'Delayed Days'
+  ];
+  const body = rows.map((x, idx) => [
+    idx + 1,
+    x.ref || '',
+    x.package_owner === 'Vietur' ? '5.10 · Vietur' : x.package_owner === 'ETC' ? '5.11 · ETC' : '',
+    x.type || '',
+    systemTokens(x.system).join('; '),
+    subjectText(x),
+    x.vietur_hard || '',
+    isWithdrawnChanged(x) ? '' : (x.deadline_calc || ''),
+    isWithdrawnChanged(x) ? '' : (x.jcjv_status_display || ''),
+    isWithdrawnChanged(x) ? '' : (x.jcjv_hard || ''),
+    isWithdrawnChanged(x) ? '' : (x.employer_status || ''),
+    isWithdrawnChanged(x) ? '' : (x.employer_hard || ''),
+    x.current_holder || '',
+    isWithdrawnChanged(x) ? '' : (x.response_assessment || ''),
+    isWithdrawnChanged(x) ? '' : (rowDelayedDays(x) === '—' ? '' : rowDelayedDays(x))
+  ]);
+  const csv = [headers, ...body]
+    .map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))
+    .join('\r\n');
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const stamp = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `LTIA_ICT_Documents_${stamp}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`Exported ${rows.length.toLocaleString()} documents to CSV`);
+}
+
 function getPrintMeta() {
   const rows = sortRows(filtered());
   const parts = [
@@ -3464,11 +3976,12 @@ function getPrintMeta() {
     `Scope: ${scopeMode === 'latest' ? 'Active Latest' : 'All History'}`,
     `Records: ${rows.length}`
   ];
+  if (activePackage !== 'all') parts.push(`Package: ${activePackage === 'Vietur' ? '5.10 · Vietur' : '5.11 · ETC'}`);
   const add = (id, label) => { const v = mfState(id); if (v.length && !(id === 'periodFilter' && v[0] === 'all')) parts.push(`${label}: ${v.join(', ')}`); };
   add('typeFilter', 'Type');
   add('systemFilter', 'System');
   add('keywordFilter', 'Keyword');
-  add('holderFilter', 'Holder / Package');
+  add('holderFilter', 'Holder');
   add('workflowFilter', 'Workflow');
   add('periodFilter', 'Period');
   const sv = mfState('statusFilter');
@@ -4232,22 +4745,22 @@ function renderAnalysis(rows) {
 
     k.innerHTML = `
       <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('${scopeLabel} Documents','all')" onkeydown="if(event.key==='Enter')openAnalysisDrill('${scopeLabel} Documents','all')">
-        <small>${scopeMode === 'latest' ? 'ACTIVE DOCUMENTS' : 'ALL DOCUMENT RECORDS'}</small>
+        <small>${scopeMode === 'latest' ? 'Active documents' : 'All document records'}</small>
         <strong>${rows.length.toLocaleString()}</strong>
         <span>Closed: ${closedCount.toLocaleString()} (${closedPct}%)</span>
       </div>
       <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('Under JCJV Review','holder:JCJV')" onkeydown="if(event.key==='Enter')openAnalysisDrill('Under JCJV Review','holder:JCJV')">
-        <small>UNDER JCJV REVIEW</small>
+        <small>Under JCJV review</small>
         <strong>${jcjvRows.length.toLocaleString()}</strong>
         <span>${jcjvSub}</span>
       </div>
       <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('Pending Employer','holder:Employer')" onkeydown="if(event.key==='Enter')openAnalysisDrill('Pending Employer','holder:Employer')">
-        <small>PENDING EMPLOYER</small>
+        <small>Pending Employer</small>
         <strong>${empRows.length.toLocaleString()}</strong>
         <span>${empSub}</span>
       </div>
       <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('${scopeMode === 'latest' ? 'Open Resubmissions' : 'Resubmission Queue'}','${scopeMode === 'latest' ? 'watch:resub' : 'resub'}')" onkeydown="if(event.key==='Enter')openAnalysisDrill('${scopeMode === 'latest' ? 'Open Resubmissions' : 'Resubmission Queue'}','${scopeMode === 'latest' ? 'watch:resub' : 'resub'}')">
-        <small>${scopeMode === 'latest' ? 'OPEN RESUBMISSION' : 'RESUBMISSION QUEUE'}</small>
+        <small>${scopeMode === 'latest' ? 'Open resubmissions' : 'Resubmission queue'}</small>
         <strong>${(scopeMode === 'latest' ? openResubRows.length : resubRows.length).toLocaleString()}</strong>
         <span>${resubSub}</span>
       </div>`;
@@ -4415,15 +4928,25 @@ function closeAnalysisDrill() {
 }
 
 /* =========================================================
-   CLOCK, RESPONSIVE RESIZE SYNC & EXCEL AUTO-LOADER
+   SYNC DATE, RESPONSIVE RESIZE SYNC & EXCEL AUTO-LOADER
    ========================================================= */
-function updateClock() {
+function updateDateDisplay() {
   const now = new Date();
-  document.getElementById('liveTime').textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
-  document.getElementById('liveDate').textContent = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }).format(now);
+  const el = document.getElementById('liveDate');
+  if (el) {
+    el.textContent = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }).format(now);
+  }
 }
-updateClock();
-setInterval(updateClock, 1000);
+updateDateDisplay();
+setInterval(updateDateDisplay, 60000);
+
+async function manualRefreshData() {
+  const btn = document.getElementById('refreshBtn');
+  if (btn) btn.classList.add('spinning');
+  await reloadPublishedData(true);
+  window.setTimeout(() => { if (btn) btn.classList.remove('spinning'); }, 450);
+  showToast('Excel workbook refreshed');
+}
 
 let resizeTimer = null;
 window.addEventListener('resize', () => {
@@ -4459,8 +4982,8 @@ async function applyPublishedData(payload, force = false) {
       render();
     }
     const status = document.getElementById('dataStatus');
-    status.textContent = 'Excel loaded: ' + (payload.source_modified || payload.published_at || '—');
-    status.title = 'Loaded directly from the Excel source file';
+    status.textContent = 'Excel: ' + (payload.source_modified || payload.published_at || '—');
+    status.title = 'Loaded directly from ICT-RFA-RFI-lists-New.xlsx';
     if (window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(true);
   } catch (err) {
     document.getElementById('dataStatus').textContent = 'Excel data error';
