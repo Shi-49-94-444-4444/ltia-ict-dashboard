@@ -73,6 +73,14 @@
     return String(v).trim();
   }
 
+  function normalizeRef(v) {
+    return text(v)
+      .replace(/[\u00a0\u202f\u200b]+/g, ' ')
+      .replace(/\s*-\s*/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function number(v) {
     if (typeof v === 'boolean') return null;
     if (typeof v === 'number' && Number.isFinite(v)) return v;
@@ -223,7 +231,7 @@
     const c = spec.columns;
     const rawRefVal = value(ws, row, c.ref);
     const refRawStr = rawRefVal === null || rawRefVal === undefined ? '' : String(rawRefVal);
-    const ref = text(rawRefVal);
+    const ref = normalizeRef(rawRefVal);
     const rowNumber = value(ws, row, 0);
     if (!ref || String(rowNumber).trim() === '' || !Number.isFinite(Number(rowNumber))) return null;
 
@@ -384,7 +392,7 @@
       if (!refMap.has(key)) refMap.set(key, []);
       refMap.get(key).push(r);
 
-      if (r.ref_raw !== r.ref || /[\s\u00a0\u202f\u200b]/.test(r.ref)) {
+      if (r.ref_raw !== r.ref || /[\s\u00a0\u202f\u200b]/.test(r.ref_raw)) {
         whitespaceRefs.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: JSON.stringify(r.ref_raw) });
       }
       if (!r.system) {

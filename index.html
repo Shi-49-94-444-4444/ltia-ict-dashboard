@@ -745,18 +745,19 @@ body.data-error .sync-dot{background:#c23f36}
   text-align:left;
   font-size:11.5px;
   font-weight:750;
-  line-height:1.18;
-  padding:9px 5px;
+  line-height:1.22;
+  padding:10px 7px;
   border-bottom:1px solid #d5dfef;
   vertical-align:middle;
   white-space:nowrap;
   background:#f8fafc;
   color:#414e64;
 }
+.table-wrap thead th + th{border-left:1px solid rgba(35,55,95,.045)}
 .table-wrap thead th.th-center{text-align:center}
 .table-wrap thead th.th-right{text-align:right;padding-right:10px}
-.th-inner{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
-.th-lbl{display:inline-block;line-height:1.18;white-space:normal}
+.th-inner{display:inline-flex;align-items:center;justify-content:center;gap:4px;vertical-align:middle}
+.th-lbl{display:inline-block;line-height:1.22;white-space:normal}
 .nowrap{white-space:nowrap}
 /* 14-column phase color coding matching the legend:
    1-5:   Document (No, Ref, Type, System, Subject)
@@ -867,11 +868,11 @@ body.table-compact .subject{line-height:1.3}
 .type-head,.type-cell{width:70px;min-width:68px;text-align:center;white-space:nowrap}
 .sys-head,.system-cell{width:82px;min-width:76px;text-align:center}
 .subject-head,.subject{min-width:185px;max-width:540px;white-space:normal;color:#364357;line-height:1.42;word-break:break-word;padding-left:8px !important;padding-right:9px !important}
-.date-head,.date-col{width:80px;min-width:76px;text-align:center;white-space:nowrap;color:#36445a;font-size:12px !important}
-.status-head{width:64px;min-width:60px;text-align:center}
-.holder-head,.holder-cell{width:148px;min-width:140px;text-align:center;white-space:nowrap}
-.resp-head,.resp-cell{width:114px;min-width:108px;text-align:center;white-space:nowrap}
-.delay-head,.delay-cell{width:56px;min-width:54px;text-align:right;padding-right:10px !important;white-space:nowrap}
+.date-head,.date-col{width:84px;min-width:80px;text-align:center;white-space:nowrap;color:#36445a;font-size:12px !important}
+.status-head{width:76px;min-width:72px;text-align:center}
+.holder-head,.holder-cell{width:146px;min-width:138px;text-align:center;white-space:nowrap}
+.resp-head,.resp-cell{width:108px;min-width:102px;text-align:center;white-space:nowrap}
+.delay-head,.delay-cell{width:56px;min-width:52px;text-align:right;padding-right:10px !important;white-space:nowrap}
 .delay-val{font-weight:750;color:#b4332a}
 .muted{color:var(--muted)}
 .center{text-align:center}
@@ -925,10 +926,13 @@ body.table-compact .subject{line-height:1.3}
 }
 @media screen and (max-width:1520px) and (min-width:1360px){
   .table-wrap table{min-width:1260px}
-  .ref-head,.ref{width:172px;min-width:164px}
+  .table-wrap thead th{padding:10px 5.5px}
+  .ref-head,.ref{width:170px;min-width:162px}
   .sys-head,.system-cell{width:76px;min-width:72px}
   .system-chips{max-width:76px}
-  .subject-head,.subject{min-width:170px}
+  .subject-head,.subject{min-width:168px}
+  .date-head,.date-col{width:80px;min-width:76px}
+  .status-head{width:72px;min-width:68px}
 }
 .watch-table .system-chips,
 .watch-m-meta .system-chips,
@@ -1400,6 +1404,7 @@ body.table-compact .pic-tag{height:18px;font-size:10.5px;padding:0 5px}
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:8px;
   padding:7px 10px;
   background:#f5f8fd;
   border:1px solid #e4ebf5;
@@ -1409,6 +1414,15 @@ body.table-compact .pic-tag{height:18px;font-size:10.5px;padding:0 5px}
   color:#243552;
   margin-bottom:6px;
 }
+.dq-head-meta{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.dq-badge{
+  display:inline-flex;align-items:center;
+  padding:2px 7px;border-radius:999px;
+  font-size:10.5px;font-weight:700;white-space:nowrap;
+}
+.dq-badge.covered{background:#e8f7ec;color:#1b6a38;border:1px solid #c0e4ca}
+.dq-badge.partial{background:#fff5e0;color:#8a510c;border:1px solid #f0d49c}
+.dq-badge.manual{background:#fdeceb;color:#992c24;border:1px solid #f2c7c3}
 .dq-item{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
@@ -2334,19 +2348,19 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
           </div>
         </div>
       </div>
-      <button type="button" class="btn hide-sm" onclick="exportFilteredCsv()" title="Export currently filtered rows to Excel-ready CSV" data-i18n-title="title_export_csv">
+      <button type="button" class="btn hide-sm" onclick="exportFilteredCsv()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span data-i18n="btn_export_csv">Export CSV</span>
       </button>
-      <button type="button" class="btn hide-sm" onclick="printCurrentView()" title="Print filtered document list" data-i18n-title="title_print">
+      <button type="button" class="btn hide-sm" onclick="printCurrentView()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         <span data-i18n="btn_print">Print</span>
       </button>
-      <button type="button" class="btn hide-sm freeze-column-btn" id="freezeBtn" onclick="toggleFreezeColumns()" aria-pressed="false" title="Freeze the No. and Document Reference columns">
+      <button type="button" class="btn hide-sm freeze-column-btn" id="freezeBtn" onclick="toggleFreezeColumns()" aria-pressed="false" data-tip="Freeze the No. and Document Reference columns">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
         <span id="freezeBtnLabel">Freeze</span>
       </button>
-      <button type="button" class="btn reset-btn" id="resetBtn" onclick="resetFilters()" title="Reset all filters and sorting" data-i18n-title="title_reset">
+      <button type="button" class="btn reset-btn" id="resetBtn" onclick="resetFilters()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
         <span data-i18n="btn_reset">Reset</span>
         <span class="reset-badge" id="resetBadge">0</span>
@@ -2365,11 +2379,11 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
         </div>
         <div class="toolbar-controls">
           <div class="seg-control" id="scopeControl" role="group" aria-label="Revision scope">
-            <button type="button" class="seg-btn active" data-scope="latest" onclick="setScopeMode('latest')" title="Show only active latest revisions (excludes superseded & withdrawn)" data-i18n-title="title_scope_latest">
+            <button type="button" class="seg-btn active" data-scope="latest" onclick="setScopeMode('latest')" data-tip="Show only active latest revisions (excludes superseded & withdrawn)" data-i18n-tip="title_scope_latest">
               <span class="seg-full" data-i18n="scope_latest_full">Active Latest</span><span class="seg-short" data-i18n="scope_latest_short">Latest</span>
               <span class="seg-count" id="scopeLatestCount">0</span>
             </button>
-            <button type="button" class="seg-btn" data-scope="all" onclick="setScopeMode('all')" title="Show full workbook history including superseded and withdrawn records" data-i18n-title="title_scope_all">
+            <button type="button" class="seg-btn" data-scope="all" onclick="setScopeMode('all')" data-tip="Show full workbook history including superseded and withdrawn records" data-i18n-tip="title_scope_all">
               <span class="seg-full" data-i18n="scope_all_full">All History</span><span class="seg-short" data-i18n="scope_all_short">All</span>
               <span class="seg-count" id="scopeAllCount">0</span>
             </button>
@@ -2380,8 +2394,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
             <button type="button" class="seg-btn" data-pkg="ETC" onclick="setQuickPackage('ETC')"><span class="seg-full">5.11 · ETC</span><span class="seg-short">5.11</span></button>
           </div>
           <div class="seg-control" id="langControl" role="group" aria-label="Language">
-            <button type="button" class="seg-btn active" data-lang="en" onclick="setSubjectLang('en')" title="Switch to English interface & subject">EN</button>
-            <button type="button" class="seg-btn" data-lang="vi" onclick="setSubjectLang('vi')" title="Chuyển sang giao diện & tiêu đề tiếng Việt">VI</button>
+            <button type="button" class="seg-btn active" data-lang="en" onclick="setSubjectLang('en')">EN</button>
+            <button type="button" class="seg-btn" data-lang="vi" onclick="setSubjectLang('vi')">VI</button>
           </div>
         </div>
       </div>
@@ -2522,7 +2536,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
               <button type="button" class="seg-btn active" data-density="normal" onclick="setTableDensity('normal')" data-i18n="density_normal">Normal</button>
               <button type="button" class="seg-btn" data-density="compact" onclick="setTableDensity('compact')" data-i18n="density_compact">Compact</button>
             </div>
-            <button type="button" class="dq-trigger" id="dqTriggerBtn" style="display:none" onclick="openQualityModal()" title="Inspect Excel source data hygiene notes" data-i18n-title="title_data_check">
+            <button type="button" class="dq-trigger" id="dqTriggerBtn" style="display:none" onclick="openQualityModal()" data-tip="Inspect Excel source data hygiene notes" data-i18n-tip="title_data_check">
               <span class="dq-dot"></span><span id="dqTriggerText">Data check</span>
             </button>
             <span data-i18n="footer_hint">Click a row for timeline &amp; links</span>
@@ -2688,18 +2702,18 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     <div class="modal-head">
       <div class="modal-title-group">
         <div class="modal-title" id="mTitle"></div>
-        <span class="modal-pic-pill" id="modalPicPill" title="JCJV person in charge" data-i18n-title="title_jcjv_pic"></span>
-        <button type="button" class="modal-copy-btn" id="modalCopyRefBtn" onclick="copyCurrentModalRef()" title="Copy Document Reference No." data-i18n-title="title_copy_ref">
+        <span class="modal-pic-pill" id="modalPicPill"></span>
+        <button type="button" class="modal-copy-btn" id="modalCopyRefBtn" onclick="copyCurrentModalRef()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span data-i18n="btn_copy_ref">Copy Ref</span>
         </button>
       </div>
       <div class="modal-nav" id="modalNav" aria-label="Navigate documents">
-        <button type="button" class="modal-nav-btn" id="modalPrevBtn" onclick="stepModal(-1)" aria-label="Previous document" title="Previous document (←)" data-i18n-title="title_prev_doc">
+        <button type="button" class="modal-nav-btn" id="modalPrevBtn" onclick="stepModal(-1)" aria-label="Previous document" data-tip="Previous document (←)" data-i18n-tip="title_prev_doc">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <span class="modal-nav-pos" id="modalNavPos"></span>
-        <button type="button" class="modal-nav-btn" id="modalNextBtn" onclick="stepModal(1)" aria-label="Next document" title="Next document (→)" data-i18n-title="title_next_doc">
+        <button type="button" class="modal-nav-btn" id="modalNextBtn" onclick="stepModal(1)" aria-label="Next document" data-tip="Next document (→)" data-i18n-tip="title_next_doc">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
@@ -2839,48 +2853,48 @@ const SYSTEM_ALIAS_MAP = {
 
 const SYSTEM_DICT = {
   '70010': { en: '70010 – General Requirements', vi: '70010 – Yêu cầu chung' },
-  MSI: { en: '70020 – Master System Integration (MSI)', vi: '70020 – Hệ thống tích hợp trung tâm (MSI)' },
-  'T&C': { en: '70030 – Testing & Commissioning (T&C)', vi: '70030 – Kiểm tra và vận hành thử nghiệm (T&C)' },
-  AGAC: { en: '70100 – Automated Gate Access Control (AGAC)', vi: '70100 – Hệ thống cửa truy cập tự động (AGAC)' },
-  PPS: { en: '71000 – Passenger Processing System (PPS)', vi: '71000 – Hệ thống xử lý hành khách (PPS)' },
-  AODB: { en: '71010 – Airport Operational Data Base (AODB)', vi: '71010 – Cơ sở dữ liệu hoạt động sân bay (AODB)' },
-  AMS: { en: '71020 – Airport Management System (AMS)', vi: '71020 – Hệ thống quản lý sân bay (AMS)' },
-  FIDS: { en: '71030 – Flight Information Display System (FIDS)', vi: '71030 – Hệ thống hiển thị thông tin bay (FIDS)' },
-  CUPPS: { en: '71050 – Common Use Passenger Processing System (CUPPS)', vi: '71050 – Hệ thống xử lý hành khách dùng chung (CUPPS)' },
-  CUSS: { en: '71060 – Common Use Self Service (CUSS)', vi: '71060 – Hệ thống làm thủ tục hành khách tự phục vụ (CUSS)' },
-  RMS: { en: '71070 – Resource Management System (RMS)', vi: '71070 – Hệ thống quản lý nguồn lực (RMS)' },
-  BRS: { en: '71080 – Baggage Reconciliation System (BRS)', vi: '71080 – Hệ thống đối chiếu hành lý (BRS)' },
-  LDCS: { en: '71090 – Local Departure Control System (LDCS)', vi: '71090 – Hệ thống làm thủ tục hành khách cục bộ (LDCS)' },
-  PTS: { en: '71100 – Passenger Tracking System (PTS)', vi: '71100 – Hệ thống theo dõi hành khách (PTS)' },
-  TOLL: { en: '71110 – Toll Collection System (TOLL)', vi: '71110 – Hệ thống thu phí (TOLL)' },
-  ELV: { en: '72000 – Extra Low Voltage System (ELV) & Communication', vi: '72000 – Hệ thống điện nhẹ (ELV) và truyền thông' },
-  SCS: { en: '72010 – Structured Cabling System (SCS)', vi: '72010 – Hệ thống cáp cấu trúc (SCS)' },
-  SCN: { en: '72010 – Structured Cabling Network (SCN)', vi: '72010 – Mạng cáp cấu trúc (SCN)' },
+  MSI: { en: '70020 – Master System Integration', vi: '70020 – Hệ thống tích hợp trung tâm' },
+  'T&C': { en: '70030 – Testing & Commissioning', vi: '70030 – Kiểm tra và vận hành thử nghiệm' },
+  AGAC: { en: '70100 – Automated Gate Access Control', vi: '70100 – Hệ thống cửa truy cập tự động' },
+  PPS: { en: '71000 – Passenger Processing System', vi: '71000 – Hệ thống xử lý hành khách' },
+  AODB: { en: '71010 – Airport Operational Data Base', vi: '71010 – Cơ sở dữ liệu hoạt động sân bay' },
+  AMS: { en: '71020 – Airport Management System', vi: '71020 – Hệ thống quản lý sân bay' },
+  FIDS: { en: '71030 – Flight Information Display System', vi: '71030 – Hệ thống hiển thị thông tin bay' },
+  CUPPS: { en: '71050 – Common Use Passenger Processing System', vi: '71050 – Hệ thống xử lý hành khách dùng chung' },
+  CUSS: { en: '71060 – Common Use Self Service', vi: '71060 – Hệ thống làm thủ tục hành khách tự phục vụ' },
+  RMS: { en: '71070 – Resource Management System', vi: '71070 – Hệ thống quản lý nguồn lực' },
+  BRS: { en: '71080 – Baggage Reconciliation System', vi: '71080 – Hệ thống đối chiếu hành lý' },
+  LDCS: { en: '71090 – Local Departure Control System', vi: '71090 – Hệ thống làm thủ tục hành khách cục bộ' },
+  PTS: { en: '71100 – Passenger Tracking System', vi: '71100 – Hệ thống theo dõi hành khách' },
+  TOLL: { en: '71110 – Toll Collection System', vi: '71110 – Hệ thống thu phí' },
+  ELV: { en: '72000 – Extra Low Voltage System & Communication', vi: '72000 – Hệ thống điện nhẹ và truyền thông' },
+  SCS: { en: '72010 – Structured Cabling System', vi: '72010 – Hệ thống cáp cấu trúc' },
+  SCN: { en: '72010 – Structured Cabling Network', vi: '72010 – Mạng cáp cấu trúc' },
   '72011': { en: '72011 – Communication Equipment Room Fittings', vi: '72011 – Phòng thiết bị truyền thông' },
-  DNE: { en: '72020 – Data Communication Network (DNE)', vi: '72020 – Thiết bị mạng truyền thông dữ liệu (DNE)' },
-  WDNE: { en: '72030 – Wireless Data Network Equipment (WDNE)', vi: '72030 – Thiết bị mạng dữ liệu không dây (WDNE)' },
-  DCH: { en: '72040 – Data Communication Hardware (DCH)', vi: '72040 – Phần cứng giao tiếp dữ liệu (DCH)' },
-  IB: { en: '72050 – Information Broker (IB)', vi: '72050 – Hệ thống mạch thông tin (IB)' },
-  ESB: { en: '72060 – Enterprise Service Bus (ESB)', vi: '72060 – Công nghệ dịch vụ tích hợp (ESB)' },
-  CMS: { en: '72070 – Cable Management System (CMS)', vi: '72070 – Hệ thống quản lý cáp (CMS)' },
-  MCS: { en: '72080 – Master Clock System (MCS)', vi: '72080 – Hệ thống đồng hồ chủ (MCS)' },
-  TOIP: { en: '72090 – Telephone Over IP (ToIP)', vi: '72090 – Hệ thống điện thoại qua IP (ToIP)' },
-  PMR: { en: '72100 – Professional Mobile Radio (PMR)', vi: '72100 – Hệ thống bộ đàm (PMR)' },
-  IPTV: { en: '72110 – IP Television (IPTV)', vi: '72110 – Hệ thống truyền hình qua IP (IPTV)' },
-  CCTV: { en: '72120 – Closed Circuit Television (CCTV)', vi: '72120 – Hệ thống camera giám sát (CCTV)' },
-  ACS: { en: '72130 – Access Control System (ACS)', vi: '72130 – Hệ thống kiểm soát truy cập (ACS)' },
-  BMS: { en: '72140 – High Level Building Management System (BMS)', vi: '72140 – Hệ thống quản lý tòa nhà mức cao (BMS)' },
-  HBMS: { en: '72140 – High Level Building Management System (HBMS)', vi: '72140 – Hệ thống quản lý tòa nhà mức cao (HBMS)' },
-  PAS: { en: '72150 – Public Address System (PAS)', vi: '72150 – Hệ thống phát thanh công cộng (PAS)' },
-  FAS: { en: '72160 – Fire Alarm System (FAS)', vi: '72160 – Hệ thống báo cháy (FAS)' },
-  VW: { en: '72170 – Video Wall (VW)', vi: '72170 – Màn hình ghép (Video Wall)' },
-  MH: { en: '72180 – Media Hardware (MH)', vi: '72180 – Phần cứng truyền thông (MH)' },
-  'SMART PARKING': { en: '72190 – Smart Parking System', vi: '72190 – Hệ thống bãi đỗ thông minh (Smart Parking)' },
-  LBMS: { en: '54000 – Local Building Management System (LBMS)', vi: '54000 – Hệ thống quản lý tòa nhà mức thấp (LBMS)' },
-  IMM: { en: 'Immigration System (IMM)', vi: 'Hệ thống Công an cửa khẩu (IMM)' },
-  BHS: { en: 'Baggage Handling System (BHS)', vi: 'Hệ thống băng chuyền hành lý (BHS)' },
-  SCADA: { en: 'Supervisory Control & Data Acquisition (SCADA)', vi: 'Hệ thống điều khiển giám sát & thu thập dữ liệu (SCADA)' },
-  SVP: { en: 'Automatic Smoke Extraction & Ventilation Panel (SVP)', vi: 'Hệ thống cửa sổ cấp gió và thoát khói tự động (SVP)' }
+  DNE: { en: '72020 – Data Communication Network', vi: '72020 – Thiết bị mạng truyền thông dữ liệu' },
+  WDNE: { en: '72030 – Wireless Data Network Equipment', vi: '72030 – Thiết bị mạng dữ liệu không dây' },
+  DCH: { en: '72040 – Data Communication Hardware', vi: '72040 – Phần cứng giao tiếp dữ liệu' },
+  IB: { en: '72050 – Information Broker', vi: '72050 – Hệ thống mạch thông tin' },
+  ESB: { en: '72060 – Enterprise Service Bus', vi: '72060 – Công nghệ dịch vụ tích hợp' },
+  CMS: { en: '72070 – Cable Management System', vi: '72070 – Hệ thống quản lý cáp' },
+  MCS: { en: '72080 – Master Clock System', vi: '72080 – Hệ thống đồng hồ chủ' },
+  TOIP: { en: '72090 – Telephone Over IP', vi: '72090 – Hệ thống điện thoại qua IP' },
+  PMR: { en: '72100 – Professional Mobile Radio', vi: '72100 – Hệ thống bộ đàm' },
+  IPTV: { en: '72110 – IP Television', vi: '72110 – Hệ thống truyền hình qua IP' },
+  CCTV: { en: '72120 – Closed Circuit Television', vi: '72120 – Hệ thống camera giám sát' },
+  ACS: { en: '72130 – Access Control System', vi: '72130 – Hệ thống kiểm soát truy cập' },
+  BMS: { en: '72140 – High Level Building Management System', vi: '72140 – Hệ thống quản lý tòa nhà mức cao' },
+  HBMS: { en: '72140 – High Level Building Management System', vi: '72140 – Hệ thống quản lý tòa nhà mức cao' },
+  PAS: { en: '72150 – Public Address System', vi: '72150 – Hệ thống phát thanh công cộng' },
+  FAS: { en: '72160 – Fire Alarm System', vi: '72160 – Hệ thống báo cháy' },
+  VW: { en: '72170 – Video Wall', vi: '72170 – Màn hình ghép' },
+  MH: { en: '72180 – Media Hardware', vi: '72180 – Phần cứng truyền thông' },
+  'SMART PARKING': { en: '72190 – Smart Parking System', vi: '72190 – Hệ thống bãi đỗ thông minh' },
+  LBMS: { en: '54000 – Local Building Management System', vi: '54000 – Hệ thống quản lý tòa nhà mức thấp' },
+  IMM: { en: 'Immigration System', vi: 'Hệ thống Công an cửa khẩu' },
+  BHS: { en: 'Baggage Handling System', vi: 'Hệ thống băng chuyền hành lý' },
+  SCADA: { en: 'Supervisory Control & Data Acquisition', vi: 'Hệ thống điều khiển giám sát & thu thập dữ liệu' },
+  SVP: { en: 'Automatic Smoke Extraction & Ventilation Panel', vi: 'Hệ thống cửa sổ cấp gió và thoát khói tự động' }
 };
 
 const CODE_DICT = {
@@ -2917,8 +2931,8 @@ const STATUS_DICT = {
   A: { en: 'Code A – Approved (no resubmission required)', vi: 'Mã A – Phê duyệt (không cần nộp lại)' },
   B: { en: 'Code B – Approved with comments (resubmission required)', vi: 'Mã B – Phê duyệt kèm ý kiến (cần nộp lại)' },
   C: { en: 'Code C – Revise & resubmit (Reject)', vi: 'Mã C – Chỉnh sửa & nộp lại (Trả lại)' },
-  RBE: { en: 'RBE – Responded by Employer (RFI closed)', vi: 'RBE – Phản hồi bởi CĐT (RFI đã đóng)' },
-  RFCS: { en: 'RFCS – Responded by JCJV (pending Employer)', vi: 'RFCS – Phản hồi bởi JCJV (chờ CĐT)' }
+  RBE: { en: 'Responded by Employer (RFI closed)', vi: 'Phản hồi bởi CĐT (RFI đã đóng)' },
+  RFCS: { en: 'Responded by JCJV (pending Employer)', vi: 'Phản hồi bởi JCJV (chờ CĐT)' }
 };
 
 function systemTip(code) {
@@ -2933,9 +2947,7 @@ function codeDesc(code) {
   return entry ? (entry[subjectLang] || entry.en) : '';
 }
 function codeTip(code) {
-  const key = String(code || '').trim().toUpperCase();
-  const desc = codeDesc(key);
-  return desc ? `${key} – ${desc}` : '';
+  return codeDesc(code);
 }
 function statusTip(code) {
   const key = String(code || '').trim().toUpperCase();
@@ -3131,8 +3143,8 @@ const I18N = {
     qf_label: 'Lọc nhanh',
     qf_overdue_full: 'JCJV quá hạn (>21 ngày)',
     qf_overdue_short: 'Quá hạn',
-    qf_neardue_full: 'JCJV sắp hạn (15–21 ngày)',
-    qf_neardue_short: 'Sắp hạn',
+    qf_neardue_full: 'JCJV sắp hết hạn (15–21 ngày)',
+    qf_neardue_short: 'Sắp hết hạn',
     qf_resub_full: 'Chưa nộp lại',
     qf_resub_short: 'Nộp lại',
     qf_target_hint: 'Mục tiêu JCJV: ≤14 ngày · Hạn tối đa: 21 ngày',
@@ -3147,7 +3159,7 @@ const I18N = {
     kpi_employer_short: 'CĐT',
     kpi_resub_full: 'Cần nộp lại',
     kpi_resub_short: 'Nộp lại',
-    kpi_closed_full: 'Đã đóng / Ban hành',
+    kpi_closed_full: 'Đã đóng / Phát hành',
     kpi_closed_short: 'Đã đóng',
     active_filters: 'Đang lọc',
     clear_all: 'Xóa tất cả',
@@ -3157,7 +3169,7 @@ const I18N = {
     th_system: 'Hệ thống',
     th_subject: 'Tiêu đề',
     th_pkg_hard: 'Nhận<br><span class="nowrap">bản cứng</span>',
-    th_jcjv_deadline: 'JCJV - Hạn<br><span class="nowrap">chót trả lời</span>',
+    th_jcjv_deadline: 'JCJV -<br><span class="nowrap">Hạn trả lời</span>',
     th_jcjv_status: 'JCJV -<br><span class="nowrap">Trạng thái</span>',
     th_jcjv_hard: 'JCJV -<br><span class="nowrap">Phát hành</span>',
     th_emp_status: 'CĐT -<br><span class="nowrap">Trạng thái</span>',
@@ -3280,7 +3292,7 @@ function applyLanguageUI() {
   const freezeLbl = document.getElementById('freezeBtnLabel');
   const freezeBtn = document.getElementById('freezeBtn');
   if (freezeLbl) freezeLbl.textContent = frozen ? t('btn_unfreeze') : t('btn_freeze');
-  if (freezeBtn) freezeBtn.title = frozen ? t('title_unfreeze') : t('title_freeze');
+  if (freezeBtn) freezeBtn.setAttribute('data-tip', frozen ? t('title_unfreeze') : t('title_freeze'));
   updateDateDisplay();
   updateScopeUI();
   if (DATA.length) {
@@ -3699,7 +3711,7 @@ function quickFocusMatches(x, qf) {
 function quickFocusLabel(qf) {
   if (isVi()) {
     if (qf === 'jcjv_overdue') return 'LỌC NHANH > JCJV QUÁ HẠN (>21 ngày)';
-    if (qf === 'jcjv_neardue') return 'LỌC NHANH > JCJV SẮP HẠN (15–21 ngày)';
+    if (qf === 'jcjv_neardue') return 'LỌC NHANH > JCJV SẮP HẾT HẠN (15–21 ngày)';
     if (qf === 'open_resub') return 'LỌC NHANH > CHƯA NỘP LẠI';
     return '';
   }
@@ -3878,7 +3890,9 @@ function updateMultiLabel(id) {
     const inp = [...root.querySelectorAll('input')].find(i => i.value === v);
     return inp ? inp.closest('label').querySelector('span').textContent : v;
   });
-  btn.title = active ? displayVals.join(', ') : mfText(cfg.label);
+  btn.removeAttribute('title');
+  if (vals.length > 1) btn.setAttribute('data-tip', displayVals.join(', '));
+  else btn.removeAttribute('data-tip');
   root.classList.toggle('has-selection', active);
 }
 
@@ -4309,7 +4323,7 @@ function render() {
     const safeRefArg = String(x.ref || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     return `<tr${supClass} onclick="openModalById('${esc(x._id)}')">
       <td class="row-no">${index + 1}</td>
-      <td class="ref"><div class="ref-wrap"><span class="ref-text">${highlightMatch(x.ref, searchQuery)}${supBadge}</span><button type="button" class="ref-copy-btn" aria-label="${esc(copyTitle)} ${esc(x.ref)}" title="${esc(copyTitle)}" onclick="copyRefInline(event,'${safeRefArg}')">${copySvg}</button></div></td>
+      <td class="ref"><div class="ref-wrap"><span class="ref-text">${highlightMatch(x.ref, searchQuery)}${supBadge}</span><button type="button" class="ref-copy-btn" aria-label="${esc(copyTitle)} ${esc(x.ref)}" data-tip="${esc(copyTitle)}" onclick="copyRefInline(event,'${safeRefArg}')">${copySvg}</button></div></td>
       <td class="type-cell">${typeBadge(x.type)}</td>
       <td class="system-cell">${systemBadges(x.system)}</td>
       <td class="subject">${highlightMatch(subjectText(x), searchQuery)}</td>
@@ -4446,14 +4460,14 @@ function renderLifecycleBar(x) {
     s2Cls = jcjvIssued ? 'done' : 'pending';
     s2Sub = jcjvIssued
       ? `${x.jcjv_hard || x.jcjv_response}${jcCode ? ` · ${codeWord} ${jcCode}` : ''}`
-      : (jcCode ? (vi ? `Nháp ${jcCode} · Thu hồi` : `Draft ${jcCode} · Withdrawn`) : (vi ? 'Thu hồi trước khi ban hành' : 'Withdrawn before issue'));
+      : (jcCode ? (vi ? `Nháp ${jcCode} · Thu hồi` : `Draft ${jcCode} · Withdrawn`) : (vi ? 'Thu hồi trước khi phát hành' : 'Withdrawn before issue'));
   } else if (x.current_holder === 'JCJV') {
     s2Cls = x.jcjv_sla_band === 'overdue' ? 'warn' : 'active';
     const draftPrefix = jcCode ? (vi ? `Nháp ${jcCode} · ` : `Draft ${jcCode} · `) : '';
     if (x.jcjv_sla_band === 'overdue') {
       s2Sub = `${draftPrefix}${vi ? `Quá hạn +${x.response_delay_calc} ngày` : `Overdue +${x.response_delay_calc}d`}`;
     } else if (x.jcjv_sla_band === 'neardue') {
-      s2Sub = `${draftPrefix}${vi ? `Sắp hạn (${x.jcjv_days_calc || 0}/21 ngày)` : `Due soon (${x.jcjv_days_calc || 0}d / 21d)`}`;
+      s2Sub = `${draftPrefix}${vi ? `Sắp hết hạn (${x.jcjv_days_calc || 0}/21 ngày)` : `Due soon (${x.jcjv_days_calc || 0}d / 21d)`}`;
     } else {
       s2Sub = `${draftPrefix}${vi ? `Đang xem xét (${x.jcjv_days_calc || 0}/21 ngày)` : `In review (${x.jcjv_days_calc || 0}d / 21d)`}`;
     }
@@ -4463,7 +4477,7 @@ function renderLifecycleBar(x) {
     s2Sub = `${dt}${jcCode ? ` · ${codeWord} ${jcCode}` : ''}`;
   } else if (hasEmpDecision || closed || resub) {
     s2Cls = 'done';
-    s2Sub = jcCode ? `${vi ? 'Đã ban hành' : 'Issued'} · ${codeWord} ${jcCode}` : (vi ? 'Hoàn tất' : 'Completed');
+    s2Sub = jcCode ? `${vi ? 'Đã phát hành' : 'Issued'} · ${codeWord} ${jcCode}` : (vi ? 'Hoàn tất' : 'Completed');
   }
 
   if (x.pic) s2Sub = `${s2Sub} · ${picLabel(x.pic)}`;
@@ -4473,14 +4487,14 @@ function renderLifecycleBar(x) {
   if (wd) {
     s3Cls = hasEmpDecision ? 'done' : 'pending';
     s3Sub = hasEmpDecision
-      ? `${x.employer_hard || x.employer_email || (vi ? 'Đã ban hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`
+      ? `${x.employer_hard || x.employer_email || (vi ? 'Đã phát hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`
       : (vi ? 'Ngoài phạm vi' : 'Out of scope');
   } else if (x.current_holder === 'JCJV') {
     s3Cls = 'pending';
     s3Sub = vi ? 'Chờ JCJV' : 'Waiting for JCJV';
   } else if (hasEmpDecision && x.current_holder !== 'Employer') {
     s3Cls = 'done';
-    s3Sub = `${x.employer_hard || x.employer_email || (vi ? 'Đã ban hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`;
+    s3Sub = `${x.employer_hard || x.employer_email || (vi ? 'Đã phát hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`;
   } else if (x.current_holder === 'Employer') {
     s3Cls = isSuperseded ? 'pending' : 'active';
     s3Sub = isSuperseded
@@ -4531,7 +4545,7 @@ function renderLifecycleBar(x) {
     { n: 3, title: vi ? 'CĐT xem xét' : 'Employer review', sub: s3Sub, cls: s3Cls },
     { n: 4, title: s4Title, sub: s4Sub, cls: s4Cls }
   ];
-  bar.innerHTML = steps.map(st => `<div class="lc-step ${st.cls}"><span class="lc-num">${st.cls === 'done' ? '✓' : (st.cls === 'warn' ? '!' : st.n)}</span><div class="lc-copy"><strong>${esc(st.title)}</strong><span title="${esc(st.sub)}">${esc(st.sub)}</span></div></div>`).join('');
+  bar.innerHTML = steps.map(st => `<div class="lc-step ${st.cls}"><span class="lc-num">${st.cls === 'done' ? '✓' : (st.cls === 'warn' ? '!' : st.n)}</span><div class="lc-copy"><strong>${esc(st.title)}</strong><span>${esc(st.sub)}</span></div></div>`).join('');
 }
 
 function openModalRecord(x) {
@@ -4582,7 +4596,7 @@ function openModalRecord(x) {
     drow(vi ? 'Liên kết' : 'Link', vl);
 
   const jcjvDraftTag = x.current_holder === 'JCJV' && canonicalResponseStatus(x.jcjv_status_display)
-    ? ` <span class="muted" style="font-size:11.5px;margin-left:4px">${vi ? '(nháp · chưa ban hành)' : '(draft · not issued)'}</span>`
+    ? ` <span class="muted" style="font-size:11.5px;margin-left:4px">${vi ? '(nháp · chưa phát hành)' : '(draft · not issued)'}</span>`
     : '';
   const picRowHtml = drow(vi ? 'Người phụ trách' : 'In charge', x.pic ? picBadge(x.pic) : '<span class="muted">—</span>');
   document.getElementById('jcjvDetails').innerHTML = isWithdrawnChanged(x)
@@ -4591,7 +4605,7 @@ function openModalRecord(x) {
       drow(vi ? 'Trạng thái' : 'Status', '—') +
       picRowHtml +
       drow(vi ? 'Người ký' : 'Signed by', '—') +
-      drow(vi ? 'Hạn chót trả lời' : 'Deadline to respond', '—') +
+      drow(vi ? 'Hạn trả lời' : 'Deadline to respond', '—') +
       drow(vi ? 'Số ngày JCJV xử lý' : 'JCJV response days', '—') +
       drow(vi ? 'Đánh giá phản hồi' : 'Response assessment', '—') +
       drow(vi ? 'Số ngày trễ' : 'Delayed days', '—') +
@@ -4601,7 +4615,7 @@ function openModalRecord(x) {
       drow(vi ? 'Trạng thái' : 'Status', badge(x.jcjv_status_display) + jcjvDraftTag) +
       picRowHtml +
       drow(vi ? 'Người ký' : 'Signed by', esc(x.signed_by || '—')) +
-      drow(vi ? 'Hạn chót trả lời' : 'Deadline to respond', datev(x.deadline_calc)) +
+      drow(vi ? 'Hạn trả lời' : 'Deadline to respond', datev(x.deadline_calc)) +
       drow(vi ? 'Số ngày JCJV xử lý' : 'JCJV response days', x.jcjv_days_calc !== undefined && x.vietur_hard_serial ? `${x.jcjv_days_calc}${dayUnit}` : '—') +
       drow(vi ? 'Đánh giá phản hồi' : 'Response assessment', responsePill(x)) +
       drow(vi ? 'Số ngày trễ' : 'Delayed days', x.response_delay_calc ? `<b>${x.response_delay_calc}${dayUnit}</b>` : '—') +
@@ -4701,18 +4715,53 @@ function openQualityModal() {
     ? `Phát hiện ${QUALITY.totalNotes} ghi chú dữ liệu trong ICT-RFA-RFI-lists-New.xlsx. Bảng điều khiển tự động chuẩn hóa mềm; bấm vào từng dòng để xem chi tiết.`
     : `${QUALITY.totalNotes} hygiene notes detected in ICT-RFA-RFI-lists-New.xlsx. Dashboard auto-normalizes these softly; click any item to inspect the record.`;
   const groups = [
-    { title: vi ? 'Trùng số hiệu hồ sơ (tự tách theo mã dòng)' : 'Duplicate Reference Numbers (auto-isolated by row ID)', items: QUALITY.duplicateRefs },
-    { title: vi ? 'Lỗi chính tả tên hệ thống (AOBD / AODB)' : 'System Name Typos (AOBD vs AODB)', items: QUALITY.systemTypos },
-    { title: vi ? 'Trùng trạng thái Đã đóng + Thu hồi (đã loại khỏi KPI Đã đóng)' : 'Closed Status + Withdrawn Overlap (excluded from Closed KPI)', items: QUALITY.closedWithdrawn },
-    { title: vi ? 'Liên kết lỗi / Đường dẫn nội bộ không phải HTTP' : 'Broken / Local Non-HTTP Links', items: QUALITY.brokenLinks },
-    { title: vi ? 'Ngày bất thường (năm sai hoặc thứ tự đảo ngược)' : 'Date Anomalies (invalid year or reversed sequence)', items: QUALITY.dateAnomalies },
-    { title: vi ? 'Khoảng trắng thừa trong Số hiệu (tự làm sạch khi nối chuỗi phiên bản)' : 'Whitespace / Invisible Characters in Ref (auto-trimmed for revision chains)', items: QUALITY.whitespaceRefs },
-    { title: vi ? 'Trống cột Hệ thống (gom vào Chưa phân hệ)' : 'Blank System Field (grouped under Unassigned)', items: QUALITY.blankSystems }
+    {
+      title: vi ? 'Trùng số hiệu hồ sơ (tự tách theo mã dòng)' : 'Duplicate Reference Numbers (auto-isolated by row ID)',
+      badgeCls: 'covered',
+      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      items: QUALITY.duplicateRefs
+    },
+    {
+      title: vi ? 'Lỗi chính tả tên hệ thống (AOBD / AODB)' : 'System Name Typos (AOBD vs AODB)',
+      badgeCls: 'covered',
+      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      items: QUALITY.systemTypos
+    },
+    {
+      title: vi ? 'Trùng trạng thái Đã đóng + Thu hồi (đã loại khỏi KPI Đã đóng)' : 'Closed Status + Withdrawn Overlap (excluded from Closed KPI)',
+      badgeCls: 'covered',
+      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      items: QUALITY.closedWithdrawn
+    },
+    {
+      title: vi ? 'Liên kết lỗi / Đường dẫn nội bộ không phải HTTP' : 'Broken / Local Non-HTTP Links',
+      badgeCls: 'manual',
+      badgeText: vi ? 'Cần sửa trong Excel' : 'Fix in Excel',
+      items: QUALITY.brokenLinks
+    },
+    {
+      title: vi ? 'Ngày bất thường (năm sai hoặc thứ tự đảo ngược)' : 'Date Anomalies (invalid year or reversed sequence)',
+      badgeCls: 'partial',
+      badgeText: vi ? 'Chặn lỗi tính · Đối chiếu Excel' : 'Calc guarded · Check Excel',
+      items: QUALITY.dateAnomalies
+    },
+    {
+      title: vi ? 'Khoảng trắng thừa trong Số hiệu (tự chuẩn hóa hiển thị, tìm kiếm & nối phiên bản)' : 'Whitespace / Invisible Characters in Ref (auto-normalized across UI, search & chains)',
+      badgeCls: 'covered',
+      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      items: QUALITY.whitespaceRefs
+    },
+    {
+      title: vi ? 'Trống cột Hệ thống (gom vào Chưa phân hệ)' : 'Blank System Field (grouped under Unassigned)',
+      badgeCls: 'covered',
+      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      items: QUALITY.blankSystems
+    }
   ].filter(g => g.items && g.items.length);
 
   document.getElementById('qualityBody').innerHTML = groups.length ? groups.map(g => `
     <div class="dq-section">
-      <div class="dq-section-head"><span>${esc(g.title)}</span><span>${g.items.length}</span></div>
+      <div class="dq-section-head"><span>${esc(g.title)}</span><span class="dq-head-meta"><span class="dq-badge ${g.badgeCls}">${esc(g.badgeText)}</span><span>${g.items.length}</span></span></div>
       ${g.items.slice(0, 20).map(it => `
         <div class="dq-item" onclick="openModalById('${esc(it._id)}')">
           <div>
@@ -4914,7 +4963,7 @@ function toggleFreezeColumns() {
   if (lbl) lbl.textContent = on ? t('btn_unfreeze') : t('btn_freeze');
   if (b) {
     b.setAttribute('aria-pressed', String(on));
-    b.title = on ? t('title_unfreeze') : t('title_freeze');
+    b.setAttribute('data-tip', on ? t('title_unfreeze') : t('title_freeze'));
   }
 }
 
@@ -5036,7 +5085,7 @@ function buildPrintDocument() {
   const vi = isVi();
   const { rows, line } = getPrintMeta();
   const heads = vi
-    ? '<tr><th>STT</th><th>Số hiệu hồ sơ</th><th>Loại</th><th>Hệ thống</th><th>Tiêu đề</th><th>Nhận bản cứng</th><th>JCJV - Hạn chót trả lời</th><th>JCJV - Trạng thái</th><th>JCJV - Phát hành</th><th>CĐT - Trạng thái</th><th>CĐT - Phát hành</th><th>Đơn vị xử lý / Luồng</th><th>Tiến độ phản hồi</th><th>Trễ (ngày)</th></tr>'
+    ? '<tr><th>STT</th><th>Số hiệu hồ sơ</th><th>Loại</th><th>Hệ thống</th><th>Tiêu đề</th><th>Nhận bản cứng</th><th>JCJV - Hạn trả lời</th><th>JCJV - Trạng thái</th><th>JCJV - Phát hành</th><th>CĐT - Trạng thái</th><th>CĐT - Phát hành</th><th>Đơn vị xử lý / Luồng</th><th>Tiến độ phản hồi</th><th>Trễ (ngày)</th></tr>'
     : '<tr><th>No.</th><th>Document Reference No.</th><th>Type</th><th>System</th><th>Subject</th><th>Package Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th><th>Employer Status</th><th>Employer Hard Copy</th><th>Holder / Workflow</th><th>Response Status</th><th>Delayed Days</th></tr>';
   const css = `
     @page{size:A4 landscape;margin:9mm 8mm 11mm}
@@ -5273,7 +5322,7 @@ function renderWatchlist(rows) {
             <td>${typeBadge(x.type)}</td>
             <td>${sysHtml}</td>
             <td>${picHtml}</td>
-            <td class="watch-subj watch-col-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
+            <td class="watch-subj watch-col-subj" data-tip="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
             <td>${datev(x.deadline_calc)} &nbsp; ${responsePill(x)}</td>
             <td class="num-col">${metric}</td>
           </tr>`;
@@ -5284,7 +5333,7 @@ function renderWatchlist(rows) {
           <td>${typeBadge(x.type)}</td>
           <td>${sysHtml}</td>
           <td>${picHtml}</td>
-          <td class="watch-subj watch-col-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
+          <td class="watch-subj watch-col-subj" data-tip="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
           <td>${badge(x.employer_status)} &nbsp; <span class="muted">${dueWord} ${datev(x.resub_deadline)}</span></td>
           <td class="num-col">${d > 0 ? `<span class="kpi-warn-text">${d}${dayUnit}</span>` : '—'}</td>
         </tr>`;
@@ -5318,7 +5367,7 @@ function renderWatchlist(rows) {
       ? `Hiển thị ${shown.length} / ${list.length.toLocaleString()} mục ưu tiên`
       : `Showing ${shown.length} of ${list.length.toLocaleString()} priority item${list.length === 1 ? '' : 's'}`}</span>
     ${list.length > CAP ? `<button type="button" class="watch-more-btn" onclick="openAnalysisDrill('${esc(watchTab === 'jcjv'
-      ? (vi ? 'JCJV quá hạn & sắp hạn (15–21 ngày)' : 'JCJV Overdue & Due Soon (15–21d)')
+      ? (vi ? 'JCJV quá hạn & sắp hết hạn (15–21 ngày)' : 'JCJV Overdue & Due Soon (15–21d)')
       : (vi ? 'Hồ sơ chưa nộp lại' : 'Open Resubmissions (Not Submitted)'))}', '${watchTab === 'jcjv' ? 'watch:jcjv' : 'watch:resub'}')">${vi ? `Xem tất cả ${list.length.toLocaleString()}` : `View all ${list.length.toLocaleString()}`}</button>` : ''}
   </div>`;
 }
@@ -5623,7 +5672,7 @@ function renderEmployerPanel(rows) {
 
   if (titleEl) titleEl.textContent = vi ? 'Tổng quan phản hồi CĐT' : 'Employer Response Overview';
   if (descEl) descEl.textContent = vi
-    ? 'Các mã phản hồi CĐT đã ban hành (A / B / C / RBE). Bấm vào từng cột để xem hồ sơ tương ứng.'
+    ? 'Các mã phản hồi CĐT đã phát hành (A / B / C / RBE). Bấm vào từng cột để xem hồ sơ tương ứng.'
     : 'Issued Employer response codes (A / B / C / RBE). Click a bar to inspect matching records.';
   const statusOrder = { A: 1, B: 2, C: 3, RBE: 4, RFCS: 5 };
   const statusColors = { A: '#248f68', B: '#d88c2c', C: '#c45047', RBE: '#3562c9', RFCS: '#527796' };
@@ -5644,7 +5693,7 @@ function renderEmployerPanel(rows) {
     const issued = es.reduce((a, b) => a + b.value, 0);
     const awaiting = rows.filter(x => x.current_holder === 'Employer').length;
     sumEl.innerHTML = vi
-      ? `<span>CĐT đã ban hành: <strong>${issued.toLocaleString()}</strong></span><span>Đang chờ CĐT: <strong>${awaiting.toLocaleString()}</strong></span>`
+      ? `<span>CĐT đã phát hành: <strong>${issued.toLocaleString()}</strong></span><span>Đang chờ CĐT: <strong>${awaiting.toLocaleString()}</strong></span>`
       : `<span>Employer issued: <strong>${issued.toLocaleString()}</strong></span><span>Awaiting Employer: <strong>${awaiting.toLocaleString()}</strong></span>`;
   }
 }
@@ -5791,9 +5840,9 @@ function renderSystemMatrix(rows) {
       <th class="matrix-row-label">${esc(g.label)}</th>
       ${g.vals.map((v, i) => {
         const sDisp = sysDisplay(systems[i]);
-        return `<td class="matrix-value ${v ? 'has-value' : ''}" title="${esc(g.label)} · ${esc(sDisp)}: ${v}" onclick="openAnalysisDrill('${esc(g.label).replace(/'/g, "\\'")} · ${esc(sDisp).replace(/'/g, "\\'")}', 'matrixholder:${encodeURIComponent(g.name)}|${encodeURIComponent(systems[i])}')" style="--cell-alpha:${v ? (0.08 + 0.36 * (v / max)).toFixed(3) : 0.025}">${v || '·'}</td>`;
+        return `<td class="matrix-value ${v ? 'has-value' : ''}" data-tip="${esc(g.label)} · ${esc(sDisp)}: ${v}" onclick="openAnalysisDrill('${esc(g.label).replace(/'/g, "\\'")} · ${esc(sDisp).replace(/'/g, "\\'")}', 'matrixholder:${encodeURIComponent(g.name)}|${encodeURIComponent(systems[i])}')" style="--cell-alpha:${v ? (0.08 + 0.36 * (v / max)).toFixed(3) : 0.025}">${v || '·'}</td>`;
       }).join('')}
-      <td class="matrix-total" title="${esc(g.label)} · ${vi ? 'Tổng hồ sơ duy nhất' : 'Unique records'}: ${rowSum}" onclick="openAnalysisDrill('${esc(g.label).replace(/'/g, "\\'")} · ${esc(allSysLbl)}', 'matrixholder:${encodeURIComponent(g.name)}|*')">${rowSum.toLocaleString()}</td>
+      <td class="matrix-total" data-tip="${esc(g.label)} · ${vi ? 'Tổng hồ sơ duy nhất' : 'Unique records'}: ${rowSum}" onclick="openAnalysisDrill('${esc(g.label).replace(/'/g, "\\'")} · ${esc(allSysLbl)}', 'matrixholder:${encodeURIComponent(g.name)}|*')">${rowSum.toLocaleString()}</td>
     </tr>`;
   }).join('');
 
@@ -5814,7 +5863,7 @@ function renderSystemMatrix(rows) {
           const sDisp = sysDisplay(systems[i]);
           return `<td class="matrix-total" onclick="openAnalysisDrill('${esc(allHoldersLbl)} · ${esc(sDisp).replace(/'/g, "\\'")}', 'matrixholder:ALL|${encodeURIComponent(systems[i])}')">${v.toLocaleString()}</td>`;
         }).join('')}
-        <td class="matrix-total grand" title="${esc(vi ? 'Tổng số hồ sơ duy nhất đang chọn' : 'Total unique records in selection')}" onclick="openAnalysisDrill('${esc(allDocsLbl)}', 'all')">${grand.toLocaleString()}</td>
+        <td class="matrix-total grand" data-tip="${esc(vi ? 'Tổng số hồ sơ duy nhất đang chọn' : 'Total unique records in selection')}" onclick="openAnalysisDrill('${esc(allDocsLbl)}', 'all')">${grand.toLocaleString()}</td>
       </tr>
     </tbody>
   </table></div>
@@ -5844,14 +5893,14 @@ function renderAnalysis(rows) {
   const findingEl = document.getElementById('analysisFinding');
   if (findingEl) {
     findingEl.textContent = vi
-      ? `${jcjvOverdue} hồ sơ quá hạn và ${jcjvNearDue} sắp hạn (15–21 ngày) tại JCJV · ${empRows.length} đang chờ CĐT · ${openResubRows.length} chưa nộp lại.`
+      ? `${jcjvOverdue} hồ sơ quá hạn và ${jcjvNearDue} sắp hết hạn (15–21 ngày) tại JCJV · ${empRows.length} đang chờ CĐT · ${openResubRows.length} chưa nộp lại.`
       : `${jcjvOverdue} overdue and ${jcjvNearDue} due soon (15–21d) under JCJV review · ${empRows.length} awaiting Employer · ${openResubRows.length} open resubmissions.`;
   }
 
   const k = document.getElementById('analysisKpis');
   if (k) {
     const jcjvSub = (jcjvOverdue || jcjvNearDue)
-      ? `<span class="${jcjvOverdue ? 'kpi-warn-text' : ''}">${jcjvOverdue} ${vi ? 'quá hạn' : 'overdue'}</span> · <span class="${jcjvNearDue ? 'kpi-amber-text' : ''}">${jcjvNearDue} ${vi ? 'sắp hạn' : 'due soon'}</span>`
+      ? `<span class="${jcjvOverdue ? 'kpi-warn-text' : ''}">${jcjvOverdue} ${vi ? 'quá hạn' : 'overdue'}</span> · <span class="${jcjvNearDue ? 'kpi-amber-text' : ''}">${jcjvNearDue} ${vi ? 'sắp hết hạn' : 'due soon'}</span>`
       : (vi ? 'Tất cả trong mục tiêu ≤14 ngày' : 'All within 14d internal target');
     const empSub = empWaitVals.length
       ? (vi
@@ -5900,7 +5949,7 @@ function renderAnalysis(rows) {
   const empJcjvPos = empRows.filter(x => ['A', 'RFCS'].includes(canonicalResponseStatus(x.jcjv_status_display))).length;
   const empJcjvBC = empRows.filter(x => ['B', 'C'].includes(canonicalResponseStatus(x.jcjv_status_display))).length;
   const empNoteHtml = empRows.length
-    ? `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" title="${esc(vi
+    ? `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" data-tip="${esc(vi
         ? `Chờ CĐT: ${empJcjvBC} JCJV đề xuất B/C, ${empJcjvPos} JCJV đề xuất A/RFCS`
         : `Pending Employer split: ${empJcjvBC} JCJV proposed B/C, ${empJcjvPos} JCJV proposed A/RFCS`)}" onclick="openAnalysisDrill('${esc(vi ? 'Đang chờ CĐT (JCJV đề xuất B/C)' : 'Pending Employer (JCJV B/C proposed)')}','empjcjv:bc')"><span>${vi ? 'Chờ CĐT · JCJV đề xuất B/C' : 'Employer pending · JCJV B/C'}</span><strong>${empJcjvBC} / ${empRows.length}</strong></button>`
     : '';
