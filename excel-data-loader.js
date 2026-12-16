@@ -51,6 +51,8 @@
   };
 
   const EXCEL_EPOCH_UTC = Date.UTC(1899, 11, 30);
+  const MIN_VALID_DATE_SERIAL = 43831; // 2020-01-01
+  const MAX_VALID_DATE_SERIAL = 55154; // 2050-12-31
 
   function encodeCell(row, col) {
     return XLSX.utils.encode_cell({ r: row, c: col });
@@ -72,23 +74,37 @@
   }
 
   function number(v) {
+    if (typeof v === 'boolean') return null;
     if (typeof v === 'number' && Number.isFinite(v)) return v;
     if (v instanceof Date) {
       return (Date.UTC(v.getUTCFullYear(), v.getUTCMonth(), v.getUTCDate()) - EXCEL_EPOCH_UTC) / 86400000;
     }
     if (typeof v === 'string' && v.trim() !== '') {
-      const n = Number(v.trim());
+      const s = v.trim();
+      const n = Number(s);
       if (Number.isFinite(n)) return n;
-      const m = v.trim().match(/^(\d{1,2})[\\/-](\d{1,2})[\\/-](\d{4})$/);
+      const m = s.match(/^(\d{1,2})[\\/-](\d{1,2})[\\/-](\d{4,5})$/);
       if (m) {
-        const d = Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+        const y = Number(m[3]);
+        const mo = Number(m[2]);
+        const da = Number(m[1]);
+        if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || da < 1 || da > 31) return null;
+        const d = Date.UTC(y, mo - 1, da);
         return Math.round((d - EXCEL_EPOCH_UTC) / 86400000);
       }
     }
     return null;
   }
 
+  function dateSerial(v) {
+    const n = number(v);
+    if (n === null || !Number.isFinite(n)) return null;
+    if (n < MIN_VALID_DATE_SERIAL || n > MAX_VALID_DATE_SERIAL) return null;
+    return Math.round(n);
+  }
+
   function raw(v) {
+    if (typeof v === 'boolean') return '';
     const n = number(v);
     if (n !== null && (typeof v === 'number' || v instanceof Date || /^\s*\d+(?:\.\d+)?\s*$/.test(String(v)))) {
       return String(Number.isInteger(n) ? n : n);
@@ -96,14 +112,30 @@
     return text(v);
   }
 
+  function dateRaw(v) {
+    const n = dateSerial(v);
+    return n === null ? '' : String(n);
+  }
+
   function dateText(v) {
-    const n = number(v);
+    const n = dateSerial(v);
     if (n === null || !Number.isFinite(n)) return '';
-    const d = new Date(EXCEL_EPOCH_UTC + Math.round(n) * 86400000);
+    const d = new Date(EXCEL_EPOCH_UTC + n * 86400000);
     const dd = String(d.getUTCDate()).padStart(2, '0');
     const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
     const yyyy = d.getUTCFullYear();
     return `${dd}/${mm}/${yyyy}`;
+  }
+
+  function isInvalidDateCell(v) {
+    if (v === null || v === undefined || v === '' || typeof v === 'boolean') return false;
+    if (typeof v === 'number') {
+      if (v === 0) return false; // 1899-12-30 blank-formula artifact
+      return v < MIN_VALID_DATE_SERIAL || v > MAX_VALID_DATE_SERIAL;
+    }
+    const s = String(v).trim();
+    if (!s || s === '-' || s === '—') return false;
+    return dateSerial(v) === null;
   }
 
   function todaySerial() {
@@ -137,6 +169,10 @@
     return text(ref).replace(/[A-Z]+$/, '');
   }
 
+  function baseKeyOf(ref) {
+    return text(ref).replace(/[\s\u00a0\u202f\u200b]+/g, '').toUpperCase().replace(/[A-Z]+$/, '');
+  }
+
   function resolvePackageOwner(packageValue, ref) {
     const p = String(packageValue || '').trim().replace(/\s+/g, ' ');
     const r = String(ref || '');
@@ -158,36 +194,61 @@
     return 'Employer';
   }
 
-  function buildRecord(ws, row, spec) {
+  function buildRecord(ws, row, spec, sheetName) {
     const c = spec.columns;
-    const ref = text(value(ws, row, c.ref));
+    const rawRefVal = value(ws, row, c.ref);
+    const refRawStr = rawRefVal === null || rawRefVal === undefined ? '' : String(rawRefVal);
+    const ref = text(rawRefVal);
     const rowNumber = value(ws, row, 0);
     if (!ref || String(rowNumber).trim() === '' || !Number.isFinite(Number(rowNumber))) return null;
 
+    const dateChecks = [
+      ['Deadline', c.deadline],
+      ['Soft copy', c.vietur_soft],
+      ['Email sub.', c.vietur_email],
+      ['Hard copy', c.vietur_hard],
+      ['JCJV response', c.jcjv_response],
+      ['JCJV hard copy', c.jcjv_hard],
+      ['Employer email', c.employer_email],
+      ['Employer hard copy', c.employer_hard],
+      ['Resub. deadline', c.resub_deadline],
+      ['Actual resub.', c.actual_resub]
+    ];
+    const badDates = [];
+    dateChecks.forEach(([label, col]) => {
+      if (col === undefined) return;
+      const v = value(ws, row, col);
+      if (isInvalidDateCell(v)) badDates.push(`${label}: ${String(v).trim()}`);
+    });
+
     const record = {
+      _id: `${spec.type}#${row + 1}`,
+      sheet: sheetName,
+      excel_row: row + 1,
       type: spec.type,
       package: c.package === undefined ? '' : text(value(ws, row, c.package)),
       system: text(value(ws, row, c.system)),
       keyword: spec.keyword !== undefined ? spec.keyword : text(value(ws, row, c.keyword)),
       ref,
-      deadline_raw: raw(value(ws, row, c.deadline)),
+      ref_raw: refRawStr,
+      deadline_raw: dateRaw(value(ws, row, c.deadline)),
       subject: text(value(ws, row, c.subject)),
       subject_vi: text(value(ws, row, c.subject_vi)),
       jcjv_status_display: text(value(ws, row, c.jcjv_status)),
       processing: raw(value(ws, row, c.processing)),
       delay: raw(value(ws, row, c.delay)),
       withdraw: text(value(ws, row, c.withdraw)),
-      vietur_soft_raw: raw(value(ws, row, c.vietur_soft)),
-      vietur_email_raw: raw(value(ws, row, c.vietur_email)),
-      vietur_hard_raw: raw(value(ws, row, c.vietur_hard)),
-      jcjv_response_raw: raw(value(ws, row, c.jcjv_response)),
-      jcjv_hard_raw: raw(value(ws, row, c.jcjv_hard)),
+      vietur_soft_raw: dateRaw(value(ws, row, c.vietur_soft)),
+      vietur_email_raw: dateRaw(value(ws, row, c.vietur_email)),
+      vietur_hard_raw: dateRaw(value(ws, row, c.vietur_hard)),
+      jcjv_response_raw: dateRaw(value(ws, row, c.jcjv_response)),
+      jcjv_hard_raw: dateRaw(value(ws, row, c.jcjv_hard)),
       signed_by: text(value(ws, row, c.signed_by)),
-      employer_email_raw: raw(value(ws, row, c.employer_email)),
-      employer_hard_raw: raw(value(ws, row, c.employer_hard)),
+      employer_email_raw: dateRaw(value(ws, row, c.employer_email)),
+      employer_hard_raw: dateRaw(value(ws, row, c.employer_hard)),
       employer_status: text(value(ws, row, c.employer_status)),
-      resub_deadline_raw: c.resub_deadline === undefined ? '' : raw(value(ws, row, c.resub_deadline)),
-      actual_resub_raw: c.actual_resub === undefined ? '' : raw(value(ws, row, c.actual_resub)),
+      resub_deadline_raw: c.resub_deadline === undefined ? '' : dateRaw(value(ws, row, c.resub_deadline)),
+      actual_resub_raw: c.actual_resub === undefined ? '' : dateRaw(value(ws, row, c.actual_resub)),
       resub_assessment: c.resub_assessment === undefined ? '' : text(value(ws, row, c.resub_assessment)),
       resub_delay: c.resub_delay === undefined ? '' : raw(value(ws, row, c.resub_delay)),
       notes: text(value(ws, row, c.notes)),
@@ -197,39 +258,42 @@
         jcjv_official: getLink(ws, row, c.links[2]),
         jcjv_internal: getLink(ws, row, c.links[3]),
         employer_official: getLink(ws, row, c.links[4])
-      }
+      },
+      _bad_dates: badDates
     };
 
     record.package_owner = resolvePackageOwner(record.package, record.ref);
     record.package = record.package || (record.package_owner === 'Vietur' ? '5.10' : record.package_owner === 'ETC' ? '5.11' : '');
     record.base = baseOf(record.ref);
+    record.base_key = baseKeyOf(record.ref);
     record.latest = '0';
     record.need_submission = null;
-    record.deadline_serial = number(value(ws, row, c.deadline));
+    record.deadline_serial = dateSerial(value(ws, row, c.deadline));
     record.deadline = dateText(value(ws, row, c.deadline));
     record.vietur_soft = dateText(value(ws, row, c.vietur_soft));
-    record.vietur_soft_serial = number(value(ws, row, c.vietur_soft));
+    record.vietur_soft_serial = dateSerial(value(ws, row, c.vietur_soft));
     record.vietur_email = dateText(value(ws, row, c.vietur_email));
-    record.vietur_email_serial = number(value(ws, row, c.vietur_email));
+    record.vietur_email_serial = dateSerial(value(ws, row, c.vietur_email));
     record.vietur_hard = dateText(value(ws, row, c.vietur_hard));
-    record.vietur_hard_serial = number(value(ws, row, c.vietur_hard));
+    record.vietur_hard_serial = dateSerial(value(ws, row, c.vietur_hard));
     record.jcjv_response = dateText(value(ws, row, c.jcjv_response));
-    record.jcjv_response_serial = number(value(ws, row, c.jcjv_response));
+    record.jcjv_response_serial = dateSerial(value(ws, row, c.jcjv_response));
     record.jcjv_hard = dateText(value(ws, row, c.jcjv_hard));
-    record.jcjv_hard_serial = number(value(ws, row, c.jcjv_hard));
+    record.jcjv_hard_serial = dateSerial(value(ws, row, c.jcjv_hard));
     record.employer_email = dateText(value(ws, row, c.employer_email));
-    record.employer_email_serial = number(value(ws, row, c.employer_email));
+    record.employer_email_serial = dateSerial(value(ws, row, c.employer_email));
     record.employer_hard = dateText(value(ws, row, c.employer_hard));
-    record.employer_hard_serial = number(value(ws, row, c.employer_hard));
+    record.employer_hard_serial = dateSerial(value(ws, row, c.employer_hard));
     record.resub_deadline = dateText(value(ws, row, c.resub_deadline));
-    record.resub_deadline_serial = number(value(ws, row, c.resub_deadline));
+    record.resub_deadline_serial = dateSerial(value(ws, row, c.resub_deadline));
     record.actual_resub = dateText(value(ws, row, c.actual_resub));
-    record.actual_resub_serial = number(value(ws, row, c.actual_resub));
+    record.actual_resub_serial = dateSerial(value(ws, row, c.actual_resub));
 
     const hard = record.vietur_hard_serial;
     const rawDeadline = record.deadline_serial;
     const deadlineCalcSerial = rawDeadline !== null ? rawDeadline : (hard !== null ? hard + 21 : null);
     record.deadline_calc = deadlineCalcSerial === null ? '' : dateText(deadlineCalcSerial);
+    record.deadline_calc_serial = deadlineCalcSerial;
 
     const jcEnd = record.jcjv_hard_serial !== null ? record.jcjv_hard_serial : record.jcjv_response_serial;
     record.jcjv_days_calc = hard === null ? 0 : Math.max(0, Math.round((jcEnd !== null ? jcEnd : todaySerial()) - hard));
@@ -251,8 +315,107 @@
     record.current_holder = currentHolder(record);
     record.is_resubmission = / - Resubmission$/.test(record.current_holder);
     if (record.is_resubmission) record.need_submission = 'YES';
+
+    // JCJV internal 14-day target & 21-day max deadline band (strictly additive)
+    record.jcjv_within_14 = record.jcjv_hard_serial !== null && hard !== null ? (record.jcjv_days_calc <= 14) : null;
+    if (record.current_holder === 'JCJV') {
+      const daysLeft = deadlineCalcSerial !== null ? Math.round(deadlineCalcSerial - todaySerial()) : null;
+      record.jcjv_days_left = daysLeft;
+      if (record.response_assessment === 'Overdue / Pending' || (daysLeft !== null && daysLeft < 0)) {
+        record.jcjv_sla_band = 'overdue';
+      } else if (record.jcjv_days_calc >= 15 || (daysLeft !== null && daysLeft <= 7)) {
+        record.jcjv_sla_band = 'neardue';
+      } else {
+        record.jcjv_sla_band = 'ontrack';
+      }
+    } else {
+      record.jcjv_days_left = null;
+      record.jcjv_sla_band = '';
+    }
+
+    // Employer waiting days (for active docs currently awaiting Employer decision)
+    const jcjvSent = record.jcjv_hard_serial !== null ? record.jcjv_hard_serial : record.jcjv_response_serial;
+    record.employer_wait_days = (record.current_holder === 'Employer' && jcjvSent !== null)
+      ? Math.max(0, Math.round(todaySerial() - jcjvSent))
+      : null;
+
     record.is_latest_calc = false;
+    record.is_superseded = false;
     return record;
+  }
+
+  function buildQualityReport(records) {
+    const refMap = new Map();
+    const whitespaceRefs = [];
+    const blankSystems = [];
+    const systemTypos = [];
+    const dateAnomalies = [];
+    const brokenLinks = [];
+    const closedWithdrawn = [];
+
+    records.forEach(r => {
+      const key = r.ref;
+      if (!refMap.has(key)) refMap.set(key, []);
+      refMap.get(key).push(r);
+
+      if (r.ref_raw !== r.ref || /[\s\u00a0\u202f\u200b]/.test(r.ref)) {
+        whitespaceRefs.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: JSON.stringify(r.ref_raw) });
+      }
+      if (!r.system) {
+        blankSystems.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `${r.type} · ${r.current_holder}` });
+      } else if (/\bAOBD\b/i.test(r.system)) {
+        systemTypos.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `"AOBD" → nên là "AODB"` });
+      }
+      if (r._bad_dates && r._bad_dates.length) {
+        dateAnomalies.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: r._bad_dates.join('; ') });
+      }
+      if (r.vietur_hard_serial && r.jcjv_hard_serial && r.jcjv_hard_serial < r.vietur_hard_serial) {
+        dateAnomalies.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `JCJV hard (${r.jcjv_hard}) < Package hard (${r.vietur_hard})` });
+      }
+      if (r.jcjv_hard_serial && r.employer_hard_serial && r.employer_hard_serial < r.jcjv_hard_serial) {
+        dateAnomalies.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `Employer hard (${r.employer_hard}) < JCJV hard (${r.jcjv_hard})` });
+      }
+      const linkObj = r.links || {};
+      Object.keys(linkObj).forEach(k => {
+        const u = linkObj[k];
+        if (u && !/^https?:\/\//i.test(u)) {
+          brokenLinks.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `${k}: ${u.slice(0, 60)}` });
+        }
+      });
+      const wd = String(r.withdraw || '').trim().toUpperCase();
+      const es = String(r.employer_status || '').trim().toUpperCase();
+      if ((wd === 'X' || wd === 'O') && ((r.type === 'RFI' && es === 'RBE') || (r.type !== 'RFI' && es === 'A'))) {
+        closedWithdrawn.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: `Employer=${es} nhưng Withdraw=${wd}` });
+      }
+    });
+
+    const duplicateRefs = [];
+    refMap.forEach((items, ref) => {
+      if (items.length > 1) {
+        duplicateRefs.push({
+          _id: items[0]._id,
+          ref,
+          sheet: items[0].sheet,
+          row: items.map(i => `R${i.excel_row}`).join(', '),
+          detail: `${items.length} dòng trùng mã (${items.map(i => i.current_holder).join(' / ')})`
+        });
+      }
+    });
+
+    const totalIssues = duplicateRefs.length + systemTypos.length + brokenLinks.length + closedWithdrawn.length +
+      dateAnomalies.length + (whitespaceRefs.length ? 1 : 0) + (blankSystems.length ? 1 : 0);
+
+    return {
+      duplicateRefs,
+      whitespaceRefs,
+      blankSystems,
+      systemTypos,
+      dateAnomalies,
+      brokenLinks,
+      closedWithdrawn,
+      totalNotes: duplicateRefs.length + whitespaceRefs.length + blankSystems.length + systemTypos.length + dateAnomalies.length + brokenLinks.length + closedWithdrawn.length,
+      categoryCount: totalIssues
+    };
   }
 
   function parseWorkbook(buffer) {
@@ -277,15 +440,16 @@
       if (!ws || !ws['!ref']) return;
       const range = XLSX.utils.decode_range(ws['!ref']);
       for (let r = Math.max(range.s.r, 6); r <= range.e.r; r++) {
-        const record = buildRecord(ws, r, spec);
+        const record = buildRecord(ws, r, spec, sheetName);
         if (record) records.push(record);
       }
     });
 
     const groups = new Map();
     records.forEach(record => {
-      if (!groups.has(record.base)) groups.set(record.base, []);
-      groups.get(record.base).push(record);
+      const key = record.base_key || record.base;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(record);
     });
 
     groups.forEach(group => {
@@ -296,10 +460,19 @@
       const latest = active.length ? active[active.length - 1] : null;
       if (latest) latest.latest = '1';
       group.forEach(r => {
+        const wd = String(r.withdraw || '').trim().toUpperCase();
+        const isWd = wd === 'X' || wd === 'O';
         r.is_latest_calc = r === latest;
+        r.is_superseded = !isWd && !r.is_latest_calc;
         r.related = group.map(item => ({
+          _id: item._id,
           ref: item.ref,
-          status: String(item.jcjv_status_display || '').trim() || '—'
+          status: String(item.jcjv_status_display || '').trim() || '—',
+          employer_status: String(item.employer_status || '').trim() || '',
+          date: item.vietur_hard || item.vietur_email || '',
+          holder: item.current_holder,
+          is_latest: item === latest,
+          withdrawn: ['X', 'O'].includes(String(item.withdraw || '').trim().toUpperCase())
         }));
       });
     });
@@ -310,12 +483,16 @@
 
     const sourceDateCell = workbook.Sheets.RFA && workbook.Sheets.RFA['J1'] ? workbook.Sheets.RFA['J1'].v : null;
     const sourceDate = dateText(sourceDateCell);
+    const sourceDateSerial = dateSerial(sourceDateCell);
+    const quality = buildQualityReport(records);
 
     return {
       version: shortHash(buffer),
       source_modified: sourceDate,
+      source_date_serial: sourceDateSerial,
       published_at: new Date().toLocaleString('en-GB', { hour12: false }),
       records,
+      quality,
       error: ''
     };
   }

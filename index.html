@@ -141,8 +141,69 @@ button,input{font-family:inherit}
   border:1px solid #dfe6f2;
   border-radius:10px;
 }
-.toolbar-search-row{width:100%;min-width:0}
-.search{width:100%;position:relative}
+.toolbar-search-row{
+  width:100%;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.search{flex:1 1 260px;min-width:0;position:relative}
+.toolbar-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex:0 0 auto;
+}
+.seg-control{
+  display:inline-flex;
+  align-items:center;
+  height:40px;
+  padding:3px;
+  background:#edf1f8;
+  border:1px solid #d9e1ef;
+  border-radius:8px;
+  gap:2px;
+  flex:0 0 auto;
+}
+.seg-control.compact{height:32px;padding:2px;border-radius:7px}
+.seg-btn{
+  border:1px solid transparent;
+  background:transparent;
+  color:#48566d;
+  font-size:12px;
+  font-weight:700;
+  height:32px;
+  padding:0 10px;
+  border-radius:6px;
+  cursor:pointer;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-variant-numeric:tabular-nums;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+.seg-control.compact .seg-btn{height:26px;padding:0 9px;font-size:11.5px;border-radius:5px}
+.seg-btn:hover{color:#1f2b3d;background:rgba(255,255,255,.55)}
+.seg-btn.active{
+  background:#fff;
+  color:#234696;
+  border-color:#d4dce9;
+}
+.seg-btn:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.seg-count{
+  font-size:11px;
+  font-weight:700;
+  color:#5b667a;
+  background:#eef2f8;
+  padding:1px 5px;
+  border-radius:4px;
+  line-height:1.25;
+}
+.seg-btn.active .seg-count{background:#eaf1ff;color:#234696}
+.seg-short{display:none}
+.seg-full{display:inline}
 .search input{
   width:100%;
   height:40px;
@@ -339,11 +400,69 @@ button,input{font-family:inherit}
 }
 .legend-document{background:#eef3ff;color:#2f5094}
 .legend-vietur{background:#e9f6e5;color:#2c5e21}
-.legend-etc{background:#e9f2ff;color:#2b518c}
+.legend-etc{background:#e6f4f5;color:#1b5968}
 .legend-jcjv{background:#fff0e0;color:#7a4b10}
 .legend-employer{background:#fff7d6;color:#6c570c}
-.legend-status{background:#f1ebfb;color:#553b7a}
+.legend-status{background:#eef1f6;color:#394760}
 body.view-analysis .toolbar-legend{display:none}
+
+/* Quick Operational Focus Chips (thin 1-line strip above Documents KPIs) */
+.quick-focus-bar{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 0 12px;
+}
+.qf-label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  margin-right:2px;
+  white-space:nowrap;
+}
+.qf-chip{
+  height:32px;
+  padding:0 11px;
+  border:1px solid #d9e2f0;
+  border-radius:8px;
+  background:#fff;
+  color:#2d3b52;
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  cursor:pointer;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  transition:border-color .14s ease,background-color .14s ease,color .14s ease;
+}
+.qf-chip:hover{background:#f5f8fd;border-color:#bcc9df}
+.qf-chip:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.qf-chip.is-active{
+  background:#eef4ff;
+  border-color:#5f82d8;
+  color:#204391;
+}
+.qf-chip.is-zero{opacity:.68}
+.qf-dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+.qf-dot.overdue{background:#c6453c}
+.qf-dot.neardue{background:#d48617}
+.qf-dot.resub{background:#c45a36}
+.qf-chip.is-zero .qf-dot{background:#9aa6b8}
+.qf-chip b{
+  font-size:12px;
+  font-weight:800;
+  color:#1f2b3d;
+}
+.qf-chip.is-active b{color:#204391}
+.qf-hint{
+  margin-left:auto;
+  font-size:11.5px;
+  color:var(--muted);
+  white-space:nowrap;
+}
 
 /* =========================================================
    3. PAGE SECTIONS & KPI STRIP (DOCUMENTS)
@@ -522,7 +641,7 @@ body.view-analysis .toolbar-legend{display:none}
 .table-wrap thead th:nth-child(12){background:#fff7d6;color:#6c570c}
 .table-wrap thead th:nth-child(13),
 .table-wrap thead th:nth-child(14),
-.table-wrap thead th:nth-child(15){background:#f1ebfb;color:#553b7a}
+.table-wrap thead th:nth-child(15){background:#eef1f6;color:#394760}
 
 .sortable{cursor:pointer;user-select:none}
 .sortable:hover{filter:brightness(.96)}
@@ -545,6 +664,20 @@ body.view-analysis .toolbar-legend{display:none}
 }
 .table-wrap tbody tr{cursor:pointer;transition:background-color .1s ease}
 .table-wrap tbody tr:hover td{background:#f5f8fd}
+.table-wrap tbody tr.row-superseded td{color:#5e6a7e;background:#fafbfd}
+.table-wrap tbody tr.row-superseded:hover td{background:#f2f5fa}
+.sup-tag{
+  display:inline-flex;
+  align-items:center;
+  margin-left:6px;
+  padding:1px 5px;
+  border-radius:4px;
+  background:#e9edf5;
+  color:#4c5a70;
+  font-size:11px;
+  font-weight:750;
+  vertical-align:middle;
+}
 
 .row-no-head,.row-no{
   width:52px;min-width:52px;max-width:52px;
@@ -567,7 +700,7 @@ body.view-analysis .toolbar-legend{display:none}
   white-space:nowrap;
 }
 .pkg-pill.vietur{background:#e9f6e5;color:#24541a}
-.pkg-pill.etc{background:#e9f2ff;color:#244885}
+.pkg-pill.etc{background:#e6f4f5;color:#1b5968}
 .pkg-pill.other{background:#eef1f6;color:#4f5a6d}
 .system-cell{white-space:pre-line;line-height:1.3;font-weight:700;color:#223047}
 .subject{min-width:280px;max-width:480px;white-space:normal;color:#3d4a5f;line-height:1.42;word-break:break-word}
@@ -605,6 +738,7 @@ body.view-analysis .toolbar-legend{display:none}
 .pill.timely{background:#e3f3f8;color:#145c77}
 .pill.late{background:#fceae8;color:#992e26}
 .pill.overdue{background:#ffebe8;color:#a62b22;box-shadow:inset 0 0 0 1px #f3c1bc}
+.pill.neardue{background:#fff8e6;color:#854d0e;box-shadow:inset 0 0 0 1px #f2d59b}
 .pill.pending{background:#eef2f8;color:#425068}
 
 .footerbar{
@@ -619,7 +753,25 @@ body.view-analysis .toolbar-legend{display:none}
   background:#fcfdff;
 }
 .footer-left{display:flex;flex-direction:column;gap:2px;min-width:0}
-.data-coverage-note{font-size:11px;line-height:1.25;color:var(--muted);font-weight:500}
+.footer-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.data-coverage-note{font-size:11.5px;line-height:1.25;color:var(--muted);font-weight:500}
+.dq-trigger{
+  border:1px solid #d9e2f0;
+  background:#fff;
+  color:#3c4d69;
+  border-radius:6px;
+  padding:4px 9px;
+  font-size:11.5px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  transition:background-color .14s ease,border-color .14s ease;
+}
+.dq-trigger:hover{background:#f3f7ff;border-color:#b8c7e2;color:#234696}
+.dq-dot{width:6px;height:6px;border-radius:50%;background:#d48617;flex:0 0 6px}
 .empty{padding:36px 20px;text-align:center;color:var(--muted);font-size:13px}
 
 /* Desktop optional Freeze first 2 columns (No. + Document Reference No.) */
@@ -700,18 +852,18 @@ body.view-analysis .toolbar-legend{display:none}
   cursor:pointer;
   transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
 }
-.analysis-kpi:nth-child(4n+1){--kpi-accent:#4b72cf}
-.analysis-kpi:nth-child(4n+2){--kpi-accent:#248f68}
-.analysis-kpi:nth-child(4n+3){--kpi-accent:#d88e2c}
-.analysis-kpi:nth-child(4n){--kpi-accent:#7d68b0}
-.analysis-kpi:hover{border-color:#c6d4ec;box-shadow:0 6px 18px rgba(30,48,82,.07);transform:translateY(-1px)}
+.analysis-kpi:nth-child(4n+1){--kpi-accent:#3562c9}
+.analysis-kpi:nth-child(4n+2){--kpi-accent:#d48617}
+.analysis-kpi:nth-child(4n+3){--kpi-accent:#297499}
+.analysis-kpi:nth-child(4n){--kpi-accent:#c45047}
+.analysis-kpi:hover{border-color:#c6d4ec;background:#fcfdff}
 .analysis-kpi:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .analysis-kpi small{
   display:block;
   color:var(--muted);
-  font-size:11px;
+  font-size:11.5px;
   font-weight:750;
-  letter-spacing:.4px;
+  letter-spacing:.3px;
 }
 .analysis-kpi strong{
   display:block;
@@ -719,34 +871,28 @@ body.view-analysis .toolbar-legend{display:none}
   color:#1f2b3d;
   font-size:26px;
   line-height:1.15;
-  font-weight:850;
+  font-weight:800;
   font-variant-numeric:tabular-nums;
 }
-.analysis-kpi span{
+.analysis-kpi > span{
   display:block;
-  margin-top:3px;
+  margin-top:4px;
   color:var(--muted);
   font-size:12px;
+  line-height:1.35;
 }
+.kpi-warn-text{display:inline;color:#9a342c;font-weight:700}
+.kpi-amber-text{display:inline;color:#8a5308;font-weight:700}
 
 .section-label{
   display:flex;
   align-items:center;
-  gap:10px;
-  margin:10px 2px 12px;
+  gap:8px;
+  margin:14px 2px 10px;
   color:#3c4b64;
   font-size:12px;
   font-weight:800;
-  letter-spacing:.8px;
-}
-.section-label span{
-  background:#e6eeff;
-  color:#2d52a0;
-  padding:4px 8px;
-  border-radius:6px;
-  font-size:11px;
-  font-weight:800;
-  font-variant-numeric:tabular-nums;
+  letter-spacing:.45px;
 }
 
 .analysis-grid{
@@ -762,20 +908,34 @@ body.view-analysis .toolbar-legend{display:none}
 .analysis-card{
   background:var(--card);
   border:1px solid var(--line);
-  border-radius:12px;
+  border-radius:10px;
   padding:18px 20px;
   min-width:0;
   display:flex;
   flex-direction:column;
-  transition:border-color .16s ease,box-shadow .16s ease;
+  transition:border-color .16s ease;
 }
-.analysis-card:hover{border-color:#ced9ec;box-shadow:0 6px 20px rgba(30,48,82,.06)}
+.analysis-card:hover{border-color:#ced9ec}
+.card-header-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.card-header-copy{min-width:0;flex:1 1 220px}
 .analysis-card h3{
-  font-size:17px;
+  font-size:16.5px;
   color:#1f2b3d;
-  margin:4px 0 4px;
+  margin:2px 0 3px;
   font-weight:800;
   line-height:1.25;
+}
+.card-header-copy p{
+  margin:0;
+  color:var(--muted);
+  font-size:12.5px;
+  line-height:1.42;
 }
 .chart-area,
 .horizontal-chart{
@@ -784,9 +944,115 @@ body.view-analysis .toolbar-legend{display:none}
   margin-top:12px;
   flex:1 1 auto;
 }
-#monthlyChart{min-height:290px}
-#resubChart,#employerChart{min-height:210px}
-#keywordChart{min-height:310px}
+#monthlyChart{min-height:285px}
+#resubChart,#employerChart{min-height:215px}
+#keywordChart{min-height:295px}
+.chart-summary-line{
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid #edf0f5;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.chart-summary-line strong{color:#243552}
+
+/* Action Watchlist Table (Priority Attention Queue inside Analysis) */
+.watch-wrap{
+  margin-top:12px;
+  border:1px solid #e6ebf3;
+  border-radius:8px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  background:#fff;
+}
+.watch-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12.5px;
+  font-variant-numeric:tabular-nums;
+}
+.watch-table th{
+  text-align:left;
+  padding:9px 12px;
+  background:#f7f9fd;
+  color:#4a586f;
+  font-size:11.5px;
+  font-weight:750;
+  border-bottom:1px solid #e4eaf3;
+  white-space:nowrap;
+}
+.watch-table th.num-col,.watch-table td.num-col{text-align:right}
+.watch-table td{
+  padding:9px 12px;
+  border-bottom:1px solid #eef1f7;
+  color:#2b384e;
+  vertical-align:middle;
+}
+.watch-table tbody tr{cursor:pointer;transition:background-color .1s ease}
+.watch-table tbody tr:hover td{background:#f3f7ff}
+.watch-table tbody tr:last-child td{border-bottom:0}
+.watch-ref{font-weight:750;color:#244894;white-space:nowrap}
+.watch-subj{color:#3f4d64;max-width:440px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watch-foot{
+  padding:8px 12px;
+  background:#fafcff;
+  border-top:1px solid #edf1f7;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  color:var(--muted);
+}
+.watch-more-btn{
+  border:1px solid #cfdcf2;
+  background:#fff;
+  color:#274c9b;
+  border-radius:6px;
+  padding:4px 10px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.watch-more-btn:hover{background:#eef4ff}
+
+/* Data Quality Modal Sections */
+.dq-section{margin-bottom:14px}
+.dq-section:last-child{margin-bottom:0}
+.dq-section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:7px 10px;
+  background:#f5f8fd;
+  border:1px solid #e4ebf5;
+  border-radius:7px;
+  font-size:12.5px;
+  font-weight:750;
+  color:#243552;
+  margin-bottom:6px;
+}
+.dq-item{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  padding:8px 10px;
+  border-bottom:1px solid #edf0f5;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:12.5px;
+}
+.dq-item:hover{background:#f3f7ff}
+.dq-item-ref{font-weight:750;color:#244894}
+.dq-item-detail{color:#4d5b72;font-size:12px;margin-top:2px}
+.dq-item-loc{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* Balanced Donut + Interactive Breakdown Layout (eliminates empty side voids & clipping) */
 .donut-split{
@@ -849,8 +1115,10 @@ body.view-analysis .toolbar-legend{display:none}
   justify-content:space-between;
   align-items:center;
   gap:8px;
+  text-align:left;
 }
-.donut-note strong{color:#2c394f;font-variant-numeric:tabular-nums}
+.donut-note > span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.donut-note strong{color:#2c394f;font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto}
 
 .apexcharts-canvas{max-width:100%;margin:0 auto}
 .apexcharts-tooltip{border:1px solid #d9e2f0 !important;border-radius:9px !important;box-shadow:0 10px 26px rgba(20,35,64,.14) !important}
@@ -1120,9 +1388,12 @@ body.view-analysis .toolbar-legend{display:none}
 .side-tab{padding:12px 16px;font-weight:750;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
 .side-tab.active{color:var(--primary);border-color:var(--primary)}
 .related-list{padding-top:4px}
-.related-item{display:flex;align-items:center;gap:9px;padding:10px 6px;border-bottom:1px solid #edf0f5;border-radius:6px;cursor:pointer}
+.related-item{display:flex;align-items:center;gap:8px;padding:9px 8px;border-bottom:1px solid #edf0f5;border-radius:6px;cursor:pointer}
 .related-item:hover{background:#f3f7ff}
-.related-item .doc{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:650;color:#26468c}
+.related-item-main{flex:1;min-width:0}
+.related-item .doc{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:700;color:#26468c}
+.related-item-meta{font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.related-item-badges{display:flex;align-items:center;gap:4px;flex:0 0 auto}
 .related-item.current{background:#eef4ff}
 .notes{white-space:pre-wrap;color:#3e4b60;padding:10px 2px;font-size:13px;line-height:1.5}
 .small-link{display:inline-block;margin-right:10px;margin-bottom:4px}
@@ -1223,6 +1494,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .clockbox{min-width:140px}
   .toolbar-filter-row{flex-direction:column;align-items:stretch;gap:8px}
   .toolbar-legend{justify-content:flex-start;flex-wrap:wrap}
+  .toolbar-search-row{flex-wrap:wrap}
+  .toolbar-controls{flex-wrap:wrap}
 }
 
 @media screen and (max-width:1050px){
@@ -1250,12 +1523,20 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .primary-nav-btn{padding:10px 22px;font-size:13.5px}
 
   .main{padding:14px 18px 26px}
-  .toolbar{padding:10px;gap:8px;margin-bottom:14px}
+  .toolbar{padding:10px;gap:8px;margin-bottom:12px}
+  .toolbar-search-row{flex-direction:column;align-items:stretch;gap:8px}
+  .search{flex:0 0 auto;width:100%}
+  .toolbar-controls{width:100%;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .seg-control{height:36px}
+  .seg-btn{height:28px;padding:0 9px;font-size:11.5px}
   .toolbar-legend{display:none !important}
   .toolbar-filter-group{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
   .multi-filter{height:38px}
   .multi-filter-btn{height:38px;font-size:11.5px;padding:0 21px 0 8px}
   .multi-filter-btn:after{right:8px;width:5px;height:5px}
+  .qf-hint{display:none}
+  .watch-table th,.watch-table td{padding:8px 8px;font-size:12px}
+  .watch-subj{max-width:155px}
 
   /* Compact 5-column KPI row on tablet (matching .backup baseline) */
   .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
@@ -1314,8 +1595,29 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .main{padding:12px 16px 24px}
 
   /* Clean 2-row filter bar on Mobile: Row A = 4 filters, Row B = 3 filters (ZERO orphan slots) */
-  .toolbar{padding:10px;gap:8px;margin-bottom:12px}
-  .search input{height:40px;font-size:13px}
+  .toolbar{padding:10px;gap:7px;margin-bottom:10px}
+  .search input{height:38px;font-size:13px}
+  .toolbar-controls{gap:5px}
+  .seg-control{height:34px;padding:2px}
+  .seg-btn{height:28px;padding:0 7px;font-size:11px;gap:3px}
+  .seg-full{display:none}
+  .seg-short{display:inline}
+  .seg-count{display:none}
+  .quick-focus-bar{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:5px;
+    margin-bottom:10px;
+  }
+  .qf-label{display:none}
+  .qf-chip{
+    height:32px;
+    padding:0 6px;
+    font-size:11px;
+    gap:4px;
+    justify-content:center;
+    min-width:0;
+  }
   .toolbar-filter-group{
     display:grid;
     grid-template-columns:repeat(12,minmax(0,1fr));
@@ -1418,13 +1720,16 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 
   /* Analysis on Mobile */
   .analysis-heading{flex-direction:column;align-items:flex-start;gap:8px;padding:4px 0 12px}
-  .analysis-heading h2{font-size:21px}
+  .analysis-heading h2{font-size:20px}
   .analysis-scope{white-space:normal}
   .analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
   .analysis-kpi{padding:11px 12px;min-height:88px}
   .analysis-kpi strong{font-size:22px}
   .analysis-card{padding:14px 13px;border-radius:10px}
-  .analysis-card h3{font-size:16px}
+  .analysis-card h3{font-size:15.5px}
+  .watch-wrap{overflow-x:auto}
+  .watch-table{min-width:560px}
+  .watch-subj{max-width:170px}
   .donut-split{grid-template-columns:minmax(0,1fr);gap:12px;min-height:auto}
   .donut-ring-box{width:200px;min-height:200px}
   #monthlyChart{min-height:260px}
@@ -1517,8 +1822,29 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     <div class="toolbar">
       <div class="toolbar-search-row">
         <div class="search">
-          <input id="search" type="search" placeholder="Search Document No., subject, system, keyword, package..." oninput="onSearchInput()">
+          <input id="search" type="search" placeholder="Search Document No., subject (EN/VI), system, keyword, package..." oninput="onSearchInput()">
           <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" onclick="clearSearchInput()">×</button>
+        </div>
+        <div class="toolbar-controls">
+          <div class="seg-control" id="scopeControl" role="group" aria-label="Revision scope">
+            <button type="button" class="seg-btn active" data-scope="latest" onclick="setScopeMode('latest')" title="Show only active latest revisions (excludes superseded & withdrawn)">
+              <span class="seg-full">Active Latest</span><span class="seg-short">Latest</span>
+              <span class="seg-count" id="scopeLatestCount">0</span>
+            </button>
+            <button type="button" class="seg-btn" data-scope="all" onclick="setScopeMode('all')" title="Show full workbook history including superseded and withdrawn records">
+              <span class="seg-full">All History</span><span class="seg-short">All</span>
+              <span class="seg-count" id="scopeAllCount">0</span>
+            </button>
+          </div>
+          <div class="seg-control" id="packageControl" role="group" aria-label="Package filter">
+            <button type="button" class="seg-btn active" data-pkg="all" onclick="setQuickPackage('all')">All</button>
+            <button type="button" class="seg-btn" data-pkg="Vietur" onclick="setQuickPackage('Vietur')"><span class="seg-full">5.10 · Vietur</span><span class="seg-short">5.10</span></button>
+            <button type="button" class="seg-btn" data-pkg="ETC" onclick="setQuickPackage('ETC')"><span class="seg-full">5.11 · ETC</span><span class="seg-short">5.11</span></button>
+          </div>
+          <div class="seg-control" id="langControl" role="group" aria-label="Subject language">
+            <button type="button" class="seg-btn active" data-lang="en" onclick="setSubjectLang('en')" title="Display English subject">EN</button>
+            <button type="button" class="seg-btn" data-lang="vi" onclick="setSubjectLang('vi')" title="Hiển thị Tiêu đề tiếng Việt">VI</button>
+          </div>
         </div>
       </div>
       <div class="toolbar-filter-row">
@@ -1564,9 +1890,23 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     </div>
 
     <section class="page-section active" id="documentsPage" aria-label="Documents">
+      <div class="quick-focus-bar" id="quickFocusBar" aria-label="Quick deadline focus">
+        <span class="qf-label">Quick focus</span>
+        <button type="button" class="qf-chip" data-qf="jcjv_overdue" onclick="toggleQuickFocus('jcjv_overdue')">
+          <span class="qf-dot overdue"></span><span class="seg-full">JCJV Overdue (&gt;21d)</span><span class="seg-short">Overdue</span><b id="qfOverdue">0</b>
+        </button>
+        <button type="button" class="qf-chip" data-qf="jcjv_neardue" onclick="toggleQuickFocus('jcjv_neardue')">
+          <span class="qf-dot neardue"></span><span class="seg-full">JCJV Due Soon (15–21d)</span><span class="seg-short">Due 15–21d</span><b id="qfNearDue">0</b>
+        </button>
+        <button type="button" class="qf-chip" data-qf="open_resub" onclick="toggleQuickFocus('open_resub')">
+          <span class="qf-dot resub"></span><span class="seg-full">Open Resubmission</span><span class="seg-short">Resub</span><b id="qfOpenResub">0</b>
+        </button>
+        <span class="qf-hint" id="qfTargetHint">JCJV target: ≤14d · Max deadline: 21d</span>
+      </div>
+
       <div class="kpis">
         <div class="kpi docs">
-          <div class="label"><span class="kpi-lbl-full">ALL DOCUMENT RECORDS</span><span class="kpi-lbl-short">ALL DOCS</span></div>
+          <div class="label"><span class="kpi-lbl-full" id="kpiTotalLabelFull">ACTIVE DOCUMENTS</span><span class="kpi-lbl-short" id="kpiTotalLabelShort">ACTIVE</span></div>
           <div class="kpi-total kpi-click" data-kpi="all|" role="button" tabindex="0" onclick="setKpiFilter('all')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setKpiFilter('all')}"><div class="value" id="kTotal">0</div><small>TOTAL</small></div>
           <div class="kpi-split">
             <div class="ks kpi-click" data-kpi="all|RFA" role="button" tabindex="0" onclick="setKpiFilter('all','RFA')" onkeydown="if(event.key==='Enter')setKpiFilter('all','RFA')"><b id="kTotalRFA">0</b><span>RFA</span></div>
@@ -1645,9 +1985,14 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
         <div class="footerbar">
           <div class="footer-left">
             <span id="countText">Loading workbook records…</span>
-            <span class="data-coverage-note">Data coverage: Apr 2024 – Present</span>
+            <span class="data-coverage-note" id="dataCoverageNote">Data coverage: reading workbook dates…</span>
           </div>
-          <span>Read-only shared dashboard · KPI numbers are clickable filters · Click a row to view history and links</span>
+          <div class="footer-right">
+            <button type="button" class="dq-trigger" id="dqTriggerBtn" style="display:none" onclick="openQualityModal()" title="Inspect Excel source data hygiene notes">
+              <span class="dq-dot"></span><span id="dqTriggerText">Data check</span>
+            </button>
+            <span>Click a row to inspect revision history &amp; document links</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1655,77 +2000,119 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     <section class="page-section" id="analysisPage" aria-label="Document analysis">
       <div class="analysis-heading">
         <div>
-          <div class="eyebrow">LTIA · ICT DOCUMENT CONTROL</div>
           <h2>Document Analytics</h2>
-          <p>Live analysis of the same filtered document records shown in Documents. Click any KPI, chart item, or matrix cell to inspect records.</p>
+          <p id="analysisFinding">Loading workbook summary…</p>
         </div>
         <div class="analysis-scope" id="analysisScope">Loading dataset…</div>
       </div>
 
       <div class="analysis-kpis" id="analysisKpis">
-        <div class="analysis-kpi"><small>ALL DOCUMENT RECORDS</small><strong>0</strong><span>Current filtered selection</span></div>
-        <div class="analysis-kpi"><small>PACKAGE 5.10 · VIETUR</small><strong>0</strong><span>Records</span></div>
-        <div class="analysis-kpi"><small>PACKAGE 5.11 · ETC</small><strong>0</strong><span>Records</span></div>
-        <div class="analysis-kpi"><small>RESUBMISSION QUEUE</small><strong>0</strong><span>Vietur + ETC</span></div>
+        <div class="analysis-kpi"><small>ACTIVE DOCUMENTS</small><strong>0</strong><span>Loading…</span></div>
+        <div class="analysis-kpi"><small>UNDER JCJV REVIEW</small><strong>0</strong><span>Loading…</span></div>
+        <div class="analysis-kpi"><small>PENDING EMPLOYER</small><strong>0</strong><span>Loading…</span></div>
+        <div class="analysis-kpi"><small>OPEN RESUBMISSION</small><strong>0</strong><span>Loading…</span></div>
       </div>
 
-      <div class="section-label"><span>01</span> DOCUMENT STATUS &amp; ACTIVITY</div>
+      <div class="section-label">Priority attention queue</div>
+      <article class="analysis-card" style="margin-bottom:18px">
+        <div class="card-header-row">
+          <div class="card-header-copy">
+            <h3>Action Watchlist</h3>
+            <p id="watchDesc">Documents under JCJV review past the 14-day internal target or overdue past 21 days. Click any row for full details.</p>
+          </div>
+          <div class="seg-control compact" id="watchTabControl" role="group" aria-label="Watchlist tab">
+            <button type="button" class="seg-btn active" data-watch="jcjv" onclick="setWatchTab('jcjv')">JCJV Deadline <span class="seg-count" id="watchJcjvCount">0</span></button>
+            <button type="button" class="seg-btn" data-watch="resub" onclick="setWatchTab('resub')">Open Resubmission <span class="seg-count" id="watchResubCount">0</span></button>
+          </div>
+        </div>
+        <div id="watchPanel" class="watch-wrap"></div>
+      </article>
+
+      <div class="section-label">Document activity &amp; workflow stage</div>
       <div class="analysis-grid ratio-wide">
         <article class="analysis-card">
-          <div class="card-kicker">MONTHLY ACTIVITY</div>
-          <h3>Submission &amp; Response</h3>
-          <p>Hard-copy submissions (5.10 &amp; 5.11) and responses recorded by month. Click a bar to inspect that month's documents.</p>
+          <div class="card-header-row">
+            <div class="card-header-copy">
+              <h3>Submission &amp; Response by Month</h3>
+              <p>Hard-copy submissions and responses recorded per month. Click a bar to inspect matching documents.</p>
+            </div>
+            <div class="seg-control compact" id="monthlyRangeControl" role="group" aria-label="Monthly range">
+              <button type="button" class="seg-btn active" data-range="12" onclick="setMonthlyRange('12')">12M</button>
+              <button type="button" class="seg-btn" data-range="all" onclick="setMonthlyRange('all')">All</button>
+            </div>
+          </div>
           <div id="monthlyChart" class="chart-area"></div>
         </article>
         <article class="analysis-card">
-          <div class="card-kicker">WORKFLOW STATUS</div>
-          <h3>Current Workflow Stage</h3>
-          <p>Document records grouped by current review holder. Click a slice or stage row to drill down.</p>
+          <div class="card-header-copy">
+            <h3>Current Workflow Stage</h3>
+            <p>Documents grouped by current review holder. Click a slice or row to inspect records.</p>
+          </div>
           <div id="workflowChart" class="donut-split"></div>
         </article>
       </div>
 
-      <div class="section-label"><span>02</span> RESPONSE &amp; RESUBMISSION</div>
+      <div class="section-label">JCJV deadline performance &amp; resubmission delay</div>
       <div class="analysis-grid equal-col">
         <article class="analysis-card">
-          <div class="card-kicker">JCJV</div>
-          <h3>JCJV Response Performance</h3>
-          <p>Timely vs. late responses calculated against the JCJV deadline. Click a slice or row to inspect records.</p>
+          <div class="card-header-copy">
+            <h3>JCJV Response Performance</h3>
+            <p>Timely (≤21d) vs. late responses against JCJV deadline, with 14-day internal target tracking.</p>
+          </div>
           <div id="responseChart" class="donut-split"></div>
         </article>
         <article class="analysis-card">
-          <div class="card-kicker">VIETUR / ETC</div>
-          <h3>Resubmission Delay</h3>
-          <p>Distribution of overdue resubmissions by elapsed days. Click a bar to view matching records.</p>
+          <div class="card-header-copy">
+            <h3>Resubmission Delay</h3>
+            <p id="resubChartDesc">Elapsed overdue days for open resubmissions. Click a bar to inspect matching records.</p>
+          </div>
           <div id="resubChart" class="horizontal-chart"></div>
+          <div id="resubSummaryLine" class="chart-summary-line"></div>
         </article>
       </div>
 
-      <div class="section-label"><span>03</span> DOCUMENT DISTRIBUTION &amp; RESPONSES</div>
+      <div class="section-label">Document distribution &amp; Employer review</div>
       <div class="analysis-grid ratio-wide">
         <article class="analysis-card">
-          <div class="card-kicker">DOCUMENT KEYWORDS</div>
-          <h3>Documents by Keyword</h3>
-          <p>Proportional treemap sized to the container. Click any keyword tile to open its matching document list.</p>
+          <div class="card-header-copy">
+            <h3>Documents by Keyword</h3>
+            <p>Proportional treemap by submittal keyword. Click any tile to inspect its matching documents.</p>
+          </div>
           <div id="keywordChart" class="horizontal-chart"></div>
         </article>
         <article class="analysis-card">
-          <div class="card-kicker">EMPLOYER RESPONSE</div>
-          <h3>Response Status Overview</h3>
-          <p>Valid Employer response codes (A / B / C / RBE / RFCS). Click a bar to inspect matching records.</p>
+          <div class="card-header-row">
+            <div class="card-header-copy">
+              <h3 id="employerCardTitle">Employer Response Overview</h3>
+              <p id="employerCardDesc">Issued Employer response codes (A / B / C / RBE). Click a bar to inspect matching records.</p>
+            </div>
+            <div class="seg-control compact" id="employerModeControl" role="group" aria-label="Employer chart mode">
+              <button type="button" class="seg-btn active" data-emode="status" onclick="setEmployerChartMode('status')">Codes</button>
+              <button type="button" class="seg-btn" data-emode="aging" onclick="setEmployerChartMode('aging')">Waiting Aging</button>
+            </div>
+          </div>
           <div id="employerChart" class="horizontal-chart"></div>
+          <div id="employerSummaryLine" class="chart-summary-line"></div>
         </article>
       </div>
 
-      <div class="section-label"><span>04</span> DOCUMENTS BY SYSTEM</div>
+      <div class="section-label">Documents by system</div>
       <article class="analysis-card">
-        <div class="card-kicker">ALL DOCUMENTS</div>
-        <h3>Documents by System &amp; Holder</h3>
-        <p>All split systems remain visible across the dataset; rows group documents by current holder and follow active filters. Click any cell or total to inspect records.</p>
+        <div class="card-header-row">
+          <div class="card-header-copy">
+            <h3>Documents by System &amp; Holder</h3>
+            <p>Split ICT systems plus unassigned records, grouped by current holder. Click any cell or total to inspect records.</p>
+          </div>
+          <div class="seg-control compact" id="matrixSortControl" role="group" aria-label="System matrix sort">
+            <button type="button" class="seg-btn active" data-msort="az" onclick="setMatrixSort('az')">A–Z</button>
+            <button type="button" class="seg-btn" data-msort="total" onclick="setMatrixSort('total')">Total ↓</button>
+            <button type="button" class="seg-btn" data-msort="open" onclick="setMatrixSort('open')">Open ↓</button>
+          </div>
+        </div>
         <div id="systemMatrix" class="matrix-wrap"></div>
       </article>
 
-      <div class="analysis-footnote">All charts use the same in-memory workbook dataset and active filters as Documents. No separate sample data or duplicate Excel parsing.</div>
+      <div class="analysis-footnote" id="analysisFootnote">All charts reflect the active Scope, Package, and Toolbar filters shared with Documents.</div>
     </section>
   </main>
 </div>
@@ -1746,6 +2133,19 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
       <input id="analysisDrillSearch" type="search" placeholder="Filter within this list by Ref No., subject, system, holder..." oninput="renderAnalysisDrillRows()">
     </div>
     <div id="analysisDrillList" class="analysis-drill-list"></div>
+  </div>
+</div>
+
+<div class="analysis-drill-overlay" id="qualityOverlay" onclick="if(event.target===this)closeQualityModal()">
+  <div class="analysis-drill-modal" role="dialog" aria-modal="true" aria-labelledby="qualityTitle">
+    <div class="analysis-drill-head">
+      <div>
+        <h2 id="qualityTitle">Excel Source Data Check</h2>
+        <p id="qualitySummary">Review source workbook entries that may need cleanup in Excel.</p>
+      </div>
+      <button type="button" class="close" aria-label="Close data check" onclick="closeQualityModal()">×</button>
+    </div>
+    <div id="qualityBody" class="analysis-drill-list"></div>
   </div>
 </div>
 
@@ -1845,13 +2245,22 @@ window.__ltiaScriptFailure = function (label) {
 
 <script>
 let DATA = [];
+let QUALITY = null;
 let latest = [];
+let byId = {};
 let byRef = {};
 let activePage = 'documents';
+let scopeMode = 'latest';        // 'latest' | 'all'
+let subjectLang = 'en';          // 'en' | 'vi'
 let activeTab = 'all';
 let activePeriod = 'all';
 let activeSort = { key: null, direction: null };
 let activeKpiFilter = null;
+let activeQuickFocus = null;     // 'jcjv_overdue' | 'jcjv_neardue' | 'open_resub' | null
+let watchTab = 'jcjv';           // 'jcjv' | 'resub'
+let monthlyRange = '12';         // '12' | 'all'
+let employerChartMode = 'status';// 'status' | 'aging'
+let matrixSort = 'az';           // 'az' | 'total' | 'open'
 let currentDrillRows = [];
 let currentDrillTitle = '';
 
@@ -1862,6 +2271,20 @@ function badge(s) {
   const x = (s || '').trim();
   const c = ['A', 'B', 'C'].includes(x) ? x : 'other';
   return x ? `<span class="badge ${c}">${esc(x)}</span>` : '<span class="muted">—</span>';
+}
+function subjectText(x) {
+  if (subjectLang === 'vi') return x.subject_vi || x.subject || '—';
+  return x.subject || x.subject_vi || '—';
+}
+function responsePill(x) {
+  const a = x.response_assessment;
+  if (!a) return '<span class="muted">—</span>';
+  if (x.current_holder === 'JCJV' && x.jcjv_sla_band === 'neardue') {
+    const left = x.jcjv_days_left;
+    const tag = left === 0 ? 'Due today' : left === 1 ? 'Due in 1d' : `Due in ${left}d`;
+    return `<span class="pill neardue" title="Elapsed ${x.jcjv_days_calc}d (past 14d internal target)">${esc(tag)}</span>`;
+  }
+  return pill(a);
 }
 function pill(a) {
   if (!a) return '<span class="muted">—</span>';
@@ -1903,10 +2326,22 @@ function resubDelayedDays(x) {
   return '';
 }
 function linkButton(url, label) {
-  return url ? `<a class="small-link" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>` : '';
+  if (!url) return '';
+  if (!/^https?:\/\//i.test(url)) {
+    return `<span class="muted" style="font-size:12px;margin-right:8px" title="Local path in Excel (not a web URL)">${esc(label)} (local path)</span>`;
+  }
+  return `<a class="small-link" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`;
 }
 function isWithdrawnChanged(x) {
   return String(x.current_holder || '').trim() === 'Withdrawn / Changed';
+}
+function isClosedRecord(x) {
+  if (isWithdrawnChanged(x)) return false;
+  const es = canonicalResponseStatus(x.employer_status);
+  return x.type === 'RFI' ? es === 'RBE' : es === 'A';
+}
+function isOpenResubmission(x) {
+  return Boolean(x.is_resubmission && !x.actual_resub_serial);
 }
 function maskedLinkOnly(linkHtml) { return linkHtml || '—'; }
 function rowDelayedDays(x) {
@@ -1920,6 +2355,16 @@ function rowDelayedDays(x) {
   }
   return '';
 }
+function avgNum(arr) {
+  if (!arr.length) return 0;
+  return arr.reduce((a, b) => a + b, 0) / arr.length;
+}
+function medianNum(arr) {
+  if (!arr.length) return 0;
+  const s = arr.slice().sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
 
 /* =========================================================
    SYSTEM & STATUS NORMALIZATION (MATCHES .BACKUP SPLIT LOGIC
@@ -1928,6 +2373,7 @@ function rowDelayedDays(x) {
 const NON_SYSTEM_VALUES = new Set([
   'ABE', 'RBE', 'RFCS', 'RFA', 'RFA-SDS', 'RFI', 'SDS', 'SUP', 'LINK', 'NONE', 'N/A', 'NA', '-'
 ]);
+const UNASSIGNED_SYSTEM = '(Unassigned)';
 function systemTokens(value) {
   const raw = String(value ?? '').replace(/\r\n?/g, '\n').trim();
   if (!raw) return [];
@@ -1948,6 +2394,136 @@ function canonicalResponseStatus(value) {
   const status = String(value ?? '').trim().toUpperCase().replace(/\s+/g, ' ');
   if (!status || ['-', '—', 'N/A', 'NA', 'NONE'].includes(status)) return '';
   return status;
+}
+
+/* =========================================================
+   SCOPE, QUICK PACKAGE, LANGUAGE & QUICK FOCUS CONTROLS
+   ========================================================= */
+function scopeDataset() {
+  return scopeMode === 'latest' ? DATA.filter(x => x.is_latest_calc) : DATA;
+}
+
+function updateScopeUI() {
+  const activeCount = DATA.filter(x => x.is_latest_calc).length;
+  const elLat = document.getElementById('scopeLatestCount');
+  const elAll = document.getElementById('scopeAllCount');
+  if (elLat) elLat.textContent = activeCount.toLocaleString();
+  if (elAll) elAll.textContent = DATA.length.toLocaleString();
+  document.querySelectorAll('#scopeControl .seg-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.scope === scopeMode);
+  });
+  const fullLbl = document.getElementById('kpiTotalLabelFull');
+  const shortLbl = document.getElementById('kpiTotalLabelShort');
+  if (fullLbl) fullLbl.textContent = scopeMode === 'latest' ? 'ACTIVE DOCUMENTS' : 'ALL DOCUMENT RECORDS';
+  if (shortLbl) shortLbl.textContent = scopeMode === 'latest' ? 'ACTIVE' : 'ALL DOCS';
+}
+
+function setScopeMode(mode) {
+  const next = mode === 'all' ? 'all' : 'latest';
+  if (scopeMode === next) return;
+  scopeMode = next;
+  latest = scopeDataset();
+  updateScopeUI();
+  render();
+}
+
+function updateQuickPackageUI() {
+  const holders = mfState('holderFilter');
+  const pkgs = holders.filter(h => h === 'Vietur' || h === 'ETC');
+  const active = pkgs.length === 1 ? pkgs[0] : 'all';
+  document.querySelectorAll('#packageControl .seg-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.pkg === active);
+  });
+}
+
+function setQuickPackage(pkg) {
+  const root = document.getElementById('holderFilterMulti');
+  const stages = mfState('holderFilter').filter(h => h !== 'Vietur' && h !== 'ETC');
+  const next = pkg === 'all' ? stages : [pkg, ...stages];
+  MULTI_FILTERS.holderFilter.values = next;
+  if (root) {
+    root.querySelectorAll('input').forEach(i => { i.checked = next.includes(i.value); });
+  }
+  updateMultiLabel('holderFilter');
+  updateQuickPackageUI();
+  render();
+}
+
+function setSubjectLang(lang) {
+  subjectLang = lang === 'vi' ? 'vi' : 'en';
+  document.querySelectorAll('#langControl .seg-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === subjectLang);
+  });
+  render();
+  if (document.getElementById('analysisDrillOverlay')?.classList.contains('show')) {
+    renderAnalysisDrillRows();
+  }
+}
+
+function quickFocusMatches(x, qf) {
+  if (!qf) return true;
+  if (qf === 'jcjv_overdue') return x.current_holder === 'JCJV' && x.jcjv_sla_band === 'overdue';
+  if (qf === 'jcjv_neardue') return x.current_holder === 'JCJV' && x.jcjv_sla_band === 'neardue';
+  if (qf === 'open_resub') return isOpenResubmission(x);
+  return true;
+}
+
+function quickFocusLabel(qf) {
+  if (qf === 'jcjv_overdue') return 'QUICK FOCUS > JCJV OVERDUE (>21d)';
+  if (qf === 'jcjv_neardue') return 'QUICK FOCUS > JCJV DUE SOON (15–21d)';
+  if (qf === 'open_resub') return 'QUICK FOCUS > OPEN RESUBMISSION (NOT SUBMITTED)';
+  return '';
+}
+
+function toggleQuickFocus(qf) {
+  if (activeQuickFocus === qf) {
+    activeQuickFocus = null;
+  } else {
+    activeQuickFocus = qf;
+    activeKpiFilter = null;
+    updateActiveKpiHighlight();
+  }
+  syncFilterChipBar();
+  updateQuickFocusUI();
+  render();
+}
+
+function updateQuickFocusUI(base = null) {
+  if (base) {
+    const ov = base.filter(x => x.current_holder === 'JCJV' && x.jcjv_sla_band === 'overdue').length;
+    const nd = base.filter(x => x.current_holder === 'JCJV' && x.jcjv_sla_band === 'neardue').length;
+    const rs = base.filter(x => isOpenResubmission(x)).length;
+    const map = { qfOverdue: ov, qfNearDue: nd, qfOpenResub: rs };
+    Object.keys(map).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = map[id].toLocaleString();
+    });
+    const counts = { jcjv_overdue: ov, jcjv_neardue: nd, open_resub: rs };
+    document.querySelectorAll('#quickFocusBar .qf-chip').forEach(btn => {
+      const k = btn.dataset.qf;
+      btn.classList.toggle('is-zero', (counts[k] || 0) === 0);
+      btn.classList.toggle('is-active', activeQuickFocus === k);
+    });
+  } else {
+    document.querySelectorAll('#quickFocusBar .qf-chip').forEach(btn => {
+      btn.classList.toggle('is-active', activeQuickFocus === btn.dataset.qf);
+    });
+  }
+}
+
+function syncFilterChipBar() {
+  const bar = document.getElementById('kpiFilterBar');
+  const txt = document.getElementById('kpiFilterText');
+  if (!bar || !txt) return;
+  if (activeKpiFilter) {
+    txt.textContent = kpiFilterLabel(activeKpiFilter);
+    bar.classList.add('show');
+  } else if (activeQuickFocus) {
+    txt.textContent = quickFocusLabel(activeQuickFocus);
+    bar.classList.add('show');
+  } else {
+    bar.classList.remove('show');
+  }
 }
 
 /* =========================================================
@@ -2069,6 +2645,7 @@ function multiFilterChanged(id, changedInput) {
   cfg.values = values;
   if (id === 'workflowFilter') activeTab = values[0] || 'all';
   if (id === 'periodFilter') activePeriod = values[0] || 'all';
+  if (id === 'holderFilter') updateQuickPackageUI();
   updateMultiLabel(id);
   if (cfg.single) closeAllMultiFilters();
   render();
@@ -2084,6 +2661,7 @@ function clearMultiFilter(id, doRender = true) {
     MULTI_FILTERS[id].values = [];
     if (id === 'workflowFilter') activeTab = 'all';
     if (root) root.querySelectorAll('input').forEach(i => { i.checked = false; });
+    if (id === 'holderFilter') updateQuickPackageUI();
   }
   updateMultiLabel(id);
   if (doRender) render();
@@ -2104,23 +2682,24 @@ function clearSearchInput() {
 }
 
 /* =========================================================
-   POPULATE FILTER OPTIONS
+   POPULATE FILTER OPTIONS (ALWAYS FROM FULL DATA SO CHOICES STAY STABLE)
    ========================================================= */
 function populateSystems() {
-  const vals = [...new Set(latest.flatMap(x => systemTokens(x.system)))]
+  const vals = [...new Set(DATA.flatMap(x => systemTokens(x.system)))]
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+  if (DATA.some(x => systemTokens(x.system).length === 0)) vals.push(UNASSIGNED_SYSTEM);
   setMultiOptions('systemFilter', [{ items: vals }]);
 }
 function populateKeywords() {
-  const vals = [...new Set(latest.map(x => String(x.keyword || '').trim()).filter(Boolean))]
+  const vals = [...new Set(DATA.map(x => String(x.keyword || '').trim()).filter(Boolean))]
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
   setMultiOptions('keywordFilter', [{ items: vals }]);
 }
 function populateStatuses() {
   const rank = v => ({ A: 1, B: 2, C: 3, RBE: 4, RFCS: 5 }[v] || 99);
   const sorter = (a, b) => (rank(a) - rank(b)) || a.localeCompare(b, undefined, { sensitivity: 'base' });
-  const j = [...new Set(latest.map(x => canonicalResponseStatus(x.jcjv_status_display)).filter(Boolean))].sort(sorter);
-  const e = [...new Set(latest.map(x => canonicalResponseStatus(x.employer_status)).filter(Boolean))].sort(sorter);
+  const j = [...new Set(DATA.map(x => canonicalResponseStatus(x.jcjv_status_display)).filter(Boolean))].sort(sorter);
+  const e = [...new Set(DATA.map(x => canonicalResponseStatus(x.employer_status)).filter(Boolean))].sort(sorter);
   setMultiOptions('statusFilter', [
     { label: 'JCJV Status', items: j.map(v => ({ value: 'JCJV|' + v, text: v })) },
     { label: 'Employer Status', items: e.map(v => ({ value: 'EMP|' + v, text: v })) }
@@ -2132,6 +2711,7 @@ function populateHolderOptions() {
     { label: 'Resubmission queue', items: [{ value: 'Vietur - Resubmission', text: 'Vietur - Resubmission' }, { value: 'ETC - Resubmission', text: 'ETC - Resubmission' }] },
     { label: 'Workflow stage', items: ['JCJV', 'Employer', 'Closed', 'Withdrawn / Changed'] }
   ]);
+  updateQuickPackageUI();
 }
 function populateWorkflowOptions() {
   setMultiOptions('workflowFilter', [{
@@ -2173,7 +2753,8 @@ function kpiMatches(x, f) {
     return !f.sub || x.type === f.sub;
   }
   if (f.group === 'closed') {
-    const es = String(x.employer_status || '').trim().toUpperCase();
+    if (!isClosedRecord(x)) return false;
+    const es = canonicalResponseStatus(x.employer_status);
     const abe = (x.type === 'RFA' || x.type === 'RFA-SDS') && es === 'A';
     const rbe = x.type === 'RFI' && es === 'RBE';
     if (f.sub === 'ABE') return abe;
@@ -2186,7 +2767,7 @@ function kpiMatches(x, f) {
 function kpiFilterLabel(f) {
   if (!f) return '';
   const names = {
-    all: 'ALL DOCUMENT RECORDS',
+    all: scopeMode === 'latest' ? 'ACTIVE DOCUMENTS' : 'ALL DOCUMENT RECORDS',
     jcjv: 'UNDER JCJV REVIEW',
     employer: 'PENDING EMPLOYER',
     resub: 'NEED RESUBMISSION',
@@ -2208,8 +2789,9 @@ function setKpiFilter(group, sub = '') {
     return;
   }
   activeKpiFilter = { group, sub };
-  document.getElementById('kpiFilterText').textContent = kpiFilterLabel(activeKpiFilter);
-  document.getElementById('kpiFilterBar').classList.add('show');
+  activeQuickFocus = null;
+  updateQuickFocusUI();
+  syncFilterChipBar();
   updateActiveKpiHighlight();
   render();
   setTimeout(() => document.querySelector('.table-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
@@ -2217,8 +2799,10 @@ function setKpiFilter(group, sub = '') {
 
 function clearKpiFilter() {
   activeKpiFilter = null;
-  document.getElementById('kpiFilterBar').classList.remove('show');
+  activeQuickFocus = null;
+  syncFilterChipBar();
   updateActiveKpiHighlight();
+  updateQuickFocusUI();
   render();
 }
 
@@ -2235,9 +2819,9 @@ function sortValue(x, key) {
     case 'package': return String(x.package || x.package_owner || '').trim();
     case 'type': return String(x.type || '').trim();
     case 'system': return systemTokens(x.system).join(' ');
-    case 'subject': return String(x.subject || x.subject_vi || '').trim();
+    case 'subject': return String(subjectText(x) || '').trim();
     case 'vietur_hard': return Number(x.vietur_hard_serial || 0);
-    case 'deadline_calc': return Number(x.deadline_serial || 0);
+    case 'deadline_calc': return Number(x.deadline_calc_serial || x.deadline_serial || 0);
     case 'jcjv_status': return String(x.jcjv_status_display || '').trim();
     case 'jcjv_hard': return Number(x.jcjv_hard_serial || 0);
     case 'employer_status': return String(x.employer_status || '').trim();
@@ -2285,9 +2869,17 @@ function updateSortHeaders() {
   });
 }
 
+function matchesSystemSelection(x, selectedSystems) {
+  const toks = systemTokens(x.system);
+  return selectedSystems.some(sel => {
+    if (sel === UNASSIGNED_SYSTEM) return toks.length === 0;
+    return toks.some(tok => tok.toLowerCase() === sel.toLowerCase());
+  });
+}
+
 function matchesToolbarFilters(x, ctx) {
   if (ctx.types.length && !ctx.types.includes(x.type)) return false;
-  if (ctx.systems.length && !ctx.systems.some(sel => systemTokens(x.system).some(tok => tok.toLowerCase() === sel.toLowerCase()))) return false;
+  if (ctx.systems.length && !matchesSystemSelection(x, ctx.systems)) return false;
   if (ctx.keywords.length && !ctx.keywords.includes(String(x.keyword || '').trim())) return false;
   if (ctx.pkgHolders.length && !ctx.pkgHolders.includes(x.package_owner)) return false;
   if (ctx.stageHolders.length && !ctx.stageHolders.includes(x.current_holder)) return false;
@@ -2304,7 +2896,7 @@ function matchesToolbarFilters(x, ctx) {
     if (!d || d < ctx.latestDate - ctx.days) return false;
   }
   if (ctx.q) {
-    const hay = `${x.ref} ${x.subject} ${x.subject_vi} ${systemTokens(x.system).join(' ')} ${x.keyword} ${x.package} ${x.package_owner} ${x.current_holder}`.toLowerCase();
+    const hay = `${x.ref} ${x.subject} ${x.subject_vi} ${systemTokens(x.system).join(' ')} ${x.keyword} ${x.package} ${x.package_owner} ${x.current_holder} ${x.signed_by}`.toLowerCase();
     if (!hay.includes(ctx.q)) return false;
   }
   if (activeTab === 'timely' && x.response_assessment !== 'Timely response') return false;
@@ -2317,7 +2909,7 @@ function matchesToolbarFilters(x, ctx) {
 function getFilterContext() {
   const holders = mfState('holderFilter');
   const activityDate = x => Math.max(0, ...[x.vietur_hard_serial, x.jcjv_hard_serial, x.employer_hard_serial].map(v => Number(v || 0)));
-  const latestDate = latest.reduce((m, x) => Math.max(m, activityDate(x)), 0);
+  const latestDate = DATA.reduce((m, x) => Math.max(m, activityDate(x)), 0);
   const days = activePeriod === '6' ? 183 : activePeriod === '12' ? 366 : 0;
   return {
     q: (document.getElementById('search')?.value || '').trim().toLowerCase(),
@@ -2340,35 +2932,47 @@ function filteredBase() {
 
 function filtered() {
   const base = filteredBase();
+  if (activeQuickFocus) return base.filter(x => quickFocusMatches(x, activeQuickFocus));
   return activeKpiFilter ? base.filter(x => kpiMatches(x, activeKpiFilter)) : base;
 }
 
 function render() {
   const baseRows = filteredBase();
-  const tableRows = sortRows(activeKpiFilter ? baseRows.filter(x => kpiMatches(x, activeKpiFilter)) : baseRows);
+  let viewRows = baseRows;
+  if (activeQuickFocus) viewRows = baseRows.filter(x => quickFocusMatches(x, activeQuickFocus));
+  else if (activeKpiFilter) viewRows = baseRows.filter(x => kpiMatches(x, activeKpiFilter));
+
+  const tableRows = sortRows(viewRows);
   updateSortHeaders();
   const tb = document.getElementById('tbody');
-  tb.innerHTML = tableRows.length ? tableRows.map((x, index) => `<tr onclick="openModal('${String(x.ref).replace(/'/g, "\\'")}')">
-    <td class="row-no">${index + 1}</td>
-    <td class="ref">${esc(x.ref)}</td>
-    <td class="pkg-cell">${packagePill(x)}</td>
-    <td>${esc(x.type)}</td>
-    <td class="system-cell">${esc(systemTokens(x.system).join('\n') || '—')}</td>
-    <td class="subject">${esc(x.subject || x.subject_vi || '—')}</td>
-    <td class="date-col">${datev(x.vietur_hard)}</td>
-    <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.deadline_calc)}</td>
-    <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.jcjv_status_display)}</td>
-    <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.jcjv_hard)}</td>
-    <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.employer_status)}</td>
-    <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.employer_hard)}</td>
-    <td class="holder">${esc(x.current_holder)}</td>
-    <td>${isWithdrawnChanged(x) ? '' : pill(x.response_assessment)}</td>
-    <td class="center">${isWithdrawnChanged(x) ? '' : (rowDelayedDays(x) !== '' ? (rowDelayedDays(x) === '—' ? '—' : `<b>${rowDelayedDays(x)}</b>`) : '')}</td>
-  </tr>`).join('') : '<tr><td colspan="15" class="empty">No documents match the selected filters.</td></tr>';
+  tb.innerHTML = tableRows.length ? tableRows.map((x, index) => {
+    const supClass = scopeMode === 'all' && x.is_superseded ? ' class="row-superseded"' : '';
+    const supBadge = scopeMode === 'all' && x.is_superseded ? '<span class="sup-tag" title="Superseded by newer revision">SUP</span>' : '';
+    const dval = rowDelayedDays(x);
+    return `<tr${supClass} onclick="openModalById('${esc(x._id)}')">
+      <td class="row-no">${index + 1}</td>
+      <td class="ref">${esc(x.ref)}${supBadge}</td>
+      <td class="pkg-cell">${packagePill(x)}</td>
+      <td>${esc(x.type)}</td>
+      <td class="system-cell">${esc(systemTokens(x.system).join('\n') || '—')}</td>
+      <td class="subject">${esc(subjectText(x))}</td>
+      <td class="date-col">${datev(x.vietur_hard)}</td>
+      <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.deadline_calc)}</td>
+      <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.jcjv_status_display)}</td>
+      <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.jcjv_hard)}</td>
+      <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.employer_status)}</td>
+      <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.employer_hard)}</td>
+      <td class="holder">${esc(x.current_holder)}</td>
+      <td>${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
+      <td class="center">${isWithdrawnChanged(x) ? '' : (dval !== '' ? (dval === '—' ? '—' : `<b>${dval}</b>`) : '')}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="15" class="empty">No documents match the selected filters.</td></tr>';
 
-  document.getElementById('countText').textContent = `Showing ${tableRows.length.toLocaleString()} of ${latest.length.toLocaleString()} document records`;
+  const unitLabel = scopeMode === 'latest' ? 'active documents' : 'document records';
+  document.getElementById('countText').textContent = `Showing ${tableRows.length.toLocaleString()} of ${latest.length.toLocaleString()} ${unitLabel}`;
   updateKpis(baseRows);
-  if (activePage === 'analysis') renderAnalysis(tableRows);
+  updateQuickFocusUI(baseRows);
+  if (activePage === 'analysis') renderAnalysis(viewRows);
 }
 
 function updateKpis(base = latest) {
@@ -2395,15 +2999,16 @@ function updateKpis(base = latest) {
   document.getElementById('kResubRFA').textContent = countType(resub, 'RFA');
   document.getElementById('kResubSDS').textContent = countType(resub, 'RFA-SDS');
 
-  const abe = base.filter(x => (x.type === 'RFA' || x.type === 'RFA-SDS') && String(x.employer_status || '').trim().toUpperCase() === 'A');
-  const rbe = base.filter(x => x.type === 'RFI' && String(x.employer_status || '').trim().toUpperCase() === 'RBE');
+  const closedRows = base.filter(isClosedRecord);
+  const abe = closedRows.filter(x => (x.type === 'RFA' || x.type === 'RFA-SDS') && canonicalResponseStatus(x.employer_status) === 'A');
+  const rbe = closedRows.filter(x => x.type === 'RFI' && canonicalResponseStatus(x.employer_status) === 'RBE');
   document.getElementById('kABE').textContent = abe.length;
   document.getElementById('kRBE').textContent = rbe.length;
-  document.getElementById('kClosed').textContent = abe.length + rbe.length;
+  document.getElementById('kClosed').textContent = closedRows.length;
 }
 
 /* =========================================================
-   DOCUMENT DETAIL MODAL
+   DOCUMENT DETAIL MODAL & DATA QUALITY MODAL
    ========================================================= */
 function drow(label, value) { return `<dt>${label}</dt><dd>${value || '<span class="muted">—</span>'}</dd>`; }
 const KEYWORD_EXPLANATIONS = {
@@ -2441,6 +3046,13 @@ function keywordExplanation(x) {
 
 function openModal(ref) {
   const x = byRef[ref];
+  if (x) openModalRecord(x);
+}
+function openModalById(id) {
+  const x = byId[id] || byRef[id];
+  if (x) openModalRecord(x);
+}
+function openModalRecord(x) {
   if (!x) return;
   document.getElementById('mTitle').textContent = x.ref;
   const owner = x.package_owner === 'ETC' ? 'ETC' : 'Vietur';
@@ -2453,11 +3065,13 @@ function openModal(ref) {
   const jl = linkButton(links.jcjv_official, 'Official') + linkButton(links.jcjv_internal || links.jcjv_server, 'Internal');
   const el = linkButton(links.employer_official, 'Official');
 
+  const showBothSubj = Boolean(x.subject && x.subject_vi && x.subject.trim() !== x.subject_vi.trim());
   document.getElementById('vieturDetails').innerHTML =
     drow('Document Reference No.', esc(x.ref)) +
     drow('Package / Owner', packagePill(x)) +
     drow('System / Type', esc(`${systemTokens(x.system).join(', ') || '—'} / ${x.type}`)) +
-    drow('Subject', esc(x.subject || x.subject_vi)) +
+    drow(showBothSubj ? 'Subject (EN)' : 'Subject', esc(x.subject || x.subject_vi)) +
+    (showBothSubj ? drow('Tiêu đề (VI)', esc(x.subject_vi)) : '') +
     drow('Soft copy', datev(x.vietur_soft)) +
     drow('By Email', datev(x.vietur_email)) +
     drow('Hard copy', datev(x.vietur_hard)) +
@@ -2472,31 +3086,53 @@ function openModal(ref) {
       drow('Status', badge(x.jcjv_status_display)) +
       drow('Signed by', esc(x.signed_by || '—')) +
       drow('Deadline to respond', datev(x.deadline_calc)) +
-      drow('JCJV response days', esc(x.jcjv_days_calc || '—')) +
-      drow('Response assessment', pill(x.response_assessment)) +
-      drow('Delayed days', x.response_delay_calc ? `<b>${x.response_delay_calc}</b>` : '—') +
+      drow('JCJV response days', x.jcjv_days_calc !== undefined && x.vietur_hard_serial ? `${x.jcjv_days_calc}d` : '—') +
+      drow('Response assessment', responsePill(x)) +
+      drow('Delayed days', x.response_delay_calc ? `<b>${x.response_delay_calc}d</b>` : '—') +
       drow('Link', jl);
 
+  const empDays = employerResponseDays(x);
+  const empWaitLabel = x.current_holder === 'Employer' && x.employer_wait_days !== null
+    ? `${x.employer_wait_days}d (waiting)`
+    : (empDays !== '' ? `${empDays}d` : '—');
   document.getElementById('employerDetails').innerHTML = isWithdrawnChanged(x)
     ? drow('Status', '—') + drow('Response by Email', '—') + drow('Hard copy', '—') +
       drow('Employer response days', '—') + drow('Link', maskedLinkOnly(el))
     : drow('Status', badge(x.employer_status)) +
       drow('Response by Email', datev(x.employer_email)) +
       drow('Hard copy', datev(x.employer_hard)) +
-      drow('Employer response days', esc(employerResponseDays(x) || '—')) +
+      drow('Employer turnaround', esc(empWaitLabel)) +
       drow('Link', el);
 
   document.getElementById('assessmentDetails').innerHTML =
     drow('Keyword', keywordExplanation(x)) +
+    drow('Revision state', x.is_latest_calc ? '<b>Latest active revision</b>' : (isWithdrawnChanged(x) ? 'Withdrawn / Out of scope' : 'Superseded revision')) +
     drow('Resubmission status', esc(x.resub_assessment || '—')) +
     drow('Resubmit deadline', datev(x.resub_deadline)) +
     drow('Actual resubmission', datev(x.actual_resub)) +
-    drow('Delayed days', resubDelayedDays(x) !== '' ? `<b>${resubDelayedDays(x)}</b>` : '—') +
+    drow('Delayed days', resubDelayedDays(x) !== '' ? `<b>${resubDelayedDays(x)}d</b>` : '—') +
     drow('Current holder', esc(x.current_holder));
 
   const related = Array.isArray(x.related) ? x.related : [];
   document.getElementById('relatedPanel').innerHTML = related.length
-    ? '<div class="related-list">' + related.map(r => `<div class="related-item ${r.ref === x.ref ? 'current' : ''}" onclick="openModal('${String(r.ref).replace(/'/g, "\\'")}')"><span style="color:#6d7b92">▣</span><span class="doc">${esc(r.ref)}</span>${badge(r.status === '—' ? '' : r.status)}</div>`).join('') + '</div>'
+    ? '<div class="related-list">' + related.map(r => {
+        const targetId = r._id || r.ref;
+        const isCur = r._id ? r._id === x._id : r.ref === x.ref;
+        const metaParts = [];
+        if (r.date) metaParts.push(r.date);
+        if (r.is_latest) metaParts.push('Latest');
+        else if (r.withdrawn) metaParts.push('WD');
+        return `<div class="related-item ${isCur ? 'current' : ''}" onclick="openModalById('${esc(targetId)}')">
+          <div class="related-item-main">
+            <span class="doc">${esc(r.ref)}</span>
+            <div class="related-item-meta">${esc(metaParts.join(' · ') || r.holder || '—')}</div>
+          </div>
+          <div class="related-item-badges">
+            ${r.status && r.status !== '—' ? badge(r.status) : ''}
+            ${r.employer_status ? badge(r.employer_status) : ''}
+          </div>
+        </div>`;
+      }).join('') + '</div>'
     : '<div class="empty">No related revisions.</div>';
   document.getElementById('notesPanel').innerHTML = `<div class="notes">${esc(x.notes || 'No notes in the source file.')}</div>`;
   showSide('related');
@@ -2510,9 +3146,56 @@ function showSide(which) {
 }
 function closeModal() { document.getElementById('overlay').classList.remove('show'); }
 
+function updateQualityTrigger() {
+  const btn = document.getElementById('dqTriggerBtn');
+  const txt = document.getElementById('dqTriggerText');
+  if (!btn || !txt) return;
+  if (!QUALITY || !QUALITY.totalNotes) {
+    btn.style.display = 'none';
+    return;
+  }
+  const criticalCount = QUALITY.duplicateRefs.length + QUALITY.systemTypos.length + QUALITY.brokenLinks.length + QUALITY.closedWithdrawn.length + QUALITY.dateAnomalies.length;
+  txt.textContent = `Data check · ${criticalCount} key / ${QUALITY.totalNotes} notes`;
+  btn.style.display = 'inline-flex';
+}
+
+function openQualityModal() {
+  if (!QUALITY) return;
+  document.getElementById('qualitySummary').textContent =
+    `${QUALITY.totalNotes} hygiene notes detected in ICT-RFA-RFI-lists-New.xlsx. Dashboard auto-normalizes these softly; click any item to inspect the record.`;
+  const groups = [
+    { title: 'Duplicate Reference Numbers (auto-isolated by row ID)', items: QUALITY.duplicateRefs },
+    { title: 'System Name Typos (AOBD vs AODB)', items: QUALITY.systemTypos },
+    { title: 'Closed Status + Withdrawn Overlap (excluded from Closed KPI)', items: QUALITY.closedWithdrawn },
+    { title: 'Broken / Local Non-HTTP Links', items: QUALITY.brokenLinks },
+    { title: 'Date Anomalies (invalid year or reversed sequence)', items: QUALITY.dateAnomalies },
+    { title: 'Whitespace / Invisible Characters in Ref (auto-trimmed for revision chains)', items: QUALITY.whitespaceRefs },
+    { title: 'Blank System Field (grouped under Unassigned)', items: QUALITY.blankSystems }
+  ].filter(g => g.items && g.items.length);
+
+  document.getElementById('qualityBody').innerHTML = groups.length ? groups.map(g => `
+    <div class="dq-section">
+      <div class="dq-section-head"><span>${esc(g.title)}</span><span>${g.items.length}</span></div>
+      ${g.items.slice(0, 20).map(it => `
+        <div class="dq-item" onclick="openModalById('${esc(it._id)}')">
+          <div>
+            <div class="dq-item-ref">${esc(it.ref)}</div>
+            <div class="dq-item-detail">${esc(it.detail)}</div>
+          </div>
+          <div class="dq-item-loc">${esc(it.sheet)} · ${esc(String(it.row))}</div>
+        </div>
+      `).join('')}
+      ${g.items.length > 20 ? `<div class="muted" style="padding:6px 10px;font-size:12px">+ ${g.items.length - 20} more rows in workbook</div>` : ''}
+    </div>
+  `).join('') : '<div class="empty">No data quality issues detected in this workbook.</div>';
+  document.getElementById('qualityOverlay').classList.add('show');
+}
+function closeQualityModal() { document.getElementById('qualityOverlay').classList.remove('show'); }
+
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (document.getElementById('overlay').classList.contains('show')) { closeModal(); return; }
+  if (document.getElementById('qualityOverlay').classList.contains('show')) { closeQualityModal(); return; }
   if (document.getElementById('analysisDrillOverlay').classList.contains('show')) { closeAnalysisDrill(); return; }
   closeAllMultiFilters();
 });
@@ -2530,7 +3213,7 @@ function switchPage(page) {
   document.querySelectorAll('.primary-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === activePage));
   const freezeBtn = document.getElementById('freezeBtn');
   if (freezeBtn) freezeBtn.style.display = docs ? '' : 'none';
-  if (!docs && latest.length) {
+  if (!docs && DATA.length) {
     requestAnimationFrame(() => renderAnalysis(filtered()));
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2553,18 +3236,27 @@ function resetFilters() {
   const clearBtn = document.getElementById('searchClearBtn');
   if (clearBtn) clearBtn.classList.remove('show');
   Object.keys(MULTI_FILTERS).forEach(id => clearMultiFilter(id, false));
+  scopeMode = 'latest';
+  latest = scopeDataset();
   activeTab = 'all';
   activePeriod = 'all';
   activeKpiFilter = null;
+  activeQuickFocus = null;
   activeSort = { key: null, direction: null };
-  document.getElementById('kpiFilterBar').classList.remove('show');
+  updateScopeUI();
+  updateQuickPackageUI();
+  syncFilterChipBar();
   updateActiveKpiHighlight();
   render();
 }
 
 function getPrintMeta() {
   const rows = sortRows(filtered());
-  const parts = [`Printed: ${new Date().toLocaleString('en-GB', { hour12: false })}`, `Records: ${rows.length}`];
+  const parts = [
+    `Printed: ${new Date().toLocaleString('en-GB', { hour12: false })}`,
+    `Scope: ${scopeMode === 'latest' ? 'Active Latest' : 'All History'}`,
+    `Records: ${rows.length}`
+  ];
   const add = (id, label) => { const v = mfState(id); if (v.length && !(id === 'periodFilter' && v[0] === 'all')) parts.push(`${label}: ${v.join(', ')}`); };
   add('typeFilter', 'Type');
   add('systemFilter', 'System');
@@ -2574,6 +3266,7 @@ function getPrintMeta() {
   add('periodFilter', 'Period');
   const sv = mfState('statusFilter');
   if (sv.length) parts.push(`Status: ${sv.map(v => v.replace('JCJV|', 'JCJV ').replace('EMP|', 'Employer ')).join(', ')}`);
+  if (activeQuickFocus) parts.push(quickFocusLabel(activeQuickFocus));
   return { rows, line: parts.join(' | ') };
 }
 function printRowsHTML(rows) {
@@ -2583,7 +3276,7 @@ function printRowsHTML(rows) {
     <td>${esc(x.package_owner === 'Vietur' ? '5.10 · Vietur' : x.package_owner === 'ETC' ? '5.11 · ETC' : '—')}</td>
     <td>${esc(x.type)}</td>
     <td class="system-cell"><b>${esc(systemTokens(x.system).join('\n') || '—')}</b></td>
-    <td class="subject">${esc(x.subject || x.subject_vi || '—')}</td>
+    <td class="subject">${esc(subjectText(x))}</td>
     <td>${datev(x.vietur_hard)}</td>
     <td>${isWithdrawnChanged(x) ? '' : datev(x.deadline_calc)}</td>
     <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.jcjv_status_display)}</td>
@@ -2591,7 +3284,7 @@ function printRowsHTML(rows) {
     <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.employer_status)}</td>
     <td>${isWithdrawnChanged(x) ? '' : datev(x.employer_hard)}</td>
     <td class="holder">${esc(x.current_holder || '—')}</td>
-    <td>${isWithdrawnChanged(x) ? '' : pill(x.response_assessment)}</td>
+    <td>${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
     <td class="center">${isWithdrawnChanged(x) ? '' : (rowDelayedDays(x) !== '' ? (rowDelayedDays(x) === '—' ? '—' : `<b>${rowDelayedDays(x)}</b>`) : '')}</td>
   </tr>`).join('');
 }
@@ -2617,7 +3310,7 @@ function buildPrintDocument() {
     th:nth-child(7){background:#e9f6e5;color:#2c5e21}
     th:nth-child(8),th:nth-child(9),th:nth-child(10){background:#fff0e0;color:#7a4b10}
     th:nth-child(11),th:nth-child(12){background:#fff7d6;color:#6c570c}
-    th:nth-child(13),th:nth-child(14),th:nth-child(15){background:#f1ebfb;color:#553b7a}
+    th:nth-child(13),th:nth-child(14),th:nth-child(15){background:#eef1f6;color:#394760}
     th:nth-child(1){width:3.2%} th:nth-child(2){width:14.8%} th:nth-child(3){width:6.2%} th:nth-child(4){width:4.2%} th:nth-child(5){width:5.2%} th:nth-child(6){width:20.8%}
     th:nth-child(7){width:6.2%} th:nth-child(8){width:6.2%} th:nth-child(9){width:5.0%} th:nth-child(10){width:6.2%}
     th:nth-child(11){width:5.2%} th:nth-child(12){width:6.2%} th:nth-child(13){width:7.2%} th:nth-child(14){width:7.2%} th:nth-child(15){width:5.0%}
@@ -2627,7 +3320,7 @@ function buildPrintDocument() {
     .badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:17px;padding:0 5px;border-radius:4px;color:#fff;font-weight:800;font-size:6.2pt}
     .badge.A{background:#238746}.badge.B{background:#b77209}.badge.C{background:#c23f35}.badge.other{background:#5d6b82}
     .pill{display:inline-block;border-radius:4px;padding:2px 5px;font-weight:750;font-size:6pt;line-height:1.15}
-    .pill.timely{background:#e3f3f8;color:#145c77}.pill.late{background:#fceae8;color:#992e26}.pill.pending{background:#eef2f8;color:#425068}.pill.overdue{background:#ffebe8;color:#a62b22}
+    .pill.timely{background:#e3f3f8;color:#145c77}.pill.late{background:#fceae8;color:#992e26}.pill.pending{background:#eef2f8;color:#425068}.pill.overdue{background:#ffebe8;color:#a62b22}.pill.neardue{background:#fff8e6;color:#854d0e}
   `;
   return `<!doctype html><html><head><meta charset="utf-8"><title>JCJV - LTIA ICT Document Tracking List</title><style>${css}</style></head><body><div class="head"><div class="a">LTIA · ICT DOCUMENT CONTROL</div><div class="b">DOCUMENT TRACKING LIST</div><div class="c">RFA / RFA-SDS / RFI</div><div class="meta">${esc(line)}</div></div><div class="rule"></div><table><thead>${heads}</thead><tbody>${printRowsHTML(rows)}</tbody></table></body></html>`;
 }
@@ -2651,8 +3344,29 @@ function printCurrentView() {
 }
 
 /* =========================================================
-   ANALYSIS CHARTS & COMPLETE DRILL-DOWN INTERACTION
+   ANALYSIS VIEW CONTROLS, WATCHLIST, CHARTS & DRILL-DOWN
    ========================================================= */
+function setWatchTab(tab) {
+  watchTab = tab === 'resub' ? 'resub' : 'jcjv';
+  document.querySelectorAll('#watchTabControl .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.watch === watchTab));
+  if (activePage === 'analysis') renderWatchlist(filtered());
+}
+function setMonthlyRange(range) {
+  monthlyRange = range === 'all' ? 'all' : '12';
+  document.querySelectorAll('#monthlyRangeControl .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.range === monthlyRange));
+  if (activePage === 'analysis') renderMonthlyChart(filtered());
+}
+function setEmployerChartMode(mode) {
+  employerChartMode = mode === 'aging' ? 'aging' : 'status';
+  document.querySelectorAll('#employerModeControl .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.emode === employerChartMode));
+  if (activePage === 'analysis') renderEmployerPanel(filtered());
+}
+function setMatrixSort(mode) {
+  matrixSort = ['az', 'total', 'open'].includes(mode) ? mode : 'az';
+  document.querySelectorAll('#matrixSortControl .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.msort === matrixSort));
+  if (activePage === 'analysis') renderSystemMatrix(filtered());
+}
+
 function monthKey(serial) {
   if (!serial) return '';
   const d = new Date(Date.UTC(1899, 11, 30) + Number(serial) * 86400000);
@@ -2661,6 +3375,20 @@ function monthKey(serial) {
 function monthLabel(k) {
   const [y, m] = k.split('-').map(Number);
   return new Intl.DateTimeFormat('en-GB', { month: '2-digit', year: '2-digit', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, 1)));
+}
+function coverageLabel(serial) {
+  if (!serial) return '';
+  const d = new Date(Date.UTC(1899, 11, 30) + Number(serial) * 86400000);
+  return new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d);
+}
+function updateCoverageNote() {
+  const el = document.getElementById('dataCoverageNote');
+  if (!el) return;
+  const serials = DATA.flatMap(x => [x.vietur_hard_serial, x.jcjv_hard_serial, x.employer_hard_serial]).filter(v => Number.isFinite(v) && v > 0);
+  if (!serials.length) { el.textContent = 'Data coverage: —'; return; }
+  const minS = Math.min(...serials);
+  const maxS = Math.max(...serials);
+  el.textContent = `Data coverage: ${coverageLabel(minS)} – ${coverageLabel(maxS)}`;
 }
 
 function destroyAnalysisChart(id) {
@@ -2680,17 +3408,103 @@ function mountAnalysisChart(id, options, targetEl = null) {
     root.innerHTML = '<div class="chart-library-fallback">Chart library is unavailable. Reload when network is available.</div>';
     return;
   }
-  const chart = new ApexCharts(root, options);
+  const mount = document.createElement('div');
+  mount.className = 'apex-mount';
+  root.appendChild(mount);
+  const chart = new ApexCharts(mount, options);
   window.__analysisCharts[id] = chart;
   chart.render();
 }
 
 function analysisPalette() {
-  return ['#4567c5', '#2a9688', '#df9436', '#8367b5', '#c85860', '#3d86a8', '#5c7cd4', '#4c9973', '#c48f3d', '#9c6899', '#5a7f9e', '#b56e57'];
+  return ['#3562c9', '#2b9c8c', '#d88c2c', '#c45047', '#3d82a8', '#2a8f63', '#5c7fd4', '#b87633', '#527796', '#b55f52'];
+}
+
+function getWatchlistItems(rows, which) {
+  if (which === 'jcjv') {
+    return rows
+      .filter(x => x.current_holder === 'JCJV' && (x.jcjv_sla_band === 'overdue' || x.jcjv_sla_band === 'neardue'))
+      .sort((a, b) => (a.deadline_calc_serial || 999999) - (b.deadline_calc_serial || 999999));
+  }
+  return rows
+    .filter(isOpenResubmission)
+    .sort((a, b) => Number(resubDelayedDays(b) || 0) - Number(resubDelayedDays(a) || 0));
+}
+
+function renderWatchlist(rows) {
+  const jcjvList = getWatchlistItems(rows, 'jcjv');
+  const resubList = getWatchlistItems(rows, 'resub');
+  const jcEl = document.getElementById('watchJcjvCount');
+  const rsEl = document.getElementById('watchResubCount');
+  if (jcEl) jcEl.textContent = jcjvList.length.toLocaleString();
+  if (rsEl) rsEl.textContent = resubList.length.toLocaleString();
+
+  const desc = document.getElementById('watchDesc');
+  if (desc) {
+    desc.textContent = watchTab === 'jcjv'
+      ? 'Documents under JCJV review past the 14-day internal target or overdue past 21 days. Click any row for full details.'
+      : 'Documents rated B/C by Employer with no resubmission received yet, ranked by longest overdue delay.';
+  }
+
+  const list = watchTab === 'jcjv' ? jcjvList : resubList;
+  const panel = document.getElementById('watchPanel');
+  if (!panel) return;
+  if (!list.length) {
+    panel.innerHTML = `<div class="empty">${watchTab === 'jcjv' ? 'No JCJV documents are currently overdue or within the 15–21 day warning window.' : 'No open unsubmitted resubmissions in this selection.'}</div>`;
+    return;
+  }
+
+  const CAP = 8;
+  const shown = list.slice(0, CAP);
+  const lastColHead = watchTab === 'jcjv' ? 'JCJV Elapsed' : 'Overdue Days';
+  const statusColHead = watchTab === 'jcjv' ? 'Deadline / Status' : 'Employer / Resub Due';
+
+  panel.innerHTML = `<table class="watch-table">
+    <thead><tr>
+      <th>Document Reference No.</th>
+      <th>Package</th>
+      <th>System</th>
+      <th>Subject</th>
+      <th>${statusColHead}</th>
+      <th class="num-col">${lastColHead}</th>
+    </tr></thead>
+    <tbody>
+      ${shown.map(x => {
+        const sysTxt = systemTokens(x.system).slice(0, 2).join(', ') + (systemTokens(x.system).length > 2 ? '…' : '') || '—';
+        if (watchTab === 'jcjv') {
+          const metric = x.jcjv_sla_band === 'overdue'
+            ? `<span class="kpi-warn-text">+${x.response_delay_calc}d late</span>`
+            : `<span class="kpi-amber-text">${x.jcjv_days_calc}d / 21d</span>`;
+          return `<tr onclick="openModalById('${esc(x._id)}')">
+            <td class="watch-ref">${esc(x.ref)}</td>
+            <td>${packagePill(x)}</td>
+            <td><b>${esc(sysTxt)}</b></td>
+            <td class="watch-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
+            <td>${datev(x.deadline_calc)} &nbsp; ${responsePill(x)}</td>
+            <td class="num-col">${metric}</td>
+          </tr>`;
+        }
+        const d = Number(resubDelayedDays(x) || 0);
+        return `<tr onclick="openModalById('${esc(x._id)}')">
+          <td class="watch-ref">${esc(x.ref)}</td>
+          <td>${packagePill(x)}</td>
+          <td><b>${esc(sysTxt)}</b></td>
+          <td class="watch-subj" title="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
+          <td>${badge(x.employer_status)} &nbsp; <span class="muted">Due ${datev(x.resub_deadline)}</span></td>
+          <td class="num-col">${d > 0 ? `<span class="kpi-warn-text">${d}d</span>` : '—'}</td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  </table>
+  <div class="watch-foot">
+    <span>Showing ${shown.length} of ${list.length.toLocaleString()} priority item${list.length === 1 ? '' : 's'}</span>
+    ${list.length > CAP ? `<button type="button" class="watch-more-btn" onclick="openAnalysisDrill('${watchTab === 'jcjv' ? 'JCJV Overdue & Due Soon (15–21d)' : 'Open Resubmissions (Not Submitted)'}', '${watchTab === 'jcjv' ? 'watch:jcjv' : 'watch:resub'}')">View all ${list.length.toLocaleString()}</button>` : ''}
+  </div>`;
 }
 
 function renderMonthlyChart(rows) {
-  const keys = [...new Set(rows.flatMap(x => [x.vietur_hard_serial, x.jcjv_hard_serial, x.employer_hard_serial].map(monthKey).filter(Boolean)))].sort().slice(-12);
+  const allKeys = [...new Set(rows.flatMap(x => [x.vietur_hard_serial, x.jcjv_hard_serial, x.employer_hard_serial].map(monthKey).filter(Boolean)))].sort();
+  const keys = monthlyRange === 'all' ? allKeys : allKeys.slice(-12);
   if (!keys.length) {
     destroyAnalysisChart('monthlyChart');
     document.getElementById('monthlyChart').innerHTML = '<div class="empty">No dated activity in this selection.</div>';
@@ -2708,13 +3522,14 @@ function renderMonthlyChart(rows) {
     { name: 'JCJV responded', prefix: 'jcjv' },
     { name: 'Employer responded', prefix: 'emp' }
   ];
+  const isMany = keys.length > 16;
   mountAnalysisChart('monthlyChart', {
     chart: {
       type: 'bar',
-      height: window.innerWidth <= 640 ? 260 : 295,
+      height: window.innerWidth <= 640 ? 255 : 290,
       toolbar: { show: false },
       fontFamily: 'inherit',
-      animations: { enabled: true, easing: 'easeinout', speed: 450 },
+      animations: { enabled: true, easing: 'easeinout', speed: 400 },
       events: {
         dataPointSelection: (event, ctx, cfg) => {
           const d = data[cfg.dataPointIndex];
@@ -2728,16 +3543,17 @@ function renderMonthlyChart(rows) {
       { name: 'JCJV responded', data: data.map(x => x.jcjv) },
       { name: 'Employer responded', data: data.map(x => x.employer) }
     ],
-    colors: ['#4b70d1', '#e59750', '#2b9c8c'],
-    plotOptions: { bar: { columnWidth: '54%', borderRadius: 4, borderRadiusApplication: 'end' } },
+    colors: ['#3562c9', '#d88c2c', '#2b9c8c'],
+    plotOptions: { bar: { columnWidth: isMany ? '72%' : '54%', borderRadius: isMany ? 2 : 4, borderRadiusApplication: 'end' } },
     dataLabels: { enabled: false },
-    stroke: { show: true, width: 2, colors: ['transparent'] },
+    stroke: { show: true, width: isMany ? 1 : 2, colors: ['transparent'] },
     grid: { borderColor: '#edf0f5', strokeDashArray: 4, padding: { left: 4, right: 8 } },
     xaxis: {
       categories: data.map(x => x.month),
+      tickAmount: isMany ? 12 : undefined,
       axisBorder: { show: false },
       axisTicks: { show: false },
-      labels: { style: { colors: '#5b667a', fontSize: '11px' } }
+      labels: { style: { colors: '#5b667a', fontSize: '11px' }, rotate: 0, hideOverlappingLabels: true }
     },
     yaxis: {
       min: 0,
@@ -2760,15 +3576,16 @@ function renderMonthlyChart(rows) {
 function renderDonut(id, items, opts = {}) {
   const root = document.getElementById(id);
   if (!root) return;
-  const total = items.reduce((a, x) => a + x.value, 0);
-  if (!items.length || !total) {
+  const visible = items.filter(x => x.value > 0);
+  const total = visible.reduce((a, x) => a + x.value, 0);
+  if (!visible.length || !total) {
     destroyAnalysisChart(id);
     root.innerHTML = '<div class="empty" style="grid-column:1/-1">No records in this selection.</div>';
     return;
   }
   const centerLabel = opts.centerLabel || 'RECORDS';
   const noteHtml = opts.noteHtml || '';
-  root.innerHTML = `<div class="donut-ring-box" id="${id}Ring"></div><div class="donut-breakdown">${items.map(item => {
+  root.innerHTML = `<div class="donut-ring-box" id="${id}Ring"></div><div class="donut-breakdown">${visible.map(item => {
     const pct = total ? ((item.value / total) * 100).toFixed(1) : '0.0';
     return `<button type="button" class="donut-stat-btn" onclick="openAnalysisDrill('${esc(item.label).replace(/'/g, "\\'")}', '${esc(item.key).replace(/'/g, "\\'")}')">
       <span class="donut-dot" style="background:${item.color}"></span>
@@ -2787,17 +3604,17 @@ function renderDonut(id, items, opts = {}) {
       height: ringSize,
       fontFamily: 'inherit',
       toolbar: { show: false },
-      animations: { enabled: true, speed: 450 },
+      animations: { enabled: true, speed: 400 },
       events: {
         dataPointSelection: (event, ctx, cfg) => {
-          const item = items[cfg.dataPointIndex];
+          const item = visible[cfg.dataPointIndex];
           if (item) openAnalysisDrill(item.label, item.key);
         }
       }
     },
-    series: items.map(x => x.value),
-    labels: items.map(x => x.label),
-    colors: items.map(x => x.color),
+    series: visible.map(x => x.value),
+    labels: visible.map(x => x.label),
+    colors: visible.map(x => x.color),
     stroke: { width: 3, colors: ['#fff'] },
     dataLabels: { enabled: false },
     legend: { show: false },
@@ -2831,18 +3648,18 @@ function renderDonut(id, items, opts = {}) {
   }, ringEl);
 }
 
-function renderBars(id, items, fallbackColor) {
+function renderBars(id, items, fallbackColor, opts = {}) {
   const root = document.getElementById(id);
   if (!root) return;
   const total = items.reduce((a, x) => a + x.value, 0);
   if (!items.length || !total) {
     destroyAnalysisChart(id);
-    root.innerHTML = '<div class="empty">No records in this selection.</div>';
+    root.innerHTML = `<div class="empty">${esc(opts.emptyText || 'No records in this selection.')}</div>`;
     return;
   }
-  const sorted = items.slice().sort((a, b) => b.value - a.value);
-  const maxVal = Math.max(1, ...sorted.map(x => x.value));
-  const palette = sorted.map((item, i) => item.color || fallbackColor || analysisPalette()[i % analysisPalette().length]);
+  const ordered = opts.preserveOrder ? items.slice() : items.slice().sort((a, b) => b.value - a.value);
+  const maxVal = Math.max(1, ...ordered.map(x => x.value));
+  const palette = ordered.map((item, i) => item.color || fallbackColor || analysisPalette()[i % analysisPalette().length]);
 
   const alignBarLabels = (ctx) => {
     requestAnimationFrame(() => {
@@ -2867,28 +3684,28 @@ function renderBars(id, items, fallbackColor) {
   mountAnalysisChart(id, {
     chart: {
       type: 'bar',
-      height: Math.max(190, sorted.length * 48 + 36),
+      height: Math.max(200, ordered.length * 46 + 32),
       toolbar: { show: false },
       fontFamily: 'inherit',
-      animations: { enabled: true, speed: 450 },
-      redrawOnWindowResize: true,
-      redrawOnParentResize: true,
+      animations: { enabled: true, speed: 350 },
+      redrawOnWindowResize: false,
+      redrawOnParentResize: false,
       events: {
         mounted: alignBarLabels,
         updated: alignBarLabels,
         animationEnd: alignBarLabels,
         dataPointSelection: (event, ctx, cfg) => {
-          const item = sorted[cfg.dataPointIndex];
+          const item = ordered[cfg.dataPointIndex];
           if (item) openAnalysisDrill(item.label, item.key);
         }
       }
     },
-    series: [{ name: 'Documents', data: sorted.map(x => x.value) }],
+    series: [{ name: 'Documents', data: ordered.map(x => x.value) }],
     colors: palette,
     plotOptions: {
       bar: {
         horizontal: true,
-        barHeight: sorted.length > 4 ? '56%' : '50%',
+        barHeight: ordered.length > 4 ? '56%' : '50%',
         borderRadius: 6,
         borderRadiusApplication: 'end',
         distributed: true,
@@ -2907,7 +3724,7 @@ function renderBars(id, items, fallbackColor) {
       }
     },
     xaxis: {
-      categories: sorted.map(x => x.label),
+      categories: ordered.map(x => x.label),
       min: 0,
       max: Math.ceil(maxVal * 1.42),
       labels: { show: false },
@@ -2938,6 +3755,56 @@ function renderBars(id, items, fallbackColor) {
   });
 }
 
+function renderEmployerPanel(rows) {
+  const titleEl = document.getElementById('employerCardTitle');
+  const descEl = document.getElementById('employerCardDesc');
+  const sumEl = document.getElementById('employerSummaryLine');
+
+  if (employerChartMode === 'aging') {
+    if (titleEl) titleEl.textContent = 'Employer Waiting Aging';
+    if (descEl) descEl.textContent = 'Elapsed waiting days since JCJV issued response for documents currently pending Employer decision.';
+    const empWait = rows.filter(x => x.current_holder === 'Employer' && x.employer_wait_days !== null);
+    const buckets = [
+      { label: '> 180 days', key: 'empwait:181+', color: '#c45047', value: empWait.filter(x => x.employer_wait_days > 180).length },
+      { label: '91–180 days', key: 'empwait:91-180', color: '#d66d3c', value: empWait.filter(x => x.employer_wait_days >= 91 && x.employer_wait_days <= 180).length },
+      { label: '31–90 days', key: 'empwait:31-90', color: '#d88c2c', value: empWait.filter(x => x.employer_wait_days >= 31 && x.employer_wait_days <= 90).length },
+      { label: '15–30 days', key: 'empwait:15-30', color: '#3d82a8', value: empWait.filter(x => x.employer_wait_days >= 15 && x.employer_wait_days <= 30).length },
+      { label: '≤ 14 days', key: 'empwait:0-14', color: '#2b9c8c', value: empWait.filter(x => x.employer_wait_days <= 14).length }
+    ];
+    renderBars('employerChart', buckets, '#297499', { preserveOrder: true, emptyText: 'No documents currently awaiting Employer decision.' });
+    if (sumEl) {
+      if (empWait.length) {
+        const vals = empWait.map(x => x.employer_wait_days);
+        sumEl.innerHTML = `<span>Pending Employer: <strong>${empWait.length}</strong></span><span>Avg <strong>${Math.round(avgNum(vals))}d</strong> · Med <strong>${Math.round(medianNum(vals))}d</strong> · Max <strong>${Math.max(...vals)}d</strong></span>`;
+      } else {
+        sumEl.innerHTML = '<span>No pending Employer backlog in this selection.</span>';
+      }
+    }
+    return;
+  }
+
+  if (titleEl) titleEl.textContent = 'Employer Response Overview';
+  if (descEl) descEl.textContent = 'Issued Employer response codes (A / B / C / RBE). Click a bar to inspect matching records.';
+  const statusOrder = { A: 1, B: 2, C: 3, RBE: 4, RFCS: 5 };
+  const statusColors = { A: '#248f68', B: '#d88c2c', C: '#c45047', RBE: '#3562c9', RFCS: '#527796' };
+  const statusNames = { A: 'A · Approved', B: 'B · Comments', C: 'C · Revise', RBE: 'RBE · Answered', RFCS: 'RFCS · JCJV' };
+  const es = [...new Set(rows.map(x => canonicalResponseStatus(x.employer_status)).filter(Boolean))]
+    .map(code => ({
+      code,
+      label: statusNames[code] || code,
+      key: 'employer:' + code,
+      color: statusColors[code] || '#5b667a',
+      value: rows.filter(x => canonicalResponseStatus(x.employer_status) === code).length
+    }))
+    .sort((a, b) => (statusOrder[a.code] || 99) - (statusOrder[b.code] || 99));
+  renderBars('employerChart', es, '#248f68');
+  if (sumEl) {
+    const issued = es.reduce((a, b) => a + b.value, 0);
+    const awaiting = rows.filter(x => x.current_holder === 'Employer').length;
+    sumEl.innerHTML = `<span>Employer issued: <strong>${issued.toLocaleString()}</strong></span><span>Awaiting Employer: <strong>${awaiting.toLocaleString()}</strong></span>`;
+  }
+}
+
 function renderKeywordTreemap(items) {
   const root = document.getElementById('keywordChart');
   if (!root) return;
@@ -2950,7 +3817,7 @@ function renderKeywordTreemap(items) {
   const sorted = items.slice().sort((a, b) => b.value - a.value);
   const palette = analysisPalette();
   const width = root.clientWidth || 640;
-  const height = width < 420 ? 270 : width < 720 ? 300 : Math.max(320, Math.min(370, Math.round(width * 0.44)));
+  const height = width < 420 ? 260 : width < 720 ? 285 : 300;
 
   mountAnalysisChart('keywordChart', {
     chart: {
@@ -2959,9 +3826,9 @@ function renderKeywordTreemap(items) {
       width: '100%',
       toolbar: { show: false },
       fontFamily: 'inherit',
-      animations: { enabled: true, easing: 'easeinout', speed: 500 },
-      redrawOnWindowResize: true,
-      redrawOnParentResize: true,
+      animations: { enabled: true, easing: 'easeinout', speed: 400 },
+      redrawOnWindowResize: false,
+      redrawOnParentResize: false,
       parentHeightOffset: 0,
       events: {
         dataPointSelection: (event, ctx, cfg) => {
@@ -3024,21 +3891,43 @@ function matrixHolderGroup(x) {
 function renderSystemMatrix(rows) {
   const root = document.getElementById('systemMatrix');
   if (!root) return;
-  const systems = [...new Set(latest.flatMap(x => systemTokens(x.system)))]
+  let systems = [...new Set(DATA.flatMap(x => systemTokens(x.system)))]
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+  const hasUnassigned = DATA.some(x => systemTokens(x.system).length === 0);
+  if (hasUnassigned) systems.push(UNASSIGNED_SYSTEM);
+
   if (!systems.length) {
     root.innerHTML = '<div class="empty">No system data.</div>';
     return;
   }
-  const groupNames = ['JCJV', 'Employer', 'Vietur', 'ETC', 'Closed', 'Withdrawn'];
+
+  const groupNames = scopeMode === 'latest'
+    ? ['JCJV', 'Employer', 'Vietur', 'ETC', 'Closed']
+    : ['JCJV', 'Employer', 'Vietur', 'ETC', 'Closed', 'Withdrawn'];
   const groups = groupNames.map(name => ({ name, records: rows.filter(x => matrixHolderGroup(x) === name) }));
   const otherRecs = rows.filter(x => matrixHolderGroup(x) === 'Other');
   if (otherRecs.length) groups.push({ name: 'Other', records: otherRecs });
 
+  const matchSys = (x, sys) => {
+    const toks = systemTokens(x.system);
+    return sys === UNASSIGNED_SYSTEM ? toks.length === 0 : toks.some(t => t.toLowerCase() === sys.toLowerCase());
+  };
+
+  if (matrixSort !== 'az') {
+    const openGroups = new Set(['JCJV', 'Employer', 'Vietur', 'ETC']);
+    const score = sys => {
+      if (matrixSort === 'open') {
+        return rows.filter(x => openGroups.has(matrixHolderGroup(x)) && matchSys(x, sys)).length;
+      }
+      return rows.filter(x => matchSys(x, sys)).length;
+    };
+    systems = systems.slice().sort((a, b) => (score(b) - score(a)) || a.localeCompare(b, undefined, { sensitivity: 'base' }));
+  }
+
   const cells = groups.map(g => ({
     name: g.name,
     records: g.records,
-    vals: systems.map(sys => g.records.filter(x => systemTokens(x.system).some(t => t.toLowerCase() === sys.toLowerCase())).length)
+    vals: systems.map(sys => g.records.filter(x => matchSys(x, sys)).length)
   }));
   const max = Math.max(1, ...cells.flatMap(g => g.vals));
   const totals = systems.map((sys, i) => cells.reduce((n, g) => n + g.vals[i], 0));
@@ -3056,7 +3945,7 @@ function renderSystemMatrix(rows) {
   root.innerHTML = `<div class="matrix-scroll"><table class="matrix">
     <thead><tr>
       <th class="matrix-sticky">CURRENT HOLDER</th>
-      ${systems.map(x => `<th>${esc(x)}</th>`).join('')}
+      ${systems.map(x => `<th>${esc(x === UNASSIGNED_SYSTEM ? 'Unassigned' : x)}</th>`).join('')}
       <th>TOTAL</th>
     </tr></thead>
     <tbody>
@@ -3068,98 +3957,160 @@ function renderSystemMatrix(rows) {
       </tr>
     </tbody>
   </table></div>
-  <div class="matrix-caption">${systems.length} split systems · ${rows.length.toLocaleString()} unique documents in current selection (documents spanning multiple systems appear under each applicable system; row &amp; grand totals reflect unique documents)</div>`;
+  <div class="matrix-caption">${systems.length - (hasUnassigned ? 1 : 0)} split systems${hasUnassigned ? ' + Unassigned' : ''} · ${rows.length.toLocaleString()} unique ${scopeMode === 'latest' ? 'active documents' : 'records'} in current selection (multi-system documents count in each applicable column; row &amp; grand totals are unique).</div>`;
 }
 
 function renderAnalysis(rows) {
   if (!document.getElementById('analysisPage')) return;
-  document.getElementById('analysisScope').textContent = `${rows.length.toLocaleString()} records · shared active filters`;
+  const scopeLabel = scopeMode === 'latest' ? 'Active Latest' : 'All History';
+  document.getElementById('analysisScope').textContent = `${scopeLabel} · ${rows.length.toLocaleString()} docs`;
+
+  const jcjvRows = rows.filter(x => x.current_holder === 'JCJV');
+  const jcjvOverdue = jcjvRows.filter(x => x.jcjv_sla_band === 'overdue').length;
+  const jcjvNearDue = jcjvRows.filter(x => x.jcjv_sla_band === 'neardue').length;
+  const empRows = rows.filter(x => x.current_holder === 'Employer');
+  const empWaitVals = empRows.map(x => x.employer_wait_days).filter(v => v !== null && Number.isFinite(v));
+  const resubRows = rows.filter(x => x.is_resubmission);
+  const openResubRows = rows.filter(isOpenResubmission);
+  const openResubDelays = openResubRows.map(x => Number(resubDelayedDays(x) || 0)).filter(d => d > 0);
+  const closedCount = rows.filter(isClosedRecord).length;
+  const closedPct = rows.length ? ((closedCount / rows.length) * 100).toFixed(1) : '0.0';
+
+  const findingEl = document.getElementById('analysisFinding');
+  if (findingEl) {
+    findingEl.textContent = `${jcjvOverdue} overdue and ${jcjvNearDue} due soon (15–21d) under JCJV review · ${empRows.length} awaiting Employer · ${openResubRows.length} open resubmissions.`;
+  }
 
   const k = document.getElementById('analysisKpis');
   if (k) {
-    const viet = rows.filter(x => x.package_owner === 'Vietur').length;
-    const etc = rows.filter(x => x.package_owner === 'ETC').length;
-    const resubCount = rows.filter(x => x.is_resubmission).length;
+    const jcjvSub = (jcjvOverdue || jcjvNearDue)
+      ? `<span class="${jcjvOverdue ? 'kpi-warn-text' : ''}">${jcjvOverdue} overdue</span> · <span class="${jcjvNearDue ? 'kpi-amber-text' : ''}">${jcjvNearDue} due soon</span>`
+      : 'All within 14d internal target';
+    const empSub = empWaitVals.length
+      ? `Avg wait ${Math.round(avgNum(empWaitVals))}d · Med ${Math.round(medianNum(empWaitVals))}d`
+      : 'No pending Employer items';
+    const resubSub = openResubDelays.length
+      ? `${openResubRows.length} not submitted · max ${Math.max(...openResubDelays)}d`
+      : `${openResubRows.length} awaiting resubmission`;
+
     k.innerHTML = `
-      <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('All document records','all')" onkeydown="if(event.key==='Enter')openAnalysisDrill('All document records','all')">
-        <small>ALL DOCUMENT RECORDS</small><strong>${rows.length.toLocaleString()}</strong><span>Current filtered selection</span>
+      <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('${scopeLabel} Documents','all')" onkeydown="if(event.key==='Enter')openAnalysisDrill('${scopeLabel} Documents','all')">
+        <small>${scopeMode === 'latest' ? 'ACTIVE DOCUMENTS' : 'ALL DOCUMENT RECORDS'}</small>
+        <strong>${rows.length.toLocaleString()}</strong>
+        <span>Closed: ${closedCount.toLocaleString()} (${closedPct}%)</span>
       </div>
-      <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('Package 5.10 · Vietur','owner:Vietur')" onkeydown="if(event.key==='Enter')openAnalysisDrill('Package 5.10 · Vietur','owner:Vietur')">
-        <small>PACKAGE 5.10 · VIETUR</small><strong>${viet.toLocaleString()}</strong><span>${rows.length ? Math.round((viet / rows.length) * 100) : 0}% of selection</span>
+      <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('Under JCJV Review','holder:JCJV')" onkeydown="if(event.key==='Enter')openAnalysisDrill('Under JCJV Review','holder:JCJV')">
+        <small>UNDER JCJV REVIEW</small>
+        <strong>${jcjvRows.length.toLocaleString()}</strong>
+        <span>${jcjvSub}</span>
       </div>
-      <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('Package 5.11 · ETC','owner:ETC')" onkeydown="if(event.key==='Enter')openAnalysisDrill('Package 5.11 · ETC','owner:ETC')">
-        <small>PACKAGE 5.11 · ETC</small><strong>${etc.toLocaleString()}</strong><span>${rows.length ? Math.round((etc / rows.length) * 100) : 0}% of selection</span>
+      <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('Pending Employer','holder:Employer')" onkeydown="if(event.key==='Enter')openAnalysisDrill('Pending Employer','holder:Employer')">
+        <small>PENDING EMPLOYER</small>
+        <strong>${empRows.length.toLocaleString()}</strong>
+        <span>${empSub}</span>
       </div>
-      <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('Resubmission Queue (Vietur + ETC)','resub')" onkeydown="if(event.key==='Enter')openAnalysisDrill('Resubmission Queue (Vietur + ETC)','resub')">
-        <small>RESUBMISSION QUEUE</small><strong>${resubCount.toLocaleString()}</strong><span>Vietur + ETC pending resubmit</span>
+      <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('${scopeMode === 'latest' ? 'Open Resubmissions' : 'Resubmission Queue'}','${scopeMode === 'latest' ? 'watch:resub' : 'resub'}')" onkeydown="if(event.key==='Enter')openAnalysisDrill('${scopeMode === 'latest' ? 'Open Resubmissions' : 'Resubmission Queue'}','${scopeMode === 'latest' ? 'watch:resub' : 'resub'}')">
+        <small>${scopeMode === 'latest' ? 'OPEN RESUBMISSION' : 'RESUBMISSION QUEUE'}</small>
+        <strong>${(scopeMode === 'latest' ? openResubRows.length : resubRows.length).toLocaleString()}</strong>
+        <span>${resubSub}</span>
       </div>`;
   }
 
+  renderWatchlist(rows);
   renderMonthlyChart(rows);
 
+  const empJcjvPos = empRows.filter(x => ['A', 'RFCS'].includes(canonicalResponseStatus(x.jcjv_status_display))).length;
+  const empJcjvBC = empRows.filter(x => ['B', 'C'].includes(canonicalResponseStatus(x.jcjv_status_display))).length;
+  const empNoteHtml = empRows.length
+    ? `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" title="Pending Employer split: ${empJcjvBC} JCJV proposed B/C, ${empJcjvPos} JCJV proposed A/RFCS" onclick="openAnalysisDrill('Pending Employer (JCJV B/C proposed)','empjcjv:bc')"><span>Employer pending · JCJV B/C</span><strong>${empJcjvBC} / ${empRows.length}</strong></button>`
+    : '';
   renderDonut('workflowChart', [
-    { label: 'Under Review (JCJV)', key: 'holder:JCJV', value: rows.filter(x => x.current_holder === 'JCJV').length, color: '#4b70d1' },
-    { label: 'Under Review (Employer)', key: 'holder:Employer', value: rows.filter(x => x.current_holder === 'Employer').length, color: '#2b9c8c' },
-    { label: 'Vietur - Resubmission', key: 'holder:Vietur - Resubmission', value: rows.filter(x => x.current_holder === 'Vietur - Resubmission').length, color: '#e59445' },
-    { label: 'ETC - Resubmission', key: 'holder:ETC - Resubmission', value: rows.filter(x => x.current_holder === 'ETC - Resubmission').length, color: '#c99b2e' },
-    { label: 'Closed', key: 'holder:Closed', value: rows.filter(x => x.current_holder === 'Closed').length, color: '#7e8da3' },
-    { label: 'Withdrawn / Changed', key: 'holder:Withdrawn / Changed', value: rows.filter(x => x.current_holder === 'Withdrawn / Changed').length, color: '#c85860' }
-  ], { centerLabel: 'RECORDS' });
+    { label: 'Under Review (JCJV)', key: 'holder:JCJV', value: jcjvRows.length, color: '#3562c9' },
+    { label: 'Under Review (Employer)', key: 'holder:Employer', value: empRows.length, color: '#2b9c8c' },
+    { label: 'Vietur - Resubmission', key: 'holder:Vietur - Resubmission', value: rows.filter(x => x.current_holder === 'Vietur - Resubmission').length, color: '#d88c2c' },
+    { label: 'ETC - Resubmission', key: 'holder:ETC - Resubmission', value: rows.filter(x => x.current_holder === 'ETC - Resubmission').length, color: '#b87633' },
+    { label: 'Closed', key: 'holder:Closed', value: rows.filter(x => x.current_holder === 'Closed').length, color: '#6e7f98' },
+    { label: 'Withdrawn / Changed', key: 'holder:Withdrawn / Changed', value: rows.filter(x => x.current_holder === 'Withdrawn / Changed').length, color: '#c45047' }
+  ], { centerLabel: scopeMode === 'latest' ? 'ACTIVE' : 'RECORDS', noteHtml: empNoteHtml });
 
   const responded = rows.filter(x => ['Timely response', 'Late response'].includes(x.response_assessment));
   const pendingResp = rows.length - responded.length;
+  const within14 = responded.filter(x => x.jcjv_within_14 === true).length;
+  const pct14 = responded.length ? ((within14 / responded.length) * 100).toFixed(1) : '0.0';
   renderDonut('responseChart', [
-    { label: 'Timely response', key: 'response:Timely response', value: responded.filter(x => x.response_assessment === 'Timely response').length, color: '#2b9c8c' },
-    { label: 'Late response', key: 'response:Late response', value: responded.filter(x => x.response_assessment === 'Late response').length, color: '#c85860' }
+    { label: 'Timely response (≤21d)', key: 'response:Timely response', value: responded.filter(x => x.response_assessment === 'Timely response').length, color: '#2b9c8c' },
+    { label: 'Late response (>21d)', key: 'response:Late response', value: responded.filter(x => x.response_assessment === 'Late response').length, color: '#c45047' }
   ], {
     centerLabel: 'RESPONDED',
-    noteHtml: `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" onclick="openAnalysisDrill('Pending / Unassessed JCJV Response','response:pending')"><span>Pending / No deadline assessment</span><strong>${pendingResp.toLocaleString()}</strong></button>`
+    noteHtml:
+      `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" onclick="openAnalysisDrill('JCJV Internal 14-Day Target Met','response:within14')"><span>Met ≤14d internal target</span><strong>${within14.toLocaleString()} / ${responded.length.toLocaleString()} (${pct14}%)</strong></button>` +
+      `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" onclick="openAnalysisDrill('Pending / Unassessed JCJV Response','response:pending')"><span>Pending / No deadline assessment</span><strong>${pendingResp.toLocaleString()}</strong></button>`
   });
 
+  const resubDescEl = document.getElementById('resubChartDesc');
+  if (resubDescEl) {
+    resubDescEl.textContent = scopeMode === 'latest'
+      ? 'Elapsed overdue days for active open resubmissions (excludes superseded revisions). Click a bar to inspect.'
+      : 'Elapsed overdue days across all resubmission records including history. Click a bar to inspect.';
+  }
+  const resubPool = scopeMode === 'latest' ? openResubRows : resubRows;
   const delays = [
-    { label: '1–7 days late', key: 'delay:1-7', color: '#2b9c8c', value: rows.filter(x => x.is_resubmission && Number(resubDelayedDays(x) || 0) >= 1 && Number(resubDelayedDays(x) || 0) <= 7).length },
-    { label: '8–14 days late', key: 'delay:8-14', color: '#df9a2f', value: rows.filter(x => x.is_resubmission && Number(resubDelayedDays(x) || 0) >= 8 && Number(resubDelayedDays(x) || 0) <= 14).length },
-    { label: 'Over 14 days', key: 'delay:15+', color: '#c85258', value: rows.filter(x => x.is_resubmission && Number(resubDelayedDays(x) || 0) > 14).length }
+    { label: 'Over 14 days', key: 'delay:15+', color: '#c45047', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) > 14).length },
+    { label: '8–14 days late', key: 'delay:8-14', color: '#d88c2c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 8 && Number(resubDelayedDays(x) || 0) <= 14).length },
+    { label: '1–7 days late', key: 'delay:1-7', color: '#2b9c8c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 1 && Number(resubDelayedDays(x) || 0) <= 7).length }
   ];
-  renderBars('resubChart', delays, '#c85258');
+  renderBars('resubChart', delays, '#c45047', { preserveOrder: true, emptyText: 'No overdue resubmissions in this selection.' });
+  const resubSumEl = document.getElementById('resubSummaryLine');
+  if (resubSumEl) {
+    const validDelays = resubPool.map(x => Number(resubDelayedDays(x) || 0)).filter(d => d > 0);
+    if (validDelays.length) {
+      resubSumEl.innerHTML = `<span>Overdue count: <strong>${validDelays.length}</strong></span><span>Avg <strong>${Math.round(avgNum(validDelays))}d</strong> · Max <strong>${Math.max(...validDelays)}d</strong></span>`;
+    } else {
+      resubSumEl.innerHTML = '<span>No overdue resubmission delays recorded.</span>';
+    }
+  }
 
   const kws = [...new Set(rows.map(x => String(x.keyword || '').trim()).filter(Boolean))]
     .map(kw => ({ label: kw, key: 'keyword:' + encodeURIComponent(kw), value: rows.filter(x => String(x.keyword || '').trim() === kw).length }))
     .sort((a, b) => b.value - a.value);
   renderKeywordTreemap(kws);
 
-  const statusOrder = { A: 1, B: 2, C: 3, RBE: 4, RFCS: 5 };
-  const statusColors = { A: '#248f68', B: '#df9a2f', C: '#c85258', RBE: '#4b70c4', RFCS: '#7d68b0' };
-  const statusNames = { A: 'A · Approved', B: 'B · Comments', C: 'C · Revise', RBE: 'RBE · Answered', RFCS: 'RFCS · JCJV' };
-  const es = [...new Set(rows.map(x => canonicalResponseStatus(x.employer_status)).filter(Boolean))]
-    .map(code => ({
-      code,
-      label: statusNames[code] || code,
-      key: 'employer:' + code,
-      color: statusColors[code] || '#6b7b94',
-      value: rows.filter(x => canonicalResponseStatus(x.employer_status) === code).length
-    }))
-    .sort((a, b) => (statusOrder[a.code] || 99) - (statusOrder[b.code] || 99));
-  renderBars('employerChart', es, '#248f68');
-
+  renderEmployerPanel(rows);
   renderSystemMatrix(rows);
 }
 
 function drillMatches(x, key) {
   if (!key || key === 'all') return true;
+  if (key === 'watch:jcjv') return x.current_holder === 'JCJV' && (x.jcjv_sla_band === 'overdue' || x.jcjv_sla_band === 'neardue');
+  if (key === 'watch:resub') return isOpenResubmission(x);
+  if (key === 'empjcjv:bc') return x.current_holder === 'Employer' && ['B', 'C'].includes(canonicalResponseStatus(x.jcjv_status_display));
+  if (key === 'response:within14') return ['Timely response', 'Late response'].includes(x.response_assessment) && x.jcjv_within_14 === true;
   if (key.startsWith('holder:')) return x.current_holder === key.slice(7);
   if (key === 'resub') return !!x.is_resubmission;
   if (key === 'response:pending') return !['Timely response', 'Late response'].includes(x.response_assessment);
   if (key.startsWith('response:')) return x.response_assessment === key.slice(9);
   if (key.startsWith('keyword:')) return String(x.keyword || '').trim() === decodeURIComponent(key.slice(8));
   if (key.startsWith('employer:')) return canonicalResponseStatus(x.employer_status) === key.slice(9);
+  if (key.startsWith('empwait:')) {
+    if (x.current_holder !== 'Employer' || x.employer_wait_days === null) return false;
+    const d = x.employer_wait_days;
+    const v = key.slice(8);
+    if (v === '0-14') return d <= 14;
+    if (v === '15-30') return d >= 15 && d <= 30;
+    if (v === '31-90') return d >= 31 && d <= 90;
+    if (v === '91-180') return d >= 91 && d <= 180;
+    return d > 180;
+  }
   if (key.startsWith('owner:')) return x.package_owner === key.slice(6);
   if (key.startsWith('matrixholder:')) {
     const [groupRaw, sysRaw] = key.slice(13).split('|');
     const group = decodeURIComponent(groupRaw || '');
     const system = decodeURIComponent(sysRaw || '');
     const match = group === 'ALL' || matrixHolderGroup(x) === group;
-    return match && (system === '*' || systemTokens(x.system).some(t => t.toLowerCase() === system.toLowerCase()));
+    if (!match) return false;
+    if (system === '*') return true;
+    const toks = systemTokens(x.system);
+    return system === UNASSIGNED_SYSTEM ? toks.length === 0 : toks.some(t => t.toLowerCase() === system.toLowerCase());
   }
   if (key.startsWith('month:sub:')) return monthKey(x.vietur_hard_serial) === key.slice(10);
   if (key.startsWith('month:jcjv:')) return monthKey(x.jcjv_hard_serial) === key.slice(11);
@@ -3169,16 +4120,21 @@ function drillMatches(x, key) {
     return [x.vietur_hard_serial, x.jcjv_hard_serial, x.employer_hard_serial].some(v => monthKey(v) === m);
   }
   if (key.startsWith('delay:')) {
+    const inPool = scopeMode === 'latest' ? isOpenResubmission(x) : !!x.is_resubmission;
     const d = Number(resubDelayedDays(x) || 0);
     const v = key.slice(6);
-    return x.is_resubmission && (v === '1-7' ? d >= 1 && d <= 7 : v === '8-14' ? d >= 8 && d <= 14 : d > 14);
+    return inPool && (v === '1-7' ? d >= 1 && d <= 7 : v === '8-14' ? d >= 8 && d <= 14 : d > 14);
   }
   return true;
 }
 
 function openAnalysisDrill(title, key) {
   currentDrillTitle = title;
-  currentDrillRows = sortRows(filtered().filter(x => drillMatches(x, key)));
+  let rows = filtered().filter(x => drillMatches(x, key));
+  if (key === 'watch:jcjv') rows = rows.sort((a, b) => (a.deadline_calc_serial || 999999) - (b.deadline_calc_serial || 999999));
+  else if (key === 'watch:resub') rows = rows.sort((a, b) => Number(resubDelayedDays(b) || 0) - Number(resubDelayedDays(a) || 0));
+  else rows = sortRows(rows);
+  currentDrillRows = rows;
   document.getElementById('analysisDrillTitle').textContent = title;
   const searchBox = document.getElementById('analysisDrillSearch');
   if (searchBox) searchBox.value = '';
@@ -3197,7 +4153,7 @@ function renderAnalysisDrillRows() {
     : `${currentDrillRows.length.toLocaleString()} matching document record${currentDrillRows.length === 1 ? '' : 's'} · click a row for full details & revision history`;
 
   const container = document.getElementById('analysisDrillList');
-  container.innerHTML = list.length ? list.map(x => `<div class="analysis-drill-row" role="button" tabindex="0" onclick="openModal('${String(x.ref).replace(/'/g, "\\'")}')">
+  container.innerHTML = list.length ? list.map(x => `<div class="analysis-drill-row" role="button" tabindex="0" onclick="openModalById('${esc(x._id)}')">
     <div class="analysis-drill-main">
       <div class="analysis-drill-top">
         <span class="analysis-drill-ref">${esc(x.ref)}</span>
@@ -3205,14 +4161,14 @@ function renderAnalysisDrillRows() {
         <span class="pill pending">${esc(x.type)}</span>
         ${systemTokens(x.system).length ? `<span class="muted" style="font-size:11.5px;font-weight:700">${esc(systemTokens(x.system).join(' · '))}</span>` : ''}
       </div>
-      <div class="analysis-drill-sub">${esc(x.subject || x.subject_vi || '—')}</div>
+      <div class="analysis-drill-sub">${esc(subjectText(x))}</div>
     </div>
     <div class="analysis-drill-meta">
       <span class="analysis-drill-holder">${esc(x.current_holder)}</span>
       <div class="analysis-drill-badges">
         ${x.jcjv_status_display ? badge(x.jcjv_status_display) : ''}
         ${x.employer_status ? badge(x.employer_status) : ''}
-        ${!isWithdrawnChanged(x) && x.response_assessment ? pill(x.response_assessment) : ''}
+        ${!isWithdrawnChanged(x) && x.response_assessment ? responsePill(x) : ''}
       </div>
     </div>
   </div>`).join('') : '<div class="empty">No documents match this selection.</div>';
@@ -3236,7 +4192,7 @@ setInterval(updateClock, 1000);
 let resizeTimer = null;
 window.addEventListener('resize', () => {
   updateAllMultiLabels();
-  if (activePage === 'analysis' && latest.length) {
+  if (activePage === 'analysis' && DATA.length) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => renderAnalysis(filtered()), 180);
   }
@@ -3249,10 +4205,14 @@ async function applyPublishedData(payload, force = false) {
     if (!payload) throw new Error('Excel payload is empty');
     if (force || payload.version !== lastVersion) {
       DATA = payload.records || [];
-      // Keep full workbook dataset (both 5.10 Vietur and 5.11 ETC); is_latest_calc stays on each record for revision chains.
-      latest = DATA;
+      QUALITY = payload.quality || null;
+      latest = scopeDataset();
+      byId = Object.fromEntries(DATA.map(x => [x._id, x]));
       byRef = Object.fromEntries(DATA.map(x => [x.ref, x]));
       lastVersion = payload.version || '';
+      updateScopeUI();
+      updateCoverageNote();
+      updateQualityTrigger();
       setMultiOptions('typeFilter', [{ items: ['RFA', 'RFA-SDS', 'RFI'] }]);
       populateHolderOptions();
       populateWorkflowOptions();
