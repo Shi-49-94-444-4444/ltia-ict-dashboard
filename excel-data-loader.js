@@ -497,6 +497,7 @@
           employer_status: String(item.employer_status || '').trim() || '',
           date: item.vietur_hard || item.vietur_email || '',
           holder: item.current_holder,
+          pic: item.pic || '',
           is_latest: item === latest,
           withdrawn: ['X', 'O'].includes(String(item.withdraw || '').trim().toUpperCase())
         }));
