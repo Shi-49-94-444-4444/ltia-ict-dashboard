@@ -404,6 +404,24 @@ body.data-error .sync-dot{background:#c23f36}
   white-space:nowrap;
 }
 .multi-filter-option:hover{background:#f3f6fb}
+.multi-filter-option.is-sub{
+  padding-left:24px;
+  font-size:12px;
+  font-weight:550;
+  color:#44536b;
+  position:relative;
+}
+.multi-filter-option.is-sub::before{
+  content:"";
+  position:absolute;
+  left:13px;
+  top:0;
+  bottom:0;
+  width:1.5px;
+  background:#dce3ef;
+  border-radius:1px;
+}
+#holderFilterMulti .multi-filter-menu{max-height:440px}
 .multi-filter-option input{
   appearance:none;
   flex:0 0 15px;
@@ -2015,6 +2033,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     font-size:14px;
     line-height:1.3;
   }
+  .multi-filter-option.is-sub{padding-left:28px;font-size:13.5px}
+  .multi-filter-option.is-sub::before{left:16px}
   .multi-filter-option input{flex:0 0 18px;width:18px;height:18px}
   .multi-filter-group{padding:10px 10px 4px;font-size:11px}
   .multi-filter-clear{
@@ -2791,16 +2811,34 @@ function systemBadges(raw, limit = 0) {
   const extra = limit > 0 && toks.length > limit ? `<span class="sys-tag s4">+${toks.length - limit}</span>` : '';
   return `<div class="system-chips">${shown.map(t => `<span class="sys-tag s${systemToneIndex(t)}">${esc(t)}</span>`).join('')}${extra}</div>`;
 }
-function holderBadge(h) {
-  const s = String(h || '').trim();
+function holderDisplay(hOrRecord) {
+  if (!hOrRecord) return '';
+  if (typeof hOrRecord === 'string') return hOrRecord.trim();
+  const base = String(hOrRecord.current_holder || '').trim();
+  return (base === 'JCJV' && hOrRecord.pic) ? `${hOrRecord.pic} - JCJV` : base;
+}
+function holderBadge(hOrRecord) {
+  const base = (typeof hOrRecord === 'object' && hOrRecord !== null)
+    ? String(hOrRecord.current_holder || '').trim()
+    : String(hOrRecord || '').trim();
+  const s = holderDisplay(hOrRecord);
   if (!s) return '<span class="muted">—</span>';
   let cls = 'h-withdrawn';
-  if (s === 'JCJV') cls = 'h-jcjv';
-  else if (s === 'Employer') cls = 'h-employer';
-  else if (s === 'Vietur - Resubmission') cls = 'h-resub-vietur';
-  else if (s === 'ETC - Resubmission') cls = 'h-resub-etc';
-  else if (s === 'Closed') cls = 'h-closed';
+  if (base === 'JCJV' || s.endsWith(' - JCJV')) cls = 'h-jcjv';
+  else if (base === 'Employer') cls = 'h-employer';
+  else if (base === 'Vietur - Resubmission') cls = 'h-resub-vietur';
+  else if (base === 'ETC - Resubmission') cls = 'h-resub-etc';
+  else if (base === 'Closed') cls = 'h-closed';
   return `<span class="holder-pill ${cls}"><span class="holder-dot"></span>${esc(s)}</span>`;
+}
+function matchesHolderSelection(x, selectedHolders) {
+  return selectedHolders.some(sel => {
+    if (sel.endsWith(' - JCJV')) {
+      const pic = sel.slice(0, -7).trim();
+      return x.current_holder === 'JCJV' && String(x.pic || '').trim() === pic;
+    }
+    return x.current_holder === sel;
+  });
 }
 function datev(s) { return s || '—'; }
 function employerResponseDays(x) {
@@ -3097,7 +3135,8 @@ function setMultiOptions(id, groups) {
     g.items.forEach(it => {
       const val = typeof it === 'string' ? it : it.value;
       const text = typeof it === 'string' ? it : it.text;
-      html += `<label class="multi-filter-option"><input type="checkbox" value="${esc(val)}" ${selected.has(val) ? 'checked' : ''} onchange="multiFilterChanged('${id}',this)"><span>${esc(text)}</span></label>`;
+      const optCls = (typeof it === 'object' && it && it.sub) ? 'multi-filter-option is-sub' : 'multi-filter-option';
+      html += `<label class="${optCls}"><input type="checkbox" value="${esc(val)}" ${selected.has(val) ? 'checked' : ''} onchange="multiFilterChanged('${id}',this)"><span>${esc(text)}</span></label>`;
     });
   });
   box.innerHTML = html;
@@ -3175,6 +3214,15 @@ function multiFilterChanged(id, changedInput) {
   const cfg = MULTI_FILTERS[id];
   const inputs = [...document.querySelectorAll(`#${id}Multi input`)];
   let values = inputs.filter(i => i.checked).map(i => i.value);
+  if (id === 'holderFilter' && changedInput && changedInput.checked) {
+    if (changedInput.value === 'JCJV') {
+      inputs.forEach(i => { if (i.value.endsWith(' - JCJV')) i.checked = false; });
+      values = inputs.filter(i => i.checked).map(i => i.value);
+    } else if (changedInput.value.endsWith(' - JCJV')) {
+      inputs.forEach(i => { if (i.value === 'JCJV') i.checked = false; });
+      values = inputs.filter(i => i.checked).map(i => i.value);
+    }
+  }
   if (cfg.single) {
     if (changedInput && changedInput.checked) {
       values = [changedInput.value];
@@ -3257,8 +3305,15 @@ function populateStatuses() {
   ]);
 }
 function populateHolderOptions() {
+  const pics = [...new Set(DATA.map(x => String(x.pic || '').trim()).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'vi', { sensitivity: 'base' }));
+  const activeItems = [
+    { value: 'JCJV', text: 'JCJV' },
+    ...pics.map(p => ({ value: `${p} - JCJV`, text: `${p} - JCJV`, sub: true })),
+    { value: 'Employer', text: 'Employer' }
+  ];
   setMultiOptions('holderFilter', [
-    { label: 'Active review', items: ['JCJV', 'Employer'] },
+    { label: 'Active review', items: activeItems },
     { label: 'Resubmission queue', items: [{ value: 'Vietur - Resubmission', text: 'Vietur - Resubmission' }, { value: 'ETC - Resubmission', text: 'ETC - Resubmission' }] },
     { label: 'Completed / closed', items: ['Closed', 'Withdrawn / Changed'] }
   ]);
@@ -3376,7 +3431,7 @@ function sortValue(x, key) {
     case 'jcjv_hard': return Number(x.jcjv_hard_serial || 0);
     case 'employer_status': return String(x.employer_status || '').trim();
     case 'employer_hard': return Number(x.employer_hard_serial || 0);
-    case 'current_holder': return String(x.current_holder || '').trim();
+    case 'current_holder': return x.current_holder === 'JCJV' ? `JCJV ${x.pic || ''}`.trim() : String(x.current_holder || '').trim();
     case 'response': return String(x.response_assessment || '').trim();
     case 'delayed': {
       const v = rowDelayedDays(x);
@@ -3432,7 +3487,7 @@ function matchesToolbarFilters(x, ctx) {
   if (ctx.types.length && !ctx.types.includes(x.type)) return false;
   if (ctx.systems.length && !matchesSystemSelection(x, ctx.systems)) return false;
   if (ctx.keywords.length && !ctx.keywords.includes(String(x.keyword || '').trim())) return false;
-  if (ctx.stageHolders.length && !ctx.stageHolders.includes(x.current_holder)) return false;
+  if (ctx.stageHolders.length && !matchesHolderSelection(x, ctx.stageHolders)) return false;
   if (ctx.statuses.length && !ctx.statuses.some(st => {
     const p = st.indexOf('|');
     const party = st.slice(0, p);
@@ -3446,7 +3501,7 @@ function matchesToolbarFilters(x, ctx) {
     if (!d || d < ctx.latestDate - ctx.days) return false;
   }
   if (ctx.q) {
-    const hay = `${x.ref} ${x.subject} ${x.subject_vi} ${systemTokens(x.system).join(' ')} ${x.keyword} ${x.package} ${x.package_owner} ${x.current_holder} ${x.signed_by}`.toLowerCase();
+    const hay = `${x.ref} ${x.subject} ${x.subject_vi} ${systemTokens(x.system).join(' ')} ${x.keyword} ${x.package} ${x.package_owner} ${x.current_holder} ${holderDisplay(x)} ${x.pic || ''} ${x.signed_by}`.toLowerCase();
     if (!hay.includes(ctx.q)) return false;
   }
   if (activeTab === 'timely' && x.response_assessment !== 'Timely response') return false;
@@ -3519,7 +3574,7 @@ function render() {
       <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.jcjv_hard)}</td>
       <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.employer_status)}</td>
       <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.employer_hard)}</td>
-      <td class="holder-cell">${holderBadge(x.current_holder)}</td>
+      <td class="holder-cell">${holderBadge(x)}</td>
       <td class="resp-cell">${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
       <td class="delay-cell">${delayHtml}</td>
     </tr>`;
@@ -3808,7 +3863,7 @@ function openModalRecord(x) {
     drow('Resubmit deadline', datev(x.resub_deadline)) +
     drow('Actual resubmission', datev(x.actual_resub)) +
     drow('Delayed days', resubDelayedDays(x) !== '' ? `<b>${resubDelayedDays(x)}d</b>` : '—') +
-    drow('Current holder', holderBadge(x.current_holder));
+    drow('Current holder', holderBadge(x));
 
   const related = Array.isArray(x.related) ? x.related : [];
   document.getElementById('relatedPanel').innerHTML = related.length
@@ -4020,7 +4075,7 @@ function exportFilteredCsv() {
     isWithdrawnChanged(x) ? '' : (x.jcjv_hard || ''),
     isWithdrawnChanged(x) ? '' : (x.employer_status || ''),
     isWithdrawnChanged(x) ? '' : (x.employer_hard || ''),
-    x.current_holder || '',
+    holderDisplay(x),
     isWithdrawnChanged(x) ? '' : (x.response_assessment || ''),
     isWithdrawnChanged(x) ? '' : (rowDelayedDays(x) === '—' ? '' : rowDelayedDays(x))
   ]);
@@ -4075,7 +4130,7 @@ function printRowsHTML(rows) {
       <td class="center">${isWithdrawnChanged(x) ? '' : datev(x.jcjv_hard)}</td>
       <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.employer_status)}</td>
       <td class="center">${isWithdrawnChanged(x) ? '' : datev(x.employer_hard)}</td>
-      <td class="center">${holderBadge(x.current_holder)}</td>
+      <td class="center">${holderBadge(x)}</td>
       <td class="center">${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
       <td class="right">${isWithdrawnChanged(x) ? '' : (dval !== '' ? (dval === '—' ? '—' : `<b>${dval}</b>`) : '')}</td>
     </tr>`;
@@ -4985,7 +5040,7 @@ function openAnalysisDrill(title, key) {
 function renderAnalysisDrillRows() {
   const q = (document.getElementById('analysisDrillSearch')?.value || '').trim().toLowerCase();
   const list = q
-    ? currentDrillRows.filter(x => `${x.ref} ${x.subject} ${x.subject_vi} ${systemTokens(x.system).join(' ')} ${x.current_holder} ${x.package_owner}`.toLowerCase().includes(q))
+    ? currentDrillRows.filter(x => `${x.ref} ${x.subject} ${x.subject_vi} ${systemTokens(x.system).join(' ')} ${x.current_holder} ${holderDisplay(x)} ${x.pic || ''} ${x.package_owner}`.toLowerCase().includes(q))
     : currentDrillRows;
 
   document.getElementById('analysisDrillCount').textContent = q
@@ -5003,7 +5058,7 @@ function renderAnalysisDrillRows() {
       <div class="analysis-drill-sub">${esc(subjectText(x))}</div>
     </div>
     <div class="analysis-drill-meta">
-      ${holderBadge(x.current_holder)}
+      ${holderBadge(x)}
       <div class="analysis-drill-badges">
         ${x.jcjv_status_display ? badge(x.jcjv_status_display) : ''}
         ${x.employer_status ? badge(x.employer_status) : ''}

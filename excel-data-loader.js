@@ -181,6 +181,31 @@
     return 'Other';
   }
 
+  const PIC_CANON_MAP = {
+    dat: 'Đạt', 'đạt': 'Đạt',
+    hieu: 'Hiếu', 'hiếu': 'Hiếu',
+    thang: 'Thắng', 'thắng': 'Thắng',
+    hoa: 'Hòa', 'hòa': 'Hòa', 'hoà': 'Hòa'
+  };
+  const PIC_NON_NAME_WORDS = new Set([
+    'withdraw', 'withdrawn', 'reject', 'rejected', 'update', 'updated', 'upgrade',
+    'cancel', 'cancelled', 'pending', 'done', 'closed', 'comment', 'comments',
+    'resubmit', 'resubmitted', 'out', 'scope', 'jac', 'cnc', 'rfcs', 'rbe',
+    'note', 'notes', 'draft', 'ok', 'na', 'tbd', 'none', 'approved', 'revise',
+    'chờ', 'đã', 'không', 'chuyển', 'nhà', 'hủy', 'trả', 'gửi', 'ký'
+  ]);
+
+  function parsePicFromNotes(notes) {
+    const rawFirst = String(notes || '').replace(/[\u00a0\u202f]/g, ' ').split(/\r?\n/)[0].trim();
+    if (!rawFirst || rawFirst.length < 2 || rawFirst.length > 20) return '';
+    if (/[\d:/=.,+()>\\-]/.test(rawFirst)) return '';
+    const lower = rawFirst.toLowerCase();
+    if (PIC_CANON_MAP[lower]) return PIC_CANON_MAP[lower];
+    if (PIC_NON_NAME_WORDS.has(lower)) return '';
+    if (!/^\p{L}{2,12}$/u.test(rawFirst)) return '';
+    return rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1);
+  }
+
   function currentHolder(record) {
     const withdrawn = String(record.withdraw || '').trim().toUpperCase();
     if (withdrawn === 'X' || withdrawn === 'O') return 'Withdrawn / Changed';
@@ -313,6 +338,7 @@
     }
 
     record.current_holder = currentHolder(record);
+    record.pic = parsePicFromNotes(record.notes);
     record.is_resubmission = / - Resubmission$/.test(record.current_holder);
     if (record.is_resubmission) record.need_submission = 'YES';
 
@@ -508,14 +534,15 @@
 
   function candidates() {
     const urls = [];
+    const localUrl = `./${CONFIG.excelFile.split('/').map(encodeURIComponent).join('/')}`;
+    const isLocalHost = /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+
+    // Local dev server preview: prefer workspace Excel first, then fall back to remote.
+    if (isLocalHost) urls.push(localUrl);
     if (CONFIG.dataUrl) urls.push(CONFIG.dataUrl);
     const primary = githubRawUrl(CONFIG.dataBranch);
     if (primary) urls.push(primary);
-
-    // Local preview only. GitHub Pages must read from dashboard-data.
-    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
-      urls.push(`./${CONFIG.excelFile.split('/').map(encodeURIComponent).join('/')}`);
-    }
+    if (location.protocol === 'file:') urls.push(localUrl);
     return [...new Set(urls)];
   }
 
