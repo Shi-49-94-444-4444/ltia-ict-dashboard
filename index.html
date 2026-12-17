@@ -1142,8 +1142,8 @@ body.table-compact .pic-tag{height:18px;font-size:10.5px;padding:0 5px}
 .dq-dot{width:6px;height:6px;border-radius:50%;background:#d48617;flex:0 0 6px}
 .empty{padding:36px 20px;text-align:center;color:var(--muted);font-size:13px}
 
-/* Desktop optional Freeze first 2 columns (No. + Document Reference No.) */
-@media screen and (min-width:1051px){
+/* Tablet & Desktop optional Freeze first 2 columns (No. + Document Reference No.) */
+@media screen and (min-width:701px){
   body.freeze-columns .table-wrap th.row-no-head,
   body.freeze-columns .table-wrap td.row-no{
     position:sticky;left:0;
@@ -1151,14 +1151,19 @@ body.table-compact .pic-tag{height:18px;font-size:10.5px;padding:0 5px}
   body.freeze-columns .table-wrap th.ref-head,
   body.freeze-columns .table-wrap td.ref{
     position:sticky;left:38px;
-    box-shadow:3px 0 6px -2px rgba(25,40,70,.12);
+    border-right:1px solid #cfd8e8;
+    box-shadow:3px 0 8px -2px rgba(25,40,70,.16);
   }
   body.freeze-columns .table-wrap th.row-no-head,
-  body.freeze-columns .table-wrap th.ref-head{z-index:14;background:#eef3ff}
+  body.freeze-columns .table-wrap th.ref-head{top:0;z-index:14;background:#eef3ff}
   body.freeze-columns .table-wrap td.row-no,
   body.freeze-columns .table-wrap td.ref{z-index:5;background:#fff}
   body.freeze-columns .table-wrap tbody tr:hover td.row-no,
   body.freeze-columns .table-wrap tbody tr:hover td.ref{background:#f5f8fe}
+  body.freeze-columns .table-wrap tbody tr.row-superseded td.row-no,
+  body.freeze-columns .table-wrap tbody tr.row-superseded td.ref{background:#fafbfd}
+  body.freeze-columns .table-wrap tbody tr.row-superseded:hover td.row-no,
+  body.freeze-columns .table-wrap tbody tr.row-superseded:hover td.ref{background:#f2f5fa}
 }
 
 /* =========================================================
@@ -1908,9 +1913,26 @@ body.table-compact .pic-tag{height:18px;font-size:10.5px;padding:0 5px}
 .icon.e{background:#fff6c7;color:#6d590d}
 .icon.r{background:#e8eef7;color:#33508a}
 .card-body{padding:11px 14px}
-.detail{display:grid;grid-template-columns:128px 1fr;gap:6px 10px;margin:0;font-size:12.8px}
+.detail{display:grid;grid-template-columns:128px minmax(0,1fr);gap:6px 10px;margin:0;font-size:12.8px}
 .detail dt{color:var(--muted);font-weight:600;text-wrap:balance}
-.detail dd{margin:0;color:#2c394f;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.detail dd{margin:0;color:#2c394f;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;container-type:inline-size}
+.date-val{white-space:nowrap}
+.date-full-wrap{display:inline}
+.date-long{white-space:nowrap}
+.date-short{display:none;white-space:nowrap}
+.date-ord{font-size:.7em;line-height:0;vertical-align:.38em;font-weight:700;margin-left:.5px}
+@container (max-width:178px){
+  .date-full-wrap.is-vi .date-long{display:none}
+  .date-full-wrap.is-vi .date-short{display:inline}
+}
+@container (max-width:142px){
+  .date-full-wrap.is-en .date-long{display:none}
+  .date-full-wrap.is-en .date-short{display:inline}
+}
+@container (max-width:108px){
+  .date-full-wrap.is-ja .date-long{display:none}
+  .date-full-wrap.is-ja .date-short{display:inline}
+}
 .detail a{color:var(--primary);text-decoration:none;font-weight:700}
 .detail a:hover{text-decoration:underline}
 .side-tabs{display:flex;border-bottom:1px solid #e2e7ef;background:#fafbfd}
@@ -2099,6 +2121,22 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .detail{grid-template-columns:minmax(115px,.72fr) minmax(0,1.28fr)}
 }
 
+@media screen and (max-width:860px) and (min-width:701px){
+  .actions .freeze-column-btn{width:36px;min-width:36px;padding:0;justify-content:center}
+  .actions .freeze-column-btn #freezeBtnLabel{display:none}
+}
+@media screen and (max-width:760px) and (min-width:701px){
+  .topbar{padding:11px 12px 0;gap:8px 8px}
+  .brandwrap{gap:8px}
+  .brandlogos{gap:6px}
+  .logo-soft,.logo-soft.logo-photo{width:46px;height:28px}
+  .logo-soft.logo-jcjv{width:72px;height:28px}
+  .brand-ltia,.brand-jcjv{font-size:13.5px}
+  .brand-title{font-size:15px}
+  .actions{gap:6px}
+  .actions .btn:not(.theme-toggle-btn):not(.freeze-column-btn){padding:0 10px;font-size:12.5px}
+}
+
 @media screen and (max-width:700px){
   body{font-size:13px}
   .topbar{padding:11px 16px 0;gap:8px}
@@ -2124,6 +2162,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .sync-popover{left:0;right:auto;width:min(320px,calc(100vw - 32px))}
   .sync-copy{flex:1 1 auto}
   .actions .btn{height:36px;padding:0 12px;font-size:12.5px}
+  .actions .freeze-column-btn{display:none !important}
   .ref-copy-btn{display:none}
   .lifecycle-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 12px}
   .modal-nav{margin-left:0}
@@ -2274,7 +2313,8 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .table-wrap td.ref{
     width:176px;min-width:176px;max-width:176px;
     position:sticky;left:40px;
-    box-shadow:3px 0 6px -2px rgba(25,40,70,.12);
+    border-right:1px solid #cfd8e8;
+    box-shadow:3px 0 8px -2px rgba(25,40,70,.16);
   }
   .table-wrap th.row-no-head,
   .table-wrap th.ref-head{top:0;z-index:16;background:#eef3ff}
@@ -2991,10 +3031,16 @@ html[data-theme="dark"] .table-wrap tbody tr.row-superseded:hover td.row-no,
 html[data-theme="dark"] .table-wrap tbody tr.row-superseded:hover td.ref{background:#2c2f3d}
 html[data-theme="dark"] body.freeze-columns .table-wrap th.row-no-head,
 html[data-theme="dark"] body.freeze-columns .table-wrap th.ref-head{background:#313147}
+html[data-theme="dark"] body.freeze-columns .table-wrap th.ref-head,
+html[data-theme="dark"] body.freeze-columns .table-wrap td.ref{border-right-color:#4d516b;box-shadow:4px 0 10px -2px rgba(0,0,0,.45)}
 html[data-theme="dark"] body.freeze-columns .table-wrap td.row-no,
 html[data-theme="dark"] body.freeze-columns .table-wrap td.ref{background:#282a36}
 html[data-theme="dark"] body.freeze-columns .table-wrap tbody tr:hover td.row-no,
 html[data-theme="dark"] body.freeze-columns .table-wrap tbody tr:hover td.ref{background:#313444}
+html[data-theme="dark"] body.freeze-columns .table-wrap tbody tr.row-superseded td.row-no,
+html[data-theme="dark"] body.freeze-columns .table-wrap tbody tr.row-superseded td.ref{background:#242631}
+html[data-theme="dark"] body.freeze-columns .table-wrap tbody tr.row-superseded:hover td.row-no,
+html[data-theme="dark"] body.freeze-columns .table-wrap tbody tr.row-superseded:hover td.ref{background:#2c2f3d}
 html[data-theme="dark"] .ref-copy-btn{color:#9aa5ce}
 html[data-theme="dark"] .ref-copy-btn:hover{background:#44475a;border-color:#6272a4;color:#bd93f9}
 html[data-theme="dark"] mark.hl{background:rgba(241,250,140,.28);color:#f8f8f2}
@@ -3246,10 +3292,16 @@ html[data-theme="dark"] body.is-loading .analysis-card .matrix-wrap:empty{
 @media screen and (max-width:700px){
   html[data-theme="dark"] .table-wrap th.row-no-head,
   html[data-theme="dark"] .table-wrap th.ref-head{background:#313147}
+  html[data-theme="dark"] .table-wrap th.ref-head,
+  html[data-theme="dark"] .table-wrap td.ref{border-right-color:#4d516b;box-shadow:4px 0 10px -2px rgba(0,0,0,.45)}
   html[data-theme="dark"] .table-wrap td.row-no,
   html[data-theme="dark"] .table-wrap td.ref{background:#282a36}
   html[data-theme="dark"] .table-wrap tbody tr:hover td.row-no,
   html[data-theme="dark"] .table-wrap tbody tr:hover td.ref{background:#313444}
+  html[data-theme="dark"] .table-wrap tbody tr.row-superseded td.row-no,
+  html[data-theme="dark"] .table-wrap tbody tr.row-superseded td.ref{background:#242631}
+  html[data-theme="dark"] .table-wrap tbody tr.row-superseded:hover td.row-no,
+  html[data-theme="dark"] .table-wrap tbody tr.row-superseded:hover td.ref{background:#2c2f3d}
   .glossary-head-copy h2{font-size:19px}
   .glossary-head-meta{gap:6px;width:100%;flex-wrap:nowrap}
   .glossary-count-pill{padding:0 8px;font-size:11.5px}
@@ -3355,7 +3407,7 @@ html[data-theme="dark"] body.is-loading .analysis-card .matrix-wrap:empty{
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         <span data-i18n="btn_print">Print</span>
       </button>
-      <button type="button" class="btn hide-sm freeze-column-btn doc-only-action" id="freezeBtn" onclick="toggleFreezeColumns()" aria-pressed="false" data-tip="Freeze the No. and Document Reference columns">
+      <button type="button" class="btn freeze-column-btn doc-only-action" id="freezeBtn" onclick="toggleFreezeColumns()" aria-pressed="false" aria-label="Freeze the No. and Document Reference columns" data-tip="Freeze the No. and Document Reference columns">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
         <span id="freezeBtnLabel">Freeze</span>
       </button>
@@ -3973,6 +4025,7 @@ let currentDrillRows = [];
 let currentDrillTitle = '';
 let currentDrillKey = '';
 let currentModalId = null;
+let lastSourceDateRaw = '';
 let lastFocusedBeforeModal = null;
 let searchDebounceTimer = null;
 
@@ -4232,6 +4285,7 @@ const I18N = {
     toast_copy_fail: 'Unable to copy automatically',
     toast_refreshed: 'Excel workbook refreshed',
     toast_no_export: 'No matching documents to export',
+    toast_freeze_fit: 'Columns pinned (table already fits — activates when scrolling or narrowing the window)',
     tip_theme_dark: 'Switch to Dracula dark theme',
     tip_theme_light: 'Switch to light theme',
     gl_title: 'Airport Abbreviations & Glossary',
@@ -4396,6 +4450,7 @@ const I18N = {
     toast_copy_fail: 'Không thể tự động sao chép',
     toast_refreshed: 'Đã cập nhật lại dữ liệu Excel',
     toast_no_export: 'Không có hồ sơ phù hợp để xuất',
+    toast_freeze_fit: 'Đã bật ghim cột (bảng đã vừa màn hình, sẽ có tác dụng khi cuộn ngang hoặc thu hẹp cửa sổ)',
     tip_theme_dark: 'Chuyển sang giao diện tối (Dracula)',
     tip_theme_light: 'Chuyển sang giao diện sáng',
     gl_title: 'Từ điển viết tắt & thuật ngữ sân bay',
@@ -4560,6 +4615,7 @@ const I18N = {
     toast_copy_fail: '自動コピーできませんでした',
     toast_refreshed: 'Excelデータを更新しました',
     toast_no_export: '出力対象の文書がありません',
+    toast_freeze_fit: '列固定をオンにしました（画面内に収まっているため、横スクロールや縮小時に有効になります）',
     tip_theme_dark: 'ダークテーマ（Dracula）に切替',
     tip_theme_light: 'ライトテーマに切替',
     gl_title: '空港 略語・用語集',
@@ -4695,11 +4751,7 @@ function applyLanguageUI() {
     const tip = codeTip(el.getAttribute('data-code-tip'));
     if (tip) el.setAttribute('data-tip', tip);
   });
-  const frozen = document.body.classList.contains('freeze-columns');
-  const freezeLbl = document.getElementById('freezeBtnLabel');
-  const freezeBtn = document.getElementById('freezeBtn');
-  if (freezeLbl) freezeLbl.textContent = frozen ? t('btn_unfreeze') : t('btn_freeze');
-  if (freezeBtn) freezeBtn.setAttribute('data-tip', frozen ? t('title_unfreeze') : t('title_freeze'));
+  syncFreezeBtnUI();
   updateThemeToggleUI();
   updateDateDisplay();
   updateScopeUI();
@@ -5041,7 +5093,56 @@ function matchesHolderSelection(x, selectedHolders) {
   if (stageFilters.length && !stageFilters.includes(x.current_holder)) return false;
   return true;
 }
-function datev(s) { return s || '—'; }
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function parseDateParts(s) {
+  if (typeof s !== 'string') return null;
+  const m = s.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!m) return null;
+  const d = Number(m[1]), mo = Number(m[2]), y = Number(m[3]);
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  return { d, m: mo, y, dd: m[1], mm: m[2], yyyy: m[3] };
+}
+function enOrdinalSuffix(d) {
+  const mod100 = d % 100;
+  if (mod100 >= 11 && mod100 <= 13) return 'th';
+  return d % 10 === 1 ? 'st' : d % 10 === 2 ? 'nd' : d % 10 === 3 ? 'rd' : 'th';
+}
+function datev(s) {
+  if (!s) return '—';
+  const p = parseDateParts(s);
+  if (!p) return s;
+  return subjectLang === 'vi' ? `${p.dd}/${p.mm}/${p.yyyy}` : `${p.mm}/${p.dd}/${p.yyyy}`;
+}
+function dateLongText(s) {
+  const p = parseDateParts(s);
+  if (!p) return s || '';
+  if (subjectLang === 'vi') return `Ngày ${p.d} tháng ${p.m} năm ${p.yyyy}`;
+  if (subjectLang === 'ja') return `${p.yyyy}年${p.m}月${p.d}日`;
+  return `${EN_MONTHS[p.m - 1]} ${p.d}${enOrdinalSuffix(p.d)} ${p.yyyy}`;
+}
+function dateTip(s) {
+  return parseDateParts(s) ? dateLongText(s) : '';
+}
+function dateCell(s) {
+  if (!s) return '—';
+  const formatted = datev(s);
+  const tip = dateTip(s);
+  return tip
+    ? `<span class="date-val" data-tip="${esc(tip)}">${esc(formatted)}</span>`
+    : esc(formatted);
+}
+function dateLongHtml(s) {
+  if (!s) return '—';
+  const p = parseDateParts(s);
+  if (!p) return esc(s);
+  const shortStr = datev(s);
+  const longTip = dateTip(s);
+  const langCls = subjectLang === 'vi' ? 'is-vi' : subjectLang === 'ja' ? 'is-ja' : 'is-en';
+  const longInner = subjectLang === 'en'
+    ? `${EN_MONTHS[p.m - 1]} ${p.d}<sup class="date-ord">${enOrdinalSuffix(p.d)}</sup> ${p.yyyy}`
+    : esc(dateLongText(s));
+  return `<span class="date-full-wrap ${langCls}"><span class="date-long">${longInner}</span><span class="date-short" data-tip="${esc(longTip)}">${esc(shortStr)}</span></span>`;
+}
 function employerResponseDays(x) {
   const emp = Number(x.employer_hard_serial || x.employer_email_serial || 0);
   const jc = Number(x.jcjv_hard_serial || x.jcjv_response_serial || 0);
@@ -5841,12 +5942,12 @@ function render() {
       <td class="type-cell">${typeBadge(x.type)}</td>
       <td class="system-cell">${systemBadges(x.system)}</td>
       <td class="subject"${subjTipAttr}><div class="subject-clamp">${highlightMatch(subjVal, searchQuery)}</div></td>
-      <td class="date-col">${datev(x.vietur_hard)}</td>
-      <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.deadline_calc)}</td>
+      <td class="date-col">${dateCell(x.vietur_hard)}</td>
+      <td class="date-col">${isWithdrawnChanged(x) ? '' : dateCell(x.deadline_calc)}</td>
       <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.jcjv_status_display)}</td>
-      <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.jcjv_hard)}</td>
+      <td class="date-col">${isWithdrawnChanged(x) ? '' : dateCell(x.jcjv_hard)}</td>
       <td class="center">${isWithdrawnChanged(x) ? '' : badge(x.employer_status)}</td>
-      <td class="date-col">${isWithdrawnChanged(x) ? '' : datev(x.employer_hard)}</td>
+      <td class="date-col">${isWithdrawnChanged(x) ? '' : dateCell(x.employer_hard)}</td>
       <td class="holder-cell">${holderCellHtml(x)}</td>
       <td class="resp-cell">${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
       <td class="delay-cell">${delayHtml}</td>
@@ -5965,7 +6066,7 @@ function renderLifecycleBar(x) {
   const s1Cls = s1Done ? 'done' : (wd ? 'pending' : 'active');
   const pkgFallback = L('Pkg', 'Gói', 'PKG');
   const s1Sub = x.vietur_hard
-    ? `${x.package_owner || pkgFallback} · ${x.vietur_hard}`
+    ? `${x.package_owner || pkgFallback} · ${datev(x.vietur_hard)}`
     : (x.vietur_email || x.vietur_soft
       ? `${x.package_owner || pkgFallback} · ${L('Soft/Email', 'Bản mềm/Email', '電子/メール')}`
       : L('Pending hard copy', 'Chờ bản cứng', '原本待ち'));
@@ -5975,7 +6076,7 @@ function renderLifecycleBar(x) {
   if (wd) {
     s2Cls = jcjvIssued ? 'done' : 'pending';
     s2Sub = jcjvIssued
-      ? `${x.jcjv_hard || x.jcjv_response}${jcCode ? ` · ${codeWord} ${jcCode}` : ''}`
+      ? `${datev(x.jcjv_hard || x.jcjv_response)}${jcCode ? ` · ${codeWord} ${jcCode}` : ''}`
       : (jcCode
         ? L(`Draft ${jcCode} · Withdrawn`, `Nháp ${jcCode} · Thu hồi`, `案 ${jcCode} · 取下げ`)
         : L('Withdrawn before issue', 'Thu hồi trước khi phát hành', '発行前に取下げ'));
@@ -5991,7 +6092,7 @@ function renderLifecycleBar(x) {
     }
   } else if (jcjvIssued) {
     s2Cls = 'done';
-    const dt = x.jcjv_hard ? x.jcjv_hard : `${L('Email', 'Email', 'メール')} ${x.jcjv_response}`;
+    const dt = x.jcjv_hard ? datev(x.jcjv_hard) : `${L('Email', 'Email', 'メール')} ${datev(x.jcjv_response)}`;
     s2Sub = `${dt}${jcCode ? ` · ${codeWord} ${jcCode}` : ''}`;
   } else if (hasEmpDecision || closed || resub) {
     s2Cls = 'done';
@@ -6005,14 +6106,14 @@ function renderLifecycleBar(x) {
   if (wd) {
     s3Cls = hasEmpDecision ? 'done' : 'pending';
     s3Sub = hasEmpDecision
-      ? `${x.employer_hard || x.employer_email || L('Issued', 'Phát hành', '発行')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`
+      ? `${(x.employer_hard || x.employer_email) ? datev(x.employer_hard || x.employer_email) : L('Issued', 'Phát hành', '発行')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`
       : L('Out of scope', 'Ngoài phạm vi', '対象外');
   } else if (x.current_holder === 'JCJV') {
     s3Cls = 'pending';
     s3Sub = L('Waiting for JCJV', 'Chờ JCJV', 'JCJV待ち');
   } else if (hasEmpDecision && x.current_holder !== 'Employer') {
     s3Cls = 'done';
-    s3Sub = `${x.employer_hard || x.employer_email || L('Issued', 'Phát hành', '発行')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`;
+    s3Sub = `${(x.employer_hard || x.employer_email) ? datev(x.employer_hard || x.employer_email) : L('Issued', 'Phát hành', '発行')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`;
   } else if (x.current_holder === 'Employer') {
     s3Cls = isSuperseded ? 'pending' : 'active';
     s3Sub = isSuperseded
@@ -6043,7 +6144,7 @@ function renderLifecycleBar(x) {
     if (x.actual_resub_serial || isSuperseded) {
       s4Cls = 'done';
       s4Sub = x.actual_resub
-        ? `${L('Resubmitted', 'Đã đệ trình lại', '再提出済')} ${x.actual_resub}${d > 0 ? ` (+${d}${dayUnit})` : ''}`
+        ? `${L('Resubmitted', 'Đã đệ trình lại', '再提出済')} ${datev(x.actual_resub)}${d > 0 ? ` (+${d}${dayUnit})` : ''}`
         : L('Superseded by newer rev', 'Đã thay bằng bản mới', '新版により差替え済');
     } else {
       s4Cls = d > 0 ? 'warn' : 'active';
@@ -6055,7 +6156,7 @@ function renderLifecycleBar(x) {
     s4Title = L('Superseded', 'Đã thay thế', '差替え済');
     s4Cls = 'done';
     s4Sub = x.actual_resub
-      ? `${L('Replaced', 'Thay thế', '差替え')} ${x.actual_resub}`
+      ? `${L('Replaced', 'Thay thế', '差替え')} ${datev(x.actual_resub)}`
       : L('Replaced by newer rev', 'Đã thay bằng bản mới', '新版により差替え済');
   }
 
@@ -6111,9 +6212,9 @@ function openModalRecord(x) {
     drow(L('Type / System', 'Loại / Hệ thống', '種別 / システム'), `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">${typeBadge(x.type)}${systemBadges(x.system)}</div>`) +
     drow(showBothSubj ? L('Subject (EN)', 'Tiêu đề (EN)', '件名 (EN)') : L('Subject', 'Tiêu đề', '件名'), esc(x.subject || x.subject_vi)) +
     (showBothSubj ? drow(L('Subject (VI)', 'Tiêu đề (VI)', '件名 (VI)'), esc(x.subject_vi)) : '') +
-    drow(L('Soft copy', 'Bản mềm', '電子データ'), datev(x.vietur_soft)) +
-    drow(L('By Email', 'Qua Email', 'メール提出'), datev(x.vietur_email)) +
-    drow(L('Hard copy', 'Nhận bản cứng', '原本受領'), datev(x.vietur_hard)) +
+    drow(L('Soft copy', 'Bản mềm', '電子データ'), dateLongHtml(x.vietur_soft)) +
+    drow(L('By Email', 'Qua Email', 'メール提出'), dateLongHtml(x.vietur_email)) +
+    drow(L('Hard copy', 'Nhận bản cứng', '原本受領'), dateLongHtml(x.vietur_hard)) +
     drow(L('Link', 'Liên kết', 'リンク'), vl);
 
   const jcjvDraftTag = x.current_holder === 'JCJV' && canonicalResponseStatus(x.jcjv_status_display)
@@ -6131,12 +6232,12 @@ function openModalRecord(x) {
       drow(L('Response assessment', 'Đánh giá phản hồi', '回答評価'), '—') +
       drow(L('Delayed days', 'Số ngày trễ', '遅延日数'), '—') +
       drow(L('Link', 'Liên kết', 'リンク'), maskedLinkOnly(jl))
-    : drow(L('Response Date', 'Ngày phản hồi', '回答日'), datev(x.jcjv_response)) +
-      drow(L('Hard copy', 'Phát hành', '発行'), datev(x.jcjv_hard)) +
+    : drow(L('Response Date', 'Ngày phản hồi', '回答日'), dateLongHtml(x.jcjv_response)) +
+      drow(L('Hard copy', 'Phát hành', '発行'), dateLongHtml(x.jcjv_hard)) +
       drow(L('Status', 'Trạng thái', 'ステータス'), badge(x.jcjv_status_display) + jcjvDraftTag) +
       picRowHtml +
       drow(L('Signed by', 'Người ký', '署名者'), esc(x.signed_by || '—')) +
-      drow(L('Deadline to respond', 'Hạn trả lời', '回答期限'), datev(x.deadline_calc)) +
+      drow(L('Deadline to respond', 'Hạn trả lời', '回答期限'), dateLongHtml(x.deadline_calc)) +
       drow(L('JCJV response days', 'Số ngày JCJV xử lý', 'JCJV 処理日数'), x.jcjv_days_calc !== undefined && x.vietur_hard_serial ? `${x.jcjv_days_calc}${dayUnit}` : '—') +
       drow(L('Response assessment', 'Đánh giá phản hồi', '回答評価'), responsePill(x)) +
       drow(L('Delayed days', 'Số ngày trễ', '遅延日数'), x.response_delay_calc ? `<b>${x.response_delay_calc}${dayUnit}</b>` : '—') +
@@ -6153,8 +6254,8 @@ function openModalRecord(x) {
       drow(L('Employer turnaround', 'Thời gian CĐT xử lý', '発注者 処理日数'), '—') +
       drow(L('Link', 'Liên kết', 'リンク'), maskedLinkOnly(el))
     : drow(L('Status', 'Trạng thái', 'ステータス'), badge(x.employer_status)) +
-      drow(L('Response by Email', 'Phản hồi qua Email', 'メール回答'), datev(x.employer_email)) +
-      drow(L('Hard copy', 'Phát hành', '発行'), datev(x.employer_hard)) +
+      drow(L('Response by Email', 'Phản hồi qua Email', 'メール回答'), dateLongHtml(x.employer_email)) +
+      drow(L('Hard copy', 'Phát hành', '発行'), dateLongHtml(x.employer_hard)) +
       drow(L('Employer turnaround', 'Thời gian CĐT xử lý', '発注者 処理日数'), esc(empWaitLabel)) +
       drow(L('Link', 'Liên kết', 'リンク'), el);
 
@@ -6167,8 +6268,8 @@ function openModalRecord(x) {
     drow(L('Keyword', 'Từ khóa', 'キーワード'), keywordExplanation(x)) +
     drow(L('Revision state', 'Trạng thái phiên bản', '改訂状態'), revStateHtml) +
     drow(L('Resubmission status', 'Trạng thái đệ trình lại', '再提出状況'), resubAssessmentPill(x)) +
-    drow(L('Resubmit deadline', 'Hạn đệ trình lại', '再提出期限'), datev(x.resub_deadline)) +
-    drow(L('Actual resubmission', 'Ngày đệ trình lại thực tế', '実再提出日'), datev(x.actual_resub)) +
+    drow(L('Resubmit deadline', 'Hạn đệ trình lại', '再提出期限'), dateLongHtml(x.resub_deadline)) +
+    drow(L('Actual resubmission', 'Ngày đệ trình lại thực tế', '実再提出日'), dateLongHtml(x.actual_resub)) +
     drow(L('Delayed days', 'Số ngày trễ', '遅延日数'), resubDelayedDays(x) !== '' ? `<b>${resubDelayedDays(x)}${dayUnit}</b>` : '—') +
     drow(L('Current holder', 'Đơn vị đang xử lý', '現在の保有先'), holderCellHtml(x, true));
 
@@ -6178,7 +6279,7 @@ function openModalRecord(x) {
         const targetId = r._id || r.ref;
         const isCur = r._id ? r._id === x._id : r.ref === x.ref;
         const metaParts = [];
-        if (r.date) metaParts.push(r.date);
+        if (r.date) metaParts.push(datev(r.date));
         if (r.is_latest) metaParts.push(L('Latest', 'Mới nhất', '最新'));
         else if (r.withdrawn) metaParts.push(L('WD', 'Thu hồi', '取下げ'));
         if (r.pic) metaParts.push(picLabel(r.pic));
@@ -6322,7 +6423,7 @@ function updateSyncPopover() {
         `重要${QUALITY.categoryCount}件 / 計${QUALITY.totalNotes}件`
       )
     : t('sync_clean');
-  const sourceDate = document.getElementById('dataStatus')?.textContent?.replace(/^Excel:\s*/i, '') || '—';
+  const sourceRaw = lastSourceDateRaw || document.getElementById('dataStatus')?.textContent?.replace(/^Excel:\s*/i, '') || '';
   if (state) {
     const err = document.body.classList.contains('data-error');
     state.textContent = err ? t('sync_error') : t('sync_synced');
@@ -6331,7 +6432,7 @@ function updateSyncPopover() {
   }
   grid.innerHTML = `
     <dt>${esc(t('sync_workbook'))}</dt><dd>ICT-RFA-RFI-lists-New.xlsx</dd>
-    <dt>${esc(t('sync_excel_date'))}</dt><dd>${esc(sourceDate)}</dd>
+    <dt>${esc(t('sync_excel_date'))}</dt><dd>${sourceRaw ? dateCell(sourceRaw) : '—'}</dd>
     <dt>${esc(t('sync_records'))}</dt><dd>${L(
       `${activeCount.toLocaleString()} active · ${DATA.length.toLocaleString()} total`,
       `${activeCount.toLocaleString()} hiện hành · ${DATA.length.toLocaleString()} tổng`,
@@ -6398,7 +6499,7 @@ function closeSyncPopover() {
     const text = el.getAttribute('data-tip');
     if (!text) return;
     const twrap = el.closest('.table-wrap');
-    if (twrap) {
+    if (twrap && !el.closest('thead')) {
       const wr = twrap.getBoundingClientRect();
       const er = el.getBoundingClientRect();
       if (er.bottom <= wr.top + 38 || er.top >= wr.bottom) return;
@@ -6508,15 +6609,26 @@ function switchPage(page) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function toggleFreezeColumns() {
-  const on = !document.body.classList.contains('freeze-columns');
-  document.body.classList.toggle('freeze-columns', on);
+function syncFreezeBtnUI() {
+  const on = document.body.classList.contains('freeze-columns');
   const b = document.getElementById('freezeBtn');
   const lbl = document.getElementById('freezeBtnLabel');
+  const tip = on ? t('title_unfreeze') : t('title_freeze');
   if (lbl) lbl.textContent = on ? t('btn_unfreeze') : t('btn_freeze');
   if (b) {
     b.setAttribute('aria-pressed', String(on));
-    b.setAttribute('data-tip', on ? t('title_unfreeze') : t('title_freeze'));
+    b.setAttribute('aria-label', tip);
+    b.setAttribute('data-tip', tip);
+  }
+}
+
+function toggleFreezeColumns() {
+  const on = !document.body.classList.contains('freeze-columns');
+  document.body.classList.toggle('freeze-columns', on);
+  syncFreezeBtnUI();
+  if (on) {
+    const tw = document.querySelector('.table-wrap');
+    if (tw && tw.scrollWidth <= tw.clientWidth + 1) showToast(t('toast_freeze_fit'));
   }
 }
 
@@ -6577,12 +6689,12 @@ function exportFilteredCsv() {
     x.type || '',
     systemTokens(x.system).join('; '),
     subjectText(x),
-    x.vietur_hard || '',
-    isWithdrawnChanged(x) ? '' : (x.deadline_calc || ''),
+    x.vietur_hard ? datev(x.vietur_hard) : '',
+    isWithdrawnChanged(x) ? '' : (x.deadline_calc ? datev(x.deadline_calc) : ''),
     isWithdrawnChanged(x) ? '' : (x.jcjv_status_display || ''),
-    isWithdrawnChanged(x) ? '' : (x.jcjv_hard || ''),
+    isWithdrawnChanged(x) ? '' : (x.jcjv_hard ? datev(x.jcjv_hard) : ''),
     isWithdrawnChanged(x) ? '' : (x.employer_status || ''),
-    isWithdrawnChanged(x) ? '' : (x.employer_hard || ''),
+    isWithdrawnChanged(x) ? '' : (x.employer_hard ? datev(x.employer_hard) : ''),
     holderText(x.current_holder || ''),
     picLabel(x.pic),
     isWithdrawnChanged(x) ? '' : responseLabel(x.response_assessment || ''),
@@ -6610,7 +6722,7 @@ function exportFilteredCsv() {
 
 function getPrintMeta() {
   const rows = sortRows(filtered());
-  const locale = L('en-GB', 'vi-VN', 'ja-JP');
+  const locale = L('en-US', 'vi-VN', 'ja-JP');
   const parts = [
     `${L('Printed', 'Ngày in', '印刷日時')}: ${new Date().toLocaleString(locale, { hour12: false })}`,
     `${L('Scope', 'Phạm vi', '範囲')}: ${scopeMode === 'latest' ? t('scope_latest_full') : t('scope_all_full')}`,
@@ -6914,7 +7026,7 @@ function renderWatchlist(rows) {
             <td>${sysHtml}</td>
             <td>${picHtml}</td>
             <td class="watch-subj watch-col-subj" data-tip="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
-            <td>${datev(x.deadline_calc)} &nbsp; ${responsePill(x)}</td>
+            <td>${dateCell(x.deadline_calc)} &nbsp; ${responsePill(x)}</td>
             <td class="num-col">${metric}</td>
           </tr>`;
         }
@@ -6925,7 +7037,7 @@ function renderWatchlist(rows) {
           <td>${sysHtml}</td>
           <td>${picHtml}</td>
           <td class="watch-subj watch-col-subj" data-tip="${esc(subjectText(x))}">${esc(subjectText(x))}</td>
-          <td>${badge(x.employer_status)} &nbsp; <span class="muted">${dueWord} ${datev(x.resub_deadline)}</span></td>
+          <td>${badge(x.employer_status)} &nbsp; <span class="muted">${dueWord} ${dateCell(x.resub_deadline)}</span></td>
           <td class="num-col">${d > 0 ? `<span class="kpi-warn-text">${d}${dayUnit}</span>` : '—'}</td>
         </tr>`;
       }).join('')}
@@ -6942,14 +7054,14 @@ function renderWatchlist(rows) {
         return `<div class="watch-m-row" onclick="openModalById('${esc(x._id)}')">
           <div class="watch-m-top"><span class="watch-m-ref">${esc(x.ref)}</span><span class="watch-m-metric">${metric}</span></div>
           <div class="watch-m-sub">${esc(subjectText(x))}</div>
-          <div class="watch-m-meta">${typeBadge(x.type)}${sysHtml}${picMobile}<span>${datev(x.deadline_calc)}</span>${responsePill(x)}</div>
+          <div class="watch-m-meta">${typeBadge(x.type)}${sysHtml}${picMobile}<span>${dateCell(x.deadline_calc)}</span>${responsePill(x)}</div>
         </div>`;
       }
       const d = Number(resubDelayedDays(x) || 0);
       return `<div class="watch-m-row" onclick="openModalById('${esc(x._id)}')">
         <div class="watch-m-top"><span class="watch-m-ref">${esc(x.ref)}</span><span class="watch-m-metric">${d > 0 ? `<span class="kpi-warn-text">${L(`${d}d late`, `${d} ngày trễ`, `${d}日遅延`)}</span>` : '—'}</span></div>
         <div class="watch-m-sub">${esc(subjectText(x))}</div>
-        <div class="watch-m-meta">${typeBadge(x.type)}${sysHtml}${picMobile}${badge(x.employer_status)}<span>${dueWord} ${datev(x.resub_deadline)}</span></div>
+        <div class="watch-m-meta">${typeBadge(x.type)}${sysHtml}${picMobile}${badge(x.employer_status)}<span>${dueWord} ${dateCell(x.resub_deadline)}</span></div>
       </div>`;
     }).join('')}
   </div>
@@ -7822,9 +7934,16 @@ function closeAnalysisDrill() {
    ========================================================= */
 function updateDateDisplay() {
   const now = new Date();
+  const todayStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
   const el = document.getElementById('liveDate');
   if (el) {
-    el.textContent = new Intl.DateTimeFormat(L('en-GB', 'vi-VN', 'ja-JP'), { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }).format(now);
+    const wd = new Intl.DateTimeFormat(L('en-US', 'vi-VN', 'ja-JP'), { weekday: 'short' }).format(now);
+    const fmt = datev(todayStr);
+    el.textContent = subjectLang === 'ja' ? `${fmt} (${wd})` : `${wd}, ${fmt}`;
+  }
+  const status = document.getElementById('dataStatus');
+  if (status && lastSourceDateRaw && !document.body.classList.contains('is-loading') && !document.body.classList.contains('data-error')) {
+    status.textContent = 'Excel: ' + datev(lastSourceDateRaw);
   }
 }
 updateDateDisplay();
@@ -7863,8 +7982,10 @@ async function applyPublishedData(payload, force = false) {
       lastVersion = payload.version || '';
       applyLanguageUI();
     }
+    lastSourceDateRaw = payload.source_modified || payload.published_at || '';
     const status = document.getElementById('dataStatus');
-    status.textContent = 'Excel: ' + (payload.source_modified || payload.published_at || '—');
+    status.textContent = 'Excel: ' + (lastSourceDateRaw ? datev(lastSourceDateRaw) : '—');
+    updateDateDisplay();
     updateSyncPopover();
     if (window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(true);
   } catch (err) {

@@ -135,6 +135,12 @@
     return `${dd}/${mm}/${yyyy}`;
   }
 
+  function dateForLang(s, lang) {
+    if (!s || lang === 'vi') return s;
+    const m = String(s).trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return m ? `${m[2]}/${m[1]}/${m[3]}` : s;
+  }
+
   function isInvalidDateCell(v) {
     if (v === null || v === undefined || v === '' || typeof v === 'boolean') return false;
     if (typeof v === 'number') {
@@ -461,17 +467,17 @@
       if (r.vietur_hard_serial && r.jcjv_hard_serial && r.jcjv_hard_serial < r.vietur_hard_serial) {
         dateAnomalies.push({
           _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
-          detail: `JCJV Hard Copy (${r.jcjv_hard}) < Package Hard Copy (${r.vietur_hard})`,
+          detail: `JCJV Hard Copy (${dateForLang(r.jcjv_hard, 'en')}) < Package Hard Copy (${dateForLang(r.vietur_hard, 'en')})`,
           detail_vi: `JCJV - Phát hành (${r.jcjv_hard}) < Nhận bản cứng (${r.vietur_hard})`,
-          detail_ja: `JCJV発行日 (${r.jcjv_hard}) < 原本受領 (${r.vietur_hard})`
+          detail_ja: `JCJV発行日 (${dateForLang(r.jcjv_hard, 'ja')}) < 原本受領 (${dateForLang(r.vietur_hard, 'ja')})`
         });
       }
       if (r.jcjv_hard_serial && r.employer_hard_serial && r.employer_hard_serial < r.jcjv_hard_serial) {
         dateAnomalies.push({
           _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
-          detail: `Employer Hard Copy (${r.employer_hard}) < JCJV Hard Copy (${r.jcjv_hard})`,
+          detail: `Employer Hard Copy (${dateForLang(r.employer_hard, 'en')}) < JCJV Hard Copy (${dateForLang(r.jcjv_hard, 'en')})`,
           detail_vi: `CĐT - Phát hành (${r.employer_hard}) < JCJV - Phát hành (${r.jcjv_hard})`,
-          detail_ja: `発注者発行日 (${r.employer_hard}) < JCJV発行日 (${r.jcjv_hard})`
+          detail_ja: `発注者発行日 (${dateForLang(r.employer_hard, 'ja')}) < JCJV発行日 (${dateForLang(r.jcjv_hard, 'ja')})`
         });
       }
       const linkObj = r.links || {};
