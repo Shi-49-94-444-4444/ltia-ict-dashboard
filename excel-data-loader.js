@@ -238,14 +238,14 @@
     const dateChecks = [
       ['Deadline', 'Hạn trả lời', '回答期限', c.deadline],
       ['Soft copy', 'Bản mềm', '電子データ', c.vietur_soft],
-      ['Email sub.', 'Nộp qua Email', 'メール提出', c.vietur_email],
+      ['Email sub.', 'Gửi qua Email', 'メール提出', c.vietur_email],
       ['Hard copy', 'Nhận bản cứng', '原本受領', c.vietur_hard],
       ['JCJV response', 'Ngày JCJV phản hồi', 'JCJV回答日', c.jcjv_response],
       ['JCJV hard copy', 'JCJV - Phát hành', 'JCJV発行日', c.jcjv_hard],
       ['Employer email', 'CĐT phản hồi Email', '発注者メール回答', c.employer_email],
       ['Employer hard copy', 'CĐT - Phát hành', '発注者発行日', c.employer_hard],
-      ['Resub. deadline', 'Hạn nộp lại', '再提出期限', c.resub_deadline],
-      ['Actual resub.', 'Ngày nộp lại thực tế', '実再提出日', c.actual_resub]
+      ['Resub. deadline', 'Hạn đệ trình lại', '再提出期限', c.resub_deadline],
+      ['Actual resub.', 'Ngày đệ trình lại thực tế', '実再提出日', c.actual_resub]
     ];
     const badDates = [];
     const badDatesVi = [];
@@ -389,8 +389,8 @@
 
   function holderVi(h) {
     if (h === 'Employer') return 'Chủ đầu tư (CĐT)';
-    if (h === 'Vietur - Resubmission') return 'Vietur - Nộp lại';
-    if (h === 'ETC - Resubmission') return 'ETC - Nộp lại';
+    if (h === 'Vietur - Resubmission') return 'Vietur - Đệ trình lại';
+    if (h === 'ETC - Resubmission') return 'ETC - Đệ trình lại';
     if (h === 'Closed') return 'Đã đóng';
     if (h === 'Withdrawn / Changed') return 'Thu hồi / Khác';
     return h || '';
