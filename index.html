@@ -615,6 +615,10 @@ html[data-theme="dark"] .theme-toggle-btn .ico-moon{opacity:0;transform:rotate(5
    ========================================================= */
 .page-section{display:none;min-width:0}
 .page-section.active{display:block}
+body.view-glossary .toolbar,
+body.view-glossary .doc-only-action,
+body.view-glossary .filter-chipbar,
+body.view-glossary .quick-focus{display:none !important}
 
 .kpis{
   display:grid;
@@ -2007,15 +2011,15 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
       - Small Phone:     <= 380px
    ========================================================= */
 @media screen and (max-width:1340px){
-  .topbar{padding-inline:18px;gap:14px}
+  .topbar{padding-inline:14px;gap:10px}
   .main{padding:16px 18px 28px}
   .logo-soft{width:70px;height:38px}
   .logo-soft.logo-photo{width:64px;height:36px}
   .logo-soft.logo-jcjv{width:82px;height:34px}
-  .brand-title{font-size:16px}
-  .brand-ltia,.brand-jcjv{font-size:15px}
-  .primary-nav{margin-left:6px}
-  .primary-nav-btn{padding:0 13px;font-size:13.5px}
+  .brand-title{font-size:15.5px}
+  .brand-ltia,.brand-jcjv{font-size:14.5px}
+  .primary-nav{margin-left:2px}
+  .primary-nav-btn{padding:0 11px;font-size:13px}
   .toolbar-search-row{flex-wrap:wrap}
   .toolbar-controls{flex-wrap:wrap}
   .donut-split{grid-template-columns:196px minmax(0,1fr);gap:14px}
@@ -2113,6 +2117,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     align-items:center;
     gap:7px;
   }
+  body.view-glossary .actions{grid-template-columns:minmax(0,1fr) auto}
   .sync-anchor{width:100%}
   .sync-pill{min-width:0;width:100%;justify-content:flex-start}
   .sync-popover{left:0;right:auto;width:min(320px,calc(100vw - 32px))}
@@ -2122,7 +2127,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .lifecycle-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 12px}
   .modal-nav{margin-left:0}
   .primary-nav{min-height:40px;gap:8px}
-  .primary-nav-btn{padding:8px 20px;font-size:13px}
+  .primary-nav-btn{padding:8px 13px;font-size:12.8px}
 
   .main{padding:12px 16px 24px}
 
@@ -2339,6 +2344,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .logo-soft{width:40px;height:26px}
   .logo-soft.logo-photo{width:40px;height:26px}
   .logo-soft.logo-jcjv{width:58px;height:24px}
+  .primary-nav-btn{padding:8px 10px;font-size:12.2px}
   .brand-title{font-size:13px}
   .toolbar-filter-group{gap:4px}
   .multi-filter-btn{font-size:11px;padding:0 2px}
@@ -2356,6 +2362,446 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     animation-duration:.01ms !important;
     animation-iteration-count:1 !important;
   }
+}
+
+/* =========================================================
+   9B. STANDALONE GLOSSARY / ABBREVIATIONS PAGE (EN + VI)
+   ========================================================= */
+.glossary-shell{
+  max-width:1380px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.glossary-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding:2px 2px 0;
+}
+.glossary-head-copy h2{
+  margin:0;
+  font-size:22px;
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:-.015em;
+  color:var(--text);
+}
+.glossary-head-copy p{
+  margin:5px 0 0;
+  font-size:13.5px;
+  line-height:1.45;
+  color:var(--muted);
+}
+.glossary-head-meta{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.glossary-count-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:32px;
+  padding:0 12px;
+  border-radius:8px;
+  background:var(--card);
+  border:1px solid var(--line);
+  font-size:12.5px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.glossary-count-pill strong{color:var(--text);font-weight:800}
+
+.glossary-controls{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:14px 16px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+.glossary-search-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.glossary-search{
+  position:relative;
+  flex:1 1 320px;
+  min-width:0;
+}
+.glossary-search input{
+  width:100%;
+  height:42px;
+  padding:0 66px 0 40px;
+  border:1px solid var(--line-control);
+  border-radius:9px;
+  background:var(--surface-subtle);
+  color:var(--text);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:500;
+  outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+.glossary-search input::placeholder{color:var(--muted);font-weight:400}
+.glossary-search input:hover{border-color:#b2c0d6}
+.glossary-search input:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 3px rgba(39,84,197,.12)}
+.glossary-search .search-ico{left:13px;width:16px;height:16px}
+.glossary-search .search-kbd{right:12px}
+.glossary-search.has-value .search-kbd{display:none}
+.glossary-search .search-clear{right:10px}
+.glossary-search.has-value .search-clear{display:inline-flex}
+
+.glossary-dup-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:42px;
+  padding:0 13px;
+  border-radius:9px;
+  border:1px solid var(--line-control);
+  background:var(--card);
+  color:var(--text-secondary);
+  font-family:inherit;
+  font-size:12.8px;
+  font-weight:650;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:border-color .14s ease,background-color .14s ease,color .14s ease;
+}
+.glossary-dup-btn:hover{border-color:#b2c0d6;background:var(--surface-subtle);color:var(--text)}
+.glossary-dup-btn .gd-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);flex:0 0 7px}
+.glossary-dup-btn .gd-cnt{font-variant-numeric:tabular-nums;font-weight:750;color:var(--muted)}
+.glossary-dup-btn[aria-pressed="true"]{border-color:#d88c2c;background:#fff6e8;color:#7d4908}
+.glossary-dup-btn[aria-pressed="true"] .gd-cnt{color:#7d4908}
+
+.glossary-cats{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.glossary-cat-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:32px;
+  padding:0 11px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--surface-subtle);
+  color:var(--text-secondary);
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:620;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:border-color .14s ease,background-color .14s ease,color .14s ease;
+}
+.glossary-cat-btn:hover{border-color:#b8c5da;background:#eef3fa;color:var(--text)}
+.glossary-cat-btn:focus-visible,
+.glossary-dup-btn:focus-visible,
+.glossary-az-btn:focus-visible,
+.gl-abbr-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.glossary-cat-btn .gc-dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+.glossary-cat-btn .gc-n{
+  font-size:11.2px;
+  font-weight:700;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.glossary-cat-btn.active{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+}
+.glossary-cat-btn.active .gc-dot{background:#fff !important;opacity:.9}
+.glossary-cat-btn.active .gc-n{color:rgba(255,255,255,.88)}
+
+.glossary-az{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  flex-wrap:wrap;
+  padding-top:9px;
+  border-top:1px solid var(--line);
+}
+.glossary-az-btn{
+  min-width:28px;
+  height:27px;
+  padding:0 6px;
+  border:1px solid transparent;
+  border-radius:6px;
+  background:transparent;
+  color:var(--text-secondary);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background-color .12s ease,color .12s ease,border-color .12s ease;
+}
+.glossary-az-btn:hover:not(:disabled){background:#eef3fa;color:var(--primary)}
+.glossary-az-btn.active{background:var(--primary-soft);border-color:#b6c8f5;color:var(--primary-dark)}
+.glossary-az-btn:disabled{opacity:.3;cursor:default}
+
+.glossary-surface{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:clip;
+}
+.glossary-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+.glossary-table thead th{
+  position:sticky;
+  top:73px;
+  z-index:5;
+  background:var(--surface-subtle);
+  color:var(--muted);
+  font-size:11.5px;
+  font-weight:750;
+  text-align:left;
+  padding:11px 14px;
+  border-bottom:1px solid var(--line);
+}
+.glossary-table col.col-abbr{width:176px}
+.glossary-table col.col-en{width:35%}
+.glossary-table col.col-vi{width:38%}
+.glossary-table col.col-cat{width:152px}
+.glossary-table tbody tr{
+  border-bottom:1px solid #edf1f7;
+  transition:background-color .1s ease;
+}
+.glossary-table tbody tr:last-child{border-bottom:0}
+.glossary-table tbody tr:hover{background:#f7faff}
+.glossary-table td{
+  padding:11px 14px;
+  vertical-align:top;
+  font-size:13.5px;
+  line-height:1.45;
+  color:var(--text);
+  overflow-wrap:anywhere;
+}
+.gl-group-row td{
+  background:#f1f5fb;
+  padding:9px 14px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.glossary-table tbody tr.gl-group-row:hover{background:#f1f5fb}
+.glossary-table tbody tr.gl-group-row:first-child td{border-top:0}
+.gl-group-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.gl-group-title{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:800;
+  color:var(--text);
+}
+.gl-group-desc{font-size:12px;font-weight:500;color:var(--muted)}
+.gl-group-count{font-size:12px;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.gl-abbr-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+}
+.gl-abbr-top{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.gl-abbr-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px;
+  border-radius:6px;
+  border:1px solid var(--line-control);
+  background:var(--surface-subtle);
+  color:var(--text);
+  font-family:ui-monospace,SFMono-Regular,"Cascadia Mono","Segoe UI Mono",Consolas,monospace;
+  font-size:13px;
+  font-weight:750;
+  letter-spacing:.01em;
+  line-height:1.3;
+  cursor:pointer;
+  transition:border-color .12s ease,background-color .12s ease,color .12s ease;
+}
+.gl-abbr-btn:hover{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark)}
+.gl-abbr-btn svg{width:12px;height:12px;opacity:.42;flex:0 0 12px;transition:opacity .12s ease}
+.gl-abbr-btn:hover svg{opacity:1}
+.gl-div{
+  font-size:11.2px;
+  font-weight:650;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  padding-left:2px;
+}
+.gl-dup-tag{
+  display:inline-flex;
+  align-items:center;
+  padding:1px 6px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:750;
+  background:#fff4e2;
+  color:#8a4f08;
+  border:1px solid #f2d5a7;
+  cursor:pointer;
+}
+.gl-dup-tag:hover{background:#ffe8c4}
+
+.gl-en-main{font-weight:650;color:var(--text)}
+.gl-vi-main{color:var(--text-secondary);font-weight:500}
+.gl-sub{
+  margin-top:3px;
+  font-size:12px;
+  line-height:1.4;
+  color:var(--muted);
+}
+.gl-alias-code{
+  display:inline-block;
+  padding:0 5px;
+  border-radius:4px;
+  background:#eef2f8;
+  color:var(--text-secondary);
+  font-size:11.2px;
+  font-weight:650;
+  margin-right:3px;
+}
+
+.gl-cat-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 8px;
+  border-radius:6px;
+  font-size:11.5px;
+  font-weight:700;
+  line-height:1.25;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:filter .12s ease;
+}
+.gl-cat-chip:hover{filter:brightness(.96)}
+.gl-cat-ict{background:#eaf1ff;color:#1f4896;border-color:#cdddfd}
+.gl-cat-elv{background:#f0ecfb;color:#523794;border-color:#ddd4f7}
+.gl-cat-te{background:#e5f5f2;color:#125c53;border-color:#bfe5de}
+.gl-cat-ele{background:#fff4e0;color:#824d09;border-color:#f3d9a8}
+.gl-cat-mec{background:#e8f6ec;color:#1a6133;border-color:#c2e5cd}
+.gl-cat-dwg{background:#edf1f7;color:#394860;border-color:#d4dce8}
+.gl-cat-doc{background:#fcede9;color:#8f3228;border-color:#f2ccc6}
+.gl-cat-air{background:#e7f3fb;color:#16547a;border-color:#c3e0f4}
+
+.glossary-empty{
+  padding:42px 20px;
+  text-align:center;
+  color:var(--muted);
+}
+.glossary-empty strong{display:block;font-size:15px;color:var(--text);margin-bottom:5px}
+.glossary-empty p{margin:0 0 14px;font-size:13px}
+
+.glossary-naming{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+}
+.glossary-naming summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 16px;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:750;
+  color:var(--text);
+  user-select:none;
+}
+.glossary-naming summary::-webkit-details-marker{display:none}
+.glossary-naming summary:hover{background:var(--surface-subtle)}
+.glossary-naming summary svg{width:15px;height:15px;color:var(--muted);transition:transform .16s ease;flex:0 0 15px}
+.glossary-naming[open] summary svg{transform:rotate(180deg)}
+.glossary-naming-body{
+  padding:0 16px 15px;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  padding-top:13px;
+}
+.gl-naming-box{
+  padding:12px 14px;
+  border-radius:9px;
+  background:var(--surface-subtle);
+  border:1px solid var(--line);
+}
+.gl-naming-box h4{margin:0 0 6px;font-size:12.8px;font-weight:800;color:var(--text)}
+.gl-naming-formula{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px;
+  margin-bottom:8px;
+  font-size:11.5px;
+  font-weight:700;
+}
+.gl-naming-seg{
+  padding:2px 7px;
+  border-radius:5px;
+  background:var(--card);
+  border:1px solid var(--line-control);
+  color:var(--text);
+}
+.gl-naming-ex{
+  margin:3px 0 0;
+  font-size:12px;
+  line-height:1.45;
+  color:var(--muted);
+}
+.gl-naming-ex code{
+  font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;
+  font-size:11.6px;
+  font-weight:700;
+  color:var(--primary-dark);
+  background:var(--primary-soft);
+  padding:1px 5px;
+  border-radius:4px;
+}
+.glossary-footnote{
+  font-size:12px;
+  color:var(--muted);
+  padding:0 2px;
+  line-height:1.5;
+}
+.glossary-footnote kbd,
+.glossary-footnote code{
+  font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;
+  font-size:11.2px;
+  font-weight:700;
+  padding:1px 5px;
+  border-radius:4px;
+  background:var(--surface-subtle);
+  border:1px solid var(--line-control);
+  color:var(--text-secondary);
 }
 
 /* =========================================================
@@ -2733,6 +3179,54 @@ html[data-theme="dark"] .related-item .doc{color:#8be9fd}
 html[data-theme="dark"] .notes{color:#d7dae6}
 html[data-theme="dark"] .toast{background:#191a22;color:#f8f8f2;border:1px solid #44475a}
 
+html[data-theme="dark"] .glossary-count-pill,
+html[data-theme="dark"] .glossary-controls,
+html[data-theme="dark"] .glossary-surface,
+html[data-theme="dark"] .glossary-naming{background:#282a36;border-color:#3a3d4f}
+html[data-theme="dark"] .glossary-search input{background:#21222c;border-color:#44475a;color:#f8f8f2}
+html[data-theme="dark"] .glossary-search input::placeholder{color:#8692ba}
+html[data-theme="dark"] .glossary-search input:hover{border-color:#6272a4}
+html[data-theme="dark"] .glossary-search input:focus{border-color:#bd93f9;background:#1e1f29;box-shadow:0 0 0 3px rgba(189,147,249,.2)}
+html[data-theme="dark"] .glossary-dup-btn{background:#21222c;border-color:#44475a;color:#d7dae6}
+html[data-theme="dark"] .glossary-dup-btn:hover{border-color:#6272a4;background:#2f3241;color:#f8f8f2}
+html[data-theme="dark"] .glossary-dup-btn[aria-pressed="true"]{background:rgba(255,184,108,.16);border-color:#ffb86c;color:#ffd09b}
+html[data-theme="dark"] .glossary-dup-btn[aria-pressed="true"] .gd-cnt{color:#ffd09b}
+html[data-theme="dark"] .glossary-cat-btn{background:#21222c;border-color:#44475a;color:#d7dae6}
+html[data-theme="dark"] .glossary-cat-btn:hover{background:#323546;border-color:#6272a4;color:#f8f8f2}
+html[data-theme="dark"] .glossary-cat-btn.active{background:#bd93f9;border-color:#bd93f9;color:#1e1f29}
+html[data-theme="dark"] .glossary-cat-btn.active .gc-dot{background:#1e1f29 !important}
+html[data-theme="dark"] .glossary-cat-btn.active .gc-n{color:rgba(30,31,41,.82)}
+html[data-theme="dark"] .glossary-az{border-top-color:#3a3d4f}
+html[data-theme="dark"] .glossary-az-btn{color:#b6bdd8}
+html[data-theme="dark"] .glossary-az-btn:hover:not(:disabled){background:#343746;color:#bd93f9}
+html[data-theme="dark"] .glossary-az-btn.active{background:rgba(189,147,249,.18);border-color:#bd93f9;color:#e2d0ff}
+html[data-theme="dark"] .glossary-table thead th{background:#242632;color:#9aa5ce;border-bottom-color:#44475a}
+html[data-theme="dark"] .glossary-table tbody tr{border-bottom-color:#343746}
+html[data-theme="dark"] .glossary-table tbody tr:hover{background:#313444}
+html[data-theme="dark"] .gl-group-row td,
+html[data-theme="dark"] .glossary-table tbody tr.gl-group-row:hover{background:#2f3241;border-color:#44475a}
+html[data-theme="dark"] .gl-abbr-btn{background:#21222c;border-color:#44475a;color:#8be9fd}
+html[data-theme="dark"] .gl-abbr-btn:hover{background:rgba(189,147,249,.18);border-color:#bd93f9;color:#e2d0ff}
+html[data-theme="dark"] .gl-dup-tag{background:rgba(255,184,108,.15);color:#ffb86c;border-color:rgba(255,184,108,.36)}
+html[data-theme="dark"] .gl-dup-tag:hover{background:rgba(255,184,108,.25)}
+html[data-theme="dark"] .gl-en-main{color:#f8f8f2}
+html[data-theme="dark"] .gl-vi-main{color:#d7dae6}
+html[data-theme="dark"] .gl-alias-code{background:#343746;color:#d6bcfa}
+html[data-theme="dark"] .gl-cat-chip:hover{filter:brightness(1.12)}
+html[data-theme="dark"] .gl-cat-ict{background:rgba(189,147,249,.16);color:#d6bcfa;border-color:rgba(189,147,249,.34)}
+html[data-theme="dark"] .gl-cat-elv{background:rgba(255,121,198,.15);color:#ff92d0;border-color:rgba(255,121,198,.34)}
+html[data-theme="dark"] .gl-cat-te{background:rgba(139,233,253,.14);color:#8be9fd;border-color:rgba(139,233,253,.32)}
+html[data-theme="dark"] .gl-cat-ele{background:rgba(255,184,108,.15);color:#ffc685;border-color:rgba(255,184,108,.34)}
+html[data-theme="dark"] .gl-cat-mec{background:rgba(80,250,123,.14);color:#69ff94;border-color:rgba(80,250,123,.3)}
+html[data-theme="dark"] .gl-cat-dwg{background:#343746;color:#c2c9e0;border-color:#4b4f66}
+html[data-theme="dark"] .gl-cat-doc{background:rgba(255,85,85,.16);color:#ff7e7e;border-color:rgba(255,85,85,.34)}
+html[data-theme="dark"] .gl-cat-air{background:rgba(241,250,140,.12);color:#f1fa8c;border-color:rgba(241,250,140,.3)}
+html[data-theme="dark"] .glossary-naming summary:hover{background:#2f3241}
+html[data-theme="dark"] .glossary-naming-body{border-top-color:#3a3d4f}
+html[data-theme="dark"] .gl-naming-box{background:#21222c;border-color:#3a3d4f}
+html[data-theme="dark"] .gl-naming-seg{background:#282a36;border-color:#44475a;color:#e6e8f2}
+html[data-theme="dark"] .gl-naming-ex code{background:rgba(189,147,249,.18);color:#d6bcfa}
+
 html[data-theme="dark"] .ltia-skeleton,
 html[data-theme="dark"] body.is-loading .kpi .value,
 html[data-theme="dark"] body.is-loading .ks b,
@@ -2746,6 +3240,7 @@ html[data-theme="dark"] body.is-loading .analysis-card .matrix-wrap:empty{
 }
 @media screen and (max-width:1050px){
   html[data-theme="dark"] .primary-nav{border-top-color:#3a3d4f}
+  .glossary-table thead th{top:0;position:static}
 }
 @media screen and (max-width:700px){
   html[data-theme="dark"] .table-wrap th.row-no-head,
@@ -2754,6 +3249,32 @@ html[data-theme="dark"] body.is-loading .analysis-card .matrix-wrap:empty{
   html[data-theme="dark"] .table-wrap td.ref{background:#282a36}
   html[data-theme="dark"] .table-wrap tbody tr:hover td.row-no,
   html[data-theme="dark"] .table-wrap tbody tr:hover td.ref{background:#313444}
+  .glossary-head-copy h2{font-size:19px}
+  .glossary-controls{padding:11px 12px 10px;gap:9px}
+  .glossary-search-row{flex-wrap:nowrap;gap:7px}
+  .glossary-search{flex:1 1 0;min-width:0}
+  .glossary-search input{height:38px;font-size:13.2px;padding:0 34px 0 36px}
+  .glossary-search .search-kbd{display:none}
+  .glossary-dup-btn{height:38px;font-size:12px;padding:0 9px;gap:5px;flex:0 0 auto}
+  .glossary-cat-btn{height:30px;padding:0 9px;font-size:12px}
+  .glossary-az{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .glossary-az::-webkit-scrollbar{display:none}
+  .glossary-az-btn{flex:0 0 auto;min-width:29px;height:28px}
+  .glossary-table thead,.glossary-table colgroup{display:none}
+  .glossary-table,.glossary-table tbody,.glossary-table tr,.glossary-table td{display:block;width:100%}
+  .glossary-table tbody tr:not(.gl-group-row){
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:3px 8px;
+    padding:11px 13px;
+  }
+  .glossary-table tbody tr:not(.gl-group-row) td{padding:0}
+  .glossary-table td.gl-td-abbr{grid-column:1;grid-row:1}
+  .glossary-table td.gl-td-cat{grid-column:2;grid-row:1;justify-self:end;align-self:start}
+  .glossary-table td.gl-td-en{grid-column:1 / -1;grid-row:2;margin-top:3px;font-size:13.2px}
+  .glossary-table td.gl-td-vi{grid-column:1 / -1;grid-row:3;font-size:13px}
+  .gl-group-desc{display:none}
+  .glossary-naming-body{grid-template-columns:1fr}
 }
 
 @media print{
@@ -2769,6 +3290,10 @@ html[data-theme="dark"] body.is-loading .analysis-card .matrix-wrap:empty{
   .table-wrap table{min-width:0 !important;width:100% !important;font-size:8pt !important;border-collapse:collapse !important}
   .table-wrap th,.table-wrap td{position:static !important;left:auto !important;box-shadow:none !important;white-space:normal !important;padding:5px 4px !important}
   html[data-theme="dark"] .table-wrap th,html[data-theme="dark"] .table-wrap td,html[data-theme="dark"] .ref,html[data-theme="dark"] .subject{background:#fff !important;color:#111 !important;border-color:#cfd6e3 !important}
+  .glossary-controls,.glossary-naming,.glossary-footnote,.glossary-head-meta{display:none !important}
+  .glossary-surface,html[data-theme="dark"] .glossary-surface{border:0 !important;background:#fff !important;overflow:visible !important}
+  .glossary-table thead th,html[data-theme="dark"] .glossary-table thead th{position:static !important;background:#f3f5f9 !important;color:#111 !important;border-color:#cfd6e3 !important}
+  html[data-theme="dark"] .glossary-table td,html[data-theme="dark"] .gl-en-main,html[data-theme="dark"] .gl-vi-main,html[data-theme="dark"] .gl-abbr-btn,html[data-theme="dark"] .glossary-head-copy h2{background:#fff !important;color:#111 !important;border-color:#cfd6e3 !important}
 }
 </style>
 </head>
@@ -2789,6 +3314,7 @@ html[data-theme="dark"] body.is-loading .analysis-card .matrix-wrap:empty{
     <nav class="primary-nav" aria-label="Main navigation">
       <button type="button" class="primary-nav-btn active" data-page="documents" onclick="switchPage('documents')" data-i18n="nav_documents">Documents</button>
       <button type="button" class="primary-nav-btn" data-page="analysis" onclick="switchPage('analysis')" data-i18n="nav_analysis">Analysis</button>
+      <button type="button" class="primary-nav-btn" data-page="glossary" onclick="switchPage('glossary')" data-i18n="nav_glossary">Glossary</button>
     </nav>
     <div class="actions">
       <div class="sync-anchor" id="syncAnchor">
@@ -2814,19 +3340,19 @@ html[data-theme="dark"] body.is-loading .analysis-card .matrix-wrap:empty{
           </div>
         </div>
       </div>
-      <button type="button" class="btn hide-sm" onclick="exportFilteredCsv()">
+      <button type="button" class="btn hide-sm doc-only-action" onclick="exportFilteredCsv()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span data-i18n="btn_export_csv">Export CSV</span>
       </button>
-      <button type="button" class="btn hide-sm" onclick="printCurrentView()">
+      <button type="button" class="btn hide-sm doc-only-action" onclick="printCurrentView()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         <span data-i18n="btn_print">Print</span>
       </button>
-      <button type="button" class="btn hide-sm freeze-column-btn" id="freezeBtn" onclick="toggleFreezeColumns()" aria-pressed="false" data-tip="Freeze the No. and Document Reference columns">
+      <button type="button" class="btn hide-sm freeze-column-btn doc-only-action" id="freezeBtn" onclick="toggleFreezeColumns()" aria-pressed="false" data-tip="Freeze the No. and Document Reference columns">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
         <span id="freezeBtnLabel">Freeze</span>
       </button>
-      <button type="button" class="btn reset-btn" id="resetBtn" onclick="resetFilters()">
+      <button type="button" class="btn reset-btn doc-only-action" id="resetBtn" onclick="resetFilters()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
         <span data-i18n="btn_reset">Reset</span>
         <span class="reset-badge" id="resetBadge">0</span>
@@ -3132,6 +3658,105 @@ html[data-theme="dark"] body.is-loading .analysis-card .matrix-wrap:empty{
       </article>
 
       <div class="analysis-footnote" id="analysisFootnote" data-i18n="analysis_footnote">All charts reflect the active Scope, Package, and Toolbar filters shared with Documents.</div>
+    </section>
+
+    <section class="page-section" id="glossaryPage" aria-label="Từ điển viết tắt và thuật ngữ sân bay">
+      <div class="glossary-shell">
+        <div class="glossary-head">
+          <div class="glossary-head-copy">
+            <h2>Từ điển viết tắt &amp; thuật ngữ sân bay</h2>
+            <p>Tra cứu song ngữ Anh – Việt các mã hệ thống, bản vẽ, hồ sơ dự án LTIA và thuật ngữ hàng không. Độc lập hoàn toàn với bộ lọc Hồ sơ &amp; Phân tích.</p>
+          </div>
+          <div class="glossary-head-meta">
+            <span class="glossary-count-pill" id="glossaryCountPill"><strong>0</strong> / 0 thuật ngữ</span>
+            <div class="seg-control compact" id="glossaryModeControl" role="group" aria-label="Chế độ hiển thị thuật ngữ">
+              <button type="button" class="seg-btn active" data-gmode="az" onclick="setGlossaryMode('az')">A–Z</button>
+              <button type="button" class="seg-btn" data-gmode="group" onclick="setGlossaryMode('group')">Theo mảng</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glossary-controls">
+          <div class="glossary-search-row">
+            <div class="search glossary-search" id="glossarySearchBox">
+              <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="glossarySearch" type="search" aria-label="Tìm kiếm viết tắt hoặc thuật ngữ" placeholder="Tìm viết tắt, tiếng Anh, tiếng Việt (gõ không dấu được), mã mục (vd: 72160)..." oninput="onGlossarySearch()">
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+              <button type="button" class="search-clear" id="glossarySearchClear" aria-label="Xóa từ khóa tìm kiếm" onclick="clearGlossarySearch()">×</button>
+            </div>
+            <button type="button" class="glossary-dup-btn" id="glossaryDupBtn" aria-pressed="false" onclick="toggleGlossaryDupOnly()" data-tip="Lọc các mã viết tắt dùng chung ở nhiều mảng khác nhau (vd: ACS, MVS, FAC, ETD)">
+              <span class="gd-dot" aria-hidden="true"></span>
+              <span>Trùng mã</span>
+              <span class="gd-cnt" id="glossaryDupCount">0</span>
+            </button>
+          </div>
+          <div class="glossary-cats" id="glossaryCats" role="tablist" aria-label="Lọc theo mảng chuyên ngành"></div>
+          <div class="glossary-az" id="glossaryAz" role="group" aria-label="Lọc theo chữ cái đầu"></div>
+        </div>
+
+        <div class="glossary-surface">
+          <table class="glossary-table" aria-label="Danh sách từ viết tắt và thuật ngữ">
+            <colgroup>
+              <col class="col-abbr">
+              <col class="col-en">
+              <col class="col-vi">
+              <col class="col-cat">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Viết tắt</th>
+                <th>Tiếng Anh</th>
+                <th>Tiếng Việt</th>
+                <th>Mảng</th>
+              </tr>
+            </thead>
+            <tbody id="glossaryTbody"></tbody>
+          </table>
+          <div class="glossary-empty" id="glossaryEmpty" style="display:none">
+            <strong>Không tìm thấy thuật ngữ phù hợp</strong>
+            <p id="glossaryEmptyHint">Thử gõ ngắn gọn hơn, bỏ dấu tiếng Việt hoặc chuyển về nhóm Tất cả.</p>
+            <button type="button" class="empty-reset-btn" onclick="resetGlossaryFilters()">Đặt lại bộ lọc thuật ngữ</button>
+          </div>
+        </div>
+
+        <details class="glossary-naming">
+          <summary>
+            <span>Quy ước đặt tên bản vẽ &amp; mã hồ sơ tham khảo</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="glossary-naming-body">
+            <div class="gl-naming-box">
+              <h4>Cấu trúc tên bản vẽ (mẫu tham khảo DN-T2E)</h4>
+              <div class="gl-naming-formula">
+                <span class="gl-naming-seg">(1) Project</span><span>–</span>
+                <span class="gl-naming-seg">(2) MEC / ELE / APS</span><span>–</span>
+                <span class="gl-naming-seg">(3) Building</span><span>–</span>
+                <span class="gl-naming-seg">(4) Services</span><span>–</span>
+                <span class="gl-naming-seg">(5) Floor</span><span>–</span>
+                <span class="gl-naming-seg">(6) Cut Sheet</span>
+              </div>
+              <p class="gl-naming-ex"><code>DN-T2E-MEC-PTB-ACS-GR-00</code> — Mặt bằng hệ thống điều hòa không khí tầng trệt (Ground Floor Key Plan).</p>
+              <p class="gl-naming-ex"><code>DN-T2E-APS-PTB-SSE-GR-00</code> — Mặt bằng thiết bị soi chiếu an ninh tầng trệt nhà ga.</p>
+            </div>
+            <div class="gl-naming-box">
+              <h4>Cấu trúc mã hồ sơ trình duyệt LTIA (Gói 5.10 / 5.11)</h4>
+              <div class="gl-naming-formula">
+                <span class="gl-naming-seg">LTIA</span><span>–</span>
+                <span class="gl-naming-seg">Gói (5.10 / 5.11)</span><span>–</span>
+                <span class="gl-naming-seg">Nhà thầu</span><span>–</span>
+                <span class="gl-naming-seg">Division</span><span>–</span>
+                <span class="gl-naming-seg">RFA / RFI</span><span>–</span>
+                <span class="gl-naming-seg">Từ khóa</span><span>–</span>
+                <span class="gl-naming-seg">Số + Rev</span>
+              </div>
+              <p class="gl-naming-ex"><code>LTIA-5.10-VIETUR-72160-RFA-MAS-0001A</code> — Phê duyệt vật tư hệ thống báo cháy (bản sửa đổi A).</p>
+              <p class="gl-naming-ex"><code>LTIA-5.11-LTICT-71030-RFA-SDS-0002</code> — Bản vẽ thi công hệ thống FIDS gói 5.11.</p>
+            </div>
+          </div>
+        </details>
+
+        <div class="glossary-footnote">Mẹo: Bấm trực tiếp vào ô viết tắt để sao chép nhanh cặp Anh – Việt. Nhấn <kbd>/</kbd> để tìm nhanh và <kbd>Esc</kbd> để xóa. Bấm nhãn <strong>2 nghĩa</strong> hoặc nút <strong>Trùng mã</strong> để so sánh các ký hiệu trùng nhau giữa các mảng (vd: <code>ACS</code> bên ICT/ELV là kiểm soát truy cập, bên Cơ là điều hòa không khí).</div>
+      </div>
     </section>
   </main>
 </div>
@@ -3463,6 +4088,7 @@ const I18N = {
     brand_title: 'ICT Document Tracker',
     nav_documents: 'Documents',
     nav_analysis: 'Analysis',
+    nav_glossary: 'Glossary',
     tip_sync_pill: 'Click to view workbook status & data check',
     tip_reload_excel: 'Reload Excel now',
     sync_pop_title: 'Workbook Status',
@@ -3603,6 +4229,7 @@ const I18N = {
     brand_title: 'Theo dõi Hồ sơ ICT',
     nav_documents: 'Hồ sơ',
     nav_analysis: 'Phân tích',
+    nav_glossary: 'Thuật ngữ',
     tip_sync_pill: 'Bấm xem trạng thái file Excel & kiểm tra dữ liệu',
     tip_reload_excel: 'Tải lại file Excel ngay',
     sync_pop_title: 'Trạng thái file Excel',
@@ -3743,6 +4370,7 @@ const I18N = {
     brand_title: 'ICT 文書管理',
     nav_documents: '文書一覧',
     nav_analysis: '分析',
+    nav_glossary: '用語集',
     tip_sync_pill: 'クリックしてExcelの同期状況とデータチェックを表示',
     tip_reload_excel: 'Excelを今すぐ再読み込み',
     sync_pop_title: 'Excelファイル状況',
@@ -3909,6 +4537,8 @@ function applyTheme(theme, persist = true) {
   updateThemeToggleUI();
   if (activePage === 'analysis' && DATA.length) {
     renderAnalysis(filtered());
+  } else if (activePage === 'glossary' && typeof renderGlossary === 'function') {
+    renderGlossary();
   }
 }
 function toggleTheme() {
@@ -5728,6 +6358,10 @@ document.addEventListener('keydown', e => {
     if (document.getElementById('analysisDrillOverlay').classList.contains('show')) { closeAnalysisDrill(); return; }
     closeSyncPopover();
     closeAllMultiFilters();
+    if (activePage === 'glossary') {
+      const gs = document.getElementById('glossarySearch');
+      if (gs && (document.activeElement === gs || gs.value)) clearGlossarySearch();
+    }
     return;
   }
   if (modalOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
@@ -5742,7 +6376,7 @@ document.addEventListener('keydown', e => {
     const tag = (document.activeElement?.tagName || '').toLowerCase();
     if (tag !== 'input' && tag !== 'textarea' && !modalOpen) {
       e.preventDefault();
-      const searchEl = document.getElementById('search');
+      const searchEl = document.getElementById(activePage === 'glossary' ? 'glossarySearch' : 'search');
       if (searchEl) { searchEl.focus(); searchEl.select(); }
     }
   }
@@ -5756,8 +6390,12 @@ let resizeTimer = null;
 
 function switchPage(page) {
   if (window.hideLtiaTooltip) window.hideLtiaTooltip();
-  activePage = page === 'analysis' ? 'analysis' : 'documents';
+  closeSyncPopover();
+  closeAllMultiFilters();
+  activePage = page === 'analysis' ? 'analysis' : page === 'glossary' ? 'glossary' : 'documents';
   const docs = activePage === 'documents';
+  const analysis = activePage === 'analysis';
+  const glossary = activePage === 'glossary';
   if (analysisRenderRaf) {
     cancelAnimationFrame(analysisRenderRaf);
     analysisRenderRaf = 0;
@@ -5766,15 +6404,20 @@ function switchPage(page) {
     clearTimeout(resizeTimer);
     resizeTimer = null;
   }
-  if (docs) destroyAllAnalysisCharts();
+  if (!analysis) destroyAllAnalysisCharts();
   document.body.classList.toggle('view-documents', docs);
-  document.body.classList.toggle('view-analysis', !docs);
+  document.body.classList.toggle('view-analysis', analysis);
+  document.body.classList.toggle('view-glossary', glossary);
   document.getElementById('documentsPage').classList.toggle('active', docs);
-  document.getElementById('analysisPage').classList.toggle('active', !docs);
+  document.getElementById('analysisPage').classList.toggle('active', analysis);
+  const gPage = document.getElementById('glossaryPage');
+  if (gPage) gPage.classList.toggle('active', glossary);
   document.querySelectorAll('.primary-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === activePage));
   const freezeBtn = document.getElementById('freezeBtn');
   if (freezeBtn) freezeBtn.style.display = docs ? '' : 'none';
-  if (!docs && DATA.length) {
+  if (glossary) {
+    renderGlossary();
+  } else if (analysis && DATA.length) {
     analysisRenderRaf = requestAnimationFrame(() => {
       analysisRenderRaf = 0;
       if (activePage === 'analysis') renderAnalysis(filtered());
@@ -7166,6 +7809,310 @@ async function reloadPublishedData(force = false) {
     ));
     console.error(err);
   }
+}
+
+
+/* =========================================================
+   STANDALONE AIRPORT GLOSSARY (EN + VI, INDEPENDENT OF EXCEL)
+   ========================================================= */
+const GLOSSARY_CATEGORIES = [{"id":"ict","label":"ICT & Hành khách","short":"ICT","desc":"Công nghệ thông tin, tích hợp trung tâm, xử lý hành khách & điều hành sân bay","dotLight":"#2754c5","dotDark":"#bd93f9"},{"id":"elv","label":"ELV & PCCC","short":"ELV & PCCC","desc":"Điện nhẹ, an ninh giám sát, liên lạc, BMS và hệ thống báo cháy – chữa cháy","dotLight":"#6b46c1","dotDark":"#ff79c6"},{"id":"te","label":"TE – Thiết bị nhà ga","short":"TE","desc":"Thiết bị đặc chủng nhà ga (Terminal Equipment), hành lý, soi chiếu & sân đỗ","dotLight":"#0f766e","dotDark":"#8be9fd"},{"id":"ele","label":"Điện (ELE)","short":"Điện","desc":"Hệ thống điện trung/hạ thế, chiếu sáng, tiếp địa, chống sét & máng cáp","dotLight":"#b77209","dotDark":"#ffb86c"},{"id":"mec","label":"Cơ (MEC / HVAC)","short":"Cơ","desc":"Điều hòa không khí, thông gió, cấp thoát nước & đường ống cơ điện","dotLight":"#1e8259","dotDark":"#50fa7b"},{"id":"dwg","label":"Bản vẽ & BIM","short":"Bản vẽ","desc":"Ký hiệu loại bản vẽ, mặt bằng, sơ đồ, cao độ và mô hình BIM","dotLight":"#475569","dotDark":"#9aa5ce"},{"id":"doc","label":"Hồ sơ & Dự án","short":"Hồ sơ","desc":"Mã trình duyệt LTIA (RFA/RFI), trạng thái phê duyệt, QA/QC, T&C và hợp đồng","dotLight":"#c23f36","dotDark":"#ff5555"},{"id":"air","label":"Khu bay & Chung","short":"Khu bay & Chung","desc":"Airside, đèn sân bay (AGL), CNS/ATM, khai thác bay, mã cảng & tổ chức hàng không","dotLight":"#0369a1","dotDark":"#f1fa8c"}];
+const GLOSSARY_TERMS = [{"a":"ICT","en":"Information and Communication Technology","vi":"Công nghệ thông tin và truyền thông","c":"ict","n":"Nhóm hệ thống hạ tầng mạng, dữ liệu, tích hợp và phần mềm điều hành sân bay."},{"a":"70010","en":"General Requirements","vi":"Yêu cầu chung","c":"ict","d":"70010","n":"Mục tiêu chuẩn chung khối ICT tại LTIA."},{"a":"MSI","en":"Master System Integration","vi":"Hệ thống tích hợp trung tâm","c":"ict","d":"70020","n":"Kết nối và đồng bộ dữ liệu giữa các hệ thống ICT, ELV và TE."},{"a":"PPS","en":"Passenger Processing System","vi":"Hệ thống xử lý hành khách","c":"ict","d":"71000","n":"Tiểu mục bao gồm AODB, AMS, FIDS, CUPPS, CUSS, RMS, BRS, LDCS, PTS."},{"a":"AODB","en":"Airport Operational Data Base","vi":"Cơ sở dữ liệu hoạt động sân bay","c":"ict","d":"71010","al":["AOBD"],"n":"Kho dữ liệu trung tâm điều phối lịch bay, nguồn lực và vận hành theo thời gian thực (hay gõ nhầm: AOBD)."},{"a":"AMS","en":"Airport Management System","vi":"Hệ thống quản lý sân bay","c":"ict","d":"71020"},{"a":"FIDS","en":"Flight Information Display System","vi":"Hệ thống hiển thị thông tin bay","c":"ict","d":"71030","al":["FID"],"n":"Màn hình hiển thị lịch bay đi/đến, cửa khởi hành, băng chuyền hành lý (một số dự án viết FID)."},{"a":"CUPPS","en":"Common Use Passenger Processing System","vi":"Hệ thống xử lý hành khách dùng chung","c":"ict","d":"71050","al":["CUTE","CUT"],"n":"Chuẩn IATA thay thế CUTE (Common Use Terminal Equipment), cho phép nhiều hãng bay dùng chung quầy check-in và cửa ra tàu bay."},{"a":"CUTE","en":"Common Use Terminal Equipment","vi":"Thiết bị nhà ga dùng chung (thế hệ trước CUPPS)","c":"ict","al":["CUT"],"n":"File tham khảo DN-T2E/TSN ký hiệu CUT; hiện nay chuẩn mới là CUPPS."},{"a":"CUSS","en":"Common Use Self Service","vi":"Hệ thống làm thủ tục hành khách tự phục vụ","c":"ict","d":"71060","n":"Kiosk tự check-in, chọn chỗ và in thẻ lên tàu bay dùng chung nhiều hãng."},{"a":"RMS","en":"Resource Management System","vi":"Hệ thống quản lý nguồn lực","c":"ict","d":"71070","n":"Phân bổ vị trí đỗ tàu bay, cầu hành khách, cửa ra, quầy check-in và băng chuyền."},{"a":"BRS","en":"Baggage Reconciliation System","vi":"Hệ thống đối chiếu hành lý","c":"ict","d":"71080","n":"Đảm bảo mỗi kiện hành lý chất lên máy bay đều khớp với hành khách đã lên tàu."},{"a":"LDCS","en":"Local Departure Control System","vi":"Hệ thống làm thủ tục hành khách cục bộ","c":"ict","d":"71090","n":"Hệ thống dự phòng/nội bộ hỗ trợ làm thủ tục khởi hành khi mất kết nối mạng hãng bay."},{"a":"DCS","en":"Departure Control System","vi":"Hệ thống kiểm soát khởi hành","c":"ict","n":"Hệ thống của hãng hàng không quản lý check-in, lên tàu và cân bằng tải."},{"a":"PTS","en":"Passenger Tracking System","vi":"Hệ thống theo dõi hành khách","c":"ict","d":"71100","n":"Đo lường lưu lượng, thời gian chờ và luồng di chuyển hành khách trong nhà ga."},{"a":"TOLL","en":"Toll Collection System","vi":"Hệ thống thu phí","c":"ict","d":"71110","al":["TMS"],"n":"Thu phí xe ra vào khu vực sân bay (file dự án khác thường ký hiệu TMS)."},{"a":"TMS","en":"Toll Management System","vi":"Hệ thống quản lý thu phí","c":"ict","al":["TOLL"],"n":"Ký hiệu trong file tham khảo DN-T2E / TSN; tương đương TOLL."},{"a":"DNE","en":"Data Communication Network","vi":"Thiết bị mạng truyền thông dữ liệu","c":"ict","d":"72020","n":"Switch, router, firewall tạo hạ tầng mạng LAN/WAN cho nhà ga."},{"a":"WDNE","en":"Wireless Data Network Equipment","vi":"Thiết bị mạng dữ liệu không dây","c":"ict","d":"72030","al":["WIF","WLAN","WIFI"],"n":"Hệ thống Access Point Wi-Fi nội bộ và công cộng."},{"a":"WIF","en":"Wireless Local Area Network (Wi-Fi)","vi":"Mạng cục bộ không dây","c":"ict","al":["WLAN","WDNE"],"n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"DCH","en":"Data Communication Hardware","vi":"Phần cứng giao tiếp dữ liệu","c":"ict","d":"72040","n":"Máy chủ, thiết bị lưu trữ và tủ rack phần cứng trung tâm dữ liệu."},{"a":"IB","en":"Information Broker","vi":"Hệ thống mạch thông tin","c":"ict","d":"72050","n":"Lớp trung gian trao đổi bản tin chuẩn hóa giữa các ứng dụng sân bay."},{"a":"ESB","en":"Enterprise Service Bus","vi":"Công nghệ dịch vụ tích hợp","c":"ict","d":"72060","n":"Nền tảng trục dịch vụ tích hợp dữ liệu doanh nghiệp/sân bay."},{"a":"SMART PARKING","en":"Smart Parking System","vi":"Hệ thống bãi đỗ thông minh","c":"ict","d":"72190","al":["PMS","PGS"],"n":"Quản lý xe ra vào, nhận diện biển số (LPR/ANPR) và dẫn đường chỗ trống."},{"a":"IMM","en":"Immigration System","vi":"Hệ thống Công an cửa khẩu","c":"ict","n":"Hạ tầng CNTT và thiết bị phục vụ kiểm soát xuất nhập cảnh."},{"a":"A-CDM","en":"Airport Collaborative Decision-Making","vi":"Phối hợp ra quyết định tại cảng hàng không","c":"ict","al":["ACDM"],"n":"Chia sẻ mốc thời gian thực giữa cảng, hãng bay, phục vụ mặt đất và ATC."},{"a":"APOC","en":"Airport Operations Control Center","vi":"Trung tâm điều hành khai thác sân bay","c":"ict","al":["AOCC","OCC"],"n":"Đầu mối chỉ huy tập trung toàn bộ hoạt động khai thác, an ninh, kỹ thuật."},{"a":"BIDS","en":"Baggage Information Display System","vi":"Hệ thống hiển thị thông tin hành lý","c":"ict","n":"Màn hình hiển thị tại khu vực đảo nhận hành lý và khu phân loại."},{"a":"GIDS","en":"Gate Information Display System","vi":"Hệ thống hiển thị thông tin cửa khởi hành","c":"ict","n":"Màn hình thông báo chuyến bay và trạng thái boarding ngay tại cửa (gate)."},{"a":"RIDS","en":"Ramp Information Display System","vi":"Hệ thống hiển thị thông tin sân đỗ","c":"ict","n":"Màn hình ngoài sân đỗ phục vụ đội ngũ phục vụ mặt đất."},{"a":"PIDS","en":"Passenger Information Display System","vi":"Hệ thống hiển thị thông tin hành khách","c":"ict","n":"Màn hình chỉ dẫn tổng hợp cho hành khách (lưu ý: trong an ninh hàng rào PIDS là Perimeter Intrusion Detection System)."},{"a":"PIDS","en":"Perimeter Intrusion Detection System","vi":"Hệ thống phát hiện xâm nhập vành đai","c":"elv","n":"Cảm biến/cáp quang/radar giám sát hàng rào an ninh khu bay."},{"a":"TAM","en":"Total Airport Management","vi":"Quản lý sân bay tổng thể","c":"ict","n":"Mô hình điều hành tích hợp Airside – Terminal – Landside theo hiệu suất."},{"a":"AFTN","en":"Aeronautical Fixed Telecommunication Network","vi":"Mạng viễn thông cố định hàng không","c":"ict","n":"Mạng truyền điện văn hàng không (kế hoạch bay, NOTAM, khí tượng)."},{"a":"SITA","en":"Société Internationale de Télécommunications Aéronautiques","vi":"Mạng lưới viễn thông & CNTT hàng không quốc tế","c":"ict","n":"Tổ chức cung cấp chuẩn mạng/nhắn tin và phần mềm hàng không toàn cầu."},{"a":"MPLS","en":"Multiprotocol Label Switching","vi":"Chuyển mạch nhãn đa giao thức","c":"ict"},{"a":"VLAN","en":"Virtual Local Area Network","vi":"Mạng cục bộ ảo","c":"ict"},{"a":"PoE","en":"Power over Ethernet","vi":"Cấp nguồn qua cáp mạng Ethernet","c":"ict","n":"Thường cấp nguồn cho camera CCTV, Wi-Fi AP, điện thoại IP."},{"a":"DC","en":"Data Center","vi":"Trung tâm dữ liệu","c":"ict","n":"Phòng máy chủ chính (lưu ý: trong hồ sơ dự án DC còn là Document Controller)."},{"a":"MDF","en":"Main Distribution Frame","vi":"Giá phân phối cáp chính","c":"ict","n":"Điểm tập trung cáp trục mạng/thoại chính (trong PCCC/HVAC còn dùng cho phòng/van tùy dự án)."},{"a":"IDF","en":"Intermediate Distribution Frame","vi":"Giá phân phối cáp trung gian","c":"ict","n":"Tủ mạng tầng kết nối từ MDF/TER ra các thiết bị đầu cuối."},{"a":"TER","en":"Telecommunication Equipment Room","vi":"Phòng thiết bị viễn thông","c":"ict","al":["TR","MER","CER"],"n":"Tương đương phòng 72011; TR = Telecom Room, CER = Communication Equipment Room."},{"a":"ODF","en":"Optical Distribution Frame","vi":"Hộp/giá phối quang","c":"ict","n":"Điểm hàn nối và quản lý đầu cuối cáp quang trong tủ rack."},{"a":"SIEM","en":"Security Information and Event Management","vi":"Quản lý thông tin và sự kiện an ninh mạng","c":"ict"},{"a":"SOC","en":"Security Operations Center","vi":"Trung tâm điều hành an ninh (mạng / vật lý)","c":"ict","n":"Trung tâm giám sát sự cố an ninh mạng hoặc phòng điều khiển an ninh tập trung."},{"a":"ANPR","en":"Automatic Number Plate Recognition","vi":"Nhận diện biển số xe tự động","c":"ict","al":["LPR"],"n":"Dùng trong hệ thống Smart Parking, thu phí TOLL và kiểm soát cổng."},{"a":"RFID","en":"Radio Frequency Identification","vi":"Nhận dạng bằng sóng vô tuyến","c":"ict","n":"Dùng trong thẻ hành lý thông minh, khay BHS/ICS và thẻ kiểm soát ra vào."},{"a":"ELV","en":"Extra Low Voltage System & Communication","vi":"Hệ thống điện nhẹ và truyền thông","c":"elv","d":"72000"},{"a":"SCS","en":"Structured Cabling System","vi":"Hệ thống cáp cấu trúc","c":"elv","d":"72010","al":["SCN"],"n":"Tương đương SCN (Structured Cabling Network) trong cùng mục 72010."},{"a":"SCN","en":"Structured Cabling Network","vi":"Mạng cáp cấu trúc","c":"elv","d":"72010","al":["SCS"],"n":"Ký hiệu trong cả LTIA (72010) và file tham khảo DN-T2E / TSN."},{"a":"72011","en":"Communication Equipment Room Fittings","vi":"Phòng thiết bị truyền thông","c":"elv","d":"72011","n":"Sàn nâng, giá đỡ cáp, tiếp địa và trang bị phụ trợ phòng viễn thông."},{"a":"CMS","en":"Cable Management System","vi":"Hệ thống quản lý cáp","c":"elv","d":"72070"},{"a":"MCS","en":"Master Clock System","vi":"Hệ thống đồng hồ chủ","c":"elv","d":"72080","n":"Đồng bộ thời gian chính xác (NTP/PTP) cho đồng hồ hiển thị và toàn bộ hệ thống."},{"a":"ToIP","en":"Telephone Over IP","vi":"Hệ thống điện thoại qua IP","c":"elv","d":"72090","al":["VOIP","IPBX"],"n":"Hệ thống tổng đài và điện thoại nội bộ chạy trên nền IP."},{"a":"TEL","en":"Cat3 Telephone & Fax System","vi":"Hệ thống điện thoại & fax","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"PMR","en":"Professional Mobile Radio","vi":"Hệ thống bộ đàm","c":"elv","d":"72100","al":["TETRA","DMR"],"n":"Liên lạc vô tuyến chuyên dụng cho vận hành, an ninh, PCCC sân bay."},{"a":"TETRA","en":"Terrestrial Trunked Radio","vi":"Hệ thống vô tuyến trung kế mặt đất","c":"elv","n":"Chuẩn bộ đàm số chuyên dụng phổ biến tại các sân bay quốc tế."},{"a":"IPTV","en":"IP Television","vi":"Hệ thống truyền hình qua IP","c":"elv","d":"72110","al":["TVS","MATV","SMATV"]},{"a":"TVS","en":"CATV / Television System Layout","vi":"Hệ thống truyền hình cáp / mặt bằng điểm TV","c":"elv","al":["CATV"],"n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"CCTV","en":"Closed Circuit Television","vi":"Hệ thống camera giám sát","c":"elv","d":"72120","al":["CTV","VSS"]},{"a":"CTV","en":"CCTV System","vi":"Hệ thống camera giám sát (ký hiệu rút gọn)","c":"elv","al":["CCTV"],"n":"Ký hiệu trong file tham khảo DN-T2E / TSN."},{"a":"CTV-EXT","en":"External CCTV Layout","vi":"Mặt bằng camera giám sát ngoài nhà","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"BCT","en":"Baggage CCTV System","vi":"Hệ thống camera giám sát khu vực hành lý","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"VMS","en":"Video Management System","vi":"Phần mềm quản lý hình ảnh camera","c":"elv","n":"Quản lý ghi hình, xem lại, phân tích AI và lưu trữ cho hệ thống CCTV."},{"a":"NVR","en":"Network Video Recorder","vi":"Đầu ghi hình mạng (camera IP)","c":"elv"},{"a":"ACS","en":"Access Control System","vi":"Hệ thống kiểm soát truy cập","c":"elv","d":"72130","al":["SAC","SACS"],"n":"Kiểm soát cửa bằng thẻ từ, vân tay, khuôn mặt. Tránh nhầm với ACS bên Cơ (Air Conditioning System)."},{"a":"SAC","en":"Security Access Control","vi":"Kiểm soát ra vào an ninh","c":"elv","al":["ACS","SACS"],"n":"Ký hiệu trong file tham khảo DN-T2E / TSN; tương đương ACS."},{"a":"BMS","en":"High Level Building Management System","vi":"Hệ thống quản lý tòa nhà mức cao","c":"elv","d":"72140","al":["HBMS"],"n":"Giám sát và điều khiển tập trung HVAC, điện, chiếu sáng, thang máy, PCCC."},{"a":"HBMS","en":"High Level Building Management System","vi":"Hệ thống quản lý tòa nhà mức cao","c":"elv","d":"72140","al":["BMS"],"n":"Lớp điều khiển cấp cao kết nối từ các LBMS/DDC."},{"a":"LBMS","en":"Local Building Management System","vi":"Hệ thống quản lý tòa nhà mức thấp","c":"elv","d":"54000","n":"Hệ thống BMS cục bộ/nhánh bên gói cơ điện kết nối lên HBMS."},{"a":"DDC","en":"Direct Digital Control","vi":"Bộ điều khiển số trực tiếp","c":"elv","n":"Bộ điều khiển trường (field controller) trong hệ thống BMS/HVAC."},{"a":"SCADA","en":"Supervisory Control & Data Acquisition","vi":"Hệ thống điều khiển giám sát & thu thập dữ liệu","c":"elv","n":"Thường dùng giám sát hệ thống điện, BHS, cấp nhiên liệu hoặc tiện ích trung tâm."},{"a":"PAS","en":"Public Address System","vi":"Hệ thống phát thanh công cộng","c":"elv","d":"72150","al":["PA","PAGA"],"n":"Thông báo chuyến bay, nhạc nền và phát thanh sơ tán khẩn cấp."},{"a":"PAGA","en":"Public Address & General Alarm","vi":"Hệ thống phát thanh & báo động chung","c":"elv","al":["PA/VA","PAS"]},{"a":"FAS","en":"Fire Alarm System","vi":"Hệ thống báo cháy","c":"elv","d":"72160","al":["FADS"],"n":"Báo cháy & phát hiện cháy tự động (Fire Alarm & Detection System)."},{"a":"FAE","en":"Fire Alarm Exposed Layout","vi":"Mặt bằng báo cháy lắp nổi (dưới trần)","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"FAC","en":"Fire Alarm Concealed Layout","vi":"Mặt bằng báo cháy lắp âm trần","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E. Tránh nhầm với FAC trong hợp đồng (Final Acceptance Certificate)."},{"a":"FAD","en":"Fire Alarm Under Duct Layout","vi":"Mặt bằng báo cháy dưới ống gió","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"FACP","en":"Fire Alarm Control Panel","vi":"Tủ trung tâm báo cháy","c":"elv"},{"a":"MCP","en":"Manual Call Point","vi":"Nút nhấn báo cháy khẩn cấp","c":"elv","al":["BG"]},{"a":"VESDA","en":"Very Early Smoke Detection Apparatus","vi":"Hệ thống phát hiện khói sớm (hút khí)","c":"elv","al":["ASD"],"n":"Thường lắp tại phòng server/DC, phòng TER và không gian trần cao."},{"a":"VW","en":"Video Wall","vi":"Màn hình ghép","c":"elv","d":"72170","n":"Hệ thống màn hình ghép khổ lớn tại phòng APOC/SOC/điều khiển."},{"a":"MH","en":"Media Hardware","vi":"Phần cứng truyền thông","c":"elv","d":"72180","n":"Thiết bị hiển thị, phát nội dung đa phương tiện và bảng điện tử."},{"a":"SVP","en":"Automatic Smoke Extraction & Ventilation Panel","vi":"Hệ thống cửa sổ cấp gió và thoát khói tự động","c":"elv","n":"Tủ điều khiển và cơ cấu đóng mở cửa gió/thoát khói liên động báo cháy."},{"a":"DAS","en":"Distributed Antenna System","vi":"Hệ thống ăng-ten phân tán (phủ sóng di động IBS)","c":"elv","al":["IBS"],"n":"Khuếch đại phủ sóng 4G/5G/vô tuyến bên trong nhà ga và tầng hầm."},{"a":"EVCS","en":"Two-Way Emergency Voice Communication System","vi":"Hệ thống liên lạc thoại khẩn cấp hai chiều","c":"elv","al":["EVC"],"n":"Điện thoại trực cháy/cứu nạn tại buồng thang, khu lánh nạn (Refuge Area)."},{"a":"FSS","en":"Fire Suppression System","vi":"Hệ thống chữa cháy (khí / đặc biệt)","c":"elv","n":"Thường dùng chữa cháy khí sạch (FM-200, Novec 1230, IG-541) cho phòng điện/IT."},{"a":"FPS","en":"Fire Protection System","vi":"Hệ thống phòng cháy chữa cháy tổng thể","c":"elv","n":"Bao gồm báo cháy, chữa cháy sprinkler, họng nước và chữa cháy khí."},{"a":"FSP","en":"Automatic Fire Sprinkler System","vi":"Hệ thống chữa cháy sprinkler tự động","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"EFH","en":"External Fire Hydrant System","vi":"Hệ thống trụ chữa cháy ngoài nhà","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"IFH","en":"Internal Fire Hydrant System","vi":"Hệ thống họng nước chữa cháy trong nhà","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"ESC","en":"Engineering Smoke Control System","vi":"Hệ thống kiểm soát và hút khói","c":"elv","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"IBMS","en":"Integrated Building Management System","vi":"Hệ thống quản lý tòa nhà tích hợp","c":"elv","al":["BMS"]},{"a":"TE","en":"Terminal Equipment","vi":"Thiết bị nhà ga","c":"te","n":"Mảng thiết bị cơ khí & đặc chủng nhà ga (BHS, PBB, VDGS, SSE, thang máy/cuốn, PCA, FEGP…)."},{"a":"APS","en":"Airport Special System","vi":"Hệ thống đặc chủng sân bay","c":"te","n":"Ký hiệu nhóm ngành trong file tham khảo DN-T2E (gom TE & ICT sân bay)."},{"a":"BHS","en":"Baggage Handling System","vi":"Hệ thống băng chuyền hành lý","c":"te","n":"Băng tải, máy phân loại, băng chuyền nhận hành lý và điều khiển hành lý ký gửi."},{"a":"HBS","en":"Hold Baggage Screening","vi":"Hệ thống soi chiếu hành lý ký gửi","c":"te","n":"Soi chiếu đa cấp (Level 1–5) tích hợp trên tuyến băng chuyền BHS."},{"a":"EDS","en":"Explosive Detection System","vi":"Hệ thống phát hiện chất nổ (máy soi CT)","c":"te","n":"Máy soi chiếu tự động (thường chuẩn ECAC Std 3) kiểm tra hành lý ký gửi/xách tay."},{"a":"ETD","en":"Explosive Trace Detection","vi":"Thiết bị phát hiện dấu vết chất nổ","c":"te","n":"Quẹt mẫu kiểm tra vi lượng chất nổ. Tránh nhầm với ETD trong khai thác bay (giờ khởi hành dự kiến)."},{"a":"SSE","en":"Security Screening Equipment","vi":"Thiết bị soi chiếu an ninh (máy X-Ray…)","c":"te","al":["X-RAY","XRAY"],"n":"Bao gồm máy soi X-Ray, cổng từ, ATRS, ETD, máy quét cơ thể (body scanner)."},{"a":"ATRS","en":"Automatic Tray Return System","vi":"Hệ thống thu hồi khay soi chiếu tự động","c":"te","n":"Băng chuyền hoàn trả khay rỗng và tách khay nghi vấn tại làn kiểm tra an ninh."},{"a":"WTMD","en":"Walk-Through Metal Detector","vi":"Cổng từ phát hiện kim loại","c":"te"},{"a":"HHMD","en":"Hand-Held Metal Detector","vi":"Máy dò kim loại cầm tay","c":"te"},{"a":"AIT","en":"Advanced Imaging Technology (Body Scanner)","vi":"Máy quét an ninh toàn thân","c":"te","al":["SEC-SCAN"],"n":"Cổng quét sóng milimet phát hiện vật thể kim loại và phi kim trên người."},{"a":"PBB","en":"Passenger Boarding Bridge","vi":"Cầu hành khách (ống lồng)","c":"te","n":"Cầu dẫn cơ động nối từ cửa nhà ga trực tiếp tới cửa tàu bay."},{"a":"VDGS","en":"Visual Docking Guidance System","vi":"Hệ thống dẫn đỗ tàu bay trực quan","c":"te","al":["A-VDGS","AVDGS"],"n":"Cảm biến laser/camera + bảng LED hướng dẫn phi công dừng đúng vạch vị trí đỗ."},{"a":"PCA","en":"Pre-Conditioned Air","vi":"Hệ thống cấp khí điều hòa cho tàu bay đỗ","c":"te","al":["PCAIR"],"n":"Cấp khí mát/ấm vào khoang tàu bay tại sân đỗ (thường gắn dưới cầu PBB) để tắt APU."},{"a":"FEGP","en":"Fixed Electrical Ground Power (400Hz)","vi":"Hệ thống cấp nguồn điện mặt đất cố định 400Hz","c":"te","al":["400HZ","FGP"],"n":"Cấp nguồn 115/200V – 400Hz cố định cho tàu bay tại vị trí đỗ."},{"a":"GPU","en":"Ground Power Unit","vi":"Thiết bị/xe cấp nguồn điện mặt đất","c":"te","n":"Nguồn cấp điện di động hoặc cố định cho tàu bay khi tắt động cơ."},{"a":"ABD","en":"Auto Baggage Drop / Auto Boarding Gate","vi":"Gửi hành lý tự động & cửa lên tàu tự động","c":"te","al":["SBD","SBG"],"n":"Trong file DN-T2E gom chung Auto Boarding Gate, Auto Baggage Drop & Self-Boarding Gate."},{"a":"SBD","en":"Self-Bag Drop","vi":"Quầy tự gửi hành lý ký gửi","c":"te","al":["ABD","BDO"],"n":"Hành khách tự cân, gắn thẻ và đưa hành lý vào băng chuyền."},{"a":"AGAC","en":"Automated Gate Access Control","vi":"Hệ thống cửa truy cập tự động","c":"te","d":"70100","al":["EGATE","E-GATE"],"n":"Cổng điện tử tự động (eGate) kiểm soát boarding pass/sinh trắc học."},{"a":"ABC","en":"Automated Border Control","vi":"Cổng kiểm soát xuất nhập cảnh tự động","c":"te","al":["AUTOGATE"],"n":"eGate đọc hộ chiếu điện tử và nhận diện khuôn mặt tại khu vực xuất nhập cảnh."},{"a":"EBS","en":"Early Bag Storage","vi":"Kho lưu trữ hành lý gửi sớm","c":"te","n":"Hệ thống giá/băng chuyền tự động giữ hành lý ký gửi sớm trước khi mở chuyến."},{"a":"ICS","en":"Individual Carrier System","vi":"Hệ thống vận chuyển hành lý bằng khay đơn","c":"te","n":"Mỗi kiện hành lý nằm trong 1 khay/tote gắn RFID chạy tốc độ cao trong BHS."},{"a":"OOG","en":"Out-of-Gauge Baggage","vi":"Hành lý quá khổ / quá cỡ","c":"te","al":["OSB"],"n":"Hành lý kích thước lớn hoặc dị dạng không đi được băng chuyền BHS thường."},{"a":"VSU","en":"Vertical Sorting Unit","vi":"Bộ phân loại hành lý đứng","c":"te","n":"Thiết bị chuyển hướng/tách hành lý theo phương đứng trong BHS."},{"a":"ATR","en":"Automatic Tag Reader","vi":"Đầu đọc thẻ hành lý tự động","c":"te","n":"Cổng quét mã vạch/RFID đa hướng gắn trên băng chuyền BHS."},{"a":"MES","en":"Manual Encoding Station","vi":"Trạm nhập mã hành lý thủ công","c":"te","n":"Xử lý các kiện hành lý không đọc được thẻ bởi ATR."},{"a":"BSM","en":"Baggage Source Message","vi":"Bản tin nguồn dữ liệu hành lý (chuẩn IATA)","c":"te","n":"Truyền thông tin hành lý từ DCS/hãng bay sang BHS và BRS."},{"a":"BPM","en":"Baggage Processed Message","vi":"Bản tin trạng thái xử lý hành lý (chuẩn IATA)","c":"te"},{"a":"BTS","en":"Building Transportation System","vi":"Hệ thống giao thông đứng trong tòa nhà","c":"te","al":["VT","VTS"],"n":"Thang máy, thang cuốn và băng chuyền đi bộ (moving walkway / travelator)."},{"a":"FHS","en":"Fuel Hydrant System","vi":"Hệ thống cấp nhiên liệu ngầm sân đỗ","c":"te","n":"Đường ống ngầm dẫn nhiên liệu hàng không trực tiếp tới từng hố van sân đỗ."},{"a":"GSE","en":"Ground Support Equipment","vi":"Trang thiết bị phục vụ mặt đất","c":"te","n":"Xe kéo đẩy tàu bay, xe băng chuyền, xe thang, xe suất ăn, xe chở hành lý."},{"a":"OSS","en":"One-Stop Security","vi":"Kiểm tra an ninh một lần (khách nối chuyến)","c":"te"},{"a":"MU","en":"Make-Up Carousel / Lateral","vi":"Đảo tập kết hành lý đi","c":"te","n":"Khu vực công nhân bốc xếp hành lý đi vào thùng ULD/xe kéo."},{"a":"ULD","en":"Unit Load Device","vi":"Thùng/mâm chứa hành lý & hàng hóa hàng không","c":"te"},{"a":"ELE","en":"Electrical System","vi":"Hệ thống điện","c":"ele"},{"a":"MVS","en":"Medium Voltage Distribution System","vi":"Hệ thống phân phối điện trung thế","c":"ele","al":["MV"],"n":"Thường cấp điện áp 22kV/35kV (file DN-T2E/TSN). Tránh nhầm với MVS bên Cơ (thông gió cơ khí)."},{"a":"LVS","en":"Low Voltage Distribution System","vi":"Hệ thống phân phối điện hạ thế","c":"ele","al":["LV"],"n":"Phân phối điện 400/230V trong nhà ga và nhà kỹ thuật."},{"a":"MSG","en":"Medium Voltage Distribution Schematic Diagram","vi":"Sơ đồ nguyên lý phân phối điện trung thế","c":"ele","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"MSB","en":"Main Distribution Switchboard","vi":"Tủ điện phân phối tổng","c":"ele","al":["MDB"],"n":"Tủ tổng hạ thế nhận nguồn từ máy biến áp/máy phát (tương đương MDB)."},{"a":"SSB","en":"Sub-Main Distribution Switchboard","vi":"Tủ điện phân phối nhánh chính / tầng","c":"ele","al":["SMDB"]},{"a":"FDB","en":"Final Distribution Board","vi":"Tủ điện phân phối nhánh cuối","c":"ele","al":["DB"]},{"a":"MCC","en":"Motor Control Center","vi":"Tủ điều khiển động cơ","c":"ele","n":"Thường cấp và điều khiển bơm, quạt HVAC, chiller."},{"a":"RMU","en":"Ring Main Unit","vi":"Tủ hợp bộ mạch vòng trung thế","c":"ele"},{"a":"PIT","en":"Power Installation, Isolator & Termination","vi":"Lắp đặt nguồn động lực, công tắc cách ly & đấu nối","c":"ele","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"PIT-EXT","en":"External Power Installation, Isolator & Termination","vi":"Nguồn động lực & cách ly ngoài nhà","c":"ele","al":["EXT_PIT"],"n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"POW","en":"Power Points","vi":"Hệ thống ổ cắm điện","c":"ele","n":"Ký hiệu bản vẽ mặt bằng ổ cắm."},{"a":"LTG","en":"Lighting System","vi":"Hệ thống chiếu sáng","c":"ele"},{"a":"LTG-EXT","en":"External Lighting","vi":"Chiếu sáng ngoài nhà","c":"ele"},{"a":"LTG-EDW","en":"Elevated Driveway Lighting","vi":"Chiếu sáng cầu cạn / đường trên cao","c":"ele","al":["EDW_LTG"],"n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"BLG","en":"Baggage Belt Lighting","vi":"Chiếu sáng khu vực băng chuyền hành lý","c":"ele","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"ETH","en":"Earthing / Grounding System","vi":"Hệ thống tiếp địa","c":"ele","al":["GND"]},{"a":"LPS","en":"Lightning Protection System","vi":"Hệ thống chống sét","c":"ele"},{"a":"SPD","en":"Surge Protection Device","vi":"Thiết bị chống sét lan truyền","c":"ele"},{"a":"CAB","en":"Cable Support System","vi":"Hệ thống thang máng cáp & giá đỡ cáp","c":"ele","al":["CT","CC"]},{"a":"CAB-EXT","en":"External Cable Routing","vi":"Tuyến cáp ngoài nhà","c":"ele","al":["EXT_CAB"],"n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"UFT","en":"Underfloor Trunking","vi":"Hệ thống máng cáp âm sàn","c":"ele","n":"Rất phổ biến tại khu quầy check-in, phòng chờ và văn phòng."},{"a":"UPS","en":"Uninterruptible Power Supply","vi":"Bộ lưu điện liên tục","c":"ele","n":"Bảo vệ nguồn không gián đoạn cho hệ thống ICT, an ninh, PCCC và đèn khu bay."},{"a":"ATS","en":"Automatic Transfer Switch","vi":"Bộ chuyển nguồn tự động","c":"ele","n":"Tự động chuyển giữa nguồn điện lưới và máy phát dự phòng (DG)."},{"a":"DG","en":"Diesel Generator","vi":"Máy phát điện dự phòng (diesel)","c":"ele","al":["GENSET"]},{"a":"TX","en":"Transformer","vi":"Máy biến áp","c":"ele","al":["TRF","XFMR"]},{"a":"VFD","en":"Variable Frequency Drive","vi":"Biến tần điều khiển tốc độ động cơ","c":"ele","al":["VSD"]},{"a":"MCCB","en":"Moulded Case Circuit Breaker","vi":"Áptômát khối (đóng cắt dòng lớn)","c":"ele"},{"a":"ACB","en":"Air Circuit Breaker","vi":"Máy cắt không khí","c":"ele"},{"a":"MCB","en":"Miniature Circuit Breaker","vi":"Áptômát tép","c":"ele"},{"a":"RCBO","en":"Residual Current Breaker with Overcurrent","vi":"Áptômát chống dòng rò kèm quá dòng","c":"ele"},{"a":"EL","en":"Emergency Lighting","vi":"Chiếu sáng sự cố / thoát nạn","c":"ele","al":["EML"]},{"a":"LCS","en":"Lighting Control System","vi":"Hệ thống điều khiển chiếu sáng thông minh","c":"ele","n":"Thường dùng chuẩn DALI/KNX tích hợp về BMS."},{"a":"ESS","en":"Essential Power Supply","vi":"Nguồn điện ưu tiên (có máy phát dự phòng)","c":"ele"},{"a":"MEC","en":"Mechanical System","vi":"Hệ thống cơ","c":"mec"},{"a":"MEP","en":"Mechanical, Electrical & Plumbing","vi":"Hệ thống cơ điện","c":"mec","al":["M&E"]},{"a":"HVAC","en":"Heating, Ventilation & Air Conditioning","vi":"Hệ thống sưởi, thông gió và điều hòa không khí","c":"mec","al":["ACMV"]},{"a":"ACS","en":"Air Conditioning System","vi":"Hệ thống điều hòa không khí","c":"mec","al":["AC"],"n":"Ký hiệu trong file tham khảo DN-T2E. Tránh nhầm với ACS bên ICT/ELV (Access Control System)."},{"a":"CHS","en":"Chilled Water System","vi":"Hệ thống nước lạnh (Chiller)","c":"mec","al":["CHW"]},{"a":"MVS","en":"Mechanical Ventilation System","vi":"Hệ thống thông gió cơ khí","c":"mec","al":["MV"],"n":"Ký hiệu trong file tham khảo DN-T2E / TSN. Tránh nhầm với MVS bên Điện (trung thế)."},{"a":"SAS","en":"Sanitary System","vi":"Hệ thống thoát nước thải / vệ sinh","c":"mec","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"PLS","en":"Plumbing System","vi":"Hệ thống cấp nước","c":"mec","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E."},{"a":"P&S","en":"Plumbing & Sanitary System","vi":"Hệ thống cấp thoát nước & vệ sinh","c":"mec","al":["PS"],"n":"Ký hiệu gom chung trong file tham khảo TSN / Cát Bi."},{"a":"EXT","en":"External Pipe Routing","vi":"Tuyến đường ống ngoài nhà","c":"mec","n":"Ký hiệu bản vẽ trong file tham khảo DN-T2E / TSN."},{"a":"EQS","en":"Equipment Schedule","vi":"Bảng thống kê thông số thiết bị","c":"mec","n":"Dùng trong bản vẽ thiết kế cơ điện (file DN-T2E / TSN)."},{"a":"AHU","en":"Air Handling Unit","vi":"Bộ xử lý không khí trung tâm","c":"mec"},{"a":"PAU","en":"Primary Air Unit","vi":"Bộ xử lý khí tươi","c":"mec","al":["FAHU"]},{"a":"FCU","en":"Fan Coil Unit","vi":"Dàn lạnh giải nhiệt nước (cục bộ)","c":"mec"},{"a":"VAV","en":"Variable Air Volume","vi":"Hộp/hệ thống điều chỉnh lưu lượng gió biến thiên","c":"mec"},{"a":"VRV","en":"Variable Refrigerant Volume / Flow","vi":"Hệ thống điều hòa trung tâm biến tần môi chất","c":"mec","al":["VRF"]},{"a":"CRAC","en":"Computer Room Air Conditioning","vi":"Điều hòa chính xác cho phòng máy chủ / DC","c":"mec","al":["PAC"]},{"a":"PAC","en":"Precision Air Conditioning","vi":"Điều hòa chính xác (nhiệt ẩm)","c":"mec","n":"Dùng cho phòng server/TER. Tránh nhầm với PAC trong hợp đồng (Provisional Acceptance Certificate)."},{"a":"CUP","en":"Central Utility Plant","vi":"Nhà năng lượng / tiện ích trung tâm","c":"mec","al":["DCP","UTC"],"n":"Đặt cụm chiller, bơm, trạm biến áp, máy phát cấp cho nhà ga."},{"a":"CHWP","en":"Chilled Water Pump","vi":"Bơm nước lạnh","c":"mec"},{"a":"CWP","en":"Condenser Water Pump","vi":"Bơm nước giải nhiệt","c":"mec"},{"a":"EF","en":"Exhaust Fan","vi":"Quạt hút thải","c":"mec","al":["EAF"]},{"a":"SF","en":"Supply Fan","vi":"Quạt cấp gió","c":"mec","al":["FAF"]},{"a":"FD","en":"Fire Damper","vi":"Van chặn lửa (trên ống gió)","c":"mec"},{"a":"MSFD","en":"Motorized Smoke & Fire Damper","vi":"Van chặn lửa & khói có động cơ","c":"mec","al":["MSD"]},{"a":"CVP","en":"Cover Page","vi":"Trang bìa hồ sơ bản vẽ","c":"dwg","n":"File tham khảo DN-T2E."},{"a":"DWL","en":"Drawing List","vi":"Danh mục bản vẽ","c":"dwg","al":["MDL"],"n":"File tham khảo DN-T2E."},{"a":"SCH","en":"Schematic Diagram","vi":"Sơ đồ nguyên lý","c":"dwg","al":["SLD"],"n":"Cũng là từ khóa hồ sơ LTIA (Sơ đồ nguyên lý)."},{"a":"TYP","en":"Typical Detail","vi":"Chi tiết điển hình","c":"dwg","n":"File tham khảo DN-T2E."},{"a":"NAL","en":"Notes & Legend","vi":"Ghi chú chung và ký hiệu","c":"dwg","n":"File tham khảo DN-T2E."},{"a":"DET","en":"Detail Drawing","vi":"Bản vẽ chi tiết","c":"dwg","n":"File tham khảo DN-T2E."},{"a":"CAT","en":"System Device & Equipment Catalogue","vi":"Bảng/tài liệu thiết bị hệ thống","c":"dwg","n":"Ký hiệu trong file tham khảo DN-T2E. Tránh nhầm với CAT I/II/III đường cất hạ cánh."},{"a":"PLR","en":"Plant Room Layout","vi":"Mặt bằng phòng kỹ thuật / trạm máy","c":"dwg","n":"File tham khảo DN-T2E / TSN."},{"a":"RML","en":"Room Layout","vi":"Mặt bằng bố trí thiết bị trong phòng","c":"dwg","n":"File tham khảo DN-T2E / TSN (vd: phòng ELV)."},{"a":"RSR","en":"Riser Layout / Diagram","vi":"Mặt bằng / sơ đồ trục đứng","c":"dwg","n":"File tham khảo DN-T2E / TSN."},{"a":"PC","en":"Pilecap","vi":"Đài cọc","c":"dwg","n":"Ký hiệu trong file tham khảo DN-T2E."},{"a":"DN-T2E","en":"Da Nang Terminal 2 Expansion (Project Code)","vi":"Mã dự án mở rộng nhà ga T2 Đà Nẵng","c":"dwg","n":"Mã dự án mẫu trong file quy ước đặt tên bản vẽ tham khảo."},{"a":"AA","en":"Architecture / Architectural","vi":"Kiến trúc / bộ môn kiến trúc","c":"dwg","al":["ARC","ARCH"],"n":"Ghi chú trong file tham khảo TSN / Cát Bi."},{"a":"SDS","en":"Shop Drawing Submittal","vi":"Bản vẽ thi công (Shop Drawing)","c":"dwg","al":["SD"],"n":"Từ khóa hồ sơ LTIA phổ biến (RFA-SDS)."},{"a":"ASB","en":"As-Built Drawing","vi":"Bản vẽ hoàn công","c":"dwg","al":["ABD-DWG"]},{"a":"GA","en":"General Arrangement","vi":"Bản vẽ bố trí tổng thể","c":"dwg"},{"a":"SLD","en":"Single Line Diagram","vi":"Sơ đồ đơn tuyến","c":"dwg","n":"Thường dùng cho hệ thống phân phối điện trung/hạ thế."},{"a":"CSD","en":"Combined Services Drawing","vi":"Bản vẽ phối hợp tổng hợp các hệ cơ điện","c":"dwg","n":"Dùng kiểm tra xung đột (clash) trước khi thi công."},{"a":"SEM","en":"Structural, Electrical & Mechanical (Builders Work)","vi":"Bản vẽ chừa lỗ & phối hợp kết cấu – MEP","c":"dwg","al":["BWIC","CBWD"]},{"a":"BWIC","en":"Builders Work in Connection (with Services)","vi":"Công tác xây dựng phụ trợ cho MEP (chừa lỗ, bệ máy)","c":"dwg"},{"a":"RCP","en":"Reflected Ceiling Plan","vi":"Mặt bằng phản chiếu trần","c":"dwg","n":"Thể hiện bố trí đèn, loa PAS, đầu báo cháy, camera, miệng gió trên trần."},{"a":"FFL","en":"Finished Floor Level","vi":"Cao độ sàn hoàn thiện","c":"dwg"},{"a":"SSL","en":"Structural Slab Level","vi":"Cao độ sàn kết cấu (thô)","c":"dwg","al":["SFL"]},{"a":"NTS","en":"Not To Scale","vi":"Không theo tỷ lệ","c":"dwg"},{"a":"IFC","en":"Issued For Construction","vi":"Phát hành để thi công","c":"dwg","n":"Trong BIM, IFC còn là định dạng mở Industry Foundation Classes."},{"a":"BIM","en":"Building Information Modeling","vi":"Mô hình thông tin công trình","c":"dwg"},{"a":"CDE","en":"Common Data Environment","vi":"Môi trường dữ liệu chung","c":"dwg","n":"Nền tảng lưu trữ và phối hợp bản vẽ/hồ sơ BIM (vd: Aconex, ACC)."},{"a":"LOD","en":"Level of Development / Detail","vi":"Mức độ phát triển / chi tiết mô hình BIM","c":"dwg","n":"LOD 300 (thiết kế), LOD 350 (phối hợp), LOD 400 (thi công), LOD 500 (hoàn công)."},{"a":"BOQ","en":"Bill of Quantities","vi":"Bảng tiên lượng / khối lượng mời thầu","c":"dwg","al":["BQ"]},{"a":"BOM","en":"Bill of Materials","vi":"Danh mục vật tư","c":"dwg"},{"a":"RFA","en":"Request For Approval","vi":"Yêu cầu phê duyệt","c":"doc","n":"Loại hồ sơ trình duyệt chính (vật tư, biện pháp, nhà thầu phụ, thiết kế…)."},{"a":"RFA-SDS","en":"Request For Approval – Shop Drawing Submittal","vi":"Yêu cầu phê duyệt – Bản vẽ thi công","c":"doc"},{"a":"RFI","en":"Request For Information","vi":"Yêu cầu cung cấp thông tin","c":"doc","n":"Hoặc Request For Inspection tùy gói (tại bảng LTIA là yêu cầu làm rõ thông tin)."},{"a":"ABE","en":"Approval By Employer","vi":"Phê duyệt bởi CĐT","c":"doc"},{"a":"RBE","en":"Responded By Employer","vi":"Phản hồi bởi CĐT (RFI đã đóng)","c":"doc"},{"a":"RFCS","en":"Responded By JCJV","vi":"Phản hồi bởi JCJV (chờ CĐT)","c":"doc","n":"Tư vấn giám sát đã có ý kiến, đang chuyển Chủ đầu tư xem xét."},{"a":"CBE","en":"Comments By Employer","vi":"Ý kiến từ CĐT","c":"doc"},{"a":"CODE A","en":"Approved (no resubmission required)","vi":"Mã A – Phê duyệt (không cần nộp lại)","c":"doc","al":["A"]},{"a":"CODE B","en":"Approved with comments (resubmission required)","vi":"Mã B – Phê duyệt kèm ý kiến (cần nộp lại)","c":"doc","al":["B"]},{"a":"CODE C","en":"Revise & resubmit (Reject)","vi":"Mã C – Chỉnh sửa & nộp lại (Trả lại)","c":"doc","al":["C"]},{"a":"LET","en":"Letter","vi":"Công văn","c":"doc"},{"a":"GEN","en":"General","vi":"Chung","c":"doc"},{"a":"PER","en":"Personnel","vi":"Nhân sự","c":"doc"},{"a":"OTH","en":"Other","vi":"Khác","c":"doc"},{"a":"MAS","en":"Material","vi":"Vật tư","c":"doc","al":["MAT","MAR"],"n":"Hồ sơ trình duyệt vật tư/thiết bị (tương đương MAR ở một số dự án)."},{"a":"MSS","en":"Construction Method Statement","vi":"Biện pháp thi công","c":"doc","al":["MOS","MS"]},{"a":"MSU","en":"Subcontractor","vi":"Nhà thầu phụ","c":"doc","al":["SUB"]},{"a":"SUP","en":"Superseded by other revision","vi":"Đã được thay thế bởi bản sửa đổi khác","c":"doc"},{"a":"MFR","en":"Approval of Manufacturer","vi":"Phê duyệt nhà sản xuất","c":"doc"},{"a":"SUB","en":"Approval of Subcontractor","vi":"Phê duyệt nhà thầu phụ","c":"doc","al":["MSU"]},{"a":"FDS","en":"Functional Design Specification","vi":"Thiết kế chức năng","c":"doc"},{"a":"DDS","en":"Detailed Design Specification","vi":"Thiết kế chi tiết","c":"doc"},{"a":"ICD","en":"Interface Control Document","vi":"Tài liệu kiểm soát giao diện","c":"doc","n":"Quy định ranh giới và giao thức kết nối giữa 2 hệ thống/gói thầu (vd: 5.10 & 5.11)."},{"a":"ATP","en":"Approval of Third Party","vi":"Phê duyệt bên thứ 3 (3rd party)","c":"doc","n":"Trong T&C, ATP đôi khi là Acceptance Test Procedure."},{"a":"IPTP","en":"Third Party Inspection Plan","vi":"Kế hoạch kiểm tra bên thứ 3 (3rd party)","c":"doc"},{"a":"FAT","en":"Factory Acceptance Test","vi":"Kế hoạch kiểm tra nhà máy","c":"doc","n":"Nghiệm thu/chạy thử thiết bị tại nhà máy trước khi xuất xưởng."},{"a":"FTP","en":"Third Party FAT","vi":"Kế hoạch kiểm tra nhà máy bên thứ 3 (3rd party)","c":"doc"},{"a":"ITP","en":"Inspection & Test Plan","vi":"Kế hoạch kiểm tra & thử nghiệm","c":"doc"},{"a":"T&C","en":"Testing & Commissioning","vi":"Kiểm tra và vận hành thử nghiệm","c":"doc","d":"70030","al":["TC"]},{"a":"SAT","en":"Site Acceptance Test","vi":"Kiểm tra nghiệm thu tại công trường","c":"doc","n":"Thử nghiệm từng hệ thống độc lập sau khi lắp đặt xong tại hiện trường."},{"a":"SIT","en":"System Integration Test","vi":"Thử nghiệm tích hợp hệ thống","c":"doc","n":"Kiểm tra liên động giữa nhiều hệ thống với nhau (vd: AODB ↔ FIDS ↔ BHS)."},{"a":"ISAT","en":"Integrated System Acceptance Test","vi":"Nghiệm thu tích hợp hệ thống tổng thể","c":"doc","al":["IST"]},{"a":"UAT","en":"User Acceptance Test","vi":"Kiểm tra chấp nhận của người dùng cuối","c":"doc"},{"a":"RAT","en":"Reliability Acceptance Test","vi":"Thử nghiệm độ tin cậy / ổn định","c":"doc","n":"Chạy thử liên tục trong thời gian quy định trước khi bàn giao."},{"a":"P&ID","en":"Piping & Instrumentation Diagram","vi":"Sơ đồ đường ống và thiết bị đo lường","c":"doc"},{"a":"ORAT","en":"Operational Readiness & Airport Transfer","vi":"Thử nghiệm sẵn sàng khai thác và chuyển giao sân bay","c":"doc","n":"Diễn tập toàn diện quy trình, nhân sự và thiết bị trước ngày đưa nhà ga vào hoạt động."},{"a":"O&M","en":"Operation & Maintenance (Manual)","vi":"Tài liệu hướng dẫn vận hành & bảo trì","c":"doc","al":["OMM"]},{"a":"MIR","en":"Material Inspection Request","vi":"Yêu cầu nghiệm thu vật tư đầu vào","c":"doc"},{"a":"WIR","en":"Work Inspection Request","vi":"Yêu cầu nghiệm thu công việc xây dựng","c":"doc"},{"a":"NCR","en":"Non-Conformance Report","vi":"Báo cáo sự không phù hợp","c":"doc","n":"Lập khi thi công/vật tư sai lệch so với thiết kế hoặc tiêu chuẩn."},{"a":"CAR","en":"Corrective Action Request","vi":"Yêu cầu hành động khắc phục","c":"doc"},{"a":"SOR","en":"Site Observation Report","vi":"Báo cáo ghi nhận hiện trường","c":"doc"},{"a":"TQ","en":"Technical Query","vi":"Phiếu hỏi đáp kỹ thuật","c":"doc","al":["TQR"]},{"a":"SI","en":"Site Instruction","vi":"Chỉ thị công trường","c":"doc"},{"a":"VO","en":"Variation Order","vi":"Lệnh thay đổi / phát sinh hợp đồng","c":"doc","al":["CO"]},{"a":"EOT","en":"Extension of Time","vi":"Gia hạn thời gian thực hiện hợp đồng","c":"doc"},{"a":"DLP","en":"Defects Liability Period","vi":"Thời gian bảo hành công trình","c":"doc","al":["DNP"]},{"a":"TOC","en":"Taking-Over Certificate","vi":"Chứng chỉ bàn giao công trình","c":"doc"},{"a":"PAC","en":"Provisional Acceptance Certificate","vi":"Chứng chỉ nghiệm thu tạm thời","c":"doc","n":"Trong hợp đồng/FIDIC. Tránh nhầm với PAC bên Cơ (điều hòa chính xác)."},{"a":"FAC","en":"Final Acceptance Certificate","vi":"Chứng chỉ nghiệm thu hoàn thành / cuối cùng","c":"doc","n":"Cấp sau khi kết thúc DLP. Tránh nhầm với FAC bên báo cháy (âm trần)."},{"a":"IPC","en":"Interim Payment Certificate","vi":"Chứng chỉ thanh toán tạm / theo đợt","c":"doc"},{"a":"FIDIC","en":"International Federation of Consulting Engineers","vi":"Hiệp hội Quốc tế các Kỹ sư Tư vấn (bộ mẫu hợp đồng)","c":"doc"},{"a":"CO/CQ","en":"Certificate of Origin / Certificate of Quality","vi":"Giấy chứng nhận xuất xứ / chất lượng","c":"doc","al":["CO","CQ"]},{"a":"HSE","en":"Health, Safety & Environment","vi":"Sức khỏe, an toàn lao động và môi trường","c":"doc","al":["EHS"]},{"a":"PPE","en":"Personal Protective Equipment","vi":"Phương tiện bảo vệ cá nhân (bảo hộ lao động)","c":"doc"},{"a":"PTW","en":"Permit To Work","vi":"Giấy phép làm việc (công việc nguy hiểm)","c":"doc"},{"a":"SLA","en":"Service Level Agreement","vi":"Cam kết mức độ dịch vụ / thời hạn phản hồi","c":"doc","n":"Tại LTIA: mục tiêu nội bộ JCJV ≤14 ngày, hạn tối đa 21 ngày."},{"a":"TBA","en":"To Be Advised / Announced","vi":"Sẽ thông báo / xác nhận sau","c":"doc","al":["TBD","TBC"],"n":"TBD = To Be Determined, TBC = To Be Confirmed."},{"a":"DC","en":"Document Controller","vi":"Chuyên viên kiểm soát hồ sơ tài liệu","c":"doc","n":"Trong CNTT, DC là Data Center."},{"a":"LTIA","en":"Long Thanh International Airport","vi":"Cảng hàng không quốc tế Long Thành","c":"air"},{"a":"ACV","en":"Airports Corporation of Vietnam","vi":"Tổng công ty Cảng hàng không Việt Nam","c":"air","n":"Chủ đầu tư (Employer) dự án thành phần 3 – LTIA."},{"a":"JCJV","en":"JAC – CONINCO Joint Venture","vi":"Liên danh tư vấn giám sát JAC – CONINCO","c":"air","n":"Tư vấn giám sát (Engineer) dự án LTIA."},{"a":"JAC","en":"Japan Airport Consultants, Inc.","vi":"Công ty Tư vấn Sân bay Nhật Bản","c":"air"},{"a":"CONINCO","en":"Consultant and Inspection Joint Stock Company of Construction Technology and Equipment","vi":"Công ty CP Tư vấn công nghệ, thiết bị và Kiểm định xây dựng – CONINCO","c":"air"},{"a":"CAAV","en":"Civil Aviation Authority of Vietnam","vi":"Cục Hàng không Việt Nam","c":"air"},{"a":"VATM","en":"Vietnam Air Traffic Management Corporation","vi":"Tổng công ty Quản lý bay Việt Nam","c":"air"},{"a":"ICAO","en":"International Civil Aviation Organization","vi":"Tổ chức Hàng không Dân dụng Quốc tế","c":"air","n":"Cơ quan thuộc Liên Hợp Quốc ban hành tiêu chuẩn hàng không (Annex 1–19)."},{"a":"IATA","en":"International Air Transport Association","vi":"Hiệp hội Vận tải Hàng không Quốc tế","c":"air","n":"Ban hành chuẩn mã sân bay 3 chữ cái (SGN, HAN, DAD…), CUPPS, CUSS, BSM."},{"a":"ACI","en":"Airports Council International","vi":"Hội đồng Sân bay Quốc tế","c":"air"},{"a":"TSN","en":"Tan Son Nhat International Airport","vi":"Cảng hàng không quốc tế Tân Sơn Nhất","c":"air","al":["SGN","VVTS"],"n":"Mã IATA: SGN · ICAO: VVTS."},{"a":"HPH","en":"Cat Bi International Airport (Hai Phong)","vi":"Cảng hàng không quốc tế Cát Bi","c":"air","al":["VVCI","CAT BI"],"n":"Mã IATA: HPH · ICAO: VVCI."},{"a":"HAN","en":"Noi Bai International Airport (Hanoi)","vi":"Cảng hàng không quốc tế Nội Bài","c":"air","al":["VVNB"]},{"a":"DAD","en":"Da Nang International Airport","vi":"Cảng hàng không quốc tế Đà Nẵng","c":"air","al":["VVDN"]},{"a":"PTB","en":"Passenger Terminal Building","vi":"Nhà ga hành khách","c":"air","n":"Công trình trung tâm của gói thầu 5.10 tại LTIA."},{"a":"UTC","en":"Utility Centre","vi":"Nhà / trung tâm kỹ thuật tiện ích","c":"air","n":"Trong khai thác bay, UTC còn là giờ phối hợp quốc tế (Coordinated Universal Time)."},{"a":"AIRSIDE","en":"Airside Area","vi":"Khu bay (khu vực hạn chế hoạt động tàu bay)","c":"air","n":"Gồm đường băng, đường lăn, sân đỗ tàu bay."},{"a":"LANDSIDE","en":"Landside Area","vi":"Khu vực phía đất liền / công cộng","c":"air","n":"Gồm đường dẫn, bãi đỗ xe, sảnh công cộng trước kiểm tra an ninh."},{"a":"AGL","en":"Airfield Ground Lighting","vi":"Hệ thống đèn hiệu sân bay (khu bay)","c":"air","n":"Đèn tim/lề đường băng, đường lăn, biển báo khu bay (trong đo cao AGL là Above Ground Level)."},{"a":"ALS","en":"Approach Lighting System","vi":"Hệ thống đèn tiếp cận đường cất hạ cánh","c":"air"},{"a":"PAPI","en":"Precision Approach Path Indicator","vi":"Hệ thống đèn chỉ thị đường trượt tiếp cận chính xác","c":"air"},{"a":"CNS/ATM","en":"Communication, Navigation & Surveillance / Air Traffic Management","vi":"Thông tin, dẫn đường, giám sát & quản lý không lưu","c":"air","al":["CNS","ATM"]},{"a":"ILS","en":"Instrument Landing System","vi":"Hệ thống hạ cánh bằng thiết bị","c":"air"},{"a":"CAT","en":"ILS Approach Category (CAT I / II / III)","vi":"Cấp tiếp cận hạ cánh chính xác (tầm nhìn thấp)","c":"air","al":["CAT I","CAT II","CAT III"],"n":"Trong file bản vẽ DN-T2E, CAT là System Device & Equipment Catalogue."},{"a":"DVOR","en":"Doppler VHF Omnidirectional Range","vi":"Đài dẫn đường đa hướng sóng cực ngắn Doppler","c":"air","al":["VOR/DME","DME"]},{"a":"ATC","en":"Air Traffic Control","vi":"Kiểm soát không lưu","c":"air"},{"a":"TWR","en":"Air Traffic Control Tower","vi":"Đài kiểm soát không lưu","c":"air","al":["ATCT"]},{"a":"APP","en":"Approach Control","vi":"Kiểm soát tiếp cận","c":"air"},{"a":"ACC","en":"Area Control Center","vi":"Trung tâm kiểm soát đường dài","c":"air"},{"a":"A-SMGCS","en":"Advanced Surface Movement Guidance & Control System","vi":"Hệ thống hướng dẫn & kiểm soát di chuyển mặt đất nâng cao","c":"air"},{"a":"SMR","en":"Surface Movement Radar","vi":"Radar giám sát mặt đất khu bay","c":"air"},{"a":"MLAT","en":"Multilateration","vi":"Hệ thống giám sát đa điểm","c":"air"},{"a":"ADS-B","en":"Automatic Dependent Surveillance – Broadcast","vi":"Giám sát phụ thuộc tự động dạng phát quảng bá","c":"air"},{"a":"RWY","en":"Runway","vi":"Đường cất hạ cánh (đường băng)","c":"air"},{"a":"TWY","en":"Taxiway","vi":"Đường lăn tàu bay","c":"air"},{"a":"APRON","en":"Aircraft Parking Apron / Ramp","vi":"Sân đỗ tàu bay","c":"air","al":["RAMP"]},{"a":"RESA","en":"Runway End Safety Area","vi":"Khu vực an toàn cuối đường cất hạ cánh","c":"air"},{"a":"RVR","en":"Runway Visual Range","vi":"Tầm nhìn đường cất hạ cánh","c":"air"},{"a":"FOD","en":"Foreign Object Debris","vi":"Vật thể lạ trên đường băng / sân đỗ","c":"air"},{"a":"ARFF","en":"Aircraft Rescue & Fire Fighting","vi":"Khẩn nguy cứu nạn và chữa cháy tàu bay","c":"air","al":["RFFS"]},{"a":"MRO","en":"Maintenance, Repair & Overhaul","vi":"Bảo dưỡng, sửa chữa và đại tu tàu bay","c":"air"},{"a":"FBO","en":"Fixed-Base Operator","vi":"Đơn vị khai thác dịch vụ hàng không chung / chuyên cơ","c":"air"},{"a":"PAX","en":"Passengers","vi":"Hành khách","c":"air"},{"a":"MCT","en":"Minimum Connecting Time","vi":"Thời gian nối chuyến tối thiểu","c":"air"},{"a":"MPPA","en":"Million Passengers Per Annum","vi":"Triệu hành khách mỗi năm","c":"air","n":"VD: LTIA giai đoạn 1 công suất thiết kế 25 MPPA."},{"a":"STD","en":"Scheduled Time of Departure","vi":"Giờ khởi hành theo lịch","c":"air"},{"a":"STA","en":"Scheduled Time of Arrival","vi":"Giờ hạ cánh theo lịch","c":"air"},{"a":"ETD","en":"Estimated Time of Departure","vi":"Giờ khởi hành dự kiến","c":"air","n":"Trong khai thác bay. Tránh nhầm với ETD bên TE (phát hiện dấu vết chất nổ)."},{"a":"ETA","en":"Estimated Time of Arrival","vi":"Giờ hạ cánh dự kiến","c":"air"},{"a":"ATD","en":"Actual Time of Departure","vi":"Giờ khởi hành thực tế","c":"air"},{"a":"ATA","en":"Actual Time of Arrival","vi":"Giờ hạ cánh thực tế","c":"air"},{"a":"APU","en":"Auxiliary Power Unit","vi":"Động cơ nguồn phụ trên tàu bay","c":"air"},{"a":"NOTAM","en":"Notice to Air Missions / Airmen","vi":"Điện văn thông báo hàng không","c":"air"},{"a":"METAR","en":"Meteorological Terminal Air Report","vi":"Bản tin quan trắc thời tiết sân bay định kỳ","c":"air"},{"a":"ATIS","en":"Automatic Terminal Information Service","vi":"Dịch vụ phát thông tin tự động vùng sân bay","c":"air"},{"a":"EPC","en":"Engineering, Procurement & Construction","vi":"Tổng thầu thiết kế, mua sắm và thi công","c":"air"},{"a":"PMC","en":"Project Management Consultant","vi":"Tư vấn quản lý dự án","c":"air"},{"a":"JV","en":"Joint Venture","vi":"Liên danh nhà thầu / tư vấn","c":"air"},{"a":"TCVN","en":"Tiêu chuẩn Việt Nam (Vietnam National Standard)","vi":"Tiêu chuẩn quốc gia Việt Nam","c":"air"},{"a":"QCVN","en":"Quy chuẩn kỹ thuật quốc gia (Vietnam National Technical Regulation)","vi":"Quy chuẩn kỹ thuật quốc gia Việt Nam","c":"air"},{"a":"NFPA","en":"National Fire Protection Association","vi":"Hiệp hội Phòng cháy Chữa cháy Quốc gia Hoa Kỳ","c":"air"},{"a":"IEC","en":"International Electrotechnical Commission","vi":"Ủy ban Kỹ thuật Điện Quốc tế","c":"air"}];
+
+const GLOSSARY_CAT_MAP = Object.fromEntries(GLOSSARY_CATEGORIES.map(c => [c.id, c]));
+const GLOSSARY_ABBR_COUNTS = GLOSSARY_TERMS.reduce((acc, item) => {
+  const k = item.a.toUpperCase();
+  acc[k] = (acc[k] || 0) + 1;
+  return acc;
+}, {});
+
+function normGlossary(s) {
+  return String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .trim();
+}
+
+const GLOSSARY_INDEX = GLOSSARY_TERMS.map((item, idx) => {
+  const aNorm = normGlossary(item.a);
+  const alNorm = (item.al || []).map(normGlossary);
+  const enNorm = normGlossary(item.en);
+  const viNorm = normGlossary(item.vi);
+  const dNorm = normGlossary(item.d || '');
+  const nNorm = normGlossary(item.n || '');
+  const ch = aNorm.charAt(0).toUpperCase();
+  const letter = (ch >= 'A' && ch <= 'Z') ? ch : '#';
+  return {
+    ...item,
+    _idx: idx,
+    _a: aNorm,
+    _al: alNorm,
+    _en: enNorm,
+    _vi: viNorm,
+    _d: dNorm,
+    _core: [aNorm, ...alNorm, dNorm, enNorm, viNorm].join(' '),
+    _blob: [aNorm, ...alNorm, dNorm, enNorm, viNorm, nNorm].join(' '),
+    _letter: letter,
+    _dup: GLOSSARY_ABBR_COUNTS[item.a.toUpperCase()] > 1,
+    _dupN: GLOSSARY_ABBR_COUNTS[item.a.toUpperCase()] || 1
+  };
+});
+
+let glossaryState = {
+  q: '',
+  cat: 'all',
+  letter: 'ALL',
+  dupOnly: false,
+  mode: 'az'
+};
+
+function highlightGlossary(text, rawQuery) {
+  const str = String(text || '');
+  const qNorm = normGlossary(rawQuery);
+  if (!qNorm || qNorm.length < 2) return esc(str);
+  const parts = qNorm.split(/\s+/).filter(w => w.length >= 2);
+  const tokens = [...new Set(qNorm.includes(' ') ? [qNorm, ...parts] : parts)];
+  if (!tokens.length) return esc(str);
+  // Build normalized string with index map back to original UTF-16 code units
+  const chars = Array.from(str);
+  let norm = '';
+  const map = [];
+  for (let i = 0; i < chars.length; i++) {
+    const piece = chars[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
+    for (let j = 0; j < piece.length; j++) {
+      norm += piece[j];
+      map.push(i);
+    }
+  }
+  const ranges = [];
+  for (const tok of tokens) {
+    let pos = 0;
+    while ((pos = norm.indexOf(tok, pos)) !== -1) {
+      ranges.push([map[pos], map[pos + tok.length - 1] + 1]);
+      pos += tok.length;
+    }
+  }
+  if (!ranges.length) return esc(str);
+  ranges.sort((a, b) => a[0] - b[0]);
+  const merged = [];
+  for (const r of ranges) {
+    if (!merged.length || r[0] > merged[merged.length - 1][1]) merged.push(r.slice());
+    else merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], r[1]);
+  }
+  let out = '';
+  let cur = 0;
+  for (const [s, e] of merged) {
+    out += esc(chars.slice(cur, s).join(''));
+    out += '<mark class="hl">' + esc(chars.slice(s, e).join('')) + '</mark>';
+    cur = e;
+  }
+  out += esc(chars.slice(cur).join(''));
+  return out;
+}
+
+function scoreGlossaryItem(it, qNorm, tokens) {
+  if (!qNorm) return 1;
+  if (it._a === qNorm) return 100;
+  if (it._al.includes(qNorm)) return 92;
+  if (it._a.startsWith(qNorm)) return 84;
+  if (it._d && it._d.includes(qNorm)) return 78;
+  if (it._vi.includes(qNorm) || it._en.includes(qNorm)) return 72 + (it._d ? 2 : 0);
+  if (it._al.some(a => a.startsWith(qNorm)) || it._a.includes(qNorm)) return 62;
+  if (tokens.every(tok => it._core.includes(tok))) return 52;
+  if (tokens.every(tok => it._blob.includes(tok))) return 34;
+  return 0;
+}
+
+function getGlossaryFiltered(ignoreLetter = false, ignoreCat = false) {
+  const qNorm = normGlossary(glossaryState.q);
+  const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
+  const list = [];
+  for (const it of GLOSSARY_INDEX) {
+    if (glossaryState.dupOnly && !it._dup) continue;
+    if (!ignoreCat && glossaryState.cat !== 'all' && it.c !== glossaryState.cat) continue;
+    if (!ignoreLetter && !qNorm && glossaryState.letter !== 'ALL' && it._letter !== glossaryState.letter) continue;
+    const sc = scoreGlossaryItem(it, qNorm, tokens);
+    if (sc > 0) list.push({ it, sc });
+  }
+  if (qNorm) {
+    list.sort((x, y) => (y.sc - x.sc) || (x.it.vi.length - y.it.vi.length) || x.it.a.localeCompare(y.it.a, 'en', { sensitivity: 'base' }));
+  } else {
+    list.sort((x, y) => x.it.a.localeCompare(y.it.a, 'en', { sensitivity: 'base' }) || x.it._idx - y.it._idx);
+  }
+  return list.map(x => x.it);
+}
+
+const GL_COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
+function renderGlossaryRow(it, rawQ) {
+  const cat = GLOSSARY_CAT_MAP[it.c] || { short: it.c, id: it.c };
+  const abbrHtml = highlightGlossary(it.a, rawQ);
+  const enHtml = highlightGlossary(it.en, rawQ);
+  const viHtml = highlightGlossary(it.vi, rawQ);
+  const aliasHtml = it.al && it.al.length
+    ? '<div class="gl-sub">Tên khác: ' + it.al.map(al => '<span class="gl-alias-code">' + highlightGlossary(al, rawQ) + '</span>').join('') + '</div>'
+    : '';
+  const noteHtml = it.n ? '<div class="gl-sub">' + highlightGlossary(it.n, rawQ) + '</div>' : '';
+  const divHtml = it.d ? '<span class="gl-div">Div. ' + highlightGlossary(it.d, rawQ) + '</span>' : '';
+  const dupHtml = it._dup
+    ? '<button type="button" class="gl-dup-tag" onclick="inspectGlossaryAbbr(\'' + esc(it.a).replace(/'/g, "\\'") + '\')" data-tip="Bấm để xem tất cả ' + it._dupN + ' nghĩa của mã ' + esc(it.a) + '">' + it._dupN + ' nghĩa</button>'
+    : '';
+  return '<tr>' +
+    '<td class="gl-td-abbr"><div class="gl-abbr-wrap"><div class="gl-abbr-top">' +
+      '<button type="button" class="gl-abbr-btn" onclick="copyGlossaryTerm(' + it._idx + ')" data-tip="Sao chép: ' + esc(it.a + ' – ' + it.en) + '"><span>' + abbrHtml + '</span>' + GL_COPY_SVG + '</button>' +
+      dupHtml +
+    '</div>' + divHtml + '</div></td>' +
+    '<td class="gl-td-en"><div class="gl-en-main">' + enHtml + '</div>' + aliasHtml + '</td>' +
+    '<td class="gl-td-vi"><div class="gl-vi-main">' + viHtml + '</div>' + noteHtml + '</td>' +
+    '<td class="gl-td-cat"><button type="button" class="gl-cat-chip gl-cat-' + esc(cat.id) + '" onclick="setGlossaryCat(\'' + esc(cat.id) + '\')">' + esc(cat.short) + '</button></td>' +
+  '</tr>';
+}
+
+function renderGlossary() {
+  const catsEl = document.getElementById('glossaryCats');
+  const azEl = document.getElementById('glossaryAz');
+  const tbody = document.getElementById('glossaryTbody');
+  const emptyEl = document.getElementById('glossaryEmpty');
+  const countEl = document.getElementById('glossaryCountPill');
+  const dupBtn = document.getElementById('glossaryDupBtn');
+  const dupCntEl = document.getElementById('glossaryDupCount');
+  if (!tbody || !catsEl || !azEl) return;
+
+  const qNorm = normGlossary(glossaryState.q);
+  const dark = isDarkTheme();
+  const dupTotal = GLOSSARY_INDEX.filter(x => x._dup).length;
+  if (dupCntEl) dupCntEl.textContent = String(dupTotal);
+  if (dupBtn) dupBtn.setAttribute('aria-pressed', glossaryState.dupOnly ? 'true' : 'false');
+
+  // Category counts (reflecting active search & dupOnly, ignoring cat & letter)
+  const poolForCats = getGlossaryFiltered(true, true);
+  const catCounts = poolForCats.reduce((acc, it) => { acc[it.c] = (acc[it.c] || 0) + 1; return acc; }, {});
+  catsEl.innerHTML =
+    '<button type="button" role="tab" aria-selected="' + (glossaryState.cat === 'all') + '" class="glossary-cat-btn ' + (glossaryState.cat === 'all' ? 'active' : '') + '" onclick="setGlossaryCat(\'all\')"><span>Tất cả</span><span class="gc-n">' + poolForCats.length + '</span></button>' +
+    GLOSSARY_CATEGORIES.map(c => {
+      const n = catCounts[c.id] || 0;
+      const act = glossaryState.cat === c.id;
+      const dot = dark ? c.dotDark : c.dotLight;
+      return '<button type="button" role="tab" aria-selected="' + act + '" class="glossary-cat-btn ' + (act ? 'active' : '') + '" onclick="setGlossaryCat(\'' + c.id + '\')"><span class="gc-dot" style="background:' + dot + '" aria-hidden="true"></span><span>' + esc(c.short) + '</span><span class="gc-n">' + n + '</span></button>';
+    }).join('');
+
+  // A-Z bar (reflecting current cat & dupOnly; hidden/dimmed when actively searching)
+  const poolForAz = getGlossaryFiltered(true, false);
+  const availLetters = new Set(poolForAz.map(x => x._letter));
+  const letters = ['ALL', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+  azEl.innerHTML = letters.map(ch => {
+    const lbl = ch === 'ALL' ? 'Tất cả' : ch === '#' ? '0–9' : ch;
+    const act = !qNorm && glossaryState.letter === ch;
+    const dis = qNorm ? false : (ch !== 'ALL' && !availLetters.has(ch));
+    return '<button type="button" class="glossary-az-btn ' + (act ? 'active' : '') + '" ' + (dis ? 'disabled' : '') + ' onclick="setGlossaryLetter(\'' + ch + '\')">' + lbl + '</button>';
+  }).join('');
+
+  // Mode toggle UI
+  document.querySelectorAll('#glossaryModeControl .seg-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.gmode === glossaryState.mode);
+  });
+
+  const rows = getGlossaryFiltered(false, false);
+  if (countEl) {
+    countEl.innerHTML = '<strong>' + rows.length.toLocaleString() + '</strong> / ' + GLOSSARY_INDEX.length.toLocaleString() + ' thuật ngữ';
+  }
+
+  if (!rows.length) {
+    tbody.innerHTML = '';
+    if (emptyEl) emptyEl.style.display = 'block';
+    return;
+  }
+  if (emptyEl) emptyEl.style.display = 'none';
+
+  const useGroups = glossaryState.mode === 'group' && !qNorm && glossaryState.cat === 'all';
+  if (useGroups) {
+    const byCat = {};
+    for (const it of rows) (byCat[it.c] = byCat[it.c] || []).push(it);
+    tbody.innerHTML = GLOSSARY_CATEGORIES.filter(c => byCat[c.id] && byCat[c.id].length).map(c => {
+      const list = byCat[c.id];
+      const dot = dark ? c.dotDark : c.dotLight;
+      const head = '<tr class="gl-group-row"><td colspan="4"><div class="gl-group-head">' +
+        '<span class="gl-group-title"><span class="gc-dot" style="background:' + dot + ';width:8px;height:8px;border-radius:50%;display:inline-block" aria-hidden="true"></span>' + esc(c.label) + ' <span class="gl-group-desc">— ' + esc(c.desc) + '</span></span>' +
+        '<span class="gl-group-count">' + list.length + ' mục</span>' +
+      '</div></td></tr>';
+      return head + list.map(it => renderGlossaryRow(it, glossaryState.q)).join('');
+    }).join('');
+  } else {
+    tbody.innerHTML = rows.map(it => renderGlossaryRow(it, glossaryState.q)).join('');
+  }
+}
+
+let glossarySearchTimer = null;
+function onGlossarySearch() {
+  const inp = document.getElementById('glossarySearch');
+  const box = document.getElementById('glossarySearchBox');
+  const val = inp ? inp.value : '';
+  if (box) box.classList.toggle('has-value', Boolean(val.trim()));
+  glossaryState.q = val;
+  clearTimeout(glossarySearchTimer);
+  glossarySearchTimer = setTimeout(renderGlossary, 55);
+}
+function clearGlossarySearch() {
+  const inp = document.getElementById('glossarySearch');
+  const box = document.getElementById('glossarySearchBox');
+  if (inp) inp.value = '';
+  if (box) box.classList.remove('has-value');
+  glossaryState.q = '';
+  renderGlossary();
+  if (inp) inp.focus();
+}
+function setGlossaryCat(cat) {
+  glossaryState.cat = (glossaryState.cat === cat && cat !== 'all') ? 'all' : cat;
+  glossaryState.letter = 'ALL';
+  renderGlossary();
+}
+function setGlossaryLetter(ch) {
+  if (glossaryState.q.trim()) {
+    const inp = document.getElementById('glossarySearch');
+    const box = document.getElementById('glossarySearchBox');
+    if (inp) inp.value = '';
+    if (box) box.classList.remove('has-value');
+    glossaryState.q = '';
+  }
+  glossaryState.letter = (glossaryState.letter === ch && ch !== 'ALL') ? 'ALL' : ch;
+  renderGlossary();
+}
+function toggleGlossaryDupOnly() {
+  glossaryState.dupOnly = !glossaryState.dupOnly;
+  glossaryState.letter = 'ALL';
+  if (glossaryState.dupOnly) glossaryState.mode = 'az';
+  renderGlossary();
+}
+function setGlossaryMode(mode) {
+  glossaryState.mode = mode === 'group' ? 'group' : 'az';
+  renderGlossary();
+}
+function inspectGlossaryAbbr(abbr) {
+  if (window.hideLtiaTooltip) window.hideLtiaTooltip();
+  const inp = document.getElementById('glossarySearch');
+  const box = document.getElementById('glossarySearchBox');
+  glossaryState.cat = 'all';
+  glossaryState.letter = 'ALL';
+  glossaryState.dupOnly = true;
+  glossaryState.q = abbr;
+  if (inp) inp.value = abbr;
+  if (box) box.classList.add('has-value');
+  renderGlossary();
+}
+function resetGlossaryFilters() {
+  const inp = document.getElementById('glossarySearch');
+  const box = document.getElementById('glossarySearchBox');
+  if (inp) inp.value = '';
+  if (box) box.classList.remove('has-value');
+  glossaryState = { q: '', cat: 'all', letter: 'ALL', dupOnly: false, mode: glossaryState.mode };
+  renderGlossary();
+}
+function copyGlossaryTerm(idx) {
+  const it = GLOSSARY_INDEX[idx];
+  if (!it) return;
+  const text = it.a + ' – ' + it.en + ' (' + it.vi + ')';
+  copyTextToClipboard(text, it.a);
 }
 
 applyLanguageUI();
