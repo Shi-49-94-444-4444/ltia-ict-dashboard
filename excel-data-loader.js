@@ -236,25 +236,28 @@
     if (!ref || String(rowNumber).trim() === '' || !Number.isFinite(Number(rowNumber))) return null;
 
     const dateChecks = [
-      ['Deadline', 'Hạn trả lời', c.deadline],
-      ['Soft copy', 'Bản mềm', c.vietur_soft],
-      ['Email sub.', 'Nộp qua Email', c.vietur_email],
-      ['Hard copy', 'Nhận bản cứng', c.vietur_hard],
-      ['JCJV response', 'Ngày JCJV phản hồi', c.jcjv_response],
-      ['JCJV hard copy', 'JCJV - Phát hành', c.jcjv_hard],
-      ['Employer email', 'CĐT phản hồi Email', c.employer_email],
-      ['Employer hard copy', 'CĐT - Phát hành', c.employer_hard],
-      ['Resub. deadline', 'Hạn nộp lại', c.resub_deadline],
-      ['Actual resub.', 'Ngày nộp lại thực tế', c.actual_resub]
+      ['Deadline', 'Hạn trả lời', '回答期限', c.deadline],
+      ['Soft copy', 'Bản mềm', '電子データ', c.vietur_soft],
+      ['Email sub.', 'Nộp qua Email', 'メール提出', c.vietur_email],
+      ['Hard copy', 'Nhận bản cứng', '原本受領', c.vietur_hard],
+      ['JCJV response', 'Ngày JCJV phản hồi', 'JCJV回答日', c.jcjv_response],
+      ['JCJV hard copy', 'JCJV - Phát hành', 'JCJV発行日', c.jcjv_hard],
+      ['Employer email', 'CĐT phản hồi Email', '発注者メール回答', c.employer_email],
+      ['Employer hard copy', 'CĐT - Phát hành', '発注者発行日', c.employer_hard],
+      ['Resub. deadline', 'Hạn nộp lại', '再提出期限', c.resub_deadline],
+      ['Actual resub.', 'Ngày nộp lại thực tế', '実再提出日', c.actual_resub]
     ];
     const badDates = [];
     const badDatesVi = [];
-    dateChecks.forEach(([labelEn, labelVi, col]) => {
+    const badDatesJa = [];
+    dateChecks.forEach(([labelEn, labelVi, labelJa, col]) => {
       if (col === undefined) return;
       const v = value(ws, row, col);
       if (isInvalidDateCell(v)) {
-        badDates.push(`${labelEn}: ${String(v).trim()}`);
-        badDatesVi.push(`${labelVi}: ${String(v).trim()}`);
+        const s = String(v).trim();
+        badDates.push(`${labelEn}: ${s}`);
+        badDatesVi.push(`${labelVi}: ${s}`);
+        badDatesJa.push(`${labelJa}: ${s}`);
       }
     });
 
@@ -297,7 +300,8 @@
         employer_official: getLink(ws, row, c.links[4])
       },
       _bad_dates: badDates,
-      _bad_dates_vi: badDatesVi
+      _bad_dates_vi: badDatesVi,
+      _bad_dates_ja: badDatesJa
     };
 
     record.package_owner = resolvePackageOwner(record.package, record.ref);
@@ -392,15 +396,25 @@
     return h || '';
   }
 
-  function linkLabel(key, vi) {
+  function holderJa(h) {
+    if (h === 'Employer') return '発注者';
+    if (h === 'Vietur - Resubmission') return 'Vietur - 再提出';
+    if (h === 'ETC - Resubmission') return 'ETC - 再提出';
+    if (h === 'Closed') return '完了';
+    if (h === 'Withdrawn / Changed') return '取下げ / 変更';
+    return h || '';
+  }
+
+  function linkLabel(key, lang) {
     const map = {
-      vietur_official: vi ? 'Liên kết chính thức (Nhà thầu)' : 'Contractor Official Link',
-      vietur_internal: vi ? 'Liên kết nội bộ (Nhà thầu)' : 'Contractor Internal Link',
-      jcjv_official: vi ? 'Liên kết chính thức (JCJV)' : 'JCJV Official Link',
-      jcjv_internal: vi ? 'Liên kết nội bộ (JCJV)' : 'JCJV Internal Link',
-      employer_official: vi ? 'Liên kết chính thức (CĐT)' : 'Employer Official Link'
+      vietur_official: { en: 'Contractor Official Link', vi: 'Liên kết chính thức (Nhà thầu)', ja: '施工者公式リンク' },
+      vietur_internal: { en: 'Contractor Internal Link', vi: 'Liên kết nội bộ (Nhà thầu)', ja: '施工者社内リンク' },
+      jcjv_official: { en: 'JCJV Official Link', vi: 'Liên kết chính thức (JCJV)', ja: 'JCJV公式リンク' },
+      jcjv_internal: { en: 'JCJV Internal Link', vi: 'Liên kết nội bộ (JCJV)', ja: 'JCJV社内リンク' },
+      employer_official: { en: 'Employer Official Link', vi: 'Liên kết chính thức (CĐT)', ja: '発注者公式リンク' }
     };
-    return map[key] || key;
+    const entry = map[key];
+    return entry ? (entry[lang] || entry.en) : key;
   }
 
   function buildQualityReport(records) {
@@ -419,40 +433,45 @@
 
       if (r.ref_raw !== r.ref || /[\s\u00a0\u202f\u200b]/.test(r.ref_raw)) {
         const rawQuoted = JSON.stringify(r.ref_raw);
-        whitespaceRefs.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: rawQuoted, detail_vi: rawQuoted });
+        whitespaceRefs.push({ _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row, detail: rawQuoted, detail_vi: rawQuoted, detail_ja: rawQuoted });
       }
       if (!r.system) {
         blankSystems.push({
           _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
           detail: `${r.type} · ${r.current_holder}`,
-          detail_vi: `${r.type} · ${holderVi(r.current_holder)}`
+          detail_vi: `${r.type} · ${holderVi(r.current_holder)}`,
+          detail_ja: `${r.type} · ${holderJa(r.current_holder)}`
         });
       } else if (/\bAOBD\b/i.test(r.system)) {
         systemTypos.push({
           _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
           detail: `"AOBD" → should be "AODB"`,
-          detail_vi: `"AOBD" → nên là "AODB"`
+          detail_vi: `"AOBD" → nên là "AODB"`,
+          detail_ja: `"AOBD" → 正しくは "AODB"`
         });
       }
       if (r._bad_dates && r._bad_dates.length) {
         dateAnomalies.push({
           _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
           detail: r._bad_dates.join('; '),
-          detail_vi: (r._bad_dates_vi && r._bad_dates_vi.length ? r._bad_dates_vi : r._bad_dates).join('; ')
+          detail_vi: (r._bad_dates_vi && r._bad_dates_vi.length ? r._bad_dates_vi : r._bad_dates).join('; '),
+          detail_ja: (r._bad_dates_ja && r._bad_dates_ja.length ? r._bad_dates_ja : r._bad_dates).join('; ')
         });
       }
       if (r.vietur_hard_serial && r.jcjv_hard_serial && r.jcjv_hard_serial < r.vietur_hard_serial) {
         dateAnomalies.push({
           _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
           detail: `JCJV Hard Copy (${r.jcjv_hard}) < Package Hard Copy (${r.vietur_hard})`,
-          detail_vi: `JCJV - Phát hành (${r.jcjv_hard}) < Nhận bản cứng (${r.vietur_hard})`
+          detail_vi: `JCJV - Phát hành (${r.jcjv_hard}) < Nhận bản cứng (${r.vietur_hard})`,
+          detail_ja: `JCJV発行日 (${r.jcjv_hard}) < 原本受領 (${r.vietur_hard})`
         });
       }
       if (r.jcjv_hard_serial && r.employer_hard_serial && r.employer_hard_serial < r.jcjv_hard_serial) {
         dateAnomalies.push({
           _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
           detail: `Employer Hard Copy (${r.employer_hard}) < JCJV Hard Copy (${r.jcjv_hard})`,
-          detail_vi: `CĐT - Phát hành (${r.employer_hard}) < JCJV - Phát hành (${r.jcjv_hard})`
+          detail_vi: `CĐT - Phát hành (${r.employer_hard}) < JCJV - Phát hành (${r.jcjv_hard})`,
+          detail_ja: `発注者発行日 (${r.employer_hard}) < JCJV発行日 (${r.jcjv_hard})`
         });
       }
       const linkObj = r.links || {};
@@ -461,8 +480,9 @@
         if (u && !/^https?:\/\//i.test(u)) {
           brokenLinks.push({
             _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
-            detail: `${linkLabel(k, false)}: ${u.slice(0, 60)}`,
-            detail_vi: `${linkLabel(k, true)}: ${u.slice(0, 60)}`
+            detail: `${linkLabel(k, 'en')}: ${u.slice(0, 60)}`,
+            detail_vi: `${linkLabel(k, 'vi')}: ${u.slice(0, 60)}`,
+            detail_ja: `${linkLabel(k, 'ja')}: ${u.slice(0, 60)}`
           });
         }
       });
@@ -472,7 +492,8 @@
         closedWithdrawn.push({
           _id: r._id, ref: r.ref, sheet: r.sheet, row: r.excel_row,
           detail: `Employer=${es} while Withdraw=${wd}`,
-          detail_vi: `CĐT=${es} nhưng Thu hồi=${wd}`
+          detail_vi: `CĐT=${es} nhưng Thu hồi=${wd}`,
+          detail_ja: `発注者=${es} だが 取下げ=${wd}`
         });
       }
     });
@@ -486,7 +507,8 @@
           sheet: items[0].sheet,
           row: items.map(i => `R${i.excel_row}`).join(', '),
           detail: `${items.length} duplicate rows (${items.map(i => i.current_holder).join(' · ')})`,
-          detail_vi: `${items.length} dòng trùng mã (${items.map(i => holderVi(i.current_holder)).join(' · ')})`
+          detail_vi: `${items.length} dòng trùng mã (${items.map(i => holderVi(i.current_holder)).join(' · ')})`,
+          detail_ja: `重複行 ${items.length}件 (${items.map(i => holderJa(i.current_holder)).join(' · ')})`
         });
       }
     });

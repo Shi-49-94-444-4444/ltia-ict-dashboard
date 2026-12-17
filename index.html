@@ -6,7 +6,7 @@
 <title>LTIA ICT Document Dashboard - Shared</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2064%2064'%3E%3Crect width='64' height='64' rx='14' fill='%233562c9'/%3E%3Cpath d='M49,8c1,-1 3,0 2,2L39,34l-2,12-4,4-3,-13L17,43l-3,-3 13,-10L15,18l4,-2 12,12L49,8Z' fill='%23fff'/%3E%3Cpath d='M9,53c5,-1 10,-4 15,-8' fill='none' stroke='%23b9d0ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -29,6 +29,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:14px/1.45 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html[lang="ja"],html[lang="ja"] body{font-family:"IBM Plex Sans","IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",-apple-system,BlinkMacSystemFont,sans-serif}
 button,input{font-family:inherit}
 .num{font-variant-numeric:tabular-nums}
 .app{min-height:100vh}
@@ -2088,9 +2089,10 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   /* Clean 2-row filter bar on Mobile: Row A = 4 filters, Row B = 3 filters (ZERO orphan slots) */
   .toolbar{padding:10px;gap:7px;margin-bottom:10px}
   .search input{height:38px;font-size:13px}
-  .toolbar-controls{gap:5px}
+  .toolbar-controls{gap:4px}
   .seg-control{height:34px;padding:2px}
-  .seg-btn{height:28px;padding:0 6px;font-size:11px;gap:3px}
+  .seg-btn{height:28px;padding:0 5px;font-size:11px;gap:3px}
+  #langControl .seg-btn{padding:0 5px;min-width:24px}
   .seg-full{display:none}
   .seg-short{display:inline}
   .seg-count{display:none}
@@ -2416,6 +2418,7 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
           <div class="seg-control" id="langControl" role="group" aria-label="Language">
             <button type="button" class="seg-btn active" data-lang="en" onclick="setSubjectLang('en')">EN</button>
             <button type="button" class="seg-btn" data-lang="vi" onclick="setSubjectLang('vi')">VI</button>
+            <button type="button" class="seg-btn" data-lang="ja" onclick="setSubjectLang('ja')">JP</button>
           </div>
         </div>
       </div>
@@ -2778,8 +2781,17 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 
 <script id="initial-dashboard-loading-control">
 (function () {
-  var isViInit = false;
-  try { isViInit = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
+  function getInitLang() {
+    try {
+      var v = localStorage.getItem('ltia_lang');
+      if (v === 'vi' || v === 'ja' || v === 'en') return v;
+    } catch (e) {}
+    return 'en';
+  }
+  function pickInit(en, vi, ja) {
+    var l = getInitLang();
+    return l === 'vi' ? vi : l === 'ja' ? ja : en;
+  }
   var skeletonBody = document.getElementById('tbody');
   if (skeletonBody) {
     var skeletonTemplate = skeletonBody.querySelector('.skeleton-row');
@@ -2795,31 +2807,33 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
     document.body.classList.toggle('data-error', !ok);
     document.body.classList.toggle('data-ready', !!ok);
     if (!ok) {
-      var viNow = isViInit;
-      try { viNow = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
       var status = document.getElementById('dataStatus');
       if (status && message) status.textContent = message;
       var body = document.getElementById('tbody');
       if (body && body.querySelector('.skeleton-row')) {
         body.innerHTML = '<tr><td colspan="14" class="empty">' +
-          (message || (viNow ? 'Không thể tải dữ liệu Excel. Vui lòng tải lại trang.' : 'Unable to load Excel data. Please refresh the page.')) +
+          (message || pickInit(
+            'Unable to load Excel data. Please refresh the page.',
+            'Không thể tải dữ liệu Excel. Vui lòng tải lại trang.',
+            'Excelデータを読み込めませんでした。ページを再読み込みしてください。'
+          )) +
           '</td></tr>';
       }
     }
   };
   window.setTimeout(function () {
     if (!window.__ltiaInitialLoadDone) {
-      var viNow = isViInit;
-      try { viNow = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
       var status = document.getElementById('dataStatus');
-      if (status) status.textContent = viNow ? 'Vẫn đang tải Excel…' : 'Still loading Excel…';
+      if (status) status.textContent = pickInit('Still loading Excel…', 'Vẫn đang tải Excel…', 'Excelを読み込み中…');
     }
   }, 12000);
   window.setTimeout(function () {
     if (!window.__ltiaInitialLoadDone) {
-      var viNow = isViInit;
-      try { viNow = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
-      window.__ltiaFinishInitialLoad(false, viNow ? 'Quá thời gian tải Excel. Vui lòng tải lại trang.' : 'Excel load timed out. Please refresh the page.');
+      window.__ltiaFinishInitialLoad(false, pickInit(
+        'Excel load timed out. Please refresh the page.',
+        'Quá thời gian tải Excel. Vui lòng tải lại trang.',
+        'Excelの読み込みがタイムアウトしました。ページを再読み込みしてください。'
+      ));
     }
   }, 45000);
 })();
@@ -2828,10 +2842,19 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
 <script>
 window.__ltiaScriptFailure = function (label) {
   console.error('[LTIA Dashboard] Failed to load dependency:', label);
-  var viNow = false;
-  try { viNow = localStorage.getItem('ltia_lang') === 'vi'; } catch (e) {}
+  var l = 'en';
+  try {
+    var v = localStorage.getItem('ltia_lang');
+    if (v === 'vi' || v === 'ja' || v === 'en') l = v;
+  } catch (e) {}
   var status = document.getElementById('dataStatus');
-  if (status) status.textContent = viNow ? (label + ' tạm gián đoạn; đang thử lại…') : (label + ' unavailable; retrying…');
+  if (status) {
+    status.textContent = l === 'vi'
+      ? (label + ' tạm gián đoạn; đang thử lại…')
+      : l === 'ja'
+        ? (label + ' に接続できません。再試行中…')
+        : (label + ' unavailable; retrying…');
+  }
 };
 </script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
@@ -2850,7 +2873,7 @@ let byRef = {};
 let activePage = 'documents';
 let scopeMode = 'latest';        // 'latest' | 'all'
 let activePackage = 'all';       // 'all' | 'Vietur' | 'ETC'
-let subjectLang = 'en';          // 'en' | 'vi'
+let subjectLang = 'en';          // 'en' | 'vi' | 'ja'
 let activeTab = 'all';
 let activePeriod = 'all';
 let activeSort = { key: null, direction: null };
@@ -2870,7 +2893,7 @@ let searchDebounceTimer = null;
 
 try {
   const savedLang = localStorage.getItem('ltia_lang');
-  if (savedLang === 'vi' || savedLang === 'en') subjectLang = savedLang;
+  if (savedLang === 'vi' || savedLang === 'en' || savedLang === 'ja') subjectLang = savedLang;
 } catch {}
 
 /* =========================================================
@@ -2882,87 +2905,87 @@ const SYSTEM_ALIAS_MAP = {
 };
 
 const SYSTEM_DICT = {
-  '70010': { en: '70010 – General Requirements', vi: '70010 – Yêu cầu chung' },
-  MSI: { en: '70020 – Master System Integration', vi: '70020 – Hệ thống tích hợp trung tâm' },
-  'T&C': { en: '70030 – Testing & Commissioning', vi: '70030 – Kiểm tra và vận hành thử nghiệm' },
-  AGAC: { en: '70100 – Automated Gate Access Control', vi: '70100 – Hệ thống cửa truy cập tự động' },
-  PPS: { en: '71000 – Passenger Processing System', vi: '71000 – Hệ thống xử lý hành khách' },
-  AODB: { en: '71010 – Airport Operational Data Base', vi: '71010 – Cơ sở dữ liệu hoạt động sân bay' },
-  AMS: { en: '71020 – Airport Management System', vi: '71020 – Hệ thống quản lý sân bay' },
-  FIDS: { en: '71030 – Flight Information Display System', vi: '71030 – Hệ thống hiển thị thông tin bay' },
-  CUPPS: { en: '71050 – Common Use Passenger Processing System', vi: '71050 – Hệ thống xử lý hành khách dùng chung' },
-  CUSS: { en: '71060 – Common Use Self Service', vi: '71060 – Hệ thống làm thủ tục hành khách tự phục vụ' },
-  RMS: { en: '71070 – Resource Management System', vi: '71070 – Hệ thống quản lý nguồn lực' },
-  BRS: { en: '71080 – Baggage Reconciliation System', vi: '71080 – Hệ thống đối chiếu hành lý' },
-  LDCS: { en: '71090 – Local Departure Control System', vi: '71090 – Hệ thống làm thủ tục hành khách cục bộ' },
-  PTS: { en: '71100 – Passenger Tracking System', vi: '71100 – Hệ thống theo dõi hành khách' },
-  TOLL: { en: '71110 – Toll Collection System', vi: '71110 – Hệ thống thu phí' },
-  ELV: { en: '72000 – Extra Low Voltage System & Communication', vi: '72000 – Hệ thống điện nhẹ và truyền thông' },
-  SCS: { en: '72010 – Structured Cabling System', vi: '72010 – Hệ thống cáp cấu trúc' },
-  SCN: { en: '72010 – Structured Cabling Network', vi: '72010 – Mạng cáp cấu trúc' },
-  '72011': { en: '72011 – Communication Equipment Room Fittings', vi: '72011 – Phòng thiết bị truyền thông' },
-  DNE: { en: '72020 – Data Communication Network', vi: '72020 – Thiết bị mạng truyền thông dữ liệu' },
-  WDNE: { en: '72030 – Wireless Data Network Equipment', vi: '72030 – Thiết bị mạng dữ liệu không dây' },
-  DCH: { en: '72040 – Data Communication Hardware', vi: '72040 – Phần cứng giao tiếp dữ liệu' },
-  IB: { en: '72050 – Information Broker', vi: '72050 – Hệ thống mạch thông tin' },
-  ESB: { en: '72060 – Enterprise Service Bus', vi: '72060 – Công nghệ dịch vụ tích hợp' },
-  CMS: { en: '72070 – Cable Management System', vi: '72070 – Hệ thống quản lý cáp' },
-  MCS: { en: '72080 – Master Clock System', vi: '72080 – Hệ thống đồng hồ chủ' },
-  TOIP: { en: '72090 – Telephone Over IP', vi: '72090 – Hệ thống điện thoại qua IP' },
-  PMR: { en: '72100 – Professional Mobile Radio', vi: '72100 – Hệ thống bộ đàm' },
-  IPTV: { en: '72110 – IP Television', vi: '72110 – Hệ thống truyền hình qua IP' },
-  CCTV: { en: '72120 – Closed Circuit Television', vi: '72120 – Hệ thống camera giám sát' },
-  ACS: { en: '72130 – Access Control System', vi: '72130 – Hệ thống kiểm soát truy cập' },
-  BMS: { en: '72140 – High Level Building Management System', vi: '72140 – Hệ thống quản lý tòa nhà mức cao' },
-  HBMS: { en: '72140 – High Level Building Management System', vi: '72140 – Hệ thống quản lý tòa nhà mức cao' },
-  PAS: { en: '72150 – Public Address System', vi: '72150 – Hệ thống phát thanh công cộng' },
-  FAS: { en: '72160 – Fire Alarm System', vi: '72160 – Hệ thống báo cháy' },
-  VW: { en: '72170 – Video Wall', vi: '72170 – Màn hình ghép' },
-  MH: { en: '72180 – Media Hardware', vi: '72180 – Phần cứng truyền thông' },
-  'SMART PARKING': { en: '72190 – Smart Parking System', vi: '72190 – Hệ thống bãi đỗ thông minh' },
-  LBMS: { en: '54000 – Local Building Management System', vi: '54000 – Hệ thống quản lý tòa nhà mức thấp' },
-  IMM: { en: 'Immigration System', vi: 'Hệ thống Công an cửa khẩu' },
-  BHS: { en: 'Baggage Handling System', vi: 'Hệ thống băng chuyền hành lý' },
-  SCADA: { en: 'Supervisory Control & Data Acquisition', vi: 'Hệ thống điều khiển giám sát & thu thập dữ liệu' },
-  SVP: { en: 'Automatic Smoke Extraction & Ventilation Panel', vi: 'Hệ thống cửa sổ cấp gió và thoát khói tự động' }
+  '70010': { en: '70010 – General Requirements', vi: '70010 – Yêu cầu chung', ja: '70010 – 一般要求事項' },
+  MSI: { en: '70020 – Master System Integration', vi: '70020 – Hệ thống tích hợp trung tâm', ja: '70020 – マスターシステム統合' },
+  'T&C': { en: '70030 – Testing & Commissioning', vi: '70030 – Kiểm tra và vận hành thử nghiệm', ja: '70030 – 試験・試運転' },
+  AGAC: { en: '70100 – Automated Gate Access Control', vi: '70100 – Hệ thống cửa truy cập tự động', ja: '70100 – 自動ゲート入退室管理' },
+  PPS: { en: '71000 – Passenger Processing System', vi: '71000 – Hệ thống xử lý hành khách', ja: '71000 – 旅客処理システム' },
+  AODB: { en: '71010 – Airport Operational Data Base', vi: '71010 – Cơ sở dữ liệu hoạt động sân bay', ja: '71010 – 空港運用データベース' },
+  AMS: { en: '71020 – Airport Management System', vi: '71020 – Hệ thống quản lý sân bay', ja: '71020 – 空港管理システム' },
+  FIDS: { en: '71030 – Flight Information Display System', vi: '71030 – Hệ thống hiển thị thông tin bay', ja: '71030 – フライト情報表示システム' },
+  CUPPS: { en: '71050 – Common Use Passenger Processing System', vi: '71050 – Hệ thống xử lý hành khách dùng chung', ja: '71050 – 共用旅客処理システム' },
+  CUSS: { en: '71060 – Common Use Self Service', vi: '71060 – Hệ thống làm thủ tục hành khách tự phục vụ', ja: '71060 – 共用セルフチェックイン端末' },
+  RMS: { en: '71070 – Resource Management System', vi: '71070 – Hệ thống quản lý nguồn lực', ja: '71070 – リソース管理システム' },
+  BRS: { en: '71080 – Baggage Reconciliation System', vi: '71080 – Hệ thống đối chiếu hành lý', ja: '71080 – 手荷物照合システム' },
+  LDCS: { en: '71090 – Local Departure Control System', vi: '71090 – Hệ thống làm thủ tục hành khách cục bộ', ja: '71090 – ローカル出発管理システム' },
+  PTS: { en: '71100 – Passenger Tracking System', vi: '71100 – Hệ thống theo dõi hành khách', ja: '71100 – 旅客追跡システム' },
+  TOLL: { en: '71110 – Toll Collection System', vi: '71110 – Hệ thống thu phí', ja: '71110 – 料金徴収システム' },
+  ELV: { en: '72000 – Extra Low Voltage System & Communication', vi: '72000 – Hệ thống điện nhẹ và truyền thông', ja: '72000 – 弱電・通信システム' },
+  SCS: { en: '72010 – Structured Cabling System', vi: '72010 – Hệ thống cáp cấu trúc', ja: '72010 – 構造化配線システム' },
+  SCN: { en: '72010 – Structured Cabling Network', vi: '72010 – Mạng cáp cấu trúc', ja: '72010 – 構造化配線ネットワーク' },
+  '72011': { en: '72011 – Communication Equipment Room Fittings', vi: '72011 – Phòng thiết bị truyền thông', ja: '72011 – 通信機器室内設備' },
+  DNE: { en: '72020 – Data Communication Network', vi: '72020 – Thiết bị mạng truyền thông dữ liệu', ja: '72020 – データ通信ネットワーク機器' },
+  WDNE: { en: '72030 – Wireless Data Network Equipment', vi: '72030 – Thiết bị mạng dữ liệu không dây', ja: '72030 – 無線データネットワーク機器' },
+  DCH: { en: '72040 – Data Communication Hardware', vi: '72040 – Phần cứng giao tiếp dữ liệu', ja: '72040 – データ通信ハードウェア' },
+  IB: { en: '72050 – Information Broker', vi: '72050 – Hệ thống mạch thông tin', ja: '72050 – インフォメーションブローカー' },
+  ESB: { en: '72060 – Enterprise Service Bus', vi: '72060 – Công nghệ dịch vụ tích hợp', ja: '72060 – エンタープライズサービスバス' },
+  CMS: { en: '72070 – Cable Management System', vi: '72070 – Hệ thống quản lý cáp', ja: '72070 – ケーブル管理システム' },
+  MCS: { en: '72080 – Master Clock System', vi: '72080 – Hệ thống đồng hồ chủ', ja: '72080 – 親子時計設備（マスタークロック）' },
+  TOIP: { en: '72090 – Telephone Over IP', vi: '72090 – Hệ thống điện thoại qua IP', ja: '72090 – IP電話システム' },
+  PMR: { en: '72100 – Professional Mobile Radio', vi: '72100 – Hệ thống bộ đàm', ja: '72100 – 業務用移動無線システム' },
+  IPTV: { en: '72110 – IP Television', vi: '72110 – Hệ thống truyền hình qua IP', ja: '72110 – IPテレビ配信システム' },
+  CCTV: { en: '72120 – Closed Circuit Television', vi: '72120 – Hệ thống camera giám sát', ja: '72120 – 監視カメラシステム' },
+  ACS: { en: '72130 – Access Control System', vi: '72130 – Hệ thống kiểm soát truy cập', ja: '72130 – 入退室管理システム' },
+  BMS: { en: '72140 – High Level Building Management System', vi: '72140 – Hệ thống quản lý tòa nhà mức cao', ja: '72140 – 上位ビル管理システム' },
+  HBMS: { en: '72140 – High Level Building Management System', vi: '72140 – Hệ thống quản lý tòa nhà mức cao', ja: '72140 – 上位ビル管理システム' },
+  PAS: { en: '72150 – Public Address System', vi: '72150 – Hệ thống phát thanh công cộng', ja: '72150 – 館内放送・非常放送設備' },
+  FAS: { en: '72160 – Fire Alarm System', vi: '72160 – Hệ thống báo cháy', ja: '72160 – 自動火災報知設備' },
+  VW: { en: '72170 – Video Wall', vi: '72170 – Màn hình ghép', ja: '72170 – ビデオウォール' },
+  MH: { en: '72180 – Media Hardware', vi: '72180 – Phần cứng truyền thông', ja: '72180 – メディアハードウェア' },
+  'SMART PARKING': { en: '72190 – Smart Parking System', vi: '72190 – Hệ thống bãi đỗ thông minh', ja: '72190 – スマートパーキングシステム' },
+  LBMS: { en: '54000 – Local Building Management System', vi: '54000 – Hệ thống quản lý tòa nhà mức thấp', ja: '54000 – 下位ビル管理システム' },
+  IMM: { en: 'Immigration System', vi: 'Hệ thống Công an cửa khẩu', ja: '出入国管理システム' },
+  BHS: { en: 'Baggage Handling System', vi: 'Hệ thống băng chuyền hành lý', ja: '手荷物取扱システム' },
+  SCADA: { en: 'Supervisory Control & Data Acquisition', vi: 'Hệ thống điều khiển giám sát & thu thập dữ liệu', ja: '監視制御・データ収集システム' },
+  SVP: { en: 'Automatic Smoke Extraction & Ventilation Panel', vi: 'Hệ thống cửa sổ cấp gió và thoát khói tự động', ja: '自動排煙・換気制御盤' }
 };
 
 const CODE_DICT = {
-  RFA: { en: 'Request For Approval', vi: 'Yêu cầu phê duyệt' },
-  'RFA-SDS': { en: 'Request For Approval – Shop Drawing Submittal', vi: 'Yêu cầu phê duyệt – Bản vẽ thi công' },
-  RFI: { en: 'Request For Information', vi: 'Yêu cầu cung cấp thông tin' },
-  SDS: { en: 'Shop Drawing Submittal', vi: 'Bản vẽ thi công (Shop Drawing)' },
-  ABE: { en: 'Approval By Employer', vi: 'Phê duyệt bởi CĐT' },
-  RBE: { en: 'Responded By Employer (RFI closed)', vi: 'Phản hồi bởi CĐT (RFI đã đóng)' },
-  RFCS: { en: 'Responded By JCJV (awaiting Employer)', vi: 'Phản hồi bởi JCJV (chờ CĐT)' },
-  LET: { en: 'Letter', vi: 'Công văn' },
-  GEN: { en: 'General', vi: 'Chung' },
-  PER: { en: 'Personnel', vi: 'Nhân sự' },
-  OTH: { en: 'Other', vi: 'Khác' },
-  MAS: { en: 'Material', vi: 'Vật tư' },
-  MSS: { en: 'Construction Method', vi: 'Biện pháp thi công' },
-  MSU: { en: 'Subcontractor', vi: 'Nhà thầu phụ' },
-  CBE: { en: 'Comments by Employer', vi: 'Ý kiến từ CĐT' },
-  SUP: { en: 'Superseded by other revision', vi: 'Đã được thay thế bởi bản sửa đổi khác' },
-  MFR: { en: 'Approval of Manufacturer', vi: 'Phê duyệt nhà sản xuất' },
-  SUB: { en: 'Approval of Subcontractor', vi: 'Phê duyệt nhà thầu phụ' },
-  FDS: { en: 'Functional Design Specification', vi: 'Thiết kế chức năng' },
-  DDS: { en: 'Detailed Design Specification', vi: 'Thiết kế chi tiết' },
-  ICD: { en: 'Interface Control Document', vi: 'Tài liệu kiểm soát giao diện' },
-  ATP: { en: 'Approval of Third Party', vi: 'Phê duyệt bên thứ 3 (3rd party)' },
-  IPTP: { en: 'Third Party Inspection Plan', vi: 'Kế hoạch kiểm tra bên thứ 3 (3rd party)' },
-  FAT: { en: 'Factory Acceptance Test', vi: 'Kế hoạch kiểm tra nhà máy' },
-  FTP: { en: 'Third Party FAT', vi: 'Kế hoạch kiểm tra nhà máy bên thứ 3 (3rd party)' },
-  SCH: { en: 'Schematic', vi: 'Sơ đồ nguyên lý' },
-  ITP: { en: 'Inspection & Test Plan', vi: 'Kế hoạch Kiểm tra & Thử nghiệm' }
+  RFA: { en: 'Request For Approval', vi: 'Yêu cầu phê duyệt', ja: '承認申請書' },
+  'RFA-SDS': { en: 'Request For Approval – Shop Drawing Submittal', vi: 'Yêu cầu phê duyệt – Bản vẽ thi công', ja: '承認申請書 – 施工図提出' },
+  RFI: { en: 'Request For Information', vi: 'Yêu cầu cung cấp thông tin', ja: '情報照会書' },
+  SDS: { en: 'Shop Drawing Submittal', vi: 'Bản vẽ thi công (Shop Drawing)', ja: '施工図提出' },
+  ABE: { en: 'Approval By Employer', vi: 'Phê duyệt bởi CĐT', ja: '発注者承認済' },
+  RBE: { en: 'Responded By Employer (RFI closed)', vi: 'Phản hồi bởi CĐT (RFI đã đóng)', ja: '発注者回答済（RFI 完了）' },
+  RFCS: { en: 'Responded By JCJV (awaiting Employer)', vi: 'Phản hồi bởi JCJV (chờ CĐT)', ja: 'JCJV 回答済（発注者承認待ち）' },
+  LET: { en: 'Letter', vi: 'Công văn', ja: 'レター（公文書）' },
+  GEN: { en: 'General', vi: 'Chung', ja: '一般' },
+  PER: { en: 'Personnel', vi: 'Nhân sự', ja: '要員・人員' },
+  OTH: { en: 'Other', vi: 'Khác', ja: 'その他' },
+  MAS: { en: 'Material', vi: 'Vật tư', ja: '資機材' },
+  MSS: { en: 'Construction Method', vi: 'Biện pháp thi công', ja: '施工要領書' },
+  MSU: { en: 'Subcontractor', vi: 'Nhà thầu phụ', ja: '下請負人' },
+  CBE: { en: 'Comments by Employer', vi: 'Ý kiến từ CĐT', ja: '発注者コメント' },
+  SUP: { en: 'Superseded by other revision', vi: 'Đã được thay thế bởi bản sửa đổi khác', ja: '後続版により差替え済' },
+  MFR: { en: 'Approval of Manufacturer', vi: 'Phê duyệt nhà sản xuất', ja: 'メーカー承認' },
+  SUB: { en: 'Approval of Subcontractor', vi: 'Phê duyệt nhà thầu phụ', ja: '下請負人承認' },
+  FDS: { en: 'Functional Design Specification', vi: 'Thiết kế chức năng', ja: '機能設計仕様書' },
+  DDS: { en: 'Detailed Design Specification', vi: 'Thiết kế chi tiết', ja: '詳細設計仕様書' },
+  ICD: { en: 'Interface Control Document', vi: 'Tài liệu kiểm soát giao diện', ja: 'インターフェース管理文書' },
+  ATP: { en: 'Approval of Third Party', vi: 'Phê duyệt bên thứ 3 (3rd party)', ja: '第三者機関承認' },
+  IPTP: { en: 'Third Party Inspection Plan', vi: 'Kế hoạch kiểm tra bên thứ 3 (3rd party)', ja: '第三者検査計画書' },
+  FAT: { en: 'Factory Acceptance Test', vi: 'Kế hoạch kiểm tra nhà máy', ja: '工場出荷検査計画書' },
+  FTP: { en: 'Third Party FAT', vi: 'Kế hoạch kiểm tra nhà máy bên thứ 3 (3rd party)', ja: '第三者立会工場出荷検査' },
+  SCH: { en: 'Schematic', vi: 'Sơ đồ nguyên lý', ja: '系統図' },
+  ITP: { en: 'Inspection & Test Plan', vi: 'Kế hoạch Kiểm tra & Thử nghiệm', ja: '検査・試験計画書' }
 };
 
 const STATUS_DICT = {
-  A: { en: 'Code A – Approved (no resubmission required)', vi: 'Mã A – Phê duyệt (không cần nộp lại)' },
-  B: { en: 'Code B – Approved with comments (resubmission required)', vi: 'Mã B – Phê duyệt kèm ý kiến (cần nộp lại)' },
-  C: { en: 'Code C – Revise & resubmit (Reject)', vi: 'Mã C – Chỉnh sửa & nộp lại (Trả lại)' },
-  RBE: { en: 'Responded by Employer (RFI closed)', vi: 'Phản hồi bởi CĐT (RFI đã đóng)' },
-  RFCS: { en: 'Responded by JCJV (pending Employer)', vi: 'Phản hồi bởi JCJV (chờ CĐT)' }
+  A: { en: 'Code A – Approved (no resubmission required)', vi: 'Mã A – Phê duyệt (không cần nộp lại)', ja: 'コード A – 承認（再提出不要）' },
+  B: { en: 'Code B – Approved with comments (resubmission required)', vi: 'Mã B – Phê duyệt kèm ý kiến (cần nộp lại)', ja: 'コード B – コメント付承認（要再提出）' },
+  C: { en: 'Code C – Revise & resubmit (Reject)', vi: 'Mã C – Chỉnh sửa & nộp lại (Trả lại)', ja: 'コード C – 修正後再提出（却下）' },
+  RBE: { en: 'Responded by Employer (RFI closed)', vi: 'Phản hồi bởi CĐT (RFI đã đóng)', ja: '発注者回答済（RFI 完了）' },
+  RFCS: { en: 'Responded by JCJV (pending Employer)', vi: 'Phản hồi bởi JCJV (chờ CĐT)', ja: 'JCJV 回答済（発注者承認待ち）' }
 };
 
 function systemTip(code) {
@@ -3261,18 +3284,167 @@ const I18N = {
     toast_copy_fail: 'Không thể tự động sao chép',
     toast_refreshed: 'Đã cập nhật lại dữ liệu Excel',
     toast_no_export: 'Không có hồ sơ phù hợp để xuất'
+  },
+  ja: {
+    page_title: 'LTIA ICT 文書管理ダッシュボード',
+    skip_to_content: '本文へスキップ',
+    brand_title: 'ICT 文書管理',
+    nav_documents: '文書一覧',
+    nav_analysis: '分析',
+    tip_sync_pill: 'クリックしてExcelの同期状況とデータチェックを表示',
+    tip_reload_excel: 'Excelを今すぐ再読み込み',
+    sync_pop_title: 'Excelファイル状況',
+    sync_synced: '同期済',
+    sync_error: 'エラー',
+    sync_workbook: 'ファイル名',
+    sync_excel_date: '更新日',
+    sync_records: '文書件数',
+    sync_jcjv_assigned: 'JCJV 担当',
+    sync_data_check: 'データチェック',
+    sync_clean: '異常なし',
+    btn_data_check: 'データチェック',
+    btn_reload_excel: 'Excel再読込',
+    btn_export_csv: 'CSV出力',
+    btn_print: '印刷',
+    btn_freeze: '列固定',
+    btn_unfreeze: '固定解除',
+    btn_reset: 'リセット',
+    title_export_csv: '現在の抽出結果をCSVファイルとして出力',
+    title_print: '現在の抽出文書一覧を印刷',
+    title_freeze: 'No.列と文書番号列を固定',
+    title_unfreeze: 'No.列と文書番号列の固定を解除',
+    title_reset: 'すべてのフィルターと並び替えを解除',
+    search_placeholder: '文書番号、件名 (EN/VI)、システム、キーワード、担当者で検索...',
+    title_scope_latest: '最新有効版のみ表示（差替え済・取下げを除く）',
+    title_scope_all: '差替え済・取下げを含む全履歴を表示',
+    scope_latest_full: '最新有効',
+    scope_latest_short: '最新',
+    scope_all_full: '全履歴',
+    scope_all_short: '全て',
+    pkg_all: '全て',
+    sheet_type: '種別で絞り込み',
+    sheet_system: 'システムで絞り込み',
+    sheet_keyword: 'キーワードで絞り込み',
+    sheet_holder: '保有先で絞り込み',
+    sheet_status: 'ステータスで絞り込み',
+    sheet_workflow: '進捗で絞り込み',
+    sheet_period: '対象期間',
+    clear_selection: '選択を解除',
+    reset_all_time: '全期間に戻す',
+    qf_label: 'クイック抽出',
+    qf_overdue_full: 'JCJV 期限超過 (>21日)',
+    qf_overdue_short: '超過',
+    qf_neardue_full: 'JCJV 期限間近 (15–21日)',
+    qf_neardue_short: '間近',
+    qf_resub_full: '未再提出',
+    qf_resub_short: '再提出',
+    qf_target_hint: 'JCJV 目標: ≤14日 · 最終期限: 21日',
+    kpi_total: '合計',
+    kpi_active_full: '有効文書',
+    kpi_active_short: '有効',
+    kpi_all_full: '全文書履歴',
+    kpi_all_short: '全て',
+    kpi_jcjv_full: 'JCJV 審査中',
+    kpi_jcjv_short: 'JCJV',
+    kpi_employer_full: '発注者 承認待ち',
+    kpi_employer_short: '発注者',
+    kpi_resub_full: '再提出要',
+    kpi_resub_short: '再提出',
+    kpi_closed_full: '完了 / 発行済',
+    kpi_closed_short: '完了',
+    active_filters: '適用中フィルター',
+    clear_all: 'すべて解除',
+    th_no: 'No.',
+    th_ref: '文書参照番号',
+    th_type: '種別',
+    th_system: 'システム',
+    th_subject: '件名',
+    th_pkg_hard: '原本<br><span class="nowrap">受領</span>',
+    th_jcjv_deadline: 'JCJV -<br><span class="nowrap">回答期限</span>',
+    th_jcjv_status: 'JCJV -<br><span class="nowrap">ステータス</span>',
+    th_jcjv_hard: 'JCJV -<br><span class="nowrap">発行</span>',
+    th_emp_status: '発注者 -<br><span class="nowrap">ステータス</span>',
+    th_emp_hard: '発注者 -<br><span class="nowrap">発行</span>',
+    th_holder: '保有先 /<br>フロー',
+    th_response: '回答<br>進捗',
+    th_delayed: '遅延<br>(日)',
+    density_normal: '標準',
+    density_compact: 'コンパクト',
+    title_data_check: 'Excel元データのチェック結果を確認',
+    footer_hint: '行をクリックして履歴とリンクを表示',
+    analysis_title: '文書分析',
+    sec_priority: '優先対応リスト',
+    watch_title: '要確認リスト',
+    watch_tab_jcjv: 'JCJV 期限',
+    watch_tab_resub: '未再提出',
+    sec_activity: '月次推移・審査ステージ',
+    monthly_title: '月別 提出・回答件数',
+    monthly_desc: '原本の月別提出・回答件数。棒グラフをクリックして該当文書を表示。',
+    range_12m: '12ヶ月',
+    range_all: '全期間',
+    workflow_title: '現在の審査ステージ',
+    workflow_desc: '現在の保有先別に集計。グラフまたは行をクリックして詳細を表示。',
+    sec_perf: 'JCJV 回答実績・再提出遅延',
+    resp_perf_title: 'JCJV 回答パフォーマンス',
+    resp_perf_desc: '21日期限に対する期限内・超過の比率と、社内目標14日以内の達成率。',
+    resub_delay_title: '再提出遅延',
+    sec_dist: 'キーワード分布・発注者回答',
+    kw_title: 'キーワード別文書数',
+    kw_desc: '提出キーワード別の構成比。各タイルをクリックして該当文書を表示。',
+    emp_mode_codes: 'コード別',
+    emp_mode_aging: '待機日数',
+    sec_system: 'システム別分布',
+    matrix_title: 'システム・保有先マトリクス',
+    matrix_desc: 'システム別（未分類含む）の保有先集計。セルをクリックして該当文書を表示。',
+    matrix_sort_total: '合計 ↓',
+    matrix_sort_open: '未完了 ↓',
+    analysis_footnote: 'すべてのグラフは文書一覧と共有の範囲・パッケージ・フィルター条件を反映しています。',
+    drill_kicker: '抽出文書一覧',
+    drill_search_placeholder: 'この一覧内を文書番号・件名・システム・保有先で絞り込み...',
+    dq_title: 'Excel元データチェック',
+    dq_summary_default: 'Excel元ファイル内で確認・修正が必要な項目を確認できます。',
+    title_jcjv_pic: 'JCJV 担当者',
+    title_copy_ref: '文書参照番号をコピー',
+    btn_copy_ref: '番号コピー',
+    title_prev_doc: '前の文書 (←)',
+    title_next_doc: '次の文書 (→)',
+    card_jcjv_resp: 'JCJV の回答',
+    card_assessment: '回答評価・再提出状況',
+    card_emp_resp: '発注者の回答',
+    tab_related: '関連版',
+    tab_notes: '備考',
+    unassigned: '（未分類）',
+    unassigned_short: '未分類',
+    loading_excel: 'Excel読込中…',
+    excel_error: 'Excelデータエラー',
+    excel_read_error: 'Excel読込不可',
+    toast_copied: 'クリップボードにコピーしました',
+    toast_copy_fail: '自動コピーできませんでした',
+    toast_refreshed: 'Excelデータを更新しました',
+    toast_no_export: '出力対象の文書がありません'
   }
 };
 
 function isVi() { return subjectLang === 'vi'; }
+function isJa() { return subjectLang === 'ja'; }
+function L(en, vi, ja) {
+  return subjectLang === 'vi' ? vi : subjectLang === 'ja' ? ja : en;
+}
 function t(key) {
   return (I18N[subjectLang] && I18N[subjectLang][key]) || I18N.en[key] || key;
 }
 function holderText(raw) {
   const s = String(raw || '').trim();
-  if (!s) return '';
-  if (!isVi()) return s;
+  if (!s || subjectLang === 'en') return s;
   if (s === 'JCJV' || s.endsWith(' - JCJV')) return s;
+  if (subjectLang === 'ja') {
+    if (s === 'Employer') return '発注者';
+    if (s === 'Vietur - Resubmission') return 'Vietur - 再提出';
+    if (s === 'ETC - Resubmission') return 'ETC - 再提出';
+    if (s === 'Closed') return '完了';
+    if (s === 'Withdrawn / Changed') return '取下げ / 変更';
+    return s;
+  }
   if (s === 'Employer') return 'Chủ đầu tư (CĐT)';
   if (s === 'Vietur - Resubmission') return 'Vietur - Nộp lại';
   if (s === 'ETC - Resubmission') return 'ETC - Nộp lại';
@@ -3281,7 +3453,19 @@ function holderText(raw) {
   return s;
 }
 function matrixGroupLabel(name) {
-  if (!isVi()) return name === 'Withdrawn' ? 'Withdrawn' : name;
+  if (subjectLang === 'en') return name === 'Withdrawn' ? 'Withdrawn' : name;
+  if (subjectLang === 'ja') {
+    const mapJa = {
+      JCJV: 'JCJV',
+      Employer: '発注者',
+      Vietur: 'Vietur',
+      ETC: 'ETC',
+      Closed: '完了',
+      Withdrawn: '取下げ',
+      Other: 'その他'
+    };
+    return mapJa[name] || name;
+  }
   const map = {
     JCJV: 'JCJV',
     Employer: 'CĐT',
@@ -3353,25 +3537,26 @@ function applyLanguageUI() {
     }
   } else {
     updateAllMultiLabels();
-    const vi = isVi();
     if (document.body.classList.contains('is-loading')) {
       const ds = document.getElementById('dataStatus');
       if (ds) ds.textContent = t('loading_excel');
     }
     const ct = document.getElementById('countText');
-    if (ct) ct.textContent = vi ? 'Đang tải danh sách hồ sơ từ Excel…' : 'Loading workbook records…';
+    if (ct) ct.textContent = L('Loading workbook records…', 'Đang tải danh sách hồ sơ từ Excel…', 'Excelから文書一覧を読み込み中…');
     const cn = document.getElementById('dataCoverageNote');
-    if (cn) cn.textContent = vi ? 'Phạm vi dữ liệu: đang đọc ngày từ Excel…' : 'Data coverage: reading workbook dates…';
+    if (cn) cn.textContent = L('Data coverage: reading workbook dates…', 'Phạm vi dữ liệu: đang đọc ngày từ Excel…', '対象期間: Excelの日付を読み込み中…');
     const af = document.getElementById('analysisFinding');
-    if (af) af.textContent = vi ? 'Đang tổng hợp dữ liệu Excel…' : 'Loading workbook summary…';
+    if (af) af.textContent = L('Loading workbook summary…', 'Đang tổng hợp dữ liệu Excel…', 'Excelデータを集計中…');
     const as = document.getElementById('analysisScope');
-    if (as) as.textContent = vi ? 'Đang tải dữ liệu…' : 'Loading dataset…';
+    if (as) as.textContent = L('Loading dataset…', 'Đang tải dữ liệu…', 'データ読込中…');
     const ak = document.getElementById('analysisKpis');
     if (ak) {
-      const skTitles = vi
-        ? ['HỒ SƠ HIỆN HÀNH', 'ĐANG CHỜ JCJV', 'ĐANG CHỜ CĐT', 'CHƯA NỘP LẠI']
-        : ['ACTIVE DOCUMENTS', 'UNDER JCJV REVIEW', 'PENDING EMPLOYER', 'OPEN RESUBMISSION'];
-      const skLoad = vi ? 'Đang tải…' : 'Loading…';
+      const skTitles = L(
+        ['ACTIVE DOCUMENTS', 'UNDER JCJV REVIEW', 'PENDING EMPLOYER', 'OPEN RESUBMISSION'],
+        ['HỒ SƠ HIỆN HÀNH', 'ĐANG CHỜ JCJV', 'ĐANG CHỜ CĐT', 'CHƯA NỘP LẠI'],
+        ['有効文書', 'JCJV 審査中', '発注者 承認待ち', '未再提出']
+      );
+      const skLoad = L('Loading…', 'Đang tải…', '読込中…');
       ak.querySelectorAll('.analysis-kpi').forEach((card, i) => {
         const sm = card.querySelector('small');
         const sp = card.querySelector('span');
@@ -3438,11 +3623,11 @@ async function copyTextToClipboard(text, label = '') {
 }
 function copyRefInline(ev, ref) {
   if (ev) ev.stopPropagation();
-  copyTextToClipboard(ref, isVi() ? `Đã sao chép ${ref}` : `Copied ${ref}`);
+  copyTextToClipboard(ref, L(`Copied ${ref}`, `Đã sao chép ${ref}`, `${ref} をコピーしました`));
 }
 function copyCurrentModalRef() {
   const x = currentModalId ? byId[currentModalId] : null;
-  if (x) copyTextToClipboard(x.ref, isVi() ? `Đã sao chép ${x.ref}` : `Copied ${x.ref}`);
+  if (x) copyTextToClipboard(x.ref, L(`Copied ${x.ref}`, `Đã sao chép ${x.ref}`, `${x.ref} をコピーしました`));
 }
 function setTableDensity(mode, persist = true) {
   const compact = mode === 'compact';
@@ -3470,7 +3655,15 @@ function subjectText(x) {
 }
 function responseLabel(a) {
   const s = String(a || '').trim();
-  if (!s || !isVi()) return s;
+  if (!s || subjectLang === 'en') return s;
+  if (subjectLang === 'ja') {
+    if (s === 'Timely response') return '期限内';
+    if (s === 'Late response') return '期限超過';
+    if (s === 'Pending JCJV') return 'JCJV審査中';
+    if (s === 'Pending hard copy') return '原本待ち';
+    if (s.includes('Overdue')) return '遅延 / 審査中';
+    return s;
+  }
   if (s === 'Timely response') return 'Đúng hạn';
   if (s === 'Late response') return 'Trễ hạn';
   if (s === 'Pending JCJV') return 'Chờ JCJV';
@@ -3483,16 +3676,16 @@ function resubAssessmentText(raw) {
   if (!s) return '';
   const low = s.toLowerCase();
   if (low.includes('not submit') || low.includes('not yet submit')) {
-    return isVi() ? 'Chưa nộp lại' : 'Not submitted yet';
+    return L('Not submitted yet', 'Chưa nộp lại', '未再提出');
   }
   if (low.includes('late')) {
-    return isVi() ? 'Nộp lại trễ hạn' : 'Late resubmission';
+    return L('Late resubmission', 'Nộp lại trễ hạn', '遅延再提出');
   }
   if (low.includes('timely')) {
-    return isVi() ? 'Nộp lại đúng hạn' : 'Timely resubmission';
+    return L('Timely resubmission', 'Nộp lại đúng hạn', '期限内再提出');
   }
   if (low.includes('pending')) {
-    return isVi() ? 'Đang chờ' : 'Pending';
+    return L('Pending', 'Đang chờ', '保留中');
   }
   return s;
 }
@@ -3515,12 +3708,16 @@ function responsePill(x) {
   if (!a) return '<span class="muted">—</span>';
   if (x.current_holder === 'JCJV' && x.jcjv_sla_band === 'neardue') {
     const left = x.jcjv_days_left;
-    const tag = isVi()
-      ? (left === 0 ? 'Hạn hôm nay' : `Còn ${left} ngày`)
-      : (left === 0 ? 'Due today' : left === 1 ? 'Due in 1d' : `Due in ${left}d`);
-    const tip = isVi()
-      ? `Đã qua ${x.jcjv_days_calc} ngày · vượt mục tiêu nội bộ 14 ngày (hạn tối đa 21 ngày)`
-      : `Elapsed ${x.jcjv_days_calc}d · past 14d internal target (21d max deadline)`;
+    const tag = L(
+      left === 0 ? 'Due today' : left === 1 ? 'Due in 1d' : `Due in ${left}d`,
+      left === 0 ? 'Hạn hôm nay' : `Còn ${left} ngày`,
+      left === 0 ? '本日期限' : `あと${left}日`
+    );
+    const tip = L(
+      `Elapsed ${x.jcjv_days_calc}d · past 14d internal target (21d max deadline)`,
+      `Đã qua ${x.jcjv_days_calc} ngày · vượt mục tiêu nội bộ 14 ngày (hạn tối đa 21 ngày)`,
+      `${x.jcjv_days_calc}日経過 · 社内目標14日超過（最終期限21日）`
+    );
     return `<span class="pill neardue" data-tip="${esc(tip)}">${esc(tag)}</span>`;
   }
   return pill(a, x);
@@ -3529,26 +3726,34 @@ function pill(a, x = null) {
   if (!a) return '<span class="muted">—</span>';
   const lbl = responseLabel(a);
   if (a === 'Late response') {
-    const tip = isVi()
-      ? `JCJV phản hồi sau hạn hợp đồng 21 ngày${x && x.response_delay_calc ? ` (trễ +${x.response_delay_calc} ngày)` : ''}`
-      : `JCJV issued after 21-day contractual deadline${x && x.response_delay_calc ? ` (+${x.response_delay_calc}d late)` : ''}`;
+    const tip = L(
+      `JCJV issued after 21-day contractual deadline${x && x.response_delay_calc ? ` (+${x.response_delay_calc}d late)` : ''}`,
+      `JCJV phản hồi sau hạn hợp đồng 21 ngày${x && x.response_delay_calc ? ` (trễ +${x.response_delay_calc} ngày)` : ''}`,
+      `JCJVが契約期限21日を超過して回答${x && x.response_delay_calc ? `（+${x.response_delay_calc}日遅延）` : ''}`
+    );
     return `<span class="pill late" data-tip="${esc(tip)}">${esc(lbl)}</span>`;
   }
   if (a === 'Timely response') {
-    const tip = isVi()
-      ? `JCJV phản hồi trong hạn 21 ngày${x && x.jcjv_days_calc ? ` (xử lý ${x.jcjv_days_calc} ngày)` : ''}`
-      : `JCJV issued within 21-day deadline${x && x.jcjv_days_calc ? ` (${x.jcjv_days_calc}d turnaround)` : ''}`;
+    const tip = L(
+      `JCJV issued within 21-day deadline${x && x.jcjv_days_calc ? ` (${x.jcjv_days_calc}d turnaround)` : ''}`,
+      `JCJV phản hồi trong hạn 21 ngày${x && x.jcjv_days_calc ? ` (xử lý ${x.jcjv_days_calc} ngày)` : ''}`,
+      `JCJVが21日期限内に回答${x && x.jcjv_days_calc ? `（処理${x.jcjv_days_calc}日）` : ''}`
+    );
     return `<span class="pill timely" data-tip="${esc(tip)}">${esc(lbl)}</span>`;
   }
   if (a.includes('Overdue')) {
-    const tip = isVi()
-      ? `Đang chờ JCJV vượt hạn 21 ngày${x && x.response_delay_calc ? ` (quá hạn +${x.response_delay_calc} ngày)` : ''}`
-      : `Pending JCJV past 21-day deadline${x && x.response_delay_calc ? ` (+${x.response_delay_calc}d overdue)` : ''}`;
+    const tip = L(
+      `Pending JCJV past 21-day deadline${x && x.response_delay_calc ? ` (+${x.response_delay_calc}d overdue)` : ''}`,
+      `Đang chờ JCJV vượt hạn 21 ngày${x && x.response_delay_calc ? ` (quá hạn +${x.response_delay_calc} ngày)` : ''}`,
+      `JCJV審査が21日期限を超過中${x && x.response_delay_calc ? `（+${x.response_delay_calc}日超過）` : ''}`
+    );
     return `<span class="pill overdue" data-tip="${esc(tip)}">${esc(lbl)}</span>`;
   }
-  const tip = isVi()
-    ? `Trong mục tiêu nội bộ 14 ngày${x && x.jcjv_days_calc ? ` (đã qua ${x.jcjv_days_calc} ngày)` : ''}`
-    : `Within 14-day internal target${x && x.jcjv_days_calc ? ` (${x.jcjv_days_calc}d elapsed)` : ''}`;
+  const tip = L(
+    `Within 14-day internal target${x && x.jcjv_days_calc ? ` (${x.jcjv_days_calc}d elapsed)` : ''}`,
+    `Trong mục tiêu nội bộ 14 ngày${x && x.jcjv_days_calc ? ` (đã qua ${x.jcjv_days_calc} ngày)` : ''}`,
+    `社内目標14日以内${x && x.jcjv_days_calc ? `（${x.jcjv_days_calc}日経過）` : ''}`
+  );
   return `<span class="pill pending" data-tip="${esc(tip)}">${esc(lbl)}</span>`;
 }
 function packagePill(x) {
@@ -3576,7 +3781,7 @@ function systemBadges(raw, limit = 0) {
   const toks = systemTokens(raw);
   if (!toks.length) return '<span class="muted">—</span>';
   const shown = limit > 0 ? toks.slice(0, limit) : toks;
-  const extraPrefix = isVi() ? 'Còn có: ' : 'Also: ';
+  const extraPrefix = L('Also: ', 'Còn có: ', 'その他: ');
   const extra = limit > 0 && toks.length > limit
     ? `<span class="sys-tag s4" data-tip="${esc(extraPrefix + toks.slice(limit).join(', '))}">+${toks.length - limit}</span>`
     : '';
@@ -3594,7 +3799,7 @@ function picLabel(pic) {
 function picBadge(pic) {
   const lbl = picLabel(pic);
   if (!lbl) return '';
-  const tip = isVi() ? `Phụ trách: ${lbl}` : `In charge: ${lbl}`;
+  const tip = L(`In charge: ${lbl}`, `Phụ trách: ${lbl}`, `担当: ${lbl}`);
   return `<span class="pic-tag" data-tip="${esc(tip)}">${PIC_ICON_SVG}<span>${esc(lbl)}</span></span>`;
 }
 function holderDisplay(hOrRecord) {
@@ -3617,9 +3822,11 @@ function holderBadge(hOrRecord) {
   else if (base === 'Closed') cls = 'h-closed';
   let tip = '';
   if (base === 'JCJV' && typeof hOrRecord === 'object' && hOrRecord?.pic) {
-    tip = isVi()
-      ? `JCJV đang xem xét · ${picLabel(hOrRecord.pic)}`
-      : `Under JCJV review · ${picLabel(hOrRecord.pic)}`;
+    tip = L(
+      `Under JCJV review · ${picLabel(hOrRecord.pic)}`,
+      `JCJV đang xem xét · ${picLabel(hOrRecord.pic)}`,
+      `JCJV 審査中 · ${picLabel(hOrRecord.pic)}`
+    );
   }
   return `<span class="holder-pill ${cls}"${tip ? ` data-tip="${esc(tip)}"` : ''}><span class="holder-dot"></span>${esc(s)}</span>`;
 }
@@ -3669,8 +3876,12 @@ function resubDelayedDays(x) {
 function linkButton(url, label) {
   if (!url) return '';
   if (!/^https?:\/\//i.test(url)) {
-    const tip = isVi() ? 'Đường dẫn nội bộ trong Excel (không phải liên kết web)' : 'Local path in Excel (not a web URL)';
-    const suffix = isVi() ? '(đường dẫn nội bộ)' : '(local path)';
+    const tip = L(
+      'Local path in Excel (not a web URL)',
+      'Đường dẫn nội bộ trong Excel (không phải liên kết web)',
+      'Excel内のローカルパス（Web URLではありません）'
+    );
+    const suffix = L('(local path)', '(đường dẫn nội bộ)', '（ローカルパス）');
     return `<span class="muted" style="font-size:12px;margin-right:8px" data-tip="${esc(tip)}">${esc(label)} ${suffix}</span>`;
   }
   return `<a class="small-link" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`;
@@ -3787,7 +3998,7 @@ function setQuickPackage(pkg) {
 }
 
 function setSubjectLang(lang) {
-  subjectLang = lang === 'vi' ? 'vi' : 'en';
+  subjectLang = (lang === 'vi' || lang === 'ja') ? lang : 'en';
   try { localStorage.setItem('ltia_lang', subjectLang); } catch {}
   if (window.hideLtiaTooltip) window.hideLtiaTooltip();
   applyLanguageUI();
@@ -3802,15 +4013,9 @@ function quickFocusMatches(x, qf) {
 }
 
 function quickFocusLabel(qf) {
-  if (isVi()) {
-    if (qf === 'jcjv_overdue') return 'LỌC NHANH > JCJV QUÁ HẠN (>21 ngày)';
-    if (qf === 'jcjv_neardue') return 'LỌC NHANH > JCJV SẮP HẾT HẠN (15–21 ngày)';
-    if (qf === 'open_resub') return 'LỌC NHANH > CHƯA NỘP LẠI';
-    return '';
-  }
-  if (qf === 'jcjv_overdue') return 'QUICK FOCUS > JCJV OVERDUE (>21d)';
-  if (qf === 'jcjv_neardue') return 'QUICK FOCUS > JCJV DUE SOON (15–21d)';
-  if (qf === 'open_resub') return 'QUICK FOCUS > OPEN RESUBMISSION (NOT SUBMITTED)';
+  if (qf === 'jcjv_overdue') return L('QUICK FOCUS > JCJV OVERDUE (>21d)', 'LỌC NHANH > JCJV QUÁ HẠN (>21 ngày)', 'クイック抽出 > JCJV 期限超過 (>21日)');
+  if (qf === 'jcjv_neardue') return L('QUICK FOCUS > JCJV DUE SOON (15–21d)', 'LỌC NHANH > JCJV SẮP HẾT HẠN (15–21 ngày)', 'クイック抽出 > JCJV 期限間近 (15–21日)');
+  if (qf === 'open_resub') return L('QUICK FOCUS > OPEN RESUBMISSION (NOT SUBMITTED)', 'LỌC NHANH > CHƯA NỘP LẠI', 'クイック抽出 > 未再提出');
   return '';
 }
 
@@ -3853,10 +4058,10 @@ function updateQuickFocusUI(base = null) {
 function collectActiveChips() {
   const chips = [];
   const q = (document.getElementById('search')?.value || '').trim();
-  if (q) chips.push({ label: `${isVi() ? 'Tìm' : 'Search'}: "${q}"`, kind: 'search', val: '' });
-  if (scopeMode === 'all') chips.push({ label: isVi() ? 'Phạm vi: Toàn bộ lịch sử' : 'Scope: All History', kind: 'scope', val: '' });
-  if (activePackage !== 'all') chips.push({ label: `${isVi() ? 'Gói thầu' : 'Package'}: ${activePackage === 'Vietur' ? '5.10 · Vietur' : '5.11 · ETC'}`, kind: 'package', val: '' });
-  if (activeQuickFocus) chips.push({ label: quickFocusLabel(activeQuickFocus).replace(/^(?:QUICK FOCUS|LỌC NHANH) > /, ''), kind: 'quick', val: '' });
+  if (q) chips.push({ label: `${L('Search', 'Tìm', '検索')}: "${q}"`, kind: 'search', val: '' });
+  if (scopeMode === 'all') chips.push({ label: L('Scope: All History', 'Phạm vi: Toàn bộ lịch sử', '範囲: 全履歴'), kind: 'scope', val: '' });
+  if (activePackage !== 'all') chips.push({ label: `${L('Package', 'Gói thầu', 'パッケージ')}: ${activePackage === 'Vietur' ? '5.10 · Vietur' : '5.11 · ETC'}`, kind: 'package', val: '' });
+  if (activeQuickFocus) chips.push({ label: quickFocusLabel(activeQuickFocus).replace(/^(?:QUICK FOCUS|LỌC NHANH|クイック抽出) > /, ''), kind: 'quick', val: '' });
   if (activeKpiFilter) chips.push({ label: kpiFilterLabel(activeKpiFilter), kind: 'kpi', val: '' });
   const pushFilter = (id, prefix, fmt = v => v) => {
     const vals = mfState(id);
@@ -3864,18 +4069,20 @@ function collectActiveChips() {
     if (id === 'periodFilter' && vals[0] === 'all') return;
     vals.forEach(v => chips.push({ label: `${prefix}: ${fmt(v)}`, kind: id, val: v }));
   };
-  pushFilter('typeFilter', isVi() ? 'Loại' : 'Type');
-  pushFilter('systemFilter', isVi() ? 'Hệ thống' : 'System', v => v === UNASSIGNED_SYSTEM ? t('unassigned') : v);
-  pushFilter('keywordFilter', isVi() ? 'Từ khóa' : 'Keyword');
-  pushFilter('holderFilter', isVi() ? 'Đơn vị' : 'Holder', v => holderText(v));
-  pushFilter('statusFilter', isVi() ? 'Trạng thái' : 'Status', v => v.replace('JCJV|', 'JCJV ').replace('EMP|', isVi() ? 'CĐT ' : 'Employer '));
-  const wfNames = isVi()
-    ? { over21: 'Đang xử lý (>21 ngày)', under21: 'Đang xử lý (≤21 ngày)', timely: 'Đúng hạn', late: 'Trễ hạn' }
-    : { over21: 'UR (>21D)', under21: 'UR (<=21D)', timely: 'Timely', late: 'Late' };
-  pushFilter('workflowFilter', isVi() ? 'Tiến độ' : 'Workflow', v => wfNames[v] || v);
-  pushFilter('periodFilter', isVi() ? 'Thời gian' : 'Period', v => isVi()
-    ? (v === '6' ? '6 tháng gần đây' : '12 tháng gần đây')
-    : (v === '6' ? 'Last 6 months' : 'Last 12 months'));
+  pushFilter('typeFilter', L('Type', 'Loại', '種別'));
+  pushFilter('systemFilter', L('System', 'Hệ thống', 'システム'), v => v === UNASSIGNED_SYSTEM ? t('unassigned') : v);
+  pushFilter('keywordFilter', L('Keyword', 'Từ khóa', 'キーワード'));
+  pushFilter('holderFilter', L('Holder', 'Đơn vị', '保有先'), v => holderText(v));
+  pushFilter('statusFilter', L('Status', 'Trạng thái', 'ステータス'), v => v.replace('JCJV|', 'JCJV ').replace('EMP|', L('Employer ', 'CĐT ', '発注者 ')));
+  const wfNames = L(
+    { over21: 'UR (>21D)', under21: 'UR (<=21D)', timely: 'Timely', late: 'Late' },
+    { over21: 'Đang xử lý (>21 ngày)', under21: 'Đang xử lý (≤21 ngày)', timely: 'Đúng hạn', late: 'Trễ hạn' },
+    { over21: '審査中 (>21日)', under21: '審査中 (≤21日)', timely: '期限内', late: '期限超過' }
+  );
+  pushFilter('workflowFilter', L('Workflow', 'Tiến độ', '進捗'), v => wfNames[v] || v);
+  pushFilter('periodFilter', L('Period', 'Thời gian', '期間'), v => v === '6'
+    ? L('Last 6 months', '6 tháng gần đây', '直近6ヶ月')
+    : L('Last 12 months', '12 tháng gần đây', '直近12ヶ月'));
   return chips;
 }
 
@@ -3921,13 +4128,13 @@ function syncFilterChipBar() {
    UNIFIED MULTI-FILTER / SINGLE-FILTER COMPONENT (ALL 7)
    ========================================================= */
 const MULTI_FILTERS = {
-  typeFilter:     { label: { en: 'All types',     vi: 'Tất cả loại' },     shortLabel: { en: 'Types',    vi: 'Loại' },      noun: { en: 'types',     vi: 'loại' },      single: false, values: [] },
-  systemFilter:   { label: { en: 'All systems',   vi: 'Tất cả hệ thống' }, shortLabel: { en: 'Systems',  vi: 'Hệ thống' },  noun: { en: 'systems',   vi: 'hệ thống' },  single: false, values: [] },
-  keywordFilter:  { label: { en: 'All keywords',  vi: 'Tất cả từ khóa' },  shortLabel: { en: 'Keywords', vi: 'Từ khóa' },   noun: { en: 'keywords',  vi: 'từ khóa' },   single: false, values: [] },
-  holderFilter:   { label: { en: 'All holders',   vi: 'Tất cả đơn vị' },   shortLabel: { en: 'Holders',  vi: 'Đơn vị' },    noun: { en: 'holders',   vi: 'đơn vị' },    single: false, values: [] },
-  statusFilter:   { label: { en: 'All statuses',  vi: 'Tất cả trạng thái' }, shortLabel: { en: 'Statuses', vi: 'Trạng thái' }, noun: { en: 'statuses',  vi: 'trạng thái' }, single: false, values: [] },
-  workflowFilter: { label: { en: 'All workflows', vi: 'Tất cả tiến độ' },  shortLabel: { en: 'Workflow', vi: 'Tiến độ' },   noun: { en: 'workflows', vi: 'tiến độ' },   single: true,  values: [] },
-  periodFilter:   { label: { en: 'All time',      vi: 'Mọi thời gian' },   shortLabel: { en: 'All time', vi: 'Thời gian' }, noun: { en: 'period',    vi: 'thời gian' }, single: true,  values: [] }
+  typeFilter:     { label: { en: 'All types',     vi: 'Tất cả loại',      ja: 'すべての種別' },       shortLabel: { en: 'Types',    vi: 'Loại',       ja: '種別' },     noun: { en: 'types',     vi: 'loại',       ja: '件選択' }, single: false, values: [] },
+  systemFilter:   { label: { en: 'All systems',   vi: 'Tất cả hệ thống',  ja: 'すべてのシステム' },   shortLabel: { en: 'Systems',  vi: 'Hệ thống',   ja: 'システム' }, noun: { en: 'systems',   vi: 'hệ thống',   ja: '件選択' }, single: false, values: [] },
+  keywordFilter:  { label: { en: 'All keywords',  vi: 'Tất cả từ khóa',   ja: 'すべてのキーワード' }, shortLabel: { en: 'Keywords', vi: 'Từ khóa',    ja: 'キーワード' }, noun: { en: 'keywords',  vi: 'từ khóa',    ja: '件選択' }, single: false, values: [] },
+  holderFilter:   { label: { en: 'All holders',   vi: 'Tất cả đơn vị',    ja: 'すべての保有先' },     shortLabel: { en: 'Holders',  vi: 'Đơn vị',     ja: '保有先' },   noun: { en: 'holders',   vi: 'đơn vị',     ja: '件選択' }, single: false, values: [] },
+  statusFilter:   { label: { en: 'All statuses',  vi: 'Tất cả trạng thái',ja: 'すべてのステータス' }, shortLabel: { en: 'Statuses', vi: 'Trạng thái', ja: '状態' },     noun: { en: 'statuses',  vi: 'trạng thái', ja: '件選択' }, single: false, values: [] },
+  workflowFilter: { label: { en: 'All workflows', vi: 'Tất cả tiến độ',   ja: 'すべての進捗' },       shortLabel: { en: 'Workflow', vi: 'Tiến độ',    ja: '進捗' },     noun: { en: 'workflows', vi: 'tiến độ',    ja: '件選択' }, single: true,  values: [] },
+  periodFilter:   { label: { en: 'All time',      vi: 'Mọi thời gian',    ja: '全期間' },             shortLabel: { en: 'All time', vi: 'Thời gian',  ja: '期間' },     noun: { en: 'period',    vi: 'thời gian',  ja: '期間' },   single: true,  values: [] }
 };
 
 function mfState(id) { return MULTI_FILTERS[id].values; }
@@ -3969,8 +4176,8 @@ function updateMultiLabel(id) {
   if (id === 'periodFilter') {
     const v = vals[0] || 'all';
     active = v !== 'all';
-    if (v === '6') txt = isCompactViewport() ? (isVi() ? '6 tháng' : '6 months') : (isVi() ? '6 tháng gần đây' : 'Last 6 months');
-    else if (v === '12') txt = isCompactViewport() ? (isVi() ? '12 tháng' : '12 months') : (isVi() ? '12 tháng gần đây' : 'Last 12 months');
+    if (v === '6') txt = isCompactViewport() ? L('6 months', '6 tháng', '6ヶ月') : L('Last 6 months', '6 tháng gần đây', '直近6ヶ月');
+    else if (v === '12') txt = isCompactViewport() ? L('12 months', '12 tháng', '12ヶ月') : L('Last 12 months', '12 tháng gần đây', '直近12ヶ月');
     else txt = base;
   } else if (vals.length === 1) {
     const inp = [...root.querySelectorAll('input')].find(i => i.value === vals[0]);
@@ -4119,8 +4326,8 @@ function populateStatuses() {
   const j = [...new Set(DATA.map(x => canonicalResponseStatus(x.jcjv_status_display)).filter(Boolean))].sort(sorter);
   const e = [...new Set(DATA.map(x => canonicalResponseStatus(x.employer_status)).filter(Boolean))].sort(sorter);
   setMultiOptions('statusFilter', [
-    { label: isVi() ? 'JCJV - Trạng thái' : 'JCJV Status', items: j.map(v => ({ value: 'JCJV|' + v, text: v, tip: statusTip(v) })) },
-    { label: isVi() ? 'CĐT - Trạng thái' : 'Employer Status', items: e.map(v => ({ value: 'EMP|' + v, text: v, tip: statusTip(v) })) }
+    { label: L('JCJV Status', 'JCJV - Trạng thái', 'JCJV ステータス'), items: j.map(v => ({ value: 'JCJV|' + v, text: v, tip: statusTip(v) })) },
+    { label: L('Employer Status', 'CĐT - Trạng thái', '発注者 ステータス'), items: e.map(v => ({ value: 'EMP|' + v, text: v, tip: statusTip(v) })) }
   ]);
 }
 function populateHolderOptions() {
@@ -4128,7 +4335,7 @@ function populateHolderOptions() {
     .sort((a, b) => a.localeCompare(b, 'vi', { sensitivity: 'base' }));
   const groups = [
     {
-      label: isVi() ? 'Đang xem xét' : 'Active review',
+      label: L('Active review', 'Đang xem xét', '審査中'),
       items: [
         { value: 'JCJV', text: holderText('JCJV') },
         { value: 'Employer', text: holderText('Employer') }
@@ -4137,20 +4344,20 @@ function populateHolderOptions() {
   ];
   if (pics.length) {
     groups.push({
-      label: isVi() ? 'Phụ trách JCJV (mọi trạng thái)' : 'JCJV assignee (all stages)',
+      label: L('JCJV assignee (all stages)', 'Phụ trách JCJV (mọi trạng thái)', 'JCJV 担当者（全ステータス）'),
       items: pics.map(p => ({ value: `${p} - JCJV`, text: `${p} - JCJV` }))
     });
   }
   groups.push(
     {
-      label: isVi() ? 'Chờ nộp lại' : 'Resubmission queue',
+      label: L('Resubmission queue', 'Chờ nộp lại', '再提出待ち'),
       items: [
         { value: 'Vietur - Resubmission', text: holderText('Vietur - Resubmission') },
         { value: 'ETC - Resubmission', text: holderText('ETC - Resubmission') }
       ]
     },
     {
-      label: isVi() ? 'Hoàn tất / Đã đóng' : 'Completed / closed',
+      label: L('Completed / closed', 'Hoàn tất / Đã đóng', '完了 / 終了'),
       items: [
         { value: 'Closed', text: holderText('Closed') },
         { value: 'Withdrawn / Changed', text: holderText('Withdrawn / Changed') }
@@ -4162,31 +4369,48 @@ function populateHolderOptions() {
 }
 function populateWorkflowOptions() {
   setMultiOptions('workflowFilter', [{
-    items: isVi() ? [
-      { value: 'over21', text: 'Đang xử lý (>21 ngày)' },
-      { value: 'under21', text: 'Đang xử lý (≤21 ngày)' },
-      { value: 'timely', text: 'Đúng hạn (≤21 ngày)' },
-      { value: 'late', text: 'Trễ hạn (>21 ngày)' }
-    ] : [
-      { value: 'over21', text: 'UR (>21D)' },
-      { value: 'under21', text: 'UR (<=21D)' },
-      { value: 'timely', text: 'T.R · Timely' },
-      { value: 'late', text: 'L.R · Late' }
-    ]
+    items: L(
+      [
+        { value: 'over21', text: 'UR (>21D)' },
+        { value: 'under21', text: 'UR (<=21D)' },
+        { value: 'timely', text: 'T.R · Timely' },
+        { value: 'late', text: 'L.R · Late' }
+      ],
+      [
+        { value: 'over21', text: 'Đang xử lý (>21 ngày)' },
+        { value: 'under21', text: 'Đang xử lý (≤21 ngày)' },
+        { value: 'timely', text: 'Đúng hạn (≤21 ngày)' },
+        { value: 'late', text: 'Trễ hạn (>21 ngày)' }
+      ],
+      [
+        { value: 'over21', text: '審査中 (>21日)' },
+        { value: 'under21', text: '審査中 (≤21日)' },
+        { value: 'timely', text: '期限内 (≤21日)' },
+        { value: 'late', text: '期限超過 (>21日)' }
+      ]
+    )
   }]);
 }
 function populatePeriodOptions() {
   MULTI_FILTERS.periodFilter.values = [activePeriod || 'all'];
   setMultiOptions('periodFilter', [{
-    items: isVi() ? [
-      { value: 'all', text: 'Mọi thời gian' },
-      { value: '6', text: '6 tháng gần đây' },
-      { value: '12', text: '12 tháng gần đây' }
-    ] : [
-      { value: 'all', text: 'All time' },
-      { value: '6', text: 'Last 6 months' },
-      { value: '12', text: 'Last 12 months' }
-    ]
+    items: L(
+      [
+        { value: 'all', text: 'All time' },
+        { value: '6', text: 'Last 6 months' },
+        { value: '12', text: 'Last 12 months' }
+      ],
+      [
+        { value: 'all', text: 'Mọi thời gian' },
+        { value: '6', text: '6 tháng gần đây' },
+        { value: '12', text: '12 tháng gần đây' }
+      ],
+      [
+        { value: 'all', text: '全期間' },
+        { value: '6', text: '直近6ヶ月' },
+        { value: '12', text: '直近12ヶ月' }
+      ]
+    )
   }]);
 }
 
@@ -4405,7 +4629,7 @@ function render() {
 
   const tb = document.getElementById('tbody');
   const supTip = codeTip('SUP');
-  const copyTitle = isVi() ? 'Sao chép số hiệu' : 'Copy Ref No.';
+  const copyTitle = L('Copy Ref No.', 'Sao chép số hiệu', '番号をコピー');
   tb.innerHTML = tableRows.length ? tableRows.map((x, index) => {
     const supClass = scopeMode === 'all' && x.is_superseded ? ' class="row-superseded"' : '';
     const supBadge = scopeMode === 'all' && x.is_superseded ? `<span class="sup-tag" data-tip="${esc(supTip)}">SUP</span>` : '';
@@ -4432,14 +4656,16 @@ function render() {
       <td class="resp-cell">${isWithdrawnChanged(x) ? '' : responsePill(x)}</td>
       <td class="delay-cell">${delayHtml}</td>
     </tr>`;
-  }).join('') : `<tr><td colspan="14"><div class="empty-state"><strong>${esc(isVi() ? 'Không có hồ sơ phù hợp' : 'No matching documents')}</strong><p>${esc(isVi() ? 'Thử mở rộng từ khóa tìm kiếm hoặc bỏ bớt bộ lọc đang chọn.' : 'Try widening your search query or clearing one of the active filters.')}</p><button type="button" class="empty-reset-btn" onclick="resetFilters()">${esc(isVi() ? 'Đặt lại tất cả bộ lọc' : 'Reset all filters')}</button></div></td></tr>`;
+  }).join('') : `<tr><td colspan="14"><div class="empty-state"><strong>${esc(L('No matching documents', 'Không có hồ sơ phù hợp', '該当する文書がありません'))}</strong><p>${esc(L('Try widening your search query or clearing one of the active filters.', 'Thử mở rộng từ khóa tìm kiếm hoặc bỏ bớt bộ lọc đang chọn.', '検索条件を広げるか、適用中のフィルターを解除してください。'))}</p><button type="button" class="empty-reset-btn" onclick="resetFilters()">${esc(L('Reset all filters', 'Đặt lại tất cả bộ lọc', 'すべてのフィルターを解除'))}</button></div></td></tr>`;
 
-  const unitLabel = isVi()
-    ? (scopeMode === 'latest' ? 'hồ sơ hiện hành' : 'bản ghi hồ sơ')
-    : (scopeMode === 'latest' ? 'active documents' : 'document records');
-  document.getElementById('countText').textContent = isVi()
-    ? `Hiển thị ${tableRows.length.toLocaleString()} / ${latest.length.toLocaleString()} ${unitLabel}`
-    : `Showing ${tableRows.length.toLocaleString()} of ${latest.length.toLocaleString()} ${unitLabel}`;
+  const unitLabel = scopeMode === 'latest'
+    ? L('active documents', 'hồ sơ hiện hành', '件（有効文書）')
+    : L('document records', 'bản ghi hồ sơ', '件（全履歴）');
+  document.getElementById('countText').textContent = L(
+    `Showing ${tableRows.length.toLocaleString()} of ${latest.length.toLocaleString()} ${unitLabel}`,
+    `Hiển thị ${tableRows.length.toLocaleString()} / ${latest.length.toLocaleString()} ${unitLabel}`,
+    `${tableRows.length.toLocaleString()} / ${latest.length.toLocaleString()}${unitLabel}を表示中`
+  );
   updateKpis(baseRows);
   updateQuickFocusUI(baseRows);
   if (activePage === 'analysis') renderAnalysis(viewRows);
@@ -4529,7 +4755,6 @@ function stepModal(delta) {
 function renderLifecycleBar(x) {
   const bar = document.getElementById('modalLifecycle');
   if (!bar) return;
-  const vi = isVi();
   const wd = isWithdrawnChanged(x);
   const jcCode = canonicalResponseStatus(x.jcjv_status_display);
   const empCode = canonicalResponseStatus(x.employer_status);
@@ -4538,106 +4763,111 @@ function renderLifecycleBar(x) {
   const closed = isClosedRecord(x);
   const resub = Boolean(x.is_resubmission);
   const isSuperseded = !wd && !x.is_latest_calc;
-  const codeWord = vi ? 'Mã' : 'Code';
-  const dayUnit = vi ? ' ngày' : 'd';
+  const codeWord = L('Code', 'Mã', 'コード');
+  const dayUnit = L('d', ' ngày', '日');
 
   const s1Done = Boolean(x.vietur_hard_serial || jcjvIssued || hasEmpDecision);
   const s1Cls = s1Done ? 'done' : (wd ? 'pending' : 'active');
+  const pkgFallback = L('Pkg', 'Gói', 'PKG');
   const s1Sub = x.vietur_hard
-    ? `${x.package_owner || (vi ? 'Gói' : 'Pkg')} · ${x.vietur_hard}`
+    ? `${x.package_owner || pkgFallback} · ${x.vietur_hard}`
     : (x.vietur_email || x.vietur_soft
-      ? `${x.package_owner || (vi ? 'Gói' : 'Pkg')} · ${vi ? 'Bản mềm/Email' : 'Soft/Email'}`
-      : (vi ? 'Chờ bản cứng' : 'Pending hard copy'));
+      ? `${x.package_owner || pkgFallback} · ${L('Soft/Email', 'Bản mềm/Email', '電子/メール')}`
+      : L('Pending hard copy', 'Chờ bản cứng', '原本待ち'));
 
   let s2Cls = 'pending';
-  let s2Sub = vi ? 'Chờ nộp hồ sơ' : 'Awaiting submission';
+  let s2Sub = L('Awaiting submission', 'Chờ nộp hồ sơ', '提出待ち');
   if (wd) {
     s2Cls = jcjvIssued ? 'done' : 'pending';
     s2Sub = jcjvIssued
       ? `${x.jcjv_hard || x.jcjv_response}${jcCode ? ` · ${codeWord} ${jcCode}` : ''}`
-      : (jcCode ? (vi ? `Nháp ${jcCode} · Thu hồi` : `Draft ${jcCode} · Withdrawn`) : (vi ? 'Thu hồi trước khi phát hành' : 'Withdrawn before issue'));
+      : (jcCode
+        ? L(`Draft ${jcCode} · Withdrawn`, `Nháp ${jcCode} · Thu hồi`, `案 ${jcCode} · 取下げ`)
+        : L('Withdrawn before issue', 'Thu hồi trước khi phát hành', '発行前に取下げ'));
   } else if (x.current_holder === 'JCJV') {
     s2Cls = x.jcjv_sla_band === 'overdue' ? 'warn' : 'active';
-    const draftPrefix = jcCode ? (vi ? `Nháp ${jcCode} · ` : `Draft ${jcCode} · `) : '';
+    const draftPrefix = jcCode ? L(`Draft ${jcCode} · `, `Nháp ${jcCode} · `, `案 ${jcCode} · `) : '';
     if (x.jcjv_sla_band === 'overdue') {
-      s2Sub = `${draftPrefix}${vi ? `Quá hạn +${x.response_delay_calc} ngày` : `Overdue +${x.response_delay_calc}d`}`;
+      s2Sub = `${draftPrefix}${L(`Overdue +${x.response_delay_calc}d`, `Quá hạn +${x.response_delay_calc} ngày`, `超過 +${x.response_delay_calc}日`)}`;
     } else if (x.jcjv_sla_band === 'neardue') {
-      s2Sub = `${draftPrefix}${vi ? `Sắp hết hạn (${x.jcjv_days_calc || 0}/21 ngày)` : `Due soon (${x.jcjv_days_calc || 0}d / 21d)`}`;
+      s2Sub = `${draftPrefix}${L(`Due soon (${x.jcjv_days_calc || 0}d / 21d)`, `Sắp hết hạn (${x.jcjv_days_calc || 0}/21 ngày)`, `期限間近 (${x.jcjv_days_calc || 0}/21日)`)}`;
     } else {
-      s2Sub = `${draftPrefix}${vi ? `Đang xem xét (${x.jcjv_days_calc || 0}/21 ngày)` : `In review (${x.jcjv_days_calc || 0}d / 21d)`}`;
+      s2Sub = `${draftPrefix}${L(`In review (${x.jcjv_days_calc || 0}d / 21d)`, `Đang xem xét (${x.jcjv_days_calc || 0}/21 ngày)`, `審査中 (${x.jcjv_days_calc || 0}/21日)`)}`;
     }
   } else if (jcjvIssued) {
     s2Cls = 'done';
-    const dt = x.jcjv_hard ? x.jcjv_hard : `Email ${x.jcjv_response}`;
+    const dt = x.jcjv_hard ? x.jcjv_hard : `${L('Email', 'Email', 'メール')} ${x.jcjv_response}`;
     s2Sub = `${dt}${jcCode ? ` · ${codeWord} ${jcCode}` : ''}`;
   } else if (hasEmpDecision || closed || resub) {
     s2Cls = 'done';
-    s2Sub = jcCode ? `${vi ? 'Phát hành' : 'Issued'} · ${codeWord} ${jcCode}` : (vi ? 'Hoàn tất' : 'Completed');
+    s2Sub = jcCode ? `${L('Issued', 'Phát hành', '発行')} · ${codeWord} ${jcCode}` : L('Completed', 'Hoàn tất', '完了');
   }
 
   if (x.pic) s2Sub = `${s2Sub} · ${picLabel(x.pic)}`;
 
   let s3Cls = 'pending';
-  let s3Sub = vi ? 'Chờ JCJV' : 'Waiting for JCJV';
+  let s3Sub = L('Waiting for JCJV', 'Chờ JCJV', 'JCJV待ち');
   if (wd) {
     s3Cls = hasEmpDecision ? 'done' : 'pending';
     s3Sub = hasEmpDecision
-      ? `${x.employer_hard || x.employer_email || (vi ? 'Phát hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`
-      : (vi ? 'Ngoài phạm vi' : 'Out of scope');
+      ? `${x.employer_hard || x.employer_email || L('Issued', 'Phát hành', '発行')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`
+      : L('Out of scope', 'Ngoài phạm vi', '対象外');
   } else if (x.current_holder === 'JCJV') {
     s3Cls = 'pending';
-    s3Sub = vi ? 'Chờ JCJV' : 'Waiting for JCJV';
+    s3Sub = L('Waiting for JCJV', 'Chờ JCJV', 'JCJV待ち');
   } else if (hasEmpDecision && x.current_holder !== 'Employer') {
     s3Cls = 'done';
-    s3Sub = `${x.employer_hard || x.employer_email || (vi ? 'Phát hành' : 'Issued')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`;
+    s3Sub = `${x.employer_hard || x.employer_email || L('Issued', 'Phát hành', '発行')}${empCode ? ` · ${codeWord} ${empCode}` : ''}`;
   } else if (x.current_holder === 'Employer') {
     s3Cls = isSuperseded ? 'pending' : 'active';
     s3Sub = isSuperseded
-      ? (vi ? 'Đã thay thế trước CĐT' : 'Superseded before ACV')
+      ? L('Superseded before ACV', 'Đã thay thế trước CĐT', '発注者前に差替え済')
       : (x.employer_wait_days !== null
-        ? (vi ? `Chờ CĐT (${x.employer_wait_days} ngày)` : `Awaiting ACV (${x.employer_wait_days}d)`)
-        : (vi ? 'Chờ CĐT' : 'Awaiting ACV'));
+        ? L(`Awaiting ACV (${x.employer_wait_days}d)`, `Chờ CĐT (${x.employer_wait_days} ngày)`, `発注者待ち (${x.employer_wait_days}日)`)
+        : L('Awaiting ACV', 'Chờ CĐT', '発注者待ち'));
   }
 
-  let s4Title = vi ? 'Kết quả cuối' : 'Final outcome';
+  let s4Title = L('Final outcome', 'Kết quả cuối', '最終結果');
   let s4Cls = 'pending';
-  let s4Sub = vi ? 'Đang xử lý' : 'In progress';
+  let s4Sub = L('In progress', 'Đang xử lý', '処理中');
   if (wd) {
-    s4Title = vi ? 'Thu hồi / Khác' : 'Withdrawn';
+    s4Title = L('Withdrawn', 'Thu hồi / Khác', '取下げ / 変更');
     s4Cls = 'pending';
     s4Sub = holderText('Withdrawn / Changed');
   } else if (closed) {
-    s4Title = vi ? 'Đã đóng' : 'Closed';
+    s4Title = L('Closed', 'Đã đóng', '完了');
     s4Cls = 'done';
-    s4Sub = vi
-      ? `CĐT ${empCode || 'Phê duyệt'}${isSuperseded ? ' · Bản cũ' : ''}`
-      : `Employer ${empCode || 'Approved'}${isSuperseded ? ' · Prior rev' : ''}`;
+    s4Sub = L(
+      `Employer ${empCode || 'Approved'}${isSuperseded ? ' · Prior rev' : ''}`,
+      `CĐT ${empCode || 'Phê duyệt'}${isSuperseded ? ' · Bản cũ' : ''}`,
+      `発注者 ${empCode || '承認'}${isSuperseded ? ' · 旧版' : ''}`
+    );
   } else if (resub) {
-    s4Title = vi ? 'Nộp lại' : 'Resubmission';
+    s4Title = L('Resubmission', 'Nộp lại', '再提出');
     const d = Number(resubDelayedDays(x) || 0);
     if (x.actual_resub_serial || isSuperseded) {
       s4Cls = 'done';
       s4Sub = x.actual_resub
-        ? `${vi ? 'Đã nộp lại' : 'Resubmitted'} ${x.actual_resub}${d > 0 ? ` (+${d}${dayUnit})` : ''}`
-        : (vi ? 'Đã thay thế bởi bản mới' : 'Superseded by newer rev');
+        ? `${L('Resubmitted', 'Đã nộp lại', '再提出済')} ${x.actual_resub}${d > 0 ? ` (+${d}${dayUnit})` : ''}`
+        : L('Superseded by newer rev', 'Đã thay thế bởi bản mới', '新版により差替え済');
     } else {
       s4Cls = d > 0 ? 'warn' : 'active';
       s4Sub = d > 0
-        ? (vi ? `Quá hạn +${d} ngày (hạn ${datev(x.resub_deadline)})` : `Overdue +${d}d (due ${datev(x.resub_deadline)})`)
-        : (vi ? `Hạn ${datev(x.resub_deadline)}` : `Due ${datev(x.resub_deadline)}`);
+        ? L(`Overdue +${d}d (due ${datev(x.resub_deadline)})`, `Quá hạn +${d} ngày (hạn ${datev(x.resub_deadline)})`, `超過 +${d}日（期限 ${datev(x.resub_deadline)}）`)
+        : L(`Due ${datev(x.resub_deadline)}`, `Hạn ${datev(x.resub_deadline)}`, `期限 ${datev(x.resub_deadline)}`);
     }
   } else if (isSuperseded) {
-    s4Title = vi ? 'Đã thay thế' : 'Superseded';
+    s4Title = L('Superseded', 'Đã thay thế', '差替え済');
     s4Cls = 'done';
     s4Sub = x.actual_resub
-      ? `${vi ? 'Thay thế' : 'Replaced'} ${x.actual_resub}`
-      : (vi ? 'Đã thay thế bởi bản mới' : 'Replaced by newer rev');
+      ? `${L('Replaced', 'Thay thế', '差替え')} ${x.actual_resub}`
+      : L('Replaced by newer rev', 'Đã thay thế bởi bản mới', '新版により差替え済');
   }
 
   const steps = [
-    { n: 1, title: vi ? 'Đã nộp' : 'Submitted', sub: s1Sub, cls: s1Cls },
-    { n: 2, title: vi ? 'JCJV xem xét' : 'JCJV review', sub: s2Sub, cls: s2Cls },
-    { n: 3, title: vi ? 'CĐT xem xét' : 'Employer review', sub: s3Sub, cls: s3Cls },
+    { n: 1, title: L('Submitted', 'Đã nộp', '提出済'), sub: s1Sub, cls: s1Cls },
+    { n: 2, title: L('JCJV review', 'JCJV xem xét', 'JCJV 審査'), sub: s2Sub, cls: s2Cls },
+    { n: 3, title: L('Employer review', 'CĐT xem xét', '発注者 審査'), sub: s3Sub, cls: s3Cls },
     { n: 4, title: s4Title, sub: s4Sub, cls: s4Cls }
   ];
   bar.innerHTML = steps.map(st => `<div class="lc-step ${st.cls}"><span class="lc-num">${st.cls === 'done' ? '✓' : (st.cls === 'warn' ? '!' : st.n)}</span><div class="lc-copy"><strong>${esc(st.title)}</strong><span>${esc(st.sub)}</span></div></div>`).join('');
@@ -4645,7 +4875,6 @@ function renderLifecycleBar(x) {
 
 function openModalRecord(x) {
   if (!x) return;
-  const vi = isVi();
   if (!document.getElementById('overlay').classList.contains('show')) {
     lastFocusedBeforeModal = document.activeElement;
   }
@@ -4664,85 +4893,89 @@ function openModalRecord(x) {
   updateModalNav(x);
   renderLifecycleBar(x);
   const owner = x.package_owner === 'ETC' ? 'ETC' : 'Vietur';
-  document.getElementById('packageOwnerTitle').textContent = vi
-    ? `Hồ sơ nộp – ${owner} (${x.package || '—'})`
-    : `${owner} (${x.package || '—'}) Submission`;
+  document.getElementById('packageOwnerTitle').textContent = L(
+    `${owner} (${x.package || '—'}) Submission`,
+    `Hồ sơ nộp – ${owner} (${x.package || '—'})`,
+    `提出文書 – ${owner} (${x.package || '—'})`
+  );
   const ownerIcon = document.getElementById('packageOwnerIcon');
   if (ownerIcon) ownerIcon.textContent = owner === 'ETC' ? 'E' : 'V';
 
   const links = x.links || {};
-  const offLbl = vi ? 'Chính thức' : 'Official';
-  const intLbl = vi ? 'Nội bộ' : 'Internal';
+  const offLbl = L('Official', 'Chính thức', '公式');
+  const intLbl = L('Internal', 'Nội bộ', '社内');
   const vl = linkButton(links.vietur_official, offLbl) + linkButton(links.vietur_internal || links.vietur_server, intLbl);
   const jl = linkButton(links.jcjv_official, offLbl) + linkButton(links.jcjv_internal || links.jcjv_server, intLbl);
   const el = linkButton(links.employer_official, offLbl);
-  const dayUnit = vi ? ' ngày' : 'd';
+  const dayUnit = L('d', ' ngày', '日');
 
   const showBothSubj = Boolean(x.subject && x.subject_vi && x.subject.trim() !== x.subject_vi.trim());
   document.getElementById('vieturDetails').innerHTML =
-    drow(vi ? 'Số hiệu hồ sơ' : 'Document Reference No.', esc(x.ref)) +
-    drow(vi ? 'Gói thầu / Nhà thầu' : 'Package / Owner', packagePill(x)) +
-    drow(vi ? 'Loại / Hệ thống' : 'Type / System', `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">${typeBadge(x.type)}${systemBadges(x.system)}</div>`) +
-    drow(showBothSubj ? (vi ? 'Tiêu đề (EN)' : 'Subject (EN)') : (vi ? 'Tiêu đề' : 'Subject'), esc(x.subject || x.subject_vi)) +
-    (showBothSubj ? drow(vi ? 'Tiêu đề (VI)' : 'Subject (VI)', esc(x.subject_vi)) : '') +
-    drow(vi ? 'Bản mềm' : 'Soft copy', datev(x.vietur_soft)) +
-    drow(vi ? 'Qua Email' : 'By Email', datev(x.vietur_email)) +
-    drow(vi ? 'Nhận bản cứng' : 'Hard copy', datev(x.vietur_hard)) +
-    drow(vi ? 'Liên kết' : 'Link', vl);
+    drow(L('Document Reference No.', 'Số hiệu hồ sơ', '文書参照番号'), esc(x.ref)) +
+    drow(L('Package / Owner', 'Gói thầu / Nhà thầu', 'パッケージ / 施工者'), packagePill(x)) +
+    drow(L('Type / System', 'Loại / Hệ thống', '種別 / システム'), `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px">${typeBadge(x.type)}${systemBadges(x.system)}</div>`) +
+    drow(showBothSubj ? L('Subject (EN)', 'Tiêu đề (EN)', '件名 (EN)') : L('Subject', 'Tiêu đề', '件名'), esc(x.subject || x.subject_vi)) +
+    (showBothSubj ? drow(L('Subject (VI)', 'Tiêu đề (VI)', '件名 (VI)'), esc(x.subject_vi)) : '') +
+    drow(L('Soft copy', 'Bản mềm', '電子データ'), datev(x.vietur_soft)) +
+    drow(L('By Email', 'Qua Email', 'メール提出'), datev(x.vietur_email)) +
+    drow(L('Hard copy', 'Nhận bản cứng', '原本受領'), datev(x.vietur_hard)) +
+    drow(L('Link', 'Liên kết', 'リンク'), vl);
 
   const jcjvDraftTag = x.current_holder === 'JCJV' && canonicalResponseStatus(x.jcjv_status_display)
-    ? ` <span class="muted" style="font-size:11.5px;margin-left:4px">${vi ? '(nháp · chưa phát hành)' : '(draft · not issued)'}</span>`
+    ? ` <span class="muted" style="font-size:11.5px;margin-left:4px">${L('(draft · not issued)', '(nháp · chưa phát hành)', '（案 · 未発行）')}</span>`
     : '';
-  const picRowHtml = drow(vi ? 'Người phụ trách' : 'In charge', x.pic ? picBadge(x.pic) : '<span class="muted">—</span>');
+  const picRowHtml = drow(L('In charge', 'Người phụ trách', '担当者'), x.pic ? picBadge(x.pic) : '<span class="muted">—</span>');
   document.getElementById('jcjvDetails').innerHTML = isWithdrawnChanged(x)
-    ? drow(vi ? 'Ngày phản hồi' : 'Response Date', '—') +
-      drow(vi ? 'Phát hành' : 'Hard copy', '—') +
-      drow(vi ? 'Trạng thái' : 'Status', '—') +
+    ? drow(L('Response Date', 'Ngày phản hồi', '回答日'), '—') +
+      drow(L('Hard copy', 'Phát hành', '発行'), '—') +
+      drow(L('Status', 'Trạng thái', 'ステータス'), '—') +
       picRowHtml +
-      drow(vi ? 'Người ký' : 'Signed by', '—') +
-      drow(vi ? 'Hạn trả lời' : 'Deadline to respond', '—') +
-      drow(vi ? 'Số ngày JCJV xử lý' : 'JCJV response days', '—') +
-      drow(vi ? 'Đánh giá phản hồi' : 'Response assessment', '—') +
-      drow(vi ? 'Số ngày trễ' : 'Delayed days', '—') +
-      drow(vi ? 'Liên kết' : 'Link', maskedLinkOnly(jl))
-    : drow(vi ? 'Ngày phản hồi' : 'Response Date', datev(x.jcjv_response)) +
-      drow(vi ? 'Phát hành' : 'Hard copy', datev(x.jcjv_hard)) +
-      drow(vi ? 'Trạng thái' : 'Status', badge(x.jcjv_status_display) + jcjvDraftTag) +
+      drow(L('Signed by', 'Người ký', '署名者'), '—') +
+      drow(L('Deadline to respond', 'Hạn trả lời', '回答期限'), '—') +
+      drow(L('JCJV response days', 'Số ngày JCJV xử lý', 'JCJV 処理日数'), '—') +
+      drow(L('Response assessment', 'Đánh giá phản hồi', '回答評価'), '—') +
+      drow(L('Delayed days', 'Số ngày trễ', '遅延日数'), '—') +
+      drow(L('Link', 'Liên kết', 'リンク'), maskedLinkOnly(jl))
+    : drow(L('Response Date', 'Ngày phản hồi', '回答日'), datev(x.jcjv_response)) +
+      drow(L('Hard copy', 'Phát hành', '発行'), datev(x.jcjv_hard)) +
+      drow(L('Status', 'Trạng thái', 'ステータス'), badge(x.jcjv_status_display) + jcjvDraftTag) +
       picRowHtml +
-      drow(vi ? 'Người ký' : 'Signed by', esc(x.signed_by || '—')) +
-      drow(vi ? 'Hạn trả lời' : 'Deadline to respond', datev(x.deadline_calc)) +
-      drow(vi ? 'Số ngày JCJV xử lý' : 'JCJV response days', x.jcjv_days_calc !== undefined && x.vietur_hard_serial ? `${x.jcjv_days_calc}${dayUnit}` : '—') +
-      drow(vi ? 'Đánh giá phản hồi' : 'Response assessment', responsePill(x)) +
-      drow(vi ? 'Số ngày trễ' : 'Delayed days', x.response_delay_calc ? `<b>${x.response_delay_calc}${dayUnit}</b>` : '—') +
-      drow(vi ? 'Liên kết' : 'Link', jl);
+      drow(L('Signed by', 'Người ký', '署名者'), esc(x.signed_by || '—')) +
+      drow(L('Deadline to respond', 'Hạn trả lời', '回答期限'), datev(x.deadline_calc)) +
+      drow(L('JCJV response days', 'Số ngày JCJV xử lý', 'JCJV 処理日数'), x.jcjv_days_calc !== undefined && x.vietur_hard_serial ? `${x.jcjv_days_calc}${dayUnit}` : '—') +
+      drow(L('Response assessment', 'Đánh giá phản hồi', '回答評価'), responsePill(x)) +
+      drow(L('Delayed days', 'Số ngày trễ', '遅延日数'), x.response_delay_calc ? `<b>${x.response_delay_calc}${dayUnit}</b>` : '—') +
+      drow(L('Link', 'Liên kết', 'リンク'), jl);
 
   const empDays = employerResponseDays(x);
   const empWaitLabel = x.current_holder === 'Employer' && x.employer_wait_days !== null
-    ? `${x.employer_wait_days}${dayUnit} (${vi ? 'đang chờ' : 'waiting'})`
+    ? `${x.employer_wait_days}${dayUnit} ${L('(waiting)', '(đang chờ)', '（待機中）')}`
     : (empDays !== '' ? `${empDays}${dayUnit}` : '—');
   document.getElementById('employerDetails').innerHTML = isWithdrawnChanged(x)
-    ? drow(vi ? 'Trạng thái' : 'Status', '—') +
-      drow(vi ? 'Phản hồi qua Email' : 'Response by Email', '—') +
-      drow(vi ? 'Phát hành' : 'Hard copy', '—') +
-      drow(vi ? 'Thời gian CĐT xử lý' : 'Employer turnaround', '—') +
-      drow(vi ? 'Liên kết' : 'Link', maskedLinkOnly(el))
-    : drow(vi ? 'Trạng thái' : 'Status', badge(x.employer_status)) +
-      drow(vi ? 'Phản hồi qua Email' : 'Response by Email', datev(x.employer_email)) +
-      drow(vi ? 'Phát hành' : 'Hard copy', datev(x.employer_hard)) +
-      drow(vi ? 'Thời gian CĐT xử lý' : 'Employer turnaround', esc(empWaitLabel)) +
-      drow(vi ? 'Liên kết' : 'Link', el);
+    ? drow(L('Status', 'Trạng thái', 'ステータス'), '—') +
+      drow(L('Response by Email', 'Phản hồi qua Email', 'メール回答'), '—') +
+      drow(L('Hard copy', 'Phát hành', '発行'), '—') +
+      drow(L('Employer turnaround', 'Thời gian CĐT xử lý', '発注者 処理日数'), '—') +
+      drow(L('Link', 'Liên kết', 'リンク'), maskedLinkOnly(el))
+    : drow(L('Status', 'Trạng thái', 'ステータス'), badge(x.employer_status)) +
+      drow(L('Response by Email', 'Phản hồi qua Email', 'メール回答'), datev(x.employer_email)) +
+      drow(L('Hard copy', 'Phát hành', '発行'), datev(x.employer_hard)) +
+      drow(L('Employer turnaround', 'Thời gian CĐT xử lý', '発注者 処理日数'), esc(empWaitLabel)) +
+      drow(L('Link', 'Liên kết', 'リンク'), el);
 
   const revStateHtml = x.is_latest_calc
-    ? `<b>${vi ? 'Phiên bản hiện hành mới nhất' : 'Latest active revision'}</b>`
-    : (isWithdrawnChanged(x) ? (vi ? 'Thu hồi / Ngoài phạm vi' : 'Withdrawn / Out of scope') : (vi ? 'Phiên bản đã bị thay thế' : 'Superseded revision'));
+    ? `<b>${L('Latest active revision', 'Phiên bản hiện hành mới nhất', '最新有効版')}</b>`
+    : (isWithdrawnChanged(x)
+      ? L('Withdrawn / Out of scope', 'Thu hồi / Ngoài phạm vi', '取下げ / 対象外')
+      : L('Superseded revision', 'Phiên bản đã bị thay thế', '差替え済の旧版'));
   document.getElementById('assessmentDetails').innerHTML =
-    drow(vi ? 'Từ khóa' : 'Keyword', keywordExplanation(x)) +
-    drow(vi ? 'Trạng thái phiên bản' : 'Revision state', revStateHtml) +
-    drow(vi ? 'Trạng thái nộp lại' : 'Resubmission status', resubAssessmentPill(x)) +
-    drow(vi ? 'Hạn nộp lại' : 'Resubmit deadline', datev(x.resub_deadline)) +
-    drow(vi ? 'Ngày nộp lại thực tế' : 'Actual resubmission', datev(x.actual_resub)) +
-    drow(vi ? 'Số ngày trễ' : 'Delayed days', resubDelayedDays(x) !== '' ? `<b>${resubDelayedDays(x)}${dayUnit}</b>` : '—') +
-    drow(vi ? 'Đơn vị đang xử lý' : 'Current holder', holderCellHtml(x, true));
+    drow(L('Keyword', 'Từ khóa', 'キーワード'), keywordExplanation(x)) +
+    drow(L('Revision state', 'Trạng thái phiên bản', '改訂状態'), revStateHtml) +
+    drow(L('Resubmission status', 'Trạng thái nộp lại', '再提出状況'), resubAssessmentPill(x)) +
+    drow(L('Resubmit deadline', 'Hạn nộp lại', '再提出期限'), datev(x.resub_deadline)) +
+    drow(L('Actual resubmission', 'Ngày nộp lại thực tế', '実再提出日'), datev(x.actual_resub)) +
+    drow(L('Delayed days', 'Số ngày trễ', '遅延日数'), resubDelayedDays(x) !== '' ? `<b>${resubDelayedDays(x)}${dayUnit}</b>` : '—') +
+    drow(L('Current holder', 'Đơn vị đang xử lý', '現在の保有先'), holderCellHtml(x, true));
 
   const related = Array.isArray(x.related) ? x.related : [];
   document.getElementById('relatedPanel').innerHTML = related.length
@@ -4751,8 +4984,8 @@ function openModalRecord(x) {
         const isCur = r._id ? r._id === x._id : r.ref === x.ref;
         const metaParts = [];
         if (r.date) metaParts.push(r.date);
-        if (r.is_latest) metaParts.push(vi ? 'Mới nhất' : 'Latest');
-        else if (r.withdrawn) metaParts.push(vi ? 'Thu hồi' : 'WD');
+        if (r.is_latest) metaParts.push(L('Latest', 'Mới nhất', '最新'));
+        else if (r.withdrawn) metaParts.push(L('WD', 'Thu hồi', '取下げ'));
         if (r.pic) metaParts.push(picLabel(r.pic));
         return `<div class="related-item ${isCur ? 'current' : ''}" onclick="openModalById('${esc(targetId)}')">
           <div class="related-item-main">
@@ -4765,8 +4998,8 @@ function openModalRecord(x) {
           </div>
         </div>`;
       }).join('') + '</div>'
-    : `<div class="empty">${esc(vi ? 'Không có phiên bản liên quan.' : 'No related revisions.')}</div>`;
-  document.getElementById('notesPanel').innerHTML = `<div class="notes">${esc(x.notes || (vi ? 'Không có ghi chú trong file Excel nguồn.' : 'No notes in the source file.'))}</div>`;
+    : `<div class="empty">${esc(L('No related revisions.', 'Không có phiên bản liên quan.', '関連する改訂版はありません。'))}</div>`;
+  document.getElementById('notesPanel').innerHTML = `<div class="notes">${esc(x.notes || L('No notes in the source file.', 'Không có ghi chú trong file Excel nguồn.', 'Excel元ファイルに備考はありません。'))}</div>`;
   showSide('related');
   const mBody = document.querySelector('#overlay .modal-body');
   if (mBody) mBody.scrollTop = 0;
@@ -4796,60 +5029,64 @@ function updateQualityTrigger() {
     return;
   }
   const criticalCount = QUALITY.duplicateRefs.length + QUALITY.systemTypos.length + QUALITY.brokenLinks.length + QUALITY.closedWithdrawn.length + QUALITY.dateAnomalies.length;
-  txt.textContent = isVi()
-    ? `Kiểm tra dữ liệu · ${criticalCount} cần lưu ý / ${QUALITY.totalNotes} ghi chú`
-    : `Data check · ${criticalCount} key / ${QUALITY.totalNotes} notes`;
+  txt.textContent = L(
+    `Data check · ${criticalCount} key / ${QUALITY.totalNotes} notes`,
+    `Kiểm tra dữ liệu · ${criticalCount} cần lưu ý / ${QUALITY.totalNotes} ghi chú`,
+    `データチェック · 重要${criticalCount}件 / 計${QUALITY.totalNotes}件`
+  );
   btn.style.display = 'inline-flex';
 }
 
 function openQualityModal() {
   if (window.hideLtiaTooltip) window.hideLtiaTooltip();
   if (!QUALITY) return;
-  const vi = isVi();
-  document.getElementById('qualitySummary').textContent = vi
-    ? `Phát hiện ${QUALITY.totalNotes} ghi chú dữ liệu trong ICT-RFA-RFI-lists-New.xlsx. Bảng điều khiển tự động chuẩn hóa mềm; bấm vào từng dòng để xem chi tiết.`
-    : `${QUALITY.totalNotes} hygiene notes detected in ICT-RFA-RFI-lists-New.xlsx. Dashboard auto-normalizes these softly; click any item to inspect the record.`;
+  document.getElementById('qualitySummary').textContent = L(
+    `${QUALITY.totalNotes} hygiene notes detected in ICT-RFA-RFI-lists-New.xlsx. Dashboard auto-normalizes these softly; click any item to inspect the record.`,
+    `Phát hiện ${QUALITY.totalNotes} ghi chú dữ liệu trong ICT-RFA-RFI-lists-New.xlsx. Bảng điều khiển tự động chuẩn hóa mềm; bấm vào từng dòng để xem chi tiết.`,
+    `ICT-RFA-RFI-lists-New.xlsx 内で ${QUALITY.totalNotes}件の確認項目を検出しました。画面側で自動補正しています。各行をクリックして詳細を確認できます。`
+  );
+  const autoBadge = L('Auto-handled', 'Đã phủ tự động', '自動補正済');
   const groups = [
     {
-      title: vi ? 'Trùng số hiệu hồ sơ (tự tách theo mã dòng)' : 'Duplicate Reference Numbers (auto-isolated by row ID)',
+      title: L('Duplicate Reference Numbers (auto-isolated by row ID)', 'Trùng số hiệu hồ sơ (tự tách theo mã dòng)', '文書番号の重複（行IDで自動分離）'),
       badgeCls: 'covered',
-      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      badgeText: autoBadge,
       items: QUALITY.duplicateRefs
     },
     {
-      title: vi ? 'Lỗi chính tả tên hệ thống (AOBD / AODB)' : 'System Name Typos (AOBD vs AODB)',
+      title: L('System Name Typos (AOBD vs AODB)', 'Lỗi chính tả tên hệ thống (AOBD / AODB)', 'システム名の誤記（AOBD / AODB）'),
       badgeCls: 'covered',
-      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      badgeText: autoBadge,
       items: QUALITY.systemTypos
     },
     {
-      title: vi ? 'Trùng trạng thái Đã đóng + Thu hồi (đã loại khỏi KPI Đã đóng)' : 'Closed Status + Withdrawn Overlap (excluded from Closed KPI)',
+      title: L('Closed Status + Withdrawn Overlap (excluded from Closed KPI)', 'Trùng trạng thái Đã đóng + Thu hồi (đã loại khỏi KPI Đã đóng)', '完了＋取下げの重複（完了KPIから除外済）'),
       badgeCls: 'covered',
-      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      badgeText: autoBadge,
       items: QUALITY.closedWithdrawn
     },
     {
-      title: vi ? 'Liên kết lỗi / Đường dẫn nội bộ không phải HTTP' : 'Broken / Local Non-HTTP Links',
+      title: L('Broken / Local Non-HTTP Links', 'Liên kết lỗi / Đường dẫn nội bộ không phải HTTP', 'リンク切れ / ローカルパス（非HTTP）'),
       badgeCls: 'manual',
-      badgeText: vi ? 'Cần sửa trong Excel' : 'Fix in Excel',
+      badgeText: L('Fix in Excel', 'Cần sửa trong Excel', 'Excelで要修正'),
       items: QUALITY.brokenLinks
     },
     {
-      title: vi ? 'Ngày bất thường (năm sai hoặc thứ tự đảo ngược)' : 'Date Anomalies (invalid year or reversed sequence)',
+      title: L('Date Anomalies (invalid year or reversed sequence)', 'Ngày bất thường (năm sai hoặc thứ tự đảo ngược)', '日付の異常（不正な年・前後逆転）'),
       badgeCls: 'partial',
-      badgeText: vi ? 'Chặn lỗi tính · Đối chiếu Excel' : 'Calc guarded · Check Excel',
+      badgeText: L('Calc guarded · Check Excel', 'Chặn lỗi tính · Đối chiếu Excel', '計算保護済 · Excel要確認'),
       items: QUALITY.dateAnomalies
     },
     {
-      title: vi ? 'Khoảng trắng thừa trong Số hiệu (tự chuẩn hóa hiển thị, tìm kiếm & nối phiên bản)' : 'Whitespace / Invisible Characters in Ref (auto-normalized across UI, search & chains)',
+      title: L('Whitespace / Invisible Characters in Ref (auto-normalized across UI, search & chains)', 'Khoảng trắng thừa trong Số hiệu (tự chuẩn hóa hiển thị, tìm kiếm & nối phiên bản)', '文書番号の余分な空白（表示・検索・履歴連結を自動正規化）'),
       badgeCls: 'covered',
-      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      badgeText: autoBadge,
       items: QUALITY.whitespaceRefs
     },
     {
-      title: vi ? 'Trống cột Hệ thống (gom vào Chưa phân hệ)' : 'Blank System Field (grouped under Unassigned)',
+      title: L('Blank System Field (grouped under Unassigned)', 'Trống cột Hệ thống (gom vào Chưa phân hệ)', 'システム欄が空欄（「未分類」に集計）'),
       badgeCls: 'covered',
-      badgeText: vi ? 'Đã phủ tự động' : 'Auto-handled',
+      badgeText: autoBadge,
       items: QUALITY.blankSystems
     }
   ].filter(g => g.items && g.items.length);
@@ -4857,18 +5094,21 @@ function openQualityModal() {
   document.getElementById('qualityBody').innerHTML = groups.length ? groups.map(g => `
     <div class="dq-section">
       <div class="dq-section-head"><span>${esc(g.title)}</span><span class="dq-head-meta"><span class="dq-badge ${g.badgeCls}">${esc(g.badgeText)}</span><span>${g.items.length}</span></span></div>
-      ${g.items.slice(0, 20).map(it => `
+      ${g.items.slice(0, 20).map(it => {
+        const det = L(it.detail, it.detail_vi || it.detail, it.detail_ja || it.detail);
+        return `
         <div class="dq-item" onclick="openModalById('${esc(it._id)}')">
           <div>
             <div class="dq-item-ref">${esc(it.ref)}</div>
-            <div class="dq-item-detail">${esc(vi ? (it.detail_vi || it.detail) : it.detail)}</div>
+            <div class="dq-item-detail">${esc(det)}</div>
           </div>
           <div class="dq-item-loc">${esc(it.sheet)} · ${esc(String(it.row))}</div>
         </div>
-      `).join('')}
-      ${g.items.length > 20 ? `<div class="muted" style="padding:6px 10px;font-size:12px">+ ${g.items.length - 20} ${vi ? 'dòng khác trong file Excel' : 'more rows in workbook'}</div>` : ''}
+      `;
+      }).join('')}
+      ${g.items.length > 20 ? `<div class="muted" style="padding:6px 10px;font-size:12px">+ ${g.items.length - 20}${L(' more rows in workbook', ' dòng khác trong file Excel', '件の該当行あり')}</div>` : ''}
     </div>
-  `).join('') : `<div class="empty">${esc(vi ? 'Không phát hiện vấn đề dữ liệu nào trong file Excel.' : 'No data quality issues detected in this workbook.')}</div>`;
+  `).join('') : `<div class="empty">${esc(L('No data quality issues detected in this workbook.', 'Không phát hiện vấn đề dữ liệu nào trong file Excel.', 'Excelファイル内にデータ品質上の問題は見つかりませんでした。'))}</div>`;
   document.getElementById('qualityOverlay').classList.add('show');
 }
 function closeQualityModal() { document.getElementById('qualityOverlay').classList.remove('show'); }
@@ -4877,12 +5117,15 @@ function updateSyncPopover() {
   const grid = document.getElementById('syncPopGrid');
   const state = document.getElementById('syncPopState');
   if (!grid) return;
-  const vi = isVi();
   const activeCount = DATA.filter(x => x.is_latest_calc).length;
   const picDocs = DATA.filter(x => x.pic).length;
   const picNames = [...new Set(DATA.map(x => x.pic).filter(Boolean))];
   const qNotes = QUALITY
-    ? (vi ? `${QUALITY.categoryCount} cần lưu ý / ${QUALITY.totalNotes} ghi chú` : `${QUALITY.categoryCount} key / ${QUALITY.totalNotes} notes`)
+    ? L(
+        `${QUALITY.categoryCount} key / ${QUALITY.totalNotes} notes`,
+        `${QUALITY.categoryCount} cần lưu ý / ${QUALITY.totalNotes} ghi chú`,
+        `重要${QUALITY.categoryCount}件 / 計${QUALITY.totalNotes}件`
+      )
     : t('sync_clean');
   const sourceDate = document.getElementById('dataStatus')?.textContent?.replace(/^Excel:\s*/i, '') || '—';
   if (state) {
@@ -4895,8 +5138,16 @@ function updateSyncPopover() {
   grid.innerHTML = `
     <dt>${esc(t('sync_workbook'))}</dt><dd>ICT-RFA-RFI-lists-New.xlsx</dd>
     <dt>${esc(t('sync_excel_date'))}</dt><dd>${esc(sourceDate)}</dd>
-    <dt>${esc(t('sync_records'))}</dt><dd>${vi ? `${activeCount.toLocaleString()} hiện hành · ${DATA.length.toLocaleString()} tổng` : `${activeCount.toLocaleString()} active · ${DATA.length.toLocaleString()} total`}</dd>
-    <dt>${esc(t('sync_jcjv_assigned'))}</dt><dd>${vi ? `${picDocs.toLocaleString()} hồ sơ (${picNames.length} phụ trách)` : `${picDocs.toLocaleString()} docs (${picNames.length} assignees)`}</dd>
+    <dt>${esc(t('sync_records'))}</dt><dd>${L(
+      `${activeCount.toLocaleString()} active · ${DATA.length.toLocaleString()} total`,
+      `${activeCount.toLocaleString()} hiện hành · ${DATA.length.toLocaleString()} tổng`,
+      `有効 ${activeCount.toLocaleString()}件 · 計 ${DATA.length.toLocaleString()}件`
+    )}</dd>
+    <dt>${esc(t('sync_jcjv_assigned'))}</dt><dd>${L(
+      `${picDocs.toLocaleString()} docs (${picNames.length} assignees)`,
+      `${picDocs.toLocaleString()} hồ sơ (${picNames.length} phụ trách)`,
+      `${picDocs.toLocaleString()}件（担当 ${picNames.length}名）`
+    )}</dd>
     <dt>${esc(t('sync_data_check'))}</dt><dd>${esc(qNotes)}</dd>`;
 }
 function toggleSyncPopover(e) {
@@ -5092,20 +5343,26 @@ function exportFilteredCsv() {
     showToast(t('toast_no_export'));
     return;
   }
-  const vi = isVi();
-  const headers = vi
-    ? [
-        'STT', 'Số hiệu hồ sơ', 'Gói thầu', 'Loại', 'Hệ thống', 'Tiêu đề',
-        'Nhận bản cứng', 'JCJV - Hạn trả lời', 'JCJV - Trạng thái', 'JCJV - Phát hành',
-        'CĐT - Trạng thái', 'CĐT - Phát hành', 'Đơn vị xử lý / Luồng', 'Phụ trách JCJV',
-        'Tiến độ phản hồi', 'Trễ (ngày)'
-      ]
-    : [
-        'No.', 'Document Reference No.', 'Package', 'Type', 'System', 'Subject',
-        'Package Hard Copy', 'JCJV Deadline', 'JCJV Status', 'JCJV Hard Copy',
-        'Employer Status', 'Employer Hard Copy', 'Holder / Workflow', 'JCJV Assignee',
-        'Response Status', 'Delayed Days'
-      ];
+  const headers = L(
+    [
+      'No.', 'Document Reference No.', 'Package', 'Type', 'System', 'Subject',
+      'Package Hard Copy', 'JCJV Deadline', 'JCJV Status', 'JCJV Hard Copy',
+      'Employer Status', 'Employer Hard Copy', 'Holder / Workflow', 'JCJV Assignee',
+      'Response Status', 'Delayed Days'
+    ],
+    [
+      'STT', 'Số hiệu hồ sơ', 'Gói thầu', 'Loại', 'Hệ thống', 'Tiêu đề',
+      'Nhận bản cứng', 'JCJV - Hạn trả lời', 'JCJV - Trạng thái', 'JCJV - Phát hành',
+      'CĐT - Trạng thái', 'CĐT - Phát hành', 'Đơn vị xử lý / Luồng', 'Phụ trách JCJV',
+      'Tiến độ phản hồi', 'Trễ (ngày)'
+    ],
+    [
+      'No.', '文書参照番号', 'パッケージ', '種別', 'システム', '件名',
+      '原本受領', 'JCJV - 回答期限', 'JCJV - ステータス', 'JCJV - 発行',
+      '発注者 - ステータス', '発注者 - 発行', '保有先 / フロー', 'JCJV 担当者',
+      '回答進捗', '遅延日数'
+    ]
+  );
   const body = rows.map((x, idx) => [
     idx + 1,
     x.ref || '',
@@ -5137,34 +5394,38 @@ function exportFilteredCsv() {
   a.click();
   a.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast(isVi()
-    ? `Đã xuất ${rows.length.toLocaleString()} hồ sơ ra CSV`
-    : `Exported ${rows.length.toLocaleString()} documents to CSV`);
+  showToast(L(
+    `Exported ${rows.length.toLocaleString()} documents to CSV`,
+    `Đã xuất ${rows.length.toLocaleString()} hồ sơ ra CSV`,
+    `${rows.length.toLocaleString()}件の文書をCSV出力しました`
+  ));
 }
 
 function getPrintMeta() {
-  const vi = isVi();
   const rows = sortRows(filtered());
+  const locale = L('en-GB', 'vi-VN', 'ja-JP');
   const parts = [
-    `${vi ? 'Ngày in' : 'Printed'}: ${new Date().toLocaleString(vi ? 'vi-VN' : 'en-GB', { hour12: false })}`,
-    `${vi ? 'Phạm vi' : 'Scope'}: ${scopeMode === 'latest' ? t('scope_latest_full') : t('scope_all_full')}`,
-    `${vi ? 'Số hồ sơ' : 'Records'}: ${rows.length}`
+    `${L('Printed', 'Ngày in', '印刷日時')}: ${new Date().toLocaleString(locale, { hour12: false })}`,
+    `${L('Scope', 'Phạm vi', '範囲')}: ${scopeMode === 'latest' ? t('scope_latest_full') : t('scope_all_full')}`,
+    `${L('Records', 'Số hồ sơ', '件数')}: ${rows.length}`
   ];
-  if (activePackage !== 'all') parts.push(`${vi ? 'Gói thầu' : 'Package'}: ${activePackage === 'Vietur' ? '5.10 · Vietur' : '5.11 · ETC'}`);
+  if (activePackage !== 'all') parts.push(`${L('Package', 'Gói thầu', 'パッケージ')}: ${activePackage === 'Vietur' ? '5.10 · Vietur' : '5.11 · ETC'}`);
   const add = (id, label, fmt = v => v) => { const v = mfState(id); if (v.length && !(id === 'periodFilter' && v[0] === 'all')) parts.push(`${label}: ${v.map(fmt).join(', ')}`); };
-  add('typeFilter', vi ? 'Loại' : 'Type');
-  add('systemFilter', vi ? 'Hệ thống' : 'System', v => v === UNASSIGNED_SYSTEM ? t('unassigned') : v);
-  add('keywordFilter', vi ? 'Từ khóa' : 'Keyword');
-  add('holderFilter', vi ? 'Đơn vị' : 'Holder', holderText);
-  const wfNames = vi
-    ? { over21: 'Đang xử lý (>21 ngày)', under21: 'Đang xử lý (≤21 ngày)', timely: 'Đúng hạn', late: 'Trễ hạn' }
-    : { over21: 'UR (>21D)', under21: 'UR (<=21D)', timely: 'Timely', late: 'Late' };
-  add('workflowFilter', vi ? 'Tiến độ' : 'Workflow', v => wfNames[v] || v);
-  add('periodFilter', vi ? 'Thời gian' : 'Period', v => vi
-    ? (v === '6' ? '6 tháng gần đây' : '12 tháng gần đây')
-    : (v === '6' ? 'Last 6 months' : 'Last 12 months'));
+  add('typeFilter', L('Type', 'Loại', '種別'));
+  add('systemFilter', L('System', 'Hệ thống', 'システム'), v => v === UNASSIGNED_SYSTEM ? t('unassigned') : v);
+  add('keywordFilter', L('Keyword', 'Từ khóa', 'キーワード'));
+  add('holderFilter', L('Holder', 'Đơn vị', '保有先'), holderText);
+  const wfNames = L(
+    { over21: 'UR (>21D)', under21: 'UR (<=21D)', timely: 'Timely', late: 'Late' },
+    { over21: 'Đang xử lý (>21 ngày)', under21: 'Đang xử lý (≤21 ngày)', timely: 'Đúng hạn', late: 'Trễ hạn' },
+    { over21: '審査中 (>21日)', under21: '審査中 (≤21日)', timely: '期限内', late: '期限超過' }
+  );
+  add('workflowFilter', L('Workflow', 'Tiến độ', '進捗'), v => wfNames[v] || v);
+  add('periodFilter', L('Period', 'Thời gian', '期間'), v => v === '6'
+    ? L('Last 6 months', '6 tháng gần đây', '直近6ヶ月')
+    : L('Last 12 months', '12 tháng gần đây', '直近12ヶ月'));
   const sv = mfState('statusFilter');
-  if (sv.length) parts.push(`${vi ? 'Trạng thái' : 'Status'}: ${sv.map(v => v.replace('JCJV|', 'JCJV ').replace('EMP|', vi ? 'CĐT ' : 'Employer ')).join(', ')}`);
+  if (sv.length) parts.push(`${L('Status', 'Trạng thái', 'ステータス')}: ${sv.map(v => v.replace('JCJV|', 'JCJV ').replace('EMP|', L('Employer ', 'CĐT ', '発注者 '))).join(', ')}`);
   if (activeQuickFocus) parts.push(quickFocusLabel(activeQuickFocus));
   return { rows, line: parts.join(' | ') };
 }
@@ -5190,15 +5451,16 @@ function printRowsHTML(rows) {
   }).join('');
 }
 function buildPrintDocument() {
-  const vi = isVi();
   const { rows, line } = getPrintMeta();
-  const heads = vi
-    ? '<tr><th>STT</th><th>Số hiệu hồ sơ</th><th>Loại</th><th>Hệ thống</th><th>Tiêu đề</th><th>Nhận bản cứng</th><th>JCJV - Hạn trả lời</th><th>JCJV - Trạng thái</th><th>JCJV - Phát hành</th><th>CĐT - Trạng thái</th><th>CĐT - Phát hành</th><th>Đơn vị xử lý / Luồng</th><th>Tiến độ phản hồi</th><th>Trễ (ngày)</th></tr>'
-    : '<tr><th>No.</th><th>Document Reference No.</th><th>Type</th><th>System</th><th>Subject</th><th>Package Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th><th>Employer Status</th><th>Employer Hard Copy</th><th>Holder / Workflow</th><th>Response Status</th><th>Delayed Days</th></tr>';
+  const heads = L(
+    '<tr><th>No.</th><th>Document Reference No.</th><th>Type</th><th>System</th><th>Subject</th><th>Package Hard Copy</th><th>JCJV Deadline</th><th>JCJV Status</th><th>JCJV Hard Copy</th><th>Employer Status</th><th>Employer Hard Copy</th><th>Holder / Workflow</th><th>Response Status</th><th>Delayed Days</th></tr>',
+    '<tr><th>STT</th><th>Số hiệu hồ sơ</th><th>Loại</th><th>Hệ thống</th><th>Tiêu đề</th><th>Nhận bản cứng</th><th>JCJV - Hạn trả lời</th><th>JCJV - Trạng thái</th><th>JCJV - Phát hành</th><th>CĐT - Trạng thái</th><th>CĐT - Phát hành</th><th>Đơn vị xử lý / Luồng</th><th>Tiến độ phản hồi</th><th>Trễ (ngày)</th></tr>',
+    '<tr><th>No.</th><th>文書参照番号</th><th>種別</th><th>システム</th><th>件名</th><th>原本受領</th><th>JCJV - 回答期限</th><th>JCJV - ステータス</th><th>JCJV - 発行</th><th>発注者 - ステータス</th><th>発注者 - 発行</th><th>保有先 / フロー</th><th>回答進捗</th><th>遅延(日)</th></tr>'
+  );
   const css = `
     @page{size:A4 landscape;margin:9mm 8mm 11mm}
     *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:#fff;color:#202736;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+    html,body{margin:0;padding:0;background:#fff;color:#202736;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic UI","Meiryo",Roboto,Arial,sans-serif}
     .head{text-align:center;margin:1mm 0 3mm;break-after:avoid-page}
     .head .a{font-size:7.7pt;font-weight:800;color:#35435b;letter-spacing:.15px}
     .head .b{font-size:14pt;font-weight:850;margin:1.5px 0;color:#202736}
@@ -5236,8 +5498,8 @@ function buildPrintDocument() {
     .pill{display:inline-block;border-radius:4px;padding:2px 5px;font-weight:750;font-size:6pt;line-height:1.15}
     .pill.timely{background:#e3f3f8;color:#145c77}.pill.late{background:#fceae8;color:#992e26}.pill.pending{background:#eef2f8;color:#425068}.pill.overdue{background:#ffebe8;color:#a62b22}.pill.neardue{background:#fff8e6;color:#854d0e}
   `;
-  const printTitle = vi ? 'DANH SÁCH THEO DÕI HỒ SƠ ICT' : 'DOCUMENT TRACKING LIST';
-  const printEyebrow = vi ? 'LTIA · KIỂM SOÁT HỒ SƠ ICT' : 'LTIA · ICT DOCUMENT CONTROL';
+  const printTitle = L('DOCUMENT TRACKING LIST', 'DANH SÁCH THEO DÕI HỒ SƠ ICT', 'ICT 文書管理一覧');
+  const printEyebrow = L('LTIA · ICT DOCUMENT CONTROL', 'LTIA · KIỂM SOÁT HỒ SƠ ICT', 'LTIA · ICT 文書管理');
   return `<!doctype html><html><head><meta charset="utf-8"><title>JCJV - ${printTitle}</title><style>${css}</style></head><body><div class="head"><div class="a">${printEyebrow}</div><div class="b">${printTitle}</div><div class="c">RFA / RFA-SDS / RFI</div><div class="meta">${esc(line)}</div></div><div class="rule"></div><table><thead>${heads}</thead><tbody>${printRowsHTML(rows)}</tbody></table></body></html>`;
 }
 function printCurrentView() {
@@ -5252,7 +5514,7 @@ function printCurrentView() {
   d.open(); d.write(buildPrintDocument()); d.close();
   const doPrint = () => {
     try { frame.contentWindow.focus(); frame.contentWindow.print(); }
-    catch (e) { alert((isVi() ? 'Không thể bắt đầu in. ' : 'Print could not start. ') + e.message); }
+    catch (e) { alert(L('Print could not start. ', 'Không thể bắt đầu in. ', '印刷を開始できませんでした。') + e.message); }
     setTimeout(() => frame.remove(), 2000);
   };
   if (d.readyState === 'complete') setTimeout(doPrint, 180);
@@ -5295,15 +5557,14 @@ function monthLabel(k) {
 function coverageLabel(serial) {
   if (!serial) return '';
   const d = new Date(Date.UTC(1899, 11, 30) + Number(serial) * 86400000);
-  if (isVi()) {
-    return `Thg ${d.getUTCMonth() + 1}/${d.getUTCFullYear()}`;
-  }
+  if (subjectLang === 'vi') return `Thg ${d.getUTCMonth() + 1}/${d.getUTCFullYear()}`;
+  if (subjectLang === 'ja') return `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月`;
   return new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d);
 }
 function updateCoverageNote() {
   const el = document.getElementById('dataCoverageNote');
   if (!el) return;
-  const prefix = isVi() ? 'Phạm vi dữ liệu:' : 'Data coverage:';
+  const prefix = L('Data coverage:', 'Phạm vi dữ liệu:', '対象期間:');
   const serials = DATA.flatMap(x => [x.vietur_hard_serial, x.jcjv_hard_serial, x.employer_hard_serial]).filter(v => Number.isFinite(v) && v > 0);
   if (!serials.length) { el.textContent = `${prefix} —`; return; }
   const minS = Math.min(...serials);
@@ -5330,7 +5591,7 @@ function mountAnalysisChart(id, options, targetEl = null) {
   destroyAnalysisChart(id);
   root.innerHTML = '';
   if (!window.ApexCharts) {
-    root.innerHTML = `<div class="chart-library-fallback">${esc(isVi() ? 'Không tải được thư viện biểu đồ. Vui lòng tải lại trang khi có mạng.' : 'Chart library is unavailable. Reload when network is available.')}</div>`;
+    root.innerHTML = `<div class="chart-library-fallback">${esc(L('Chart library is unavailable. Reload when network is available.', 'Không tải được thư viện biểu đồ. Vui lòng tải lại trang khi có mạng.', 'グラフライブラリを読み込めませんでした。ネットワーク接続後に再読み込みしてください。'))}</div>`;
     return;
   }
   if (root.offsetWidth === 0 || root.getBoundingClientRect().width === 0) return;
@@ -5366,7 +5627,6 @@ function getWatchlistItems(rows, which) {
 }
 
 function renderWatchlist(rows) {
-  const vi = isVi();
   const jcjvList = getWatchlistItems(rows, 'jcjv');
   const resubList = getWatchlistItems(rows, 'resub');
   const jcEl = document.getElementById('watchJcjvCount');
@@ -5377,12 +5637,16 @@ function renderWatchlist(rows) {
   const desc = document.getElementById('watchDesc');
   if (desc) {
     desc.textContent = watchTab === 'jcjv'
-      ? (vi
-          ? 'Hồ sơ JCJV đang xem xét vượt mục tiêu nội bộ 14 ngày hoặc quá hạn 21 ngày. Bấm vào từng dòng để xem chi tiết.'
-          : 'Documents under JCJV review past the 14-day internal target or overdue past 21 days. Click any row for full details.')
-      : (vi
-          ? 'Hồ sơ CĐT đánh giá mã B/C nhưng chưa nhận được bản nộp lại, sắp theo số ngày trễ nhiều nhất.'
-          : 'Documents rated B/C by Employer with no resubmission received yet, ranked by longest overdue delay.');
+      ? L(
+          'Documents under JCJV review past the 14-day internal target or overdue past 21 days. Click any row for full details.',
+          'Hồ sơ JCJV đang xem xét vượt mục tiêu nội bộ 14 ngày hoặc quá hạn 21 ngày. Bấm vào từng dòng để xem chi tiết.',
+          '社内目標14日超過、または最終期限21日超過のJCJV審査中文書。行をクリックして詳細を確認。'
+        )
+      : L(
+          'Documents rated B/C by Employer with no resubmission received yet, ranked by longest overdue delay.',
+          'Hồ sơ CĐT đánh giá mã B/C nhưng chưa nhận được bản nộp lại, sắp theo số ngày trễ nhiều nhất.',
+          '発注者よりコードB/Cを受領後、未再提出の文書（遅延日数の長い順）。'
+        );
   }
 
   const list = watchTab === 'jcjv' ? jcjvList : resubList;
@@ -5390,8 +5654,16 @@ function renderWatchlist(rows) {
   if (!panel) return;
   if (!list.length) {
     const emptyMsg = watchTab === 'jcjv'
-      ? (vi ? 'Không có hồ sơ JCJV nào đang quá hạn hoặc trong vùng cảnh báo 15–21 ngày.' : 'No JCJV documents are currently overdue or within the 15–21 day warning window.')
-      : (vi ? 'Không có hồ sơ chưa nộp lại nào trong lựa chọn hiện tại.' : 'No open unsubmitted resubmissions in this selection.');
+      ? L(
+          'No JCJV documents are currently overdue or within the 15–21 day warning window.',
+          'Không có hồ sơ JCJV nào đang quá hạn hoặc trong vùng cảnh báo 15–21 ngày.',
+          '期限超過または15–21日の注意期間にあるJCJV審査中文書はありません。'
+        )
+      : L(
+          'No open unsubmitted resubmissions in this selection.',
+          'Không có hồ sơ chưa nộp lại nào trong lựa chọn hiện tại.',
+          '現在の条件で未再提出の文書はありません。'
+        );
     panel.innerHTML = `<div class="empty">${esc(emptyMsg)}</div>`;
     return;
   }
@@ -5399,13 +5671,13 @@ function renderWatchlist(rows) {
   const CAP = 8;
   const shown = list.slice(0, CAP);
   const lastColHead = watchTab === 'jcjv'
-    ? (vi ? 'JCJV đã qua' : 'JCJV Elapsed')
-    : (vi ? 'Ngày trễ' : 'Overdue Days');
+    ? L('JCJV Elapsed', 'JCJV đã qua', 'JCJV 経過')
+    : L('Overdue Days', 'Ngày trễ', '遅延日数');
   const statusColHead = watchTab === 'jcjv'
-    ? (vi ? 'Hạn / Tiến độ' : 'Deadline / Status')
-    : (vi ? 'CĐT / Hạn nộp lại' : 'Employer / Resub Due');
-  const dueWord = vi ? 'Hạn' : 'Due';
-  const dayUnit = vi ? ' ngày' : 'd';
+    ? L('Deadline / Status', 'Hạn / Tiến độ', '期限 / 進捗')
+    : L('Employer / Resub Due', 'CĐT / Hạn nộp lại', '発注者 / 再提出期限');
+  const dueWord = L('Due', 'Hạn', '期限');
+  const dayUnit = L('d', ' ngày', '日');
 
   panel.innerHTML = `<table class="watch-table">
     <thead><tr>
@@ -5423,8 +5695,8 @@ function renderWatchlist(rows) {
         const picHtml = x.pic ? picBadge(x.pic) : '<span class="muted">—</span>';
         if (watchTab === 'jcjv') {
           const metric = x.jcjv_sla_band === 'overdue'
-            ? `<span class="kpi-warn-text">${vi ? `+${x.response_delay_calc} ngày trễ` : `+${x.response_delay_calc}d late`}</span>`
-            : `<span class="kpi-amber-text">${vi ? `${x.jcjv_days_calc}/21 ngày` : `${x.jcjv_days_calc}d / 21d`}</span>`;
+            ? `<span class="kpi-warn-text">${L(`+${x.response_delay_calc}d late`, `+${x.response_delay_calc} ngày trễ`, `+${x.response_delay_calc}日遅延`)}</span>`
+            : `<span class="kpi-amber-text">${L(`${x.jcjv_days_calc}d / 21d`, `${x.jcjv_days_calc}/21 ngày`, `${x.jcjv_days_calc}/21日`)}</span>`;
           return `<tr onclick="openModalById('${esc(x._id)}')">
             <td class="watch-ref">${esc(x.ref)}</td>
             <td>${typeBadge(x.type)}</td>
@@ -5454,8 +5726,8 @@ function renderWatchlist(rows) {
       const picMobile = x.pic ? picBadge(x.pic) : '';
       if (watchTab === 'jcjv') {
         const metric = x.jcjv_sla_band === 'overdue'
-          ? `<span class="kpi-warn-text">${vi ? `+${x.response_delay_calc} ngày trễ` : `+${x.response_delay_calc}d late`}</span>`
-          : `<span class="kpi-amber-text">${vi ? `${x.jcjv_days_calc}/21 ngày` : `${x.jcjv_days_calc}d / 21d`}</span>`;
+          ? `<span class="kpi-warn-text">${L(`+${x.response_delay_calc}d late`, `+${x.response_delay_calc} ngày trễ`, `+${x.response_delay_calc}日遅延`)}</span>`
+          : `<span class="kpi-amber-text">${L(`${x.jcjv_days_calc}d / 21d`, `${x.jcjv_days_calc}/21 ngày`, `${x.jcjv_days_calc}/21日`)}</span>`;
         return `<div class="watch-m-row" onclick="openModalById('${esc(x._id)}')">
           <div class="watch-m-top"><span class="watch-m-ref">${esc(x.ref)}</span><span class="watch-m-metric">${metric}</span></div>
           <div class="watch-m-sub">${esc(subjectText(x))}</div>
@@ -5464,29 +5736,30 @@ function renderWatchlist(rows) {
       }
       const d = Number(resubDelayedDays(x) || 0);
       return `<div class="watch-m-row" onclick="openModalById('${esc(x._id)}')">
-        <div class="watch-m-top"><span class="watch-m-ref">${esc(x.ref)}</span><span class="watch-m-metric">${d > 0 ? `<span class="kpi-warn-text">${vi ? `${d} ngày trễ` : `${d}d late`}</span>` : '—'}</span></div>
+        <div class="watch-m-top"><span class="watch-m-ref">${esc(x.ref)}</span><span class="watch-m-metric">${d > 0 ? `<span class="kpi-warn-text">${L(`${d}d late`, `${d} ngày trễ`, `${d}日遅延`)}</span>` : '—'}</span></div>
         <div class="watch-m-sub">${esc(subjectText(x))}</div>
         <div class="watch-m-meta">${typeBadge(x.type)}${sysHtml}${picMobile}${badge(x.employer_status)}<span>${dueWord} ${datev(x.resub_deadline)}</span></div>
       </div>`;
     }).join('')}
   </div>
   <div class="watch-foot">
-    <span>${vi
-      ? `Hiển thị ${shown.length} / ${list.length.toLocaleString()} mục ưu tiên`
-      : `Showing ${shown.length} of ${list.length.toLocaleString()} priority item${list.length === 1 ? '' : 's'}`}</span>
+    <span>${L(
+      `Showing ${shown.length} of ${list.length.toLocaleString()} priority item${list.length === 1 ? '' : 's'}`,
+      `Hiển thị ${shown.length} / ${list.length.toLocaleString()} mục ưu tiên`,
+      `優先項目 ${shown.length} / ${list.length.toLocaleString()}件を表示中`
+    )}</span>
     ${list.length > CAP ? `<button type="button" class="watch-more-btn" onclick="openAnalysisDrill('${esc(watchTab === 'jcjv'
-      ? (vi ? 'JCJV quá hạn & sắp hết hạn (15–21 ngày)' : 'JCJV Overdue & Due Soon (15–21d)')
-      : (vi ? 'Hồ sơ chưa nộp lại' : 'Open Resubmissions (Not Submitted)'))}', '${watchTab === 'jcjv' ? 'watch:jcjv' : 'watch:resub'}')">${vi ? `Xem tất cả ${list.length.toLocaleString()}` : `View all ${list.length.toLocaleString()}`}</button>` : ''}
+      ? L('JCJV Overdue & Due Soon (15–21d)', 'JCJV quá hạn & sắp hết hạn (15–21 ngày)', 'JCJV 期限超過・間近 (15–21日)')
+      : L('Open Resubmissions (Not Submitted)', 'Hồ sơ chưa nộp lại', '未再提出文書'))}', '${watchTab === 'jcjv' ? 'watch:jcjv' : 'watch:resub'}')">${L(`View all ${list.length.toLocaleString()}`, `Xem tất cả ${list.length.toLocaleString()}`, `全 ${list.length.toLocaleString()}件を表示`)}</button>` : ''}
   </div>`;
 }
 
 function renderMonthlyChart(rows) {
-  const vi = isVi();
   const allKeys = [...new Set(rows.flatMap(x => [x.vietur_hard_serial, x.jcjv_hard_serial, x.employer_hard_serial].map(monthKey).filter(Boolean)))].sort();
   const keys = monthlyRange === 'all' ? allKeys : allKeys.slice(-12);
   if (!keys.length) {
     destroyAnalysisChart('monthlyChart');
-    document.getElementById('monthlyChart').innerHTML = `<div class="empty">${esc(vi ? 'Không có dữ liệu ngày trong lựa chọn này.' : 'No dated activity in this selection.')}</div>`;
+    document.getElementById('monthlyChart').innerHTML = `<div class="empty">${esc(L('No dated activity in this selection.', 'Không có dữ liệu ngày trong lựa chọn này.', '現在の条件に日付付きのデータがありません。'))}</div>`;
     return;
   }
   const data = keys.map(k => ({
@@ -5497,9 +5770,9 @@ function renderMonthlyChart(rows) {
     employer: rows.filter(x => monthKey(x.employer_hard_serial) === k).length
   }));
   const seriesMeta = [
-    { name: vi ? 'Nhà thầu nộp' : 'Package submitted', prefix: 'sub' },
-    { name: vi ? 'JCJV phản hồi' : 'JCJV responded', prefix: 'jcjv' },
-    { name: vi ? 'CĐT phản hồi' : 'Employer responded', prefix: 'emp' }
+    { name: L('Package submitted', 'Nhà thầu nộp', '施工者提出'), prefix: 'sub' },
+    { name: L('JCJV responded', 'JCJV phản hồi', 'JCJV回答'), prefix: 'jcjv' },
+    { name: L('Employer responded', 'CĐT phản hồi', '発注者回答'), prefix: 'emp' }
   ];
   const isMany = keys.length > 16;
   mountAnalysisChart('monthlyChart', {
@@ -5549,23 +5822,22 @@ function renderMonthlyChart(rows) {
       markers: { radius: 8 },
       itemMargin: { horizontal: 12, vertical: 4 }
     },
-    tooltip: { shared: true, intersect: false, y: { formatter: v => vi ? `${v} hồ sơ` : `${v} documents` } },
+    tooltip: { shared: true, intersect: false, y: { formatter: v => L(`${v} documents`, `${v} hồ sơ`, `${v}件`) } },
     states: { hover: { filter: { type: 'lighten', value: 0.08 } }, active: { filter: { type: 'none' } } }
   });
 }
 
 function renderDonut(id, items, opts = {}) {
-  const vi = isVi();
   const root = document.getElementById(id);
   if (!root) return;
   const visible = items.filter(x => x.value > 0);
   const total = visible.reduce((a, x) => a + x.value, 0);
   if (!visible.length || !total) {
     destroyAnalysisChart(id);
-    root.innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(vi ? 'Không có bản ghi nào trong lựa chọn này.' : 'No records in this selection.')}</div>`;
+    root.innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(L('No records in this selection.', 'Không có bản ghi nào trong lựa chọn này.', '該当するデータがありません。'))}</div>`;
     return;
   }
-  const centerLabel = opts.centerLabel || (vi ? 'HỒ SƠ' : 'RECORDS');
+  const centerLabel = opts.centerLabel || L('RECORDS', 'HỒ SƠ', '件数');
   const noteHtml = opts.noteHtml || '';
   root.innerHTML = `<div class="donut-ring-box" id="${id}Ring"></div><div class="donut-breakdown">${visible.map(item => {
     const pct = total ? ((item.value / total) * 100).toFixed(1) : '0.0';
@@ -5625,7 +5897,7 @@ function renderDonut(id, items, opts = {}) {
     },
     tooltip: {
       y: {
-        formatter: v => `${v.toLocaleString()} ${vi ? 'hồ sơ' : 'records'} (${total ? ((v / total) * 100).toFixed(1) : '0.0'}%)`
+        formatter: v => `${v.toLocaleString()}${L(' records', ' hồ sơ', '件')} (${total ? ((v / total) * 100).toFixed(1) : '0.0'}%)`
       }
     },
     states: { hover: { filter: { type: 'lighten', value: 0.08 } }, active: { filter: { type: 'none' } } }
@@ -5633,13 +5905,12 @@ function renderDonut(id, items, opts = {}) {
 }
 
 function renderBars(id, items, fallbackColor, opts = {}) {
-  const vi = isVi();
   const root = document.getElementById(id);
   if (!root) return;
   const total = items.reduce((a, x) => a + x.value, 0);
   if (!items.length || !total) {
     destroyAnalysisChart(id);
-    root.innerHTML = `<div class="empty">${esc(opts.emptyText || (vi ? 'Không có bản ghi nào trong lựa chọn này.' : 'No records in this selection.'))}</div>`;
+    root.innerHTML = `<div class="empty">${esc(opts.emptyText || L('No records in this selection.', 'Không có bản ghi nào trong lựa chọn này.', '該当するデータがありません。'))}</div>`;
     return;
   }
   const ordered = opts.preserveOrder ? items.slice() : items.slice().sort((a, b) => b.value - a.value);
@@ -5685,7 +5956,7 @@ function renderBars(id, items, fallbackColor, opts = {}) {
         }
       }
     },
-    series: [{ name: vi ? 'Hồ sơ' : 'Documents', data: ordered.map(x => x.value) }],
+    series: [{ name: L('Documents', 'Hồ sơ', '文書数'), data: ordered.map(x => x.value) }],
     colors: palette,
     plotOptions: {
       bar: {
@@ -5733,7 +6004,7 @@ function renderBars(id, items, fallbackColor, opts = {}) {
     legend: { show: false },
     tooltip: {
       y: {
-        formatter: v => `${v.toLocaleString()} ${vi ? 'hồ sơ' : 'documents'} (${total ? ((v / total) * 100).toFixed(1) : '0.0'}%)`
+        formatter: v => `${v.toLocaleString()}${L(' documents', ' hồ sơ', '件')} (${total ? ((v / total) * 100).toFixed(1) : '0.0'}%)`
       }
     },
     states: { hover: { filter: { type: 'lighten', value: 0.1 } }, active: { filter: { type: 'none' } } }
@@ -5741,51 +6012,58 @@ function renderBars(id, items, fallbackColor, opts = {}) {
 }
 
 function renderEmployerPanel(rows) {
-  const vi = isVi();
   const titleEl = document.getElementById('employerCardTitle');
   const descEl = document.getElementById('employerCardDesc');
   const sumEl = document.getElementById('employerSummaryLine');
 
   if (employerChartMode === 'aging') {
-    if (titleEl) titleEl.textContent = vi ? 'Thời gian chờ phản hồi CĐT' : 'Employer Waiting Aging';
-    if (descEl) descEl.textContent = vi
-      ? 'Số ngày chờ từ lúc JCJV phản hồi với các hồ sơ đang đợi CĐT quyết định.'
-      : 'Elapsed waiting days since JCJV response for pending Employer records.';
+    if (titleEl) titleEl.textContent = L('Employer Waiting Aging', 'Thời gian chờ phản hồi CĐT', '発注者 回答待機日数');
+    if (descEl) descEl.textContent = L(
+      'Elapsed waiting days since JCJV response for pending Employer records.',
+      'Số ngày chờ từ lúc JCJV phản hồi với các hồ sơ đang đợi CĐT quyết định.',
+      'JCJV回答後から発注者決定待ちの経過日数。棒をクリックして確認。'
+    );
     const empWait = rows.filter(x => x.current_holder === 'Employer' && x.employer_wait_days !== null);
     const buckets = [
-      { label: vi ? '> 180 ngày' : '> 180 days', key: 'empwait:181+', color: '#c45047', value: empWait.filter(x => x.employer_wait_days > 180).length },
-      { label: vi ? '91–180 ngày' : '91–180 days', key: 'empwait:91-180', color: '#d66d3c', value: empWait.filter(x => x.employer_wait_days >= 91 && x.employer_wait_days <= 180).length },
-      { label: vi ? '31–90 ngày' : '31–90 days', key: 'empwait:31-90', color: '#d88c2c', value: empWait.filter(x => x.employer_wait_days >= 31 && x.employer_wait_days <= 90).length },
-      { label: vi ? '15–30 ngày' : '15–30 days', key: 'empwait:15-30', color: '#3d82a8', value: empWait.filter(x => x.employer_wait_days >= 15 && x.employer_wait_days <= 30).length },
-      { label: vi ? '≤ 14 ngày' : '≤ 14 days', key: 'empwait:0-14', color: '#2b9c8c', value: empWait.filter(x => x.employer_wait_days <= 14).length }
+      { label: L('> 180 days', '> 180 ngày', '180日超'), key: 'empwait:181+', color: '#c45047', value: empWait.filter(x => x.employer_wait_days > 180).length },
+      { label: L('91–180 days', '91–180 ngày', '91–180日'), key: 'empwait:91-180', color: '#d66d3c', value: empWait.filter(x => x.employer_wait_days >= 91 && x.employer_wait_days <= 180).length },
+      { label: L('31–90 days', '31–90 ngày', '31–90日'), key: 'empwait:31-90', color: '#d88c2c', value: empWait.filter(x => x.employer_wait_days >= 31 && x.employer_wait_days <= 90).length },
+      { label: L('15–30 days', '15–30 ngày', '15–30日'), key: 'empwait:15-30', color: '#3d82a8', value: empWait.filter(x => x.employer_wait_days >= 15 && x.employer_wait_days <= 30).length },
+      { label: L('≤ 14 days', '≤ 14 ngày', '14日以内'), key: 'empwait:0-14', color: '#2b9c8c', value: empWait.filter(x => x.employer_wait_days <= 14).length }
     ];
     renderBars('employerChart', buckets, '#297499', {
       preserveOrder: true,
       height: 248,
-      emptyText: vi ? 'Không có hồ sơ nào đang chờ CĐT quyết định.' : 'No documents currently awaiting Employer decision.'
+      emptyText: L('No documents currently awaiting Employer decision.', 'Không có hồ sơ nào đang chờ CĐT quyết định.', '現在、発注者の決定待ち文書はありません。')
     });
     if (sumEl) {
       if (empWait.length) {
         const vals = empWait.map(x => x.employer_wait_days);
-        sumEl.innerHTML = vi
-          ? `<span>Đang chờ CĐT: <strong>${empWait.length}</strong></span><span>TB <strong>${Math.round(avgNum(vals))} ngày</strong> · Trung vị <strong>${Math.round(medianNum(vals))} ngày</strong> · Tối đa <strong>${Math.max(...vals)} ngày</strong></span>`
-          : `<span>Pending Employer: <strong>${empWait.length}</strong></span><span>Avg <strong>${Math.round(avgNum(vals))}d</strong> · Med <strong>${Math.round(medianNum(vals))}d</strong> · Max <strong>${Math.max(...vals)}d</strong></span>`;
+        sumEl.innerHTML = L(
+          `<span>Pending Employer: <strong>${empWait.length}</strong></span><span>Avg <strong>${Math.round(avgNum(vals))}d</strong> · Med <strong>${Math.round(medianNum(vals))}d</strong> · Max <strong>${Math.max(...vals)}d</strong></span>`,
+          `<span>Đang chờ CĐT: <strong>${empWait.length}</strong></span><span>TB <strong>${Math.round(avgNum(vals))} ngày</strong> · Trung vị <strong>${Math.round(medianNum(vals))} ngày</strong> · Tối đa <strong>${Math.max(...vals)} ngày</strong></span>`,
+          `<span>発注者待ち: <strong>${empWait.length}件</strong></span><span>平均 <strong>${Math.round(avgNum(vals))}日</strong> · 中央値 <strong>${Math.round(medianNum(vals))}日</strong> · 最大 <strong>${Math.max(...vals)}日</strong></span>`
+        );
       } else {
-        sumEl.innerHTML = `<span>${esc(vi ? 'Không có hồ sơ tồn đọng chờ CĐT trong lựa chọn này.' : 'No pending Employer backlog in this selection.')}</span>`;
+        sumEl.innerHTML = `<span>${esc(L('No pending Employer backlog in this selection.', 'Không có hồ sơ tồn đọng chờ CĐT trong lựa chọn này.', '現在の条件に発注者待ちの滞留文書はありません。'))}</span>`;
       }
     }
     return;
   }
 
-  if (titleEl) titleEl.textContent = vi ? 'Tổng quan phản hồi CĐT' : 'Employer Response Overview';
-  if (descEl) descEl.textContent = vi
-    ? 'Các mã phản hồi CĐT đã phát hành (A / B / C / RBE). Bấm vào cột để xem hồ sơ.'
-    : 'Issued Employer response codes (A / B / C / RBE). Click a bar to inspect.';
+  if (titleEl) titleEl.textContent = L('Employer Response Overview', 'Tổng quan phản hồi CĐT', '発注者 回答コード概要');
+  if (descEl) descEl.textContent = L(
+    'Issued Employer response codes (A / B / C / RBE). Click a bar to inspect.',
+    'Các mã phản hồi CĐT đã phát hành (A / B / C / RBE). Bấm vào cột để xem hồ sơ.',
+    '発行済の発注者回答コード（A / B / C / RBE）。棒をクリックして確認。'
+  );
   const statusOrder = { A: 1, B: 2, C: 3, RBE: 4, RFCS: 5 };
   const statusColors = { A: '#248f68', B: '#d88c2c', C: '#c45047', RBE: '#3562c9', RFCS: '#527796' };
-  const statusNames = vi
-    ? { A: 'A · Phê duyệt', B: 'B · Kèm ý kiến', C: 'C · Trả lại (Nộp lại)', RBE: 'RBE · Đã trả lời', RFCS: 'RFCS · JCJV' }
-    : { A: 'A · Approved', B: 'B · Comments', C: 'C · Revise (Reject)', RBE: 'RBE · Answered', RFCS: 'RFCS · JCJV' };
+  const statusNames = L(
+    { A: 'A · Approved', B: 'B · Comments', C: 'C · Revise (Reject)', RBE: 'RBE · Answered', RFCS: 'RFCS · JCJV' },
+    { A: 'A · Phê duyệt', B: 'B · Kèm ý kiến', C: 'C · Trả lại (Nộp lại)', RBE: 'RBE · Đã trả lời', RFCS: 'RFCS · JCJV' },
+    { A: 'A · 承認', B: 'B · コメント付', C: 'C · 却下（再提出）', RBE: 'RBE · 回答済', RFCS: 'RFCS · JCJV' }
+  );
   const es = [...new Set(rows.map(x => canonicalResponseStatus(x.employer_status)).filter(Boolean))]
     .map(code => ({
       code,
@@ -5799,27 +6077,28 @@ function renderEmployerPanel(rows) {
   if (sumEl) {
     const issued = es.reduce((a, b) => a + b.value, 0);
     const awaiting = rows.filter(x => x.current_holder === 'Employer').length;
-    sumEl.innerHTML = vi
-      ? `<span>CĐT đã phát hành: <strong>${issued.toLocaleString()}</strong></span><span>Đang chờ CĐT: <strong>${awaiting.toLocaleString()}</strong></span>`
-      : `<span>Employer issued: <strong>${issued.toLocaleString()}</strong></span><span>Awaiting Employer: <strong>${awaiting.toLocaleString()}</strong></span>`;
+    sumEl.innerHTML = L(
+      `<span>Employer issued: <strong>${issued.toLocaleString()}</strong></span><span>Awaiting Employer: <strong>${awaiting.toLocaleString()}</strong></span>`,
+      `<span>CĐT đã phát hành: <strong>${issued.toLocaleString()}</strong></span><span>Đang chờ CĐT: <strong>${awaiting.toLocaleString()}</strong></span>`,
+      `<span>発注者発行済: <strong>${issued.toLocaleString()}件</strong></span><span>発注者待ち: <strong>${awaiting.toLocaleString()}件</strong></span>`
+    );
   }
 }
 
 function renderKeywordTreemap(items) {
-  const vi = isVi();
   const root = document.getElementById('keywordChart');
   if (!root) return;
   const total = items.reduce((a, x) => a + x.value, 0);
   if (!items.length || !total) {
     destroyAnalysisChart('keywordChart');
-    root.innerHTML = `<div class="empty">${esc(vi ? 'Không có dữ liệu từ khóa trong lựa chọn này.' : 'No keyword data in this selection.')}</div>`;
+    root.innerHTML = `<div class="empty">${esc(L('No keyword data in this selection.', 'Không có dữ liệu từ khóa trong lựa chọn này.', '現在の条件にキーワードデータがありません。'))}</div>`;
     return;
   }
   const sorted = items.slice().sort((a, b) => b.value - a.value);
   const palette = analysisPalette();
   const width = root.clientWidth || 640;
   const height = width < 420 ? 250 : width < 720 ? 270 : 286;
-  const unit = vi ? 'hồ sơ' : 'docs';
+  const unit = L(' docs', ' hồ sơ', '件');
 
   mountAnalysisChart('keywordChart', {
     chart: {
@@ -5857,7 +6136,7 @@ function renderKeywordTreemap(items) {
       formatter: (text, opts) => {
         const value = Number(opts.value || 0);
         const share = total ? value / total : 0;
-        return share < 0.045 ? `${text} (${value})` : [text, `${value.toLocaleString()} ${unit}`];
+        return share < 0.045 ? `${text} (${value})` : [text, `${value.toLocaleString()}${unit}`];
       },
       offsetY: -2
     },
@@ -5869,10 +6148,10 @@ function renderKeywordTreemap(items) {
           formatter: (_, opts) => {
             const item = sorted[opts.dataPointIndex];
             const full = item ? codeDesc(item.label) : '';
-            return full ? `${item.label} (${full}):` : `${item ? item.label : (vi ? 'Từ khóa' : 'Keyword')}:`;
+            return full ? `${item.label} (${full}):` : `${item ? item.label : L('Keyword', 'Từ khóa', 'キーワード')}:`;
           }
         },
-        formatter: v => `${v.toLocaleString()} ${unit} (${total ? ((v / total) * 100).toFixed(1) : '0.0'}%)`
+        formatter: v => `${v.toLocaleString()}${unit} (${total ? ((v / total) * 100).toFixed(1) : '0.0'}%)`
       }
     },
     states: { hover: { filter: { type: 'lighten', value: 0.1 } }, active: { filter: { type: 'none' } } }
@@ -5891,7 +6170,6 @@ function matrixHolderGroup(x) {
 }
 
 function renderSystemMatrix(rows) {
-  const vi = isVi();
   const root = document.getElementById('systemMatrix');
   if (!root) return;
   let systems = [...new Set(DATA.flatMap(x => systemTokens(x.system)))]
@@ -5900,7 +6178,7 @@ function renderSystemMatrix(rows) {
   if (hasUnassigned) systems.push(UNASSIGNED_SYSTEM);
 
   if (!systems.length) {
-    root.innerHTML = `<div class="empty">${esc(vi ? 'Không có dữ liệu hệ thống.' : 'No system data.')}</div>`;
+    root.innerHTML = `<div class="empty">${esc(L('No system data.', 'Không có dữ liệu hệ thống.', 'システムデータがありません。'))}</div>`;
     return;
   }
 
@@ -5937,9 +6215,9 @@ function renderSystemMatrix(rows) {
   const totals = systems.map((sys, i) => cells.reduce((n, g) => n + g.vals[i], 0));
   const grand = rows.length;
   const sysDisplay = s => s === UNASSIGNED_SYSTEM ? t('unassigned_short') : s;
-  const allSysLbl = vi ? 'Tất cả hệ thống' : 'All systems';
-  const allHoldersLbl = vi ? 'Tất cả đơn vị' : 'All holders';
-  const allDocsLbl = vi ? 'Tất cả hồ sơ đang chọn' : 'All documents in selection';
+  const allSysLbl = L('All systems', 'Tất cả hệ thống', 'すべてのシステム');
+  const allHoldersLbl = L('All holders', 'Tất cả đơn vị', 'すべての保有先');
+  const allDocsLbl = L('All documents in selection', 'Tất cả hồ sơ đang chọn', '抽出中の全文書');
 
   const rowHtml = cells.map(g => {
     const rowSum = g.records.length;
@@ -5949,42 +6227,44 @@ function renderSystemMatrix(rows) {
         const sDisp = sysDisplay(systems[i]);
         return `<td class="matrix-value ${v ? 'has-value' : ''}" data-tip="${esc(g.label)} · ${esc(sDisp)}: ${v}" onclick="openAnalysisDrill('${esc(g.label).replace(/'/g, "\\'")} · ${esc(sDisp).replace(/'/g, "\\'")}', 'matrixholder:${encodeURIComponent(g.name)}|${encodeURIComponent(systems[i])}')" style="--cell-alpha:${v ? (0.08 + 0.36 * (v / max)).toFixed(3) : 0.025}">${v || '·'}</td>`;
       }).join('')}
-      <td class="matrix-total" data-tip="${esc(g.label)} · ${vi ? 'Tổng hồ sơ duy nhất' : 'Unique records'}: ${rowSum}" onclick="openAnalysisDrill('${esc(g.label).replace(/'/g, "\\'")} · ${esc(allSysLbl)}', 'matrixholder:${encodeURIComponent(g.name)}|*')">${rowSum.toLocaleString()}</td>
+      <td class="matrix-total" data-tip="${esc(g.label)} · ${L('Unique records', 'Tổng hồ sơ duy nhất', '固有文書合計')}: ${rowSum}" onclick="openAnalysisDrill('${esc(g.label).replace(/'/g, "\\'")} · ${esc(allSysLbl)}', 'matrixholder:${encodeURIComponent(g.name)}|*')">${rowSum.toLocaleString()}</td>
     </tr>`;
   }).join('');
 
+  const totalHead = L('TOTAL', 'TỔNG', '合計');
   root.innerHTML = `<div class="matrix-scroll"><table class="matrix">
     <thead><tr>
-      <th class="matrix-sticky">${vi ? 'ĐƠN VỊ XỬ LÝ' : 'CURRENT HOLDER'}</th>
+      <th class="matrix-sticky">${L('CURRENT HOLDER', 'ĐƠN VỊ XỬ LÝ', '現在の保有先')}</th>
       ${systems.map(x => {
         const tip = x === UNASSIGNED_SYSTEM ? '' : systemTip(x);
         return `<th${tip ? ` data-tip="${esc(tip)}"` : ''}>${esc(sysDisplay(x))}</th>`;
       }).join('')}
-      <th>${vi ? 'TỔNG' : 'TOTAL'}</th>
+      <th>${totalHead}</th>
     </tr></thead>
     <tbody>
       ${rowHtml}
       <tr class="matrix-grand-total">
-        <th class="matrix-sticky">${vi ? 'TỔNG' : 'TOTAL'}</th>
+        <th class="matrix-sticky">${totalHead}</th>
         ${totals.map((v, i) => {
           const sDisp = sysDisplay(systems[i]);
           return `<td class="matrix-total" onclick="openAnalysisDrill('${esc(allHoldersLbl)} · ${esc(sDisp).replace(/'/g, "\\'")}', 'matrixholder:ALL|${encodeURIComponent(systems[i])}')">${v.toLocaleString()}</td>`;
         }).join('')}
-        <td class="matrix-total grand" data-tip="${esc(vi ? 'Tổng số hồ sơ duy nhất đang chọn' : 'Total unique records in selection')}" onclick="openAnalysisDrill('${esc(allDocsLbl)}', 'all')">${grand.toLocaleString()}</td>
+        <td class="matrix-total grand" data-tip="${esc(L('Total unique records in selection', 'Tổng số hồ sơ duy nhất đang chọn', '抽出中の固有文書総数'))}" onclick="openAnalysisDrill('${esc(allDocsLbl)}', 'all')">${grand.toLocaleString()}</td>
       </tr>
     </tbody>
   </table></div>
-  <div class="matrix-caption">${vi
-    ? `${systems.length - (hasUnassigned ? 1 : 0)} hệ thống đã tách${hasUnassigned ? ' + Chưa phân hệ' : ''} · ${rows.length.toLocaleString()} ${scopeMode === 'latest' ? 'hồ sơ hiện hành' : 'bản ghi'} duy nhất (hồ sơ liên nhiều hệ được tính vào từng cột tương ứng; tổng dòng và tổng chung không trùng lặp).`
-    : `${systems.length - (hasUnassigned ? 1 : 0)} split systems${hasUnassigned ? ' + Unassigned' : ''} · ${rows.length.toLocaleString()} unique ${scopeMode === 'latest' ? 'active documents' : 'records'} in current selection (multi-system documents count in each applicable column; row &amp; grand totals are unique).`}</div>`;
+  <div class="matrix-caption">${L(
+    `${systems.length - (hasUnassigned ? 1 : 0)} split systems${hasUnassigned ? ' + Unassigned' : ''} · ${rows.length.toLocaleString()} unique ${scopeMode === 'latest' ? 'active documents' : 'records'} in current selection (multi-system documents count in each applicable column; row &amp; grand totals are unique).`,
+    `${systems.length - (hasUnassigned ? 1 : 0)} hệ thống đã tách${hasUnassigned ? ' + Chưa phân hệ' : ''} · ${rows.length.toLocaleString()} ${scopeMode === 'latest' ? 'hồ sơ hiện hành' : 'bản ghi'} duy nhất (hồ sơ liên nhiều hệ được tính vào từng cột tương ứng; tổng dòng và tổng chung không trùng lặp).`,
+    `${systems.length - (hasUnassigned ? 1 : 0)}システム${hasUnassigned ? '＋未分類' : ''} · 固有${scopeMode === 'latest' ? '有効文書' : 'レコード'} ${rows.length.toLocaleString()}件（複数システムに跨る文書は各列に計上、行合計・総合計は重複なし）。`
+  )}</div>`;
 }
 
 function renderAnalysis(rows) {
-  const vi = isVi();
   const page = document.getElementById('analysisPage');
   if (!page || activePage !== 'analysis' || !page.classList.contains('active') || page.offsetWidth === 0) return;
   const scopeLabel = scopeMode === 'latest' ? t('scope_latest_full') : t('scope_all_full');
-  document.getElementById('analysisScope').textContent = `${scopeLabel} · ${rows.length.toLocaleString()} ${vi ? 'hồ sơ' : 'docs'}`;
+  document.getElementById('analysisScope').textContent = `${scopeLabel} · ${rows.length.toLocaleString()}${L(' docs', ' hồ sơ', '件')}`;
 
   const jcjvRows = rows.filter(x => x.current_holder === 'JCJV');
   const jcjvOverdue = jcjvRows.filter(x => x.jcjv_sla_band === 'overdue').length;
@@ -5999,39 +6279,49 @@ function renderAnalysis(rows) {
 
   const findingEl = document.getElementById('analysisFinding');
   if (findingEl) {
-    findingEl.textContent = vi
-      ? `${jcjvOverdue} hồ sơ quá hạn và ${jcjvNearDue} sắp hết hạn (15–21 ngày) tại JCJV · ${empRows.length} đang chờ CĐT · ${openResubRows.length} chưa nộp lại.`
-      : `${jcjvOverdue} overdue and ${jcjvNearDue} due soon (15–21d) under JCJV review · ${empRows.length} awaiting Employer · ${openResubRows.length} open resubmissions.`;
+    findingEl.textContent = L(
+      `${jcjvOverdue} overdue and ${jcjvNearDue} due soon (15–21d) under JCJV review · ${empRows.length} awaiting Employer · ${openResubRows.length} open resubmissions.`,
+      `${jcjvOverdue} hồ sơ quá hạn và ${jcjvNearDue} sắp hết hạn (15–21 ngày) tại JCJV · ${empRows.length} đang chờ CĐT · ${openResubRows.length} chưa nộp lại.`,
+      `JCJV審査中: 期限超過 ${jcjvOverdue}件 · 期限間近 ${jcjvNearDue}件（15–21日） · 発注者待ち ${empRows.length}件 · 未再提出 ${openResubRows.length}件。`
+    );
   }
 
   const k = document.getElementById('analysisKpis');
   if (k) {
     const jcjvSub = (jcjvOverdue || jcjvNearDue)
-      ? `<span class="${jcjvOverdue ? 'kpi-warn-text' : ''}">${jcjvOverdue} ${vi ? 'quá hạn' : 'overdue'}</span> · <span class="${jcjvNearDue ? 'kpi-amber-text' : ''}">${jcjvNearDue} ${vi ? 'sắp hết hạn' : 'due soon'}</span>`
-      : (vi ? 'Tất cả trong mục tiêu ≤14 ngày' : 'All within 14d internal target');
+      ? `<span class="${jcjvOverdue ? 'kpi-warn-text' : ''}">${jcjvOverdue}${L(' overdue', ' quá hạn', '件超過')}</span> · <span class="${jcjvNearDue ? 'kpi-amber-text' : ''}">${jcjvNearDue}${L(' due soon', ' sắp hết hạn', '件間近')}</span>`
+      : L('All within 14d internal target', 'Tất cả trong mục tiêu ≤14 ngày', 'すべて社内目標14日以内');
     const empSub = empWaitVals.length
-      ? (vi
-          ? `Chờ TB ${Math.round(avgNum(empWaitVals))} ngày · Trung vị ${Math.round(medianNum(empWaitVals))} ngày`
-          : `Avg wait ${Math.round(avgNum(empWaitVals))}d · Med ${Math.round(medianNum(empWaitVals))}d`)
-      : (vi ? 'Không có hồ sơ chờ CĐT' : 'No pending Employer items');
+      ? L(
+          `Avg wait ${Math.round(avgNum(empWaitVals))}d · Med ${Math.round(medianNum(empWaitVals))}d`,
+          `Chờ TB ${Math.round(avgNum(empWaitVals))} ngày · Trung vị ${Math.round(medianNum(empWaitVals))} ngày`,
+          `平均待機 ${Math.round(avgNum(empWaitVals))}日 · 中央値 ${Math.round(medianNum(empWaitVals))}日`
+        )
+      : L('No pending Employer items', 'Không có hồ sơ chờ CĐT', '発注者待ちの文書なし');
     const resubSub = openResubDelays.length
-      ? (vi
-          ? `${openResubRows.length} chưa nộp lại · tối đa ${Math.max(...openResubDelays)} ngày`
-          : `${openResubRows.length} not submitted · max ${Math.max(...openResubDelays)}d`)
-      : (vi ? `${openResubRows.length} đang chờ nộp lại` : `${openResubRows.length} awaiting resubmission`);
+      ? L(
+          `${openResubRows.length} not submitted · max ${Math.max(...openResubDelays)}d`,
+          `${openResubRows.length} chưa nộp lại · tối đa ${Math.max(...openResubDelays)} ngày`,
+          `未再提出 ${openResubRows.length}件 · 最大 ${Math.max(...openResubDelays)}日`
+        )
+      : L(
+          `${openResubRows.length} awaiting resubmission`,
+          `${openResubRows.length} đang chờ nộp lại`,
+          `再提出待ち ${openResubRows.length}件`
+        );
 
     const k1Title = scopeMode === 'latest' ? t('kpi_active_full') : t('kpi_all_full');
     const k2Title = t('kpi_jcjv_full');
     const k3Title = t('kpi_employer_full');
     const k4Title = scopeMode === 'latest'
-      ? (vi ? 'Chưa nộp lại' : 'Open resubmissions')
-      : (vi ? 'Hàng đợi nộp lại' : 'Resubmission queue');
+      ? L('Open resubmissions', 'Chưa nộp lại', '未再提出')
+      : L('Resubmission queue', 'Hàng đợi nộp lại', '再提出対象');
 
     k.innerHTML = `
       <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('${esc(k1Title)}','all')" onkeydown="if(event.key==='Enter')openAnalysisDrill('${esc(k1Title)}','all')">
         <small>${esc(k1Title)}</small>
         <strong>${rows.length.toLocaleString()}</strong>
-        <span>${vi ? 'Đã đóng' : 'Closed'}: ${closedCount.toLocaleString()} (${closedPct}%)</span>
+        <span>${L('Closed', 'Đã đóng', '完了')}: ${closedCount.toLocaleString()} (${closedPct}%)</span>
       </div>
       <div class="analysis-kpi" role="button" tabindex="0" onclick="openAnalysisDrill('${esc(k2Title)}','holder:JCJV')" onkeydown="if(event.key==='Enter')openAnalysisDrill('${esc(k2Title)}','holder:JCJV')">
         <small>${esc(k2Title)}</small>
@@ -6056,64 +6346,72 @@ function renderAnalysis(rows) {
   const empJcjvPos = empRows.filter(x => ['A', 'RFCS'].includes(canonicalResponseStatus(x.jcjv_status_display))).length;
   const empJcjvBC = empRows.filter(x => ['B', 'C'].includes(canonicalResponseStatus(x.jcjv_status_display))).length;
   const empNoteHtml = empRows.length
-    ? `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" data-tip="${esc(vi
-        ? `Chờ CĐT: ${empJcjvBC} JCJV đề xuất B/C, ${empJcjvPos} JCJV đề xuất A/RFCS`
-        : `Pending Employer split: ${empJcjvBC} JCJV proposed B/C, ${empJcjvPos} JCJV proposed A/RFCS`)}" onclick="openAnalysisDrill('${esc(vi ? 'Đang chờ CĐT (JCJV đề xuất B/C)' : 'Pending Employer (JCJV B/C proposed)')}','empjcjv:bc')"><span>${vi ? 'Chờ CĐT · JCJV đề xuất B/C' : 'Employer pending · JCJV B/C'}</span><strong>${empJcjvBC} / ${empRows.length}</strong></button>`
+    ? `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" data-tip="${esc(L(
+        `Pending Employer split: ${empJcjvBC} JCJV proposed B/C, ${empJcjvPos} JCJV proposed A/RFCS`,
+        `Chờ CĐT: ${empJcjvBC} JCJV đề xuất B/C, ${empJcjvPos} JCJV đề xuất A/RFCS`,
+        `発注者待ち内訳: JCJV提案 B/C ${empJcjvBC}件、A/RFCS ${empJcjvPos}件`
+      ))}" onclick="openAnalysisDrill('${esc(L('Pending Employer (JCJV B/C proposed)', 'Đang chờ CĐT (JCJV đề xuất B/C)', '発注者待ち（JCJV提案 B/C）'))}','empjcjv:bc')"><span>${L('Employer pending · JCJV B/C', 'Chờ CĐT · JCJV đề xuất B/C', '発注者待ち · JCJV提案 B/C')}</span><strong>${empJcjvBC} / ${empRows.length}</strong></button>`
     : '';
   renderDonut('workflowChart', [
-    { label: vi ? 'Đang xem xét (JCJV)' : 'Under Review (JCJV)', key: 'holder:JCJV', value: jcjvRows.length, color: '#3562c9' },
-    { label: vi ? 'Đang xem xét (CĐT)' : 'Under Review (Employer)', key: 'holder:Employer', value: empRows.length, color: '#2b9c8c' },
+    { label: L('Under Review (JCJV)', 'Đang xem xét (JCJV)', '審査中 (JCJV)'), key: 'holder:JCJV', value: jcjvRows.length, color: '#3562c9' },
+    { label: L('Under Review (Employer)', 'Đang xem xét (CĐT)', '審査中 (発注者)'), key: 'holder:Employer', value: empRows.length, color: '#2b9c8c' },
     { label: holderText('Vietur - Resubmission'), key: 'holder:Vietur - Resubmission', value: rows.filter(x => x.current_holder === 'Vietur - Resubmission').length, color: '#d88c2c' },
     { label: holderText('ETC - Resubmission'), key: 'holder:ETC - Resubmission', value: rows.filter(x => x.current_holder === 'ETC - Resubmission').length, color: '#b87633' },
     { label: holderText('Closed'), key: 'holder:Closed', value: rows.filter(x => x.current_holder === 'Closed').length, color: '#6e7f98' },
     { label: holderText('Withdrawn / Changed'), key: 'holder:Withdrawn / Changed', value: rows.filter(x => x.current_holder === 'Withdrawn / Changed').length, color: '#c45047' }
-  ], { centerLabel: vi ? (scopeMode === 'latest' ? 'HIỆN HÀNH' : 'HỒ SƠ') : (scopeMode === 'latest' ? 'ACTIVE' : 'RECORDS'), noteHtml: empNoteHtml });
+  ], { centerLabel: scopeMode === 'latest' ? L('ACTIVE', 'HIỆN HÀNH', '有効') : L('RECORDS', 'HỒ SƠ', '件数'), noteHtml: empNoteHtml });
 
   const responded = rows.filter(x => ['Timely response', 'Late response'].includes(x.response_assessment));
   const pendingResp = rows.length - responded.length;
   const within14 = responded.filter(x => x.jcjv_within_14 === true).length;
   const pct14 = responded.length ? ((within14 / responded.length) * 100).toFixed(1) : '0.0';
   renderDonut('responseChart', [
-    { label: vi ? 'Đúng hạn (≤21 ngày)' : 'Timely response (≤21d)', key: 'response:Timely response', value: responded.filter(x => x.response_assessment === 'Timely response').length, color: '#2b9c8c' },
-    { label: vi ? 'Trễ hạn (>21 ngày)' : 'Late response (>21d)', key: 'response:Late response', value: responded.filter(x => x.response_assessment === 'Late response').length, color: '#c45047' }
+    { label: L('Timely response (≤21d)', 'Đúng hạn (≤21 ngày)', '期限内回答 (≤21日)'), key: 'response:Timely response', value: responded.filter(x => x.response_assessment === 'Timely response').length, color: '#2b9c8c' },
+    { label: L('Late response (>21d)', 'Trễ hạn (>21 ngày)', '期限超過回答 (>21日)'), key: 'response:Late response', value: responded.filter(x => x.response_assessment === 'Late response').length, color: '#c45047' }
   ], {
-    centerLabel: vi ? 'ĐÃ PHẢN HỒI' : 'RESPONDED',
+    centerLabel: L('RESPONDED', 'ĐÃ PHẢN HỒI', '回答済'),
     noteHtml:
-      `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" onclick="openAnalysisDrill('${esc(vi ? 'JCJV đạt mục tiêu nội bộ ≤14 ngày' : 'JCJV Internal 14-Day Target Met')}','response:within14')"><span>${vi ? 'Đạt mục tiêu nội bộ ≤14 ngày' : 'Met ≤14d internal target'}</span><strong>${within14.toLocaleString()} / ${responded.length.toLocaleString()} (${pct14}%)</strong></button>` +
-      `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" onclick="openAnalysisDrill('${esc(vi ? 'Đang chờ / Chưa đánh giá hạn JCJV' : 'Pending / Unassessed JCJV Response')}','response:pending')"><span>${vi ? 'Đang chờ / Chưa đánh giá hạn' : 'Pending / No deadline assessment'}</span><strong>${pendingResp.toLocaleString()}</strong></button>`
+      `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" onclick="openAnalysisDrill('${esc(L('JCJV Internal 14-Day Target Met', 'JCJV đạt mục tiêu nội bộ ≤14 ngày', 'JCJV 社内目標 ≤14日達成'))}','response:within14')"><span>${L('Met ≤14d internal target', 'Đạt mục tiêu nội bộ ≤14 ngày', '社内目標 ≤14日達成')}</span><strong>${within14.toLocaleString()} / ${responded.length.toLocaleString()} (${pct14}%)</strong></button>` +
+      `<button type="button" class="donut-note" style="border:1px solid #e7ecf4;cursor:pointer;width:100%;font-family:inherit" onclick="openAnalysisDrill('${esc(L('Pending / Unassessed JCJV Response', 'Đang chờ / Chưa đánh giá hạn JCJV', '審査中 / 期限未評価'))}','response:pending')"><span>${L('Pending / No deadline assessment', 'Đang chờ / Chưa đánh giá hạn', '審査中 / 期限未評価')}</span><strong>${pendingResp.toLocaleString()}</strong></button>`
   });
 
   const resubDescEl = document.getElementById('resubChartDesc');
   if (resubDescEl) {
     resubDescEl.textContent = scopeMode === 'latest'
-      ? (vi
-          ? 'Số ngày quá hạn của hồ sơ chưa nộp lại hiện hành (không tính bản đã bị thay thế). Bấm vào cột để xem chi tiết.'
-          : 'Elapsed overdue days for active open resubmissions (excludes superseded revisions). Click a bar to inspect.')
-      : (vi
-          ? 'Số ngày quá hạn trên toàn bộ hồ sơ nộp lại bao gồm lịch sử. Bấm vào cột để xem chi tiết.'
-          : 'Elapsed overdue days across all resubmission records including history. Click a bar to inspect.');
+      ? L(
+          'Elapsed overdue days for active open resubmissions (excludes superseded revisions). Click a bar to inspect.',
+          'Số ngày quá hạn của hồ sơ chưa nộp lại hiện hành (không tính bản đã bị thay thế). Bấm vào cột để xem chi tiết.',
+          '有効な未再提出文書の超過日数（差替え済の旧版を除く）。棒をクリックして確認。'
+        )
+      : L(
+          'Elapsed overdue days across all resubmission records including history. Click a bar to inspect.',
+          'Số ngày quá hạn trên toàn bộ hồ sơ nộp lại bao gồm lịch sử. Bấm vào cột để xem chi tiết.',
+          '履歴を含む全再提出対象文書の超過日数。棒をクリックして確認。'
+        );
   }
   const resubPool = scopeMode === 'latest' ? openResubRows : resubRows;
   const delays = [
-    { label: vi ? 'Quá 14 ngày' : 'Over 14 days', key: 'delay:15+', color: '#c45047', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) > 14).length },
-    { label: vi ? 'Trễ 8–14 ngày' : '8–14 days late', key: 'delay:8-14', color: '#d88c2c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 8 && Number(resubDelayedDays(x) || 0) <= 14).length },
-    { label: vi ? 'Trễ 1–7 ngày' : '1–7 days late', key: 'delay:1-7', color: '#2b9c8c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 1 && Number(resubDelayedDays(x) || 0) <= 7).length }
+    { label: L('Over 14 days', 'Quá 14 ngày', '14日超'), key: 'delay:15+', color: '#c45047', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) > 14).length },
+    { label: L('8–14 days late', 'Trễ 8–14 ngày', '8–14日遅延'), key: 'delay:8-14', color: '#d88c2c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 8 && Number(resubDelayedDays(x) || 0) <= 14).length },
+    { label: L('1–7 days late', 'Trễ 1–7 ngày', '1–7日遅延'), key: 'delay:1-7', color: '#2b9c8c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 1 && Number(resubDelayedDays(x) || 0) <= 7).length }
   ];
   renderBars('resubChart', delays, '#c45047', {
     preserveOrder: true,
     minHeight: 190,
     rowHeight: 50,
-    emptyText: vi ? 'Không có hồ sơ nộp lại quá hạn trong lựa chọn này.' : 'No overdue resubmissions in this selection.'
+    emptyText: L('No overdue resubmissions in this selection.', 'Không có hồ sơ nộp lại quá hạn trong lựa chọn này.', '現在の条件に期限超過の再提出文書はありません。')
   });
   const resubSumEl = document.getElementById('resubSummaryLine');
   if (resubSumEl) {
     const validDelays = resubPool.map(x => Number(resubDelayedDays(x) || 0)).filter(d => d > 0);
     if (validDelays.length) {
-      resubSumEl.innerHTML = vi
-        ? `<span>Số hồ sơ quá hạn: <strong>${validDelays.length}</strong></span><span>TB <strong>${Math.round(avgNum(validDelays))} ngày</strong> · Tối đa <strong>${Math.max(...validDelays)} ngày</strong></span>`
-        : `<span>Overdue count: <strong>${validDelays.length}</strong></span><span>Avg <strong>${Math.round(avgNum(validDelays))}d</strong> · Max <strong>${Math.max(...validDelays)}d</strong></span>`;
+      resubSumEl.innerHTML = L(
+        `<span>Overdue count: <strong>${validDelays.length}</strong></span><span>Avg <strong>${Math.round(avgNum(validDelays))}d</strong> · Max <strong>${Math.max(...validDelays)}d</strong></span>`,
+        `<span>Số hồ sơ quá hạn: <strong>${validDelays.length}</strong></span><span>TB <strong>${Math.round(avgNum(validDelays))} ngày</strong> · Tối đa <strong>${Math.max(...validDelays)} ngày</strong></span>`,
+        `<span>超過件数: <strong>${validDelays.length}件</strong></span><span>平均 <strong>${Math.round(avgNum(validDelays))}日</strong> · 最大 <strong>${Math.max(...validDelays)}日</strong></span>`
+      );
     } else {
-      resubSumEl.innerHTML = `<span>${esc(vi ? 'Không ghi nhận trễ hạn nộp lại.' : 'No overdue resubmission delays recorded.')}</span>`;
+      resubSumEl.innerHTML = `<span>${esc(L('No overdue resubmission delays recorded.', 'Không ghi nhận trễ hạn nộp lại.', '再提出の遅延は記録されていません。'))}</span>`;
     }
   }
 
@@ -6176,21 +6474,20 @@ function drillMatches(x, key) {
 }
 
 function drillTitleForKey(key, fallback = '') {
-  const vi = isVi();
   if (!key) return fallback;
   if (key === 'all') return scopeMode === 'latest' ? t('kpi_active_full') : t('kpi_all_full');
-  if (key === 'watch:jcjv') return vi ? 'JCJV quá hạn & sắp hết hạn (15–21 ngày)' : 'JCJV Overdue & Due Soon (15–21d)';
-  if (key === 'watch:resub') return vi ? 'Hồ sơ chưa nộp lại' : 'Open Resubmissions (Not Submitted)';
-  if (key === 'resub') return vi ? 'Hàng đợi nộp lại' : 'Resubmission queue';
-  if (key === 'empjcjv:bc') return vi ? 'Đang chờ CĐT (JCJV đề xuất B/C)' : 'Pending Employer (JCJV B/C proposed)';
-  if (key === 'response:within14') return vi ? 'JCJV đạt mục tiêu nội bộ ≤14 ngày' : 'JCJV Internal 14-Day Target Met';
-  if (key === 'response:pending') return vi ? 'Đang chờ / Chưa đánh giá hạn JCJV' : 'Pending / Unassessed JCJV Response';
-  if (key === 'response:Timely response') return vi ? 'Đúng hạn (≤21 ngày)' : 'Timely response (≤21d)';
-  if (key === 'response:Late response') return vi ? 'Trễ hạn (>21 ngày)' : 'Late response (>21d)';
+  if (key === 'watch:jcjv') return L('JCJV Overdue & Due Soon (15–21d)', 'JCJV quá hạn & sắp hết hạn (15–21 ngày)', 'JCJV 期限超過・間近 (15–21日)');
+  if (key === 'watch:resub') return L('Open Resubmissions (Not Submitted)', 'Hồ sơ chưa nộp lại', '未再提出文書');
+  if (key === 'resub') return L('Resubmission queue', 'Hàng đợi nộp lại', '再提出対象');
+  if (key === 'empjcjv:bc') return L('Pending Employer (JCJV B/C proposed)', 'Đang chờ CĐT (JCJV đề xuất B/C)', '発注者待ち（JCJV提案 B/C）');
+  if (key === 'response:within14') return L('JCJV Internal 14-Day Target Met', 'JCJV đạt mục tiêu nội bộ ≤14 ngày', 'JCJV 社内目標 ≤14日達成');
+  if (key === 'response:pending') return L('Pending / Unassessed JCJV Response', 'Đang chờ / Chưa đánh giá hạn JCJV', '審査中 / 期限未評価');
+  if (key === 'response:Timely response') return L('Timely response (≤21d)', 'Đúng hạn (≤21 ngày)', '期限内回答 (≤21日)');
+  if (key === 'response:Late response') return L('Late response (>21d)', 'Trễ hạn (>21 ngày)', '期限超過回答 (>21日)');
   if (key.startsWith('holder:')) {
     const h = key.slice(7);
-    if (h === 'JCJV') return vi ? 'Đang xem xét (JCJV)' : 'Under Review (JCJV)';
-    if (h === 'Employer') return vi ? 'Đang xem xét (CĐT)' : 'Under Review (Employer)';
+    if (h === 'JCJV') return L('Under Review (JCJV)', 'Đang xem xét (JCJV)', '審査中 (JCJV)');
+    if (h === 'Employer') return L('Under Review (Employer)', 'Đang xem xét (CĐT)', '審査中 (発注者)');
     return holderText(h);
   }
   if (key.startsWith('keyword:')) {
@@ -6200,34 +6497,40 @@ function drillTitleForKey(key, fallback = '') {
   }
   if (key.startsWith('employer:')) {
     const code = key.slice(9);
-    const statusNames = vi
-      ? { A: 'A · Phê duyệt', B: 'B · Kèm ý kiến', C: 'C · Trả lại (Nộp lại)', RBE: 'RBE · Đã trả lời', RFCS: 'RFCS · JCJV' }
-      : { A: 'A · Approved', B: 'B · Comments', C: 'C · Revise (Reject)', RBE: 'RBE · Answered', RFCS: 'RFCS · JCJV' };
+    const statusNames = L(
+      { A: 'A · Approved', B: 'B · Comments', C: 'C · Revise (Reject)', RBE: 'RBE · Answered', RFCS: 'RFCS · JCJV' },
+      { A: 'A · Phê duyệt', B: 'B · Kèm ý kiến', C: 'C · Trả lại (Nộp lại)', RBE: 'RBE · Đã trả lời', RFCS: 'RFCS · JCJV' },
+      { A: 'A · 承認', B: 'B · コメント付', C: 'C · 却下（再提出）', RBE: 'RBE · 回答済', RFCS: 'RFCS · JCJV' }
+    );
     return statusNames[code] || code;
   }
   if (key.startsWith('empwait:')) {
     const v = key.slice(8);
-    const map = vi
-      ? { '181+': '> 180 ngày', '91-180': '91–180 ngày', '31-90': '31–90 ngày', '15-30': '15–30 ngày', '0-14': '≤ 14 ngày' }
-      : { '181+': '> 180 days', '91-180': '91–180 days', '31-90': '31–90 days', '15-30': '15–30 days', '0-14': '≤ 14 days' };
+    const map = L(
+      { '181+': '> 180 days', '91-180': '91–180 days', '31-90': '31–90 days', '15-30': '15–30 days', '0-14': '≤ 14 days' },
+      { '181+': '> 180 ngày', '91-180': '91–180 ngày', '31-90': '31–90 ngày', '15-30': '15–30 ngày', '0-14': '≤ 14 ngày' },
+      { '181+': '180日超', '91-180': '91–180日', '31-90': '31–90日', '15-30': '15–30日', '0-14': '14日以内' }
+    );
     return map[v] || fallback;
   }
   if (key.startsWith('delay:')) {
     const v = key.slice(6);
-    const map = vi
-      ? { '15+': 'Quá 14 ngày', '8-14': 'Trễ 8–14 ngày', '1-7': 'Trễ 1–7 ngày' }
-      : { '15+': 'Over 14 days', '8-14': '8–14 days late', '1-7': '1–7 days late' };
+    const map = L(
+      { '15+': 'Over 14 days', '8-14': '8–14 days late', '1-7': '1–7 days late' },
+      { '15+': 'Quá 14 ngày', '8-14': 'Trễ 8–14 ngày', '1-7': 'Trễ 1–7 ngày' },
+      { '15+': '14日超', '8-14': '8–14日遅延', '1-7': '1–7日遅延' }
+    );
     return map[v] || fallback;
   }
-  if (key.startsWith('month:sub:')) return `${vi ? 'Nhà thầu nộp' : 'Package submitted'} · ${monthLabel(key.slice(10))}`;
-  if (key.startsWith('month:jcjv:')) return `${vi ? 'JCJV phản hồi' : 'JCJV responded'} · ${monthLabel(key.slice(11))}`;
-  if (key.startsWith('month:emp:')) return `${vi ? 'CĐT phản hồi' : 'Employer responded'} · ${monthLabel(key.slice(10))}`;
+  if (key.startsWith('month:sub:')) return `${L('Package submitted', 'Nhà thầu nộp', '施工者提出')} · ${monthLabel(key.slice(10))}`;
+  if (key.startsWith('month:jcjv:')) return `${L('JCJV responded', 'JCJV phản hồi', 'JCJV回答')} · ${monthLabel(key.slice(11))}`;
+  if (key.startsWith('month:emp:')) return `${L('Employer responded', 'CĐT phản hồi', '発注者回答')} · ${monthLabel(key.slice(10))}`;
   if (key.startsWith('matrixholder:')) {
     const [groupRaw, sysRaw] = key.slice(13).split('|');
     const group = decodeURIComponent(groupRaw || '');
     const sys = decodeURIComponent(sysRaw || '');
-    const gLbl = group === 'ALL' ? (vi ? 'Tất cả đơn vị' : 'All holders') : matrixGroupLabel(group);
-    const sLbl = sys === '*' ? (vi ? 'Tất cả hệ thống' : 'All systems') : (sys === UNASSIGNED_SYSTEM ? t('unassigned_short') : sys);
+    const gLbl = group === 'ALL' ? L('All holders', 'Tất cả đơn vị', 'すべての保有先') : matrixGroupLabel(group);
+    const sLbl = sys === '*' ? L('All systems', 'Tất cả hệ thống', 'すべてのシステム') : (sys === UNASSIGNED_SYSTEM ? t('unassigned_short') : sys);
     return `${gLbl} · ${sLbl}`;
   }
   return fallback;
@@ -6250,19 +6553,22 @@ function openAnalysisDrill(title, key) {
 }
 
 function renderAnalysisDrillRows() {
-  const vi = isVi();
   const q = (document.getElementById('analysisDrillSearch')?.value || '').trim().toLowerCase();
   const list = q
     ? currentDrillRows.filter(x => `${x.ref} ${x.subject} ${x.subject_vi} ${systemTokens(x.system).join(' ')} ${x.current_holder} ${holderDisplay(x)} ${picLabel(x.pic)} ${x.package_owner}`.toLowerCase().includes(q))
     : currentDrillRows;
 
   document.getElementById('analysisDrillCount').textContent = q
-    ? (vi
-        ? `Hiển thị ${list.length.toLocaleString()} / ${currentDrillRows.length.toLocaleString()} hồ sơ phù hợp`
-        : `Showing ${list.length.toLocaleString()} of ${currentDrillRows.length.toLocaleString()} matching records`)
-    : (vi
-        ? `${currentDrillRows.length.toLocaleString()} hồ sơ phù hợp · bấm vào từng dòng để xem chi tiết & lịch sử phiên bản`
-        : `${currentDrillRows.length.toLocaleString()} matching document record${currentDrillRows.length === 1 ? '' : 's'} · click a row for full details & revision history`);
+    ? L(
+        `Showing ${list.length.toLocaleString()} of ${currentDrillRows.length.toLocaleString()} matching records`,
+        `Hiển thị ${list.length.toLocaleString()} / ${currentDrillRows.length.toLocaleString()} hồ sơ phù hợp`,
+        `一致 ${list.length.toLocaleString()} / ${currentDrillRows.length.toLocaleString()}件を表示中`
+      )
+    : L(
+        `${currentDrillRows.length.toLocaleString()} matching document record${currentDrillRows.length === 1 ? '' : 's'} · click a row for full details & revision history`,
+        `${currentDrillRows.length.toLocaleString()} hồ sơ phù hợp · bấm vào từng dòng để xem chi tiết & lịch sử phiên bản`,
+        `該当文書 ${currentDrillRows.length.toLocaleString()}件 · 行をクリックして詳細と履歴を表示`
+      );
 
   const container = document.getElementById('analysisDrillList');
   container.innerHTML = list.length ? list.map(x => `<div class="analysis-drill-row" role="button" tabindex="0" onclick="openModalById('${esc(x._id)}')">
@@ -6282,7 +6588,7 @@ function renderAnalysisDrillRows() {
         ${!isWithdrawnChanged(x) && x.response_assessment ? responsePill(x) : ''}
       </div>
     </div>
-  </div>`).join('') : `<div class="empty">${esc(vi ? 'Không có hồ sơ nào phù hợp với lựa chọn này.' : 'No documents match this selection.')}</div>`;
+  </div>`).join('') : `<div class="empty">${esc(L('No documents match this selection.', 'Không có hồ sơ nào phù hợp với lựa chọn này.', 'この条件に一致する文書はありません。'))}</div>`;
 }
 
 function closeAnalysisDrill() {
@@ -6296,7 +6602,7 @@ function updateDateDisplay() {
   const now = new Date();
   const el = document.getElementById('liveDate');
   if (el) {
-    el.textContent = new Intl.DateTimeFormat(isVi() ? 'vi-VN' : 'en-GB', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }).format(now);
+    el.textContent = new Intl.DateTimeFormat(L('en-GB', 'vi-VN', 'ja-JP'), { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }).format(now);
   }
 }
 updateDateDisplay();
@@ -6341,7 +6647,11 @@ async function applyPublishedData(payload, force = false) {
     if (window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(true);
   } catch (err) {
     document.getElementById('dataStatus').textContent = t('excel_error');
-    if (window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(false, isVi() ? 'Lỗi dữ liệu Excel. Vui lòng tải lại trang.' : 'Excel data error. Please refresh the page.');
+    if (window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(false, L(
+      'Excel data error. Please refresh the page.',
+      'Lỗi dữ liệu Excel. Vui lòng tải lại trang.',
+      'Excelデータエラーが発生しました。ページを再読み込みしてください。'
+    ));
     console.error(err);
   }
 }
@@ -6352,7 +6662,11 @@ async function reloadPublishedData(force = false) {
     await applyPublishedData(result.payload, force);
   } catch (err) {
     document.getElementById('dataStatus').textContent = t('excel_read_error');
-    if (window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(false, isVi() ? 'Không đọc được file Excel. Vui lòng tải lại trang hoặc kiểm tra nguồn dữ liệu.' : 'Cannot read Excel. Please refresh or check the data source.');
+    if (window.__ltiaFinishInitialLoad) window.__ltiaFinishInitialLoad(false, L(
+      'Cannot read Excel. Please refresh or check the data source.',
+      'Không đọc được file Excel. Vui lòng tải lại trang hoặc kiểm tra nguồn dữ liệu.',
+      'Excelファイルを読み込めませんでした。ページを再読み込みするかデータソースを確認してください。'
+    ));
     console.error(err);
   }
 }
