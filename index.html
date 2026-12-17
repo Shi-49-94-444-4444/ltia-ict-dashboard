@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LTIA ICT Document Dashboard - Shared</title>
+<script>(function(){try{if(localStorage.getItem('ltia_theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -149,6 +150,7 @@ button,input{font-family:inherit}
   font-size:11px;font-weight:700;color:#1f7a49;
   background:#e8f7ec;border:1px solid #bee3c8;border-radius:999px;padding:2px 8px;
 }
+.sync-pop-state.is-error{color:#992c24;background:#fdeceb;border-color:#f2c7c3}
 .sync-pop-grid{
   display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;
   font-size:12px;margin:0 0 11px;font-variant-numeric:tabular-nums;
@@ -241,6 +243,24 @@ body.data-error .sync-dot{background:#c23f36}
   border-color:#8aa4e6;
   color:#204596;
 }
+.theme-toggle-btn{
+  width:36px;
+  min-width:36px;
+  padding:0;
+  position:relative;
+  overflow:hidden;
+  flex:0 0 36px;
+}
+.theme-toggle-btn svg{
+  position:absolute;
+  width:16px;
+  height:16px;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease;
+}
+.theme-toggle-btn .ico-sun{opacity:0;transform:rotate(-55deg) scale(.55);color:#f1fa8c}
+.theme-toggle-btn .ico-moon{opacity:1;transform:rotate(0deg) scale(1)}
+html[data-theme="dark"] .theme-toggle-btn .ico-sun{opacity:1;transform:rotate(0deg) scale(1)}
+html[data-theme="dark"] .theme-toggle-btn .ico-moon{opacity:0;transform:rotate(55deg) scale(.55)}
 
 /* =========================================================
    2. MAIN CONTAINER & UNIFIED STACKED TOOLBAR
@@ -2069,9 +2089,9 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   .actions{
     width:100%;
     display:grid;
-    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-columns:minmax(0,1fr) auto auto;
     align-items:center;
-    gap:8px;
+    gap:7px;
   }
   .sync-anchor{width:100%}
   .sync-pill{min-width:0;width:100%;justify-content:flex-start}
@@ -2315,16 +2335,412 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
   }
 }
 
+/* =========================================================
+   9. DRACULA DARK THEME (Official Palette, AA-Tuned Surfaces)
+      Canvas #21222c · Surface #282a36 · Elevated #303342
+      Selection #44475a · Comment-lift #9aa5ce · Ink #f8f8f2
+      Accents: Purple #bd93f9 · Cyan #8be9fd · Green #50fa7b
+               Orange #ffb86c · Pink #ff79c6 · Red #ff5555 · Yellow #f1fa8c
+   ========================================================= */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#21222c;
+  --card:#282a36;
+  --surface-subtle:#2f3241;
+  --line:#3a3d4f;
+  --line-control:#44475a;
+  --text:#f8f8f2;
+  --text-secondary:#d7dae6;
+  --muted:#9aa5ce;
+  --primary:#bd93f9;
+  --primary-dark:#caa6ff;
+  --primary-soft:rgba(189,147,249,.16);
+  --green:#50fa7b;
+  --amber:#ffb86c;
+  --red:#ff5555;
+  --cyan:#8be9fd;
+  --shadow-float:0 16px 42px rgba(8,9,14,.55);
+}
+html[data-theme="dark"] .skip-link{background:#bd93f9;color:#1e1f29}
+html[data-theme="dark"] .topbar{background:#282a36;border-bottom-color:#3a3d4f}
+html[data-theme="dark"] .logo-soft{background:#f4f6fb;border-color:#44475a}
+html[data-theme="dark"] .brand-ltia{color:#bd93f9}
+html[data-theme="dark"] .brand-jcjv{color:#ff79c6}
+html[data-theme="dark"] .brand-title{color:#f8f8f2}
+html[data-theme="dark"] .primary-nav-btn{color:#b6bdd8}
+html[data-theme="dark"] .primary-nav-btn:hover{color:#f8f8f2;background:#323545}
+html[data-theme="dark"] .primary-nav-btn.active{color:#bd93f9}
+html[data-theme="dark"] .primary-nav-btn.active:after{background:#bd93f9}
+
+html[data-theme="dark"] .sync-pill{background:#21222c;border-color:#44475a}
+html[data-theme="dark"] .sync-pill:hover{background:#2f3241;border-color:#6272a4}
+html[data-theme="dark"] .sync-anchor.open .sync-pill{border-color:#bd93f9;background:#313046;box-shadow:0 0 0 3px rgba(189,147,249,.2)}
+html[data-theme="dark"] .sync-primary{color:#f8f8f2}
+html[data-theme="dark"] .sync-dot{background:#50fa7b}
+html[data-theme="dark"] body.is-loading .sync-dot{background:#ffb86c}
+html[data-theme="dark"] body.data-error .sync-dot{background:#ff5555}
+html[data-theme="dark"] .icon-btn{color:#b6bdd8}
+html[data-theme="dark"] .icon-btn:hover{background:#44475a;color:#bd93f9}
+html[data-theme="dark"] .sync-popover{background:#282a36;border-color:#44475a;box-shadow:0 20px 48px rgba(8,9,14,.62)}
+html[data-theme="dark"] .sync-pop-head{border-bottom-color:#3a3d4f}
+html[data-theme="dark"] .sync-pop-head strong{color:#f8f8f2}
+html[data-theme="dark"] .sync-pop-grid dd{color:#f8f8f2}
+html[data-theme="dark"] .sync-pop-actions{border-top-color:#3a3d4f}
+html[data-theme="dark"] .sync-pop-state.is-synced{background:rgba(80,250,123,.15);color:#69ff94;border-color:rgba(80,250,123,.35)}
+html[data-theme="dark"] .sync-pop-state.is-error{background:rgba(255,85,85,.18);color:#ff7e7e;border-color:rgba(255,85,85,.38)}
+
+html[data-theme="dark"] .ltia-tooltip{background:#191a22;color:#f8f8f2;border:1px solid #44475a;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+html[data-theme="dark"] .btn{background:#2f3241;border-color:#44475a;color:#e6e8f2}
+html[data-theme="dark"] .btn:hover{background:#3a3d50;border-color:#6272a4;color:#f8f8f2}
+html[data-theme="dark"] .btn.primary,
+html[data-theme="dark"] .btn.reset-btn.has-filters{background:#bd93f9;border-color:#bd93f9;color:#1e1f29}
+html[data-theme="dark"] .btn.primary:hover,
+html[data-theme="dark"] .btn.reset-btn.has-filters:hover{background:#caa6ff;border-color:#caa6ff;color:#1e1f29}
+html[data-theme="dark"] .btn.reset-btn.has-filters .reset-badge{background:rgba(30,31,41,.22);color:#1e1f29}
+html[data-theme="dark"] .freeze-column-btn[aria-pressed="true"]{background:rgba(189,147,249,.18);border-color:#bd93f9;color:#d6bcfa}
+html[data-theme="dark"] .theme-toggle-btn:hover{border-color:#bd93f9;background:#3a3d52}
+@media (prefers-reduced-motion:reduce){.theme-toggle-btn svg{transition:none}}
+
+html[data-theme="dark"] .toolbar{background:#282a36;border-color:#3a3d4f}
+html[data-theme="dark"] .seg-control{background:#21222c;border-color:#44475a}
+html[data-theme="dark"] .seg-btn{color:#b6bdd8}
+html[data-theme="dark"] .seg-btn:hover{color:#f8f8f2;background:rgba(68,71,90,.55)}
+html[data-theme="dark"] .seg-btn.active{background:#3a3d52;color:#bd93f9;border-color:#535772}
+html[data-theme="dark"] .seg-count{background:#2c2f3e;color:#9aa5ce}
+html[data-theme="dark"] .seg-btn.active .seg-count{background:rgba(189,147,249,.2);color:#e2d0ff}
+
+html[data-theme="dark"] .search-ico{color:#9aa5ce}
+html[data-theme="dark"] .search input{background:#21222c;border-color:#44475a;color:#f8f8f2}
+html[data-theme="dark"] .search input::placeholder{color:#8692ba}
+html[data-theme="dark"] .search input:hover{border-color:#6272a4}
+html[data-theme="dark"] .search input:focus{border-color:#bd93f9;box-shadow:0 0 0 3px rgba(189,147,249,.2)}
+html[data-theme="dark"] .search-kbd{background:#2f3241;border-color:#44475a;color:#9aa5ce}
+html[data-theme="dark"] .search-clear{background:#44475a;color:#e6e8f2}
+html[data-theme="dark"] .search-clear:hover{background:#6272a4;color:#f8f8f2}
+
+html[data-theme="dark"] .multi-filter-btn{background:#21222c;border-color:#44475a;color:#e6e8f2}
+html[data-theme="dark"] .multi-filter-btn:hover{border-color:#6272a4;background:#2b2d3b}
+html[data-theme="dark"] .multi-filter-btn:after{border-right-color:#9aa5ce;border-bottom-color:#9aa5ce}
+html[data-theme="dark"] .multi-filter.open .multi-filter-btn{border-color:#bd93f9;box-shadow:0 0 0 3px rgba(189,147,249,.2)}
+html[data-theme="dark"] .multi-filter.has-selection .multi-filter-btn{border-color:#bd93f9;background:rgba(189,147,249,.14);color:#e2d0ff}
+html[data-theme="dark"] .multi-filter-menu{background:#282a36;border-color:#44475a;scrollbar-color:#6272a4 transparent}
+html[data-theme="dark"] .multi-filter-option{color:#e6e8f2}
+html[data-theme="dark"] .multi-filter-option:hover{background:#36394b}
+html[data-theme="dark"] .multi-filter-option input{background:#21222c;border-color:#6272a4}
+html[data-theme="dark"] .multi-filter-option input:checked{background:#bd93f9;border-color:#bd93f9}
+html[data-theme="dark"] .multi-filter-option input:checked:after{color:#1e1f29}
+html[data-theme="dark"] .multi-filter.is-single .multi-filter-option input:checked:after{background:#1e1f29}
+html[data-theme="dark"] .multi-filter-clear{background:#282a36;border-top-color:#3a3d4f;color:#bd93f9}
+html[data-theme="dark"] .multi-filter-clear:hover{background:#333648}
+html[data-theme="dark"] .multi-filter-menu::before{background:#6272a4}
+html[data-theme="dark"] .mobile-sheet-head{border-bottom-color:#3a3d4f}
+html[data-theme="dark"] .mobile-sheet-head strong{color:#f8f8f2}
+html[data-theme="dark"] .mobile-sheet-close{background:#383b4e;color:#e6e8f2}
+html[data-theme="dark"] .filter-backdrop{background:rgba(8,9,14,.62)}
+
+html[data-theme="dark"] .qf-chip{background:#282a36;border-color:#44475a;color:#e6e8f2}
+html[data-theme="dark"] .qf-chip:hover{background:#323546;border-color:#6272a4}
+html[data-theme="dark"] .qf-chip b{color:#f8f8f2}
+html[data-theme="dark"] .qf-chip.is-active{background:rgba(189,147,249,.16);border-color:#bd93f9;color:#e2d0ff}
+html[data-theme="dark"] .qf-chip.is-active b{color:#f8f8f2}
+html[data-theme="dark"] .qf-dot.overdue{background:#ff5555}
+html[data-theme="dark"] .qf-dot.neardue{background:#ffb86c}
+html[data-theme="dark"] .qf-dot.resub{background:#ff79c6}
+
+html[data-theme="dark"] .kpi{background:#282a36;border-color:#3a3d4f}
+html[data-theme="dark"] .kpi:hover{border-color:#535772}
+html[data-theme="dark"] .kpi.docs > .label{color:#bd93f9}
+html[data-theme="dark"] .kpi.docs .kpi-dot{background:#bd93f9}
+html[data-theme="dark"] .kpi.jcjv-review > .label{color:#ffb86c}
+html[data-theme="dark"] .kpi.jcjv-review .kpi-dot{background:#ffb86c}
+html[data-theme="dark"] .kpi.employer-pending > .label{color:#8be9fd}
+html[data-theme="dark"] .kpi.employer-pending .kpi-dot{background:#8be9fd}
+html[data-theme="dark"] .kpi.resub > .label{color:#ff6e6e}
+html[data-theme="dark"] .kpi.resub .kpi-dot{background:#ff5555}
+html[data-theme="dark"] .kpi.closed > .label{color:#50fa7b}
+html[data-theme="dark"] .kpi.closed .kpi-dot{background:#50fa7b}
+html[data-theme="dark"] .kpi .value{color:#f8f8f2}
+html[data-theme="dark"] .kpi-split{border-top-color:#3a3d4f}
+html[data-theme="dark"] .ks b{color:#e6e8f2}
+html[data-theme="dark"] .kpi-click:hover{background:#323546}
+html[data-theme="dark"] .kpi-click.is-active{background:rgba(189,147,249,.18);box-shadow:inset 0 0 0 1.5px #bd93f9}
+
+html[data-theme="dark"] .filter-chipbar{background:#2c2d3d;border-color:#44475a;color:#d7dae6}
+html[data-theme="dark"] .af-title{color:#b6bdd8}
+html[data-theme="dark"] .af-chip{background:#21222c;border-color:#535772;color:#e2d0ff}
+html[data-theme="dark"] .af-chip-x{color:#9aa5ce}
+html[data-theme="dark"] .af-chip-x:hover{background:#44475a;color:#f8f8f2}
+html[data-theme="dark"] .filter-clear{background:#21222c;border-color:#535772;color:#bd93f9}
+html[data-theme="dark"] .filter-clear:hover{background:rgba(189,147,249,.16)}
+
+html[data-theme="dark"] .table-card{background:#282a36;border-color:#3a3d4f}
+html[data-theme="dark"] .table-wrap{scrollbar-color:#6272a4 #21222c}
+html[data-theme="dark"] .table-wrap thead th{border-bottom-color:#44475a}
+html[data-theme="dark"] .table-wrap thead th + th{border-left-color:rgba(248,248,242,.05)}
+html[data-theme="dark"] .table-wrap thead th:nth-child(1),
+html[data-theme="dark"] .table-wrap thead th:nth-child(2),
+html[data-theme="dark"] .table-wrap thead th:nth-child(3),
+html[data-theme="dark"] .table-wrap thead th:nth-child(4),
+html[data-theme="dark"] .table-wrap thead th:nth-child(5){background:#313147;color:#d6bcfa}
+html[data-theme="dark"] .table-wrap thead th:nth-child(6){background:#273a35;color:#69ff94}
+html[data-theme="dark"] .table-wrap thead th:nth-child(7),
+html[data-theme="dark"] .table-wrap thead th:nth-child(8),
+html[data-theme="dark"] .table-wrap thead th:nth-child(9){background:#3d342f;color:#ffb86c}
+html[data-theme="dark"] .table-wrap thead th:nth-child(10),
+html[data-theme="dark"] .table-wrap thead th:nth-child(11){background:#3b3a2e;color:#f1fa8c}
+html[data-theme="dark"] .table-wrap thead th:nth-child(12),
+html[data-theme="dark"] .table-wrap thead th:nth-child(13),
+html[data-theme="dark"] .table-wrap thead th:nth-child(14){background:#303344;color:#8be9fd}
+html[data-theme="dark"] .table-wrap thead th:nth-child(6),
+html[data-theme="dark"] .table-wrap thead th:nth-child(7),
+html[data-theme="dark"] .table-wrap thead th:nth-child(10),
+html[data-theme="dark"] .table-wrap thead th:nth-child(12){border-left-color:rgba(248,248,242,.12)}
+html[data-theme="dark"] .table-wrap tbody td:nth-child(6),
+html[data-theme="dark"] .table-wrap tbody td:nth-child(7),
+html[data-theme="dark"] .table-wrap tbody td:nth-child(10),
+html[data-theme="dark"] .table-wrap tbody td:nth-child(12){border-left-color:#343746}
+html[data-theme="dark"] .sortable:hover{filter:brightness(1.12)}
+html[data-theme="dark"] .sortable.active .sort-icon{color:#bd93f9}
+html[data-theme="dark"] .table-wrap td{border-bottom-color:#343746;color:#d7dae6}
+html[data-theme="dark"] .table-wrap tbody tr:hover td{background:#313444}
+html[data-theme="dark"] .table-wrap tbody tr.row-superseded td{background:#242631;color:#8b95b5}
+html[data-theme="dark"] .table-wrap tbody tr.row-superseded:hover td{background:#2c2f3d}
+html[data-theme="dark"] .sup-tag{background:#3d4054;color:#c2c9e0}
+html[data-theme="dark"] .row-no{background:#282a36;color:#9aa5ce}
+html[data-theme="dark"] .ref{background:#282a36;color:#f8f8f2}
+html[data-theme="dark"] .table-wrap tbody tr:hover td.row-no,
+html[data-theme="dark"] .table-wrap tbody tr:hover td.ref{background:#313444}
+html[data-theme="dark"] .table-wrap tbody tr.row-superseded td.row-no,
+html[data-theme="dark"] .table-wrap tbody tr.row-superseded td.ref{background:#242631}
+html[data-theme="dark"] .table-wrap tbody tr.row-superseded:hover td.row-no,
+html[data-theme="dark"] .table-wrap tbody tr.row-superseded:hover td.ref{background:#2c2f3d}
+html[data-theme="dark"] body.freeze-columns .table-wrap th.row-no-head,
+html[data-theme="dark"] body.freeze-columns .table-wrap th.ref-head{background:#313147}
+html[data-theme="dark"] body.freeze-columns .table-wrap td.row-no,
+html[data-theme="dark"] body.freeze-columns .table-wrap td.ref{background:#282a36}
+html[data-theme="dark"] body.freeze-columns .table-wrap tbody tr:hover td.row-no,
+html[data-theme="dark"] body.freeze-columns .table-wrap tbody tr:hover td.ref{background:#313444}
+html[data-theme="dark"] .ref-copy-btn{color:#9aa5ce}
+html[data-theme="dark"] .ref-copy-btn:hover{background:#44475a;border-color:#6272a4;color:#bd93f9}
+html[data-theme="dark"] mark.hl{background:rgba(241,250,140,.28);color:#f8f8f2}
+html[data-theme="dark"] .subject{color:#d7dae6}
+html[data-theme="dark"] .date-col{color:#c9cedf}
+html[data-theme="dark"] .delay-val{color:#ff6e6e}
+html[data-theme="dark"] .empty-reset-btn{background:rgba(189,147,249,.16);border-color:#bd93f9;color:#e2d0ff}
+html[data-theme="dark"] .empty-reset-btn:hover{background:rgba(189,147,249,.26)}
+
+html[data-theme="dark"] .pkg-pill.vietur{background:rgba(80,250,123,.14);color:#69ff94;border-color:rgba(80,250,123,.32)}
+html[data-theme="dark"] .pkg-pill.etc{background:rgba(139,233,253,.14);color:#8be9fd;border-color:rgba(139,233,253,.32)}
+html[data-theme="dark"] .pkg-pill.other{background:#383b4e;color:#c2c9e0;border-color:#4d516b}
+html[data-theme="dark"] .type-pill.rfa{background:rgba(189,147,249,.16);color:#d6bcfa;border-color:rgba(189,147,249,.34)}
+html[data-theme="dark"] .type-pill.rfa-sds{background:rgba(139,233,253,.15);color:#8be9fd;border-color:rgba(139,233,253,.34)}
+html[data-theme="dark"] .type-pill.rfi{background:rgba(255,121,198,.15);color:#ff92d0;border-color:rgba(255,121,198,.34)}
+html[data-theme="dark"] .type-pill.other{background:#383b4e;color:#c2c9e0;border-color:#4d516b}
+html[data-theme="dark"] .sys-tag.s0{background:rgba(189,147,249,.16);color:#d6bcfa;border-color:rgba(189,147,249,.32)}
+html[data-theme="dark"] .sys-tag.s1{background:rgba(139,233,253,.15);color:#9aedfe;border-color:rgba(139,233,253,.32)}
+html[data-theme="dark"] .sys-tag.s2{background:rgba(80,250,123,.14);color:#69ff94;border-color:rgba(80,250,123,.3)}
+html[data-theme="dark"] .sys-tag.s3{background:rgba(255,184,108,.15);color:#ffc685;border-color:rgba(255,184,108,.32)}
+html[data-theme="dark"] .sys-tag.s4{background:rgba(255,121,198,.15);color:#ff92d0;border-color:rgba(255,121,198,.32)}
+html[data-theme="dark"] .sys-tag.s5{background:rgba(255,85,85,.16);color:#ff7e7e;border-color:rgba(255,85,85,.34)}
+
+html[data-theme="dark"] .holder-pill.h-jcjv{background:rgba(255,184,108,.15);color:#ffc685;border-color:rgba(255,184,108,.34)}
+html[data-theme="dark"] .holder-pill.h-jcjv .holder-dot{background:#ffb86c}
+html[data-theme="dark"] .holder-pill.h-employer{background:rgba(139,233,253,.14);color:#8be9fd;border-color:rgba(139,233,253,.32)}
+html[data-theme="dark"] .holder-pill.h-employer .holder-dot{background:#8be9fd}
+html[data-theme="dark"] .holder-pill.h-resub-vietur{background:rgba(255,85,85,.16);color:#ff7e7e;border-color:rgba(255,85,85,.35)}
+html[data-theme="dark"] .holder-pill.h-resub-vietur .holder-dot{background:#ff5555}
+html[data-theme="dark"] .holder-pill.h-resub-etc{background:rgba(255,121,198,.15);color:#ff92d0;border-color:rgba(255,121,198,.34)}
+html[data-theme="dark"] .holder-pill.h-resub-etc .holder-dot{background:#ff79c6}
+html[data-theme="dark"] .holder-pill.h-closed{background:rgba(80,250,123,.14);color:#69ff94;border-color:rgba(80,250,123,.3)}
+html[data-theme="dark"] .holder-pill.h-closed .holder-dot{background:#50fa7b}
+html[data-theme="dark"] .holder-pill.h-withdrawn{background:#383b4e;color:#c2c9e0;border-color:#4d516b}
+html[data-theme="dark"] .holder-pill.h-withdrawn .holder-dot{background:#9aa5ce}
+html[data-theme="dark"] .pic-tag{background:#313448;color:#d6bcfa;border-color:#484c66}
+html[data-theme="dark"] .pic-tag svg{color:#bd93f9}
+html[data-theme="dark"] .modal-pic-pill{background:rgba(189,147,249,.16);color:#e2d0ff;border-color:rgba(189,147,249,.36)}
+
+html[data-theme="dark"] .badge.A{background:#23874c;color:#f8f8f2}
+html[data-theme="dark"] .badge.B{background:#b86e0c;color:#f8f8f2}
+html[data-theme="dark"] .badge.C{background:#c93842;color:#f8f8f2}
+html[data-theme="dark"] .badge.other{background:#4f5672;color:#f8f8f2}
+html[data-theme="dark"] .pill.timely{background:rgba(139,233,253,.14);color:#8be9fd;border-color:rgba(139,233,253,.32)}
+html[data-theme="dark"] .pill.late{background:rgba(255,85,85,.17);color:#ff7e7e;border-color:rgba(255,85,85,.36)}
+html[data-theme="dark"] .pill.overdue{background:rgba(255,85,85,.2);color:#ff8080;border-color:rgba(255,85,85,.42)}
+html[data-theme="dark"] .pill.neardue{background:rgba(241,250,140,.14);color:#f1fa8c;border-color:rgba(241,250,140,.32)}
+html[data-theme="dark"] .pill.pending{background:#343746;color:#c2c9e0;border-color:#494d63}
+
+html[data-theme="dark"] .footerbar{background:#252732;border-top-color:#3a3d4f}
+html[data-theme="dark"] .dq-trigger{background:#2f3241;border-color:#44475a;color:#e6e8f2}
+html[data-theme="dark"] .dq-trigger:hover{background:#3a3d50;border-color:#bd93f9;color:#e2d0ff}
+html[data-theme="dark"] .dq-dot{background:#ffb86c}
+
+html[data-theme="dark"] .analysis-heading .eyebrow,
+html[data-theme="dark"] .card-kicker{color:#bd93f9}
+html[data-theme="dark"] .analysis-heading h2{color:#f8f8f2}
+html[data-theme="dark"] .analysis-scope{background:rgba(189,147,249,.16);color:#e2d0ff;border:1px solid rgba(189,147,249,.3)}
+html[data-theme="dark"] .analysis-kpi{background:#282a36;border-color:#3a3d4f}
+html[data-theme="dark"] .analysis-kpi:hover{background:#2f3241;border-color:#6272a4}
+html[data-theme="dark"] .analysis-kpi:nth-child(4n+1){--kpi-accent:#bd93f9}
+html[data-theme="dark"] .analysis-kpi:nth-child(4n+2){--kpi-accent:#ffb86c}
+html[data-theme="dark"] .analysis-kpi:nth-child(4n+3){--kpi-accent:#8be9fd}
+html[data-theme="dark"] .analysis-kpi:nth-child(4n){--kpi-accent:#ff5555}
+html[data-theme="dark"] .analysis-kpi strong{color:#f8f8f2}
+html[data-theme="dark"] .kpi-warn-text{color:#ff6e6e}
+html[data-theme="dark"] .kpi-amber-text{color:#ffb86c}
+html[data-theme="dark"] .section-label{color:#bd93f9}
+html[data-theme="dark"] .analysis-card{background:#282a36;border-color:#3a3d4f}
+html[data-theme="dark"] .analysis-card h3{color:#f8f8f2}
+html[data-theme="dark"] .chart-summary-line{border-top-color:#3a3d4f}
+html[data-theme="dark"] .chart-summary-line strong{color:#f8f8f2}
+
+html[data-theme="dark"] .watch-wrap{background:#282a36;border-color:#3a3d4f}
+html[data-theme="dark"] .watch-table th{background:#2f3241;color:#b6bdd8;border-bottom-color:#44475a}
+html[data-theme="dark"] .watch-table td{border-bottom-color:#343746;color:#e6e8f2}
+html[data-theme="dark"] .watch-table tbody tr:hover td{background:#313444}
+html[data-theme="dark"] .watch-ref,
+html[data-theme="dark"] .watch-m-ref{color:#8be9fd}
+html[data-theme="dark"] .watch-subj,
+html[data-theme="dark"] .watch-m-sub{color:#d7dae6}
+html[data-theme="dark"] .watch-m-row{border-bottom-color:#343746}
+html[data-theme="dark"] .watch-m-row:hover{background:#313444}
+html[data-theme="dark"] .watch-foot{background:#252732;border-top-color:#3a3d4f}
+html[data-theme="dark"] .watch-more-btn{background:#2f3241;border-color:#535772;color:#bd93f9}
+html[data-theme="dark"] .watch-more-btn:hover{background:rgba(189,147,249,.16)}
+
+html[data-theme="dark"] .donut-stat-btn{background:#2f3241;border-color:#3e4154;color:#e6e8f2}
+html[data-theme="dark"] .donut-stat-btn:hover{background:#383b4e;border-color:#bd93f9}
+html[data-theme="dark"] .donut-stat-name{color:#e6e8f2}
+html[data-theme="dark"] .donut-stat-val{color:#f8f8f2}
+html[data-theme="dark"] .donut-note{background:#2f3241;border-color:#3e4154 !important;color:#b6bdd8}
+html[data-theme="dark"] .donut-note:hover{background:#383b4e;border-color:#bd93f9 !important}
+html[data-theme="dark"] .donut-note strong{color:#f8f8f2}
+
+html[data-theme="dark"] .apexcharts-tooltip{background:#1e1f29 !important;border-color:#44475a !important;color:#f8f8f2 !important;box-shadow:0 12px 30px rgba(0,0,0,.5) !important}
+html[data-theme="dark"] .apexcharts-tooltip-title{background:#282a36 !important;border-bottom-color:#3a3d4f !important;color:#f8f8f2 !important}
+html[data-theme="dark"] .apexcharts-tooltip-series-group.apexcharts-active,
+html[data-theme="dark"] .apexcharts-tooltip-series-group:last-child{background:#1e1f29 !important}
+html[data-theme="dark"] .apexcharts-tooltip-text,
+html[data-theme="dark"] .apexcharts-tooltip-text-y-label,
+html[data-theme="dark"] .apexcharts-tooltip-text-y-value{color:#f8f8f2 !important}
+html[data-theme="dark"] .apexcharts-xaxistooltip{background:#282a36 !important;border-color:#44475a !important;color:#f8f8f2 !important}
+html[data-theme="dark"] .apexcharts-xaxistooltip-bottom:after{border-bottom-color:#282a36 !important}
+html[data-theme="dark"] .apexcharts-xaxistooltip-bottom:before{border-bottom-color:#44475a !important}
+html[data-theme="dark"] .apexcharts-xcrosshairs{stroke:#6272a4 !important}
+html[data-theme="dark"] .apexcharts-grid-borders line{stroke:#383b4e !important}
+html[data-theme="dark"] .chart-library-fallback{background:#21222c;border-color:#44475a;color:#9aa5ce}
+
+html[data-theme="dark"] .matrix-wrap{background:#282a36;border-color:#3a3d4f}
+html[data-theme="dark"] .matrix-scroll{scrollbar-color:#6272a4 #21222c}
+html[data-theme="dark"] .matrix th{background:#2f3241;color:#c2c9e0}
+html[data-theme="dark"] .matrix .matrix-sticky{background:#313147;color:#d6bcfa}
+html[data-theme="dark"] .matrix .matrix-row-label{background:#2d3040;color:#e6e8f2}
+html[data-theme="dark"] .matrix td.matrix-value{background:rgba(189,147,249,calc(var(--cell-alpha,.035) * 1.15));color:#f8f8f2}
+html[data-theme="dark"] .matrix td.matrix-value:not(.has-value){color:#6272a4}
+html[data-theme="dark"] .matrix td.matrix-value:hover{outline-color:#bd93f9;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+html[data-theme="dark"] .matrix td.matrix-total{background:rgba(189,147,249,.16);color:#e2d0ff}
+html[data-theme="dark"] .matrix td.matrix-total:hover{background:rgba(189,147,249,.26)}
+html[data-theme="dark"] .matrix tr.matrix-grand-total th,
+html[data-theme="dark"] .matrix tr.matrix-grand-total td{border-top-color:#44475a}
+html[data-theme="dark"] .matrix td.matrix-total.grand{background:#bd93f9;color:#1e1f29}
+html[data-theme="dark"] .matrix td.matrix-total.grand:hover{background:#caa6ff}
+html[data-theme="dark"] .matrix-caption{background:#252732;border-top-color:#3a3d4f;color:#9aa5ce}
+
+html[data-theme="dark"] .analysis-drill-overlay,
+html[data-theme="dark"] .overlay{background:rgba(8,9,14,.68)}
+html[data-theme="dark"] .analysis-drill-modal{background:#282a36;border-left-color:#44475a;box-shadow:-18px 0 54px rgba(0,0,0,.55)}
+html[data-theme="dark"] .analysis-drill-modal::before,
+html[data-theme="dark"] .modal::before{background:#6272a4}
+html[data-theme="dark"] .analysis-drill-head{background:#242632;border-bottom-color:#3a3d4f}
+html[data-theme="dark"] .analysis-drill-head h2{color:#f8f8f2}
+html[data-theme="dark"] .analysis-drill-search{background:#282a36;border-bottom-color:#3a3d4f}
+html[data-theme="dark"] .analysis-drill-search input{background:#21222c;border-color:#44475a;color:#f8f8f2}
+html[data-theme="dark"] .analysis-drill-search input:focus{border-color:#bd93f9;box-shadow:0 0 0 3px rgba(189,147,249,.2)}
+html[data-theme="dark"] .analysis-drill-row{border-bottom-color:#343746}
+html[data-theme="dark"] .analysis-drill-row:hover{background:#313444}
+html[data-theme="dark"] .analysis-drill-ref{color:#8be9fd}
+html[data-theme="dark"] .analysis-drill-sub{color:#d7dae6}
+
+html[data-theme="dark"] .dq-section-head{background:#2f3241;border-color:#44475a;color:#f8f8f2}
+html[data-theme="dark"] .dq-badge.covered{background:rgba(80,250,123,.14);color:#69ff94;border-color:rgba(80,250,123,.32)}
+html[data-theme="dark"] .dq-badge.partial{background:rgba(255,184,108,.15);color:#ffb86c;border-color:rgba(255,184,108,.34)}
+html[data-theme="dark"] .dq-badge.manual{background:rgba(255,85,85,.17);color:#ff7e7e;border-color:rgba(255,85,85,.36)}
+html[data-theme="dark"] .dq-item{border-bottom-color:#343746}
+html[data-theme="dark"] .dq-item:hover{background:#313444}
+html[data-theme="dark"] .dq-item-ref{color:#8be9fd}
+html[data-theme="dark"] .dq-item-detail{color:#d7dae6}
+
+html[data-theme="dark"] .modal{background:#282a36;border:1px solid #44475a;box-shadow:0 28px 72px rgba(0,0,0,.62)}
+html[data-theme="dark"] .modal-head{background:#242632;border-bottom-color:#3a3d4f}
+html[data-theme="dark"] .modal-title{color:#f8f8f2}
+html[data-theme="dark"] .modal-copy-btn,
+html[data-theme="dark"] .modal-nav-btn{background:#2f3241;border-color:#44475a;color:#e6e8f2}
+html[data-theme="dark"] .modal-copy-btn:hover,
+html[data-theme="dark"] .modal-nav-btn:hover:not(:disabled){background:#3a3d50;border-color:#bd93f9;color:#e2d0ff}
+html[data-theme="dark"] .close{color:#9aa5ce}
+html[data-theme="dark"] .close:hover{background:#3a3d50;color:#f8f8f2}
+html[data-theme="dark"] .lifecycle-bar{background:#21222c;border-bottom-color:#3a3d4f}
+html[data-theme="dark"] .lc-step{background:#282a36;border-color:#3e4154}
+html[data-theme="dark"] .lc-step.done{background:rgba(80,250,123,.09);border-color:rgba(80,250,123,.28)}
+html[data-theme="dark"] .lc-step.active{background:rgba(189,147,249,.12);border-color:rgba(189,147,249,.36)}
+html[data-theme="dark"] .lc-step.warn{background:rgba(255,85,85,.12);border-color:rgba(255,85,85,.34)}
+html[data-theme="dark"] .lc-num{background:#3a3d50;color:#b6bdd8}
+html[data-theme="dark"] .lc-step.done .lc-num{background:#23874c;color:#f8f8f2}
+html[data-theme="dark"] .lc-step.active .lc-num{background:#bd93f9;color:#1e1f29}
+html[data-theme="dark"] .lc-step.warn .lc-num{background:#c93842;color:#f8f8f2}
+html[data-theme="dark"] .lc-copy strong{color:#f8f8f2}
+html[data-theme="dark"] .card{background:#252732;border-color:#3a3d4f}
+html[data-theme="dark"] .card-head{border-bottom-color:#3a3d4f;color:#f8f8f2}
+html[data-theme="dark"] .icon.v{background:rgba(80,250,123,.16);color:#69ff94}
+html[data-theme="dark"] .icon.j{background:rgba(255,184,108,.16);color:#ffb86c}
+html[data-theme="dark"] .icon.e{background:rgba(241,250,140,.14);color:#f1fa8c}
+html[data-theme="dark"] .icon.r{background:rgba(189,147,249,.16);color:#d6bcfa}
+html[data-theme="dark"] .detail dd{color:#e6e8f2}
+html[data-theme="dark"] .detail a{color:#8be9fd}
+html[data-theme="dark"] .side-tabs{background:#21222c;border-bottom-color:#3a3d4f}
+html[data-theme="dark"] .side-tab.active{color:#bd93f9;border-color:#bd93f9}
+html[data-theme="dark"] .related-item{border-bottom-color:#343746}
+html[data-theme="dark"] .related-item:hover{background:#313444}
+html[data-theme="dark"] .related-item.current{background:rgba(189,147,249,.14)}
+html[data-theme="dark"] .related-item .doc{color:#8be9fd}
+html[data-theme="dark"] .notes{color:#d7dae6}
+html[data-theme="dark"] .toast{background:#191a22;color:#f8f8f2;border:1px solid #44475a}
+
+html[data-theme="dark"] .ltia-skeleton,
+html[data-theme="dark"] body.is-loading .kpi .value,
+html[data-theme="dark"] body.is-loading .ks b,
+html[data-theme="dark"] body.is-loading .analysis-kpi strong,
+html[data-theme="dark"] body.is-loading .analysis-card .chart-area:empty,
+html[data-theme="dark"] body.is-loading .analysis-card .donut-split:empty,
+html[data-theme="dark"] body.is-loading .analysis-card .horizontal-chart:empty,
+html[data-theme="dark"] body.is-loading .analysis-card .matrix-wrap:empty{
+  background:linear-gradient(100deg,#2f3241 18%,#3c4054 38%,#2f3241 58%);
+  background-size:220% 100%;
+}
+@media screen and (max-width:1050px){
+  html[data-theme="dark"] .primary-nav{border-top-color:#3a3d4f}
+}
+@media screen and (max-width:700px){
+  html[data-theme="dark"] .table-wrap th.row-no-head,
+  html[data-theme="dark"] .table-wrap th.ref-head{background:#313147}
+  html[data-theme="dark"] .table-wrap td.row-no,
+  html[data-theme="dark"] .table-wrap td.ref{background:#282a36}
+  html[data-theme="dark"] .table-wrap tbody tr:hover td.row-no,
+  html[data-theme="dark"] .table-wrap tbody tr:hover td.ref{background:#313444}
+}
+
 @media print{
   @page{size:A4 landscape;margin:10mm}
-  body{background:#fff !important;color:#111 !important}
+  html[data-theme="dark"]{color-scheme:light;--bg:#fff;--card:#fff;--text:#111;--text-secondary:#2c394f;--muted:#566378;--line:#cfd6e3}
+  html,body,html[data-theme="dark"] body{background:#fff !important;color:#111 !important}
   .topbar,.toolbar,.filter-chipbar,.footerbar,.analysis-drill-overlay,.overlay,.btn{display:none !important}
   .main{padding:0 !important;max-width:none !important}
   .kpis{grid-template-columns:repeat(5,1fr) !important;gap:6px !important;margin-bottom:10px !important}
-  .kpi{height:auto !important;box-shadow:none !important;border:1px solid #cfd6e3 !important;break-inside:avoid}
-  .table-card,.table-wrap{overflow:visible !important;height:auto !important;max-height:none !important;border:0 !important}
+  .kpi,html[data-theme="dark"] .kpi{height:auto !important;background:#fff !important;color:#111 !important;box-shadow:none !important;border:1px solid #cfd6e3 !important;break-inside:avoid}
+  html[data-theme="dark"] .kpi .value,html[data-theme="dark"] .ks b{color:#111 !important}
+  .table-card,.table-wrap,html[data-theme="dark"] .table-card{overflow:visible !important;height:auto !important;max-height:none !important;border:0 !important;background:#fff !important}
   .table-wrap table{min-width:0 !important;width:100% !important;font-size:8pt !important;border-collapse:collapse !important}
   .table-wrap th,.table-wrap td{position:static !important;left:auto !important;box-shadow:none !important;white-space:normal !important;padding:5px 4px !important}
+  html[data-theme="dark"] .table-wrap th,html[data-theme="dark"] .table-wrap td,html[data-theme="dark"] .ref,html[data-theme="dark"] .subject{background:#fff !important;color:#111 !important;border-color:#cfd6e3 !important}
 }
 </style>
 </head>
@@ -2386,6 +2802,10 @@ body.data-ready .table-card{animation:ltiaReveal .32s ease-out .06s both}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
         <span data-i18n="btn_reset">Reset</span>
         <span class="reset-badge" id="resetBadge">0</span>
+      </button>
+      <button type="button" class="btn theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Switch to dark theme" aria-pressed="false" data-tip="Switch to Dracula dark theme">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
     </div>
   </header>
@@ -3145,7 +3565,9 @@ const I18N = {
     toast_copied: 'Copied to clipboard',
     toast_copy_fail: 'Unable to copy automatically',
     toast_refreshed: 'Excel workbook refreshed',
-    toast_no_export: 'No matching documents to export'
+    toast_no_export: 'No matching documents to export',
+    tip_theme_dark: 'Switch to Dracula dark theme',
+    tip_theme_light: 'Switch to light theme'
   },
   vi: {
     page_title: 'LTIA ICT – Quản lý Hồ sơ Tài liệu',
@@ -3283,7 +3705,9 @@ const I18N = {
     toast_copied: 'Đã sao chép vào bộ nhớ tạm',
     toast_copy_fail: 'Không thể tự động sao chép',
     toast_refreshed: 'Đã cập nhật lại dữ liệu Excel',
-    toast_no_export: 'Không có hồ sơ phù hợp để xuất'
+    toast_no_export: 'Không có hồ sơ phù hợp để xuất',
+    tip_theme_dark: 'Chuyển sang giao diện tối (Dracula)',
+    tip_theme_light: 'Chuyển sang giao diện sáng'
   },
   ja: {
     page_title: 'LTIA ICT 文書管理ダッシュボード',
@@ -3421,7 +3845,9 @@ const I18N = {
     toast_copied: 'クリップボードにコピーしました',
     toast_copy_fail: '自動コピーできませんでした',
     toast_refreshed: 'Excelデータを更新しました',
-    toast_no_export: '出力対象の文書がありません'
+    toast_no_export: '出力対象の文書がありません',
+    tip_theme_dark: 'ダークテーマ（Dracula）に切替',
+    tip_theme_light: 'ライトテーマに切替'
   }
 };
 
@@ -3432,6 +3858,34 @@ function L(en, vi, ja) {
 }
 function t(key) {
   return (I18N[subjectLang] && I18N[subjectLang][key]) || I18N.en[key] || key;
+}
+function isDarkTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'dark';
+}
+function updateThemeToggleUI() {
+  const btn = document.getElementById('themeToggleBtn');
+  if (!btn) return;
+  const dark = isDarkTheme();
+  const label = dark ? t('tip_theme_light') : t('tip_theme_dark');
+  btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('data-tip', label);
+}
+function applyTheme(theme, persist = true) {
+  const dark = theme === 'dark';
+  if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+  else document.documentElement.removeAttribute('data-theme');
+  if (persist) {
+    try { localStorage.setItem('ltia_theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  updateThemeToggleUI();
+  if (activePage === 'analysis' && DATA.length) {
+    renderAnalysis(filtered());
+  }
+}
+function toggleTheme() {
+  if (window.hideLtiaTooltip) window.hideLtiaTooltip();
+  applyTheme(isDarkTheme() ? 'light' : 'dark', true);
 }
 function holderText(raw) {
   const s = String(raw || '').trim();
@@ -3507,6 +3961,7 @@ function applyLanguageUI() {
   const freezeBtn = document.getElementById('freezeBtn');
   if (freezeLbl) freezeLbl.textContent = frozen ? t('btn_unfreeze') : t('btn_freeze');
   if (freezeBtn) freezeBtn.setAttribute('data-tip', frozen ? t('title_unfreeze') : t('title_freeze'));
+  updateThemeToggleUI();
   updateDateDisplay();
   updateScopeUI();
   if (DATA.length) {
@@ -5131,9 +5586,8 @@ function updateSyncPopover() {
   if (state) {
     const err = document.body.classList.contains('data-error');
     state.textContent = err ? t('sync_error') : t('sync_synced');
-    state.style.background = err ? '#fdeceb' : '#e8f7ec';
-    state.style.color = err ? '#992c24' : '#1f7a49';
-    state.style.borderColor = err ? '#f2c7c3' : '#bee3c8';
+    state.classList.toggle('is-error', err);
+    state.classList.toggle('is-synced', !err);
   }
   grid.innerHTML = `
     <dt>${esc(t('sync_workbook'))}</dt><dd>ICT-RFA-RFI-lists-New.xlsx</dd>
@@ -5602,6 +6056,7 @@ function mountAnalysisChart(id, options, targetEl = null) {
     ...options,
     chart: {
       ...(options.chart || {}),
+      background: 'transparent',
       redrawOnWindowResize: false,
       redrawOnParentResize: false
     }
@@ -5612,6 +6067,9 @@ function mountAnalysisChart(id, options, targetEl = null) {
 }
 
 function analysisPalette() {
+  if (isDarkTheme()) {
+    return ['#7c5cbf', '#1f7a54', '#247399', '#a35814', '#bf3640', '#a83878', '#5360b0', '#8250b5', '#217373', '#a34932'];
+  }
   return ['#3562c9', '#2b9c8c', '#d88c2c', '#c45047', '#3d82a8', '#2a8f63', '#5c7fd4', '#b87633', '#527796', '#b55f52'];
 }
 
@@ -5775,6 +6233,7 @@ function renderMonthlyChart(rows) {
     { name: L('Employer responded', 'CĐT phản hồi', '発注者回答'), prefix: 'emp' }
   ];
   const isMany = keys.length > 16;
+  const dark = isDarkTheme();
   mountAnalysisChart('monthlyChart', {
     chart: {
       type: 'bar',
@@ -5797,32 +6256,32 @@ function renderMonthlyChart(rows) {
       { name: seriesMeta[1].name, data: data.map(x => x.jcjv) },
       { name: seriesMeta[2].name, data: data.map(x => x.employer) }
     ],
-    colors: ['#3562c9', '#d88c2c', '#2b9c8c'],
+    colors: dark ? ['#bd93f9', '#ffb86c', '#50fa7b'] : ['#3562c9', '#d88c2c', '#2b9c8c'],
     plotOptions: { bar: { columnWidth: isMany ? '72%' : '54%', borderRadius: isMany ? 2 : 4, borderRadiusApplication: 'end' } },
     dataLabels: { enabled: false },
     stroke: { show: true, width: isMany ? 1 : 2, colors: ['transparent'] },
-    grid: { borderColor: '#edf0f5', strokeDashArray: 4, padding: { left: 4, right: 8 } },
+    grid: { borderColor: dark ? '#383b4e' : '#edf0f5', strokeDashArray: 4, padding: { left: 4, right: 8 } },
     xaxis: {
       categories: data.map(x => x.month),
       tickAmount: isMany ? 12 : undefined,
       axisBorder: { show: false },
       axisTicks: { show: false },
-      labels: { style: { colors: '#5b667a', fontSize: '11px' }, rotate: 0, hideOverlappingLabels: true }
+      labels: { style: { colors: dark ? '#b4bedb' : '#5b667a', fontSize: '11px' }, rotate: 0, hideOverlappingLabels: true }
     },
     yaxis: {
       min: 0,
       forceNiceScale: true,
-      labels: { style: { colors: '#5b667a', fontSize: '11px' }, formatter: v => Math.round(v) }
+      labels: { style: { colors: dark ? '#b4bedb' : '#5b667a', fontSize: '11px' }, formatter: v => Math.round(v) }
     },
     legend: {
       position: 'bottom',
       horizontalAlign: 'center',
       fontSize: '12px',
-      labels: { colors: '#3d4a5f' },
+      labels: { colors: dark ? '#e2e5f0' : '#3d4a5f' },
       markers: { radius: 8 },
       itemMargin: { horizontal: 12, vertical: 4 }
     },
-    tooltip: { shared: true, intersect: false, y: { formatter: v => L(`${v} documents`, `${v} hồ sơ`, `${v}件`) } },
+    tooltip: { theme: dark ? 'dark' : 'light', shared: true, intersect: false, y: { formatter: v => L(`${v} documents`, `${v} hồ sơ`, `${v}件`) } },
     states: { hover: { filter: { type: 'lighten', value: 0.08 } }, active: { filter: { type: 'none' } } }
   });
 }
@@ -5851,6 +6310,7 @@ function renderDonut(id, items, opts = {}) {
 
   const ringEl = document.getElementById(id + 'Ring');
   const ringSize = window.innerWidth <= 700 ? 196 : window.innerWidth <= 1340 ? 196 : 216;
+  const dark = isDarkTheme();
   mountAnalysisChart(id, {
     chart: {
       type: 'donut',
@@ -5871,7 +6331,7 @@ function renderDonut(id, items, opts = {}) {
     series: visible.map(x => x.value),
     labels: visible.map(x => x.label),
     colors: visible.map(x => x.color),
-    stroke: { width: 3, colors: ['#fff'] },
+    stroke: { width: 3, colors: [dark ? '#282a36' : '#fff'] },
     dataLabels: { enabled: false },
     legend: { show: false },
     plotOptions: {
@@ -5881,14 +6341,14 @@ function renderDonut(id, items, opts = {}) {
           size: '68%',
           labels: {
             show: true,
-            name: { show: true, fontSize: '11px', color: '#5b667a', offsetY: 22 },
-            value: { show: true, fontSize: '24px', fontWeight: 800, color: '#1f2b3d', offsetY: -12 },
+            name: { show: true, fontSize: '11px', color: dark ? '#9aa5ce' : '#5b667a', offsetY: 22 },
+            value: { show: true, fontSize: '24px', fontWeight: 800, color: dark ? '#f8f8f2' : '#1f2b3d', offsetY: -12 },
             total: {
               show: true,
               label: centerLabel,
               fontSize: '11px',
               fontWeight: 700,
-              color: '#5b667a',
+              color: dark ? '#9aa5ce' : '#5b667a',
               formatter: () => total.toLocaleString()
             }
           }
@@ -5896,6 +6356,7 @@ function renderDonut(id, items, opts = {}) {
       }
     },
     tooltip: {
+      theme: dark ? 'dark' : 'light',
       y: {
         formatter: v => `${v.toLocaleString()}${L(' records', ' hồ sơ', '件')} (${total ? ((v / total) * 100).toFixed(1) : '0.0'}%)`
       }
@@ -5915,6 +6376,7 @@ function renderBars(id, items, fallbackColor, opts = {}) {
   }
   const ordered = opts.preserveOrder ? items.slice() : items.slice().sort((a, b) => b.value - a.value);
   const maxVal = Math.max(1, ...ordered.map(x => x.value));
+  const dark = isDarkTheme();
   const palette = ordered.map((item, i) => item.color || fallbackColor || analysisPalette()[i % analysisPalette().length]);
 
   const alignBarLabels = (ctx) => {
@@ -5972,7 +6434,7 @@ function renderBars(id, items, fallbackColor, opts = {}) {
       enabled: true,
       textAnchor: 'start',
       offsetX: 10,
-      style: { fontSize: '12px', fontWeight: 700, colors: ['#26344c'] },
+      style: { fontSize: '12px', fontWeight: 700, colors: [dark ? '#f8f8f2' : '#26344c'] },
       background: { enabled: false },
       formatter: val => {
         const pct = total ? Math.round((val / total) * 100) : 0;
@@ -5991,18 +6453,19 @@ function renderBars(id, items, fallbackColor, opts = {}) {
       labels: {
         minWidth: 118,
         maxWidth: 165,
-        style: { colors: '#3d4a5f', fontSize: '12px', fontWeight: 650 }
+        style: { colors: dark ? '#d7dae6' : '#3d4a5f', fontSize: '12px', fontWeight: 650 }
       }
     },
     grid: {
       show: true,
-      borderColor: '#f1f4f9',
+      borderColor: dark ? '#383b4e' : '#f1f4f9',
       xaxis: { lines: { show: true } },
       yaxis: { lines: { show: false } },
       padding: { left: 10, right: 36, top: 2, bottom: 2 }
     },
     legend: { show: false },
     tooltip: {
+      theme: dark ? 'dark' : 'light',
       y: {
         formatter: v => `${v.toLocaleString()}${L(' documents', ' hồ sơ', '件')} (${total ? ((v / total) * 100).toFixed(1) : '0.0'}%)`
       }
@@ -6015,6 +6478,7 @@ function renderEmployerPanel(rows) {
   const titleEl = document.getElementById('employerCardTitle');
   const descEl = document.getElementById('employerCardDesc');
   const sumEl = document.getElementById('employerSummaryLine');
+  const dark = isDarkTheme();
 
   if (employerChartMode === 'aging') {
     if (titleEl) titleEl.textContent = L('Employer Waiting Aging', 'Thời gian chờ phản hồi CĐT', '発注者 回答待機日数');
@@ -6025,11 +6489,11 @@ function renderEmployerPanel(rows) {
     );
     const empWait = rows.filter(x => x.current_holder === 'Employer' && x.employer_wait_days !== null);
     const buckets = [
-      { label: L('> 180 days', '> 180 ngày', '180日超'), key: 'empwait:181+', color: '#c45047', value: empWait.filter(x => x.employer_wait_days > 180).length },
-      { label: L('91–180 days', '91–180 ngày', '91–180日'), key: 'empwait:91-180', color: '#d66d3c', value: empWait.filter(x => x.employer_wait_days >= 91 && x.employer_wait_days <= 180).length },
-      { label: L('31–90 days', '31–90 ngày', '31–90日'), key: 'empwait:31-90', color: '#d88c2c', value: empWait.filter(x => x.employer_wait_days >= 31 && x.employer_wait_days <= 90).length },
-      { label: L('15–30 days', '15–30 ngày', '15–30日'), key: 'empwait:15-30', color: '#3d82a8', value: empWait.filter(x => x.employer_wait_days >= 15 && x.employer_wait_days <= 30).length },
-      { label: L('≤ 14 days', '≤ 14 ngày', '14日以内'), key: 'empwait:0-14', color: '#2b9c8c', value: empWait.filter(x => x.employer_wait_days <= 14).length }
+      { label: L('> 180 days', '> 180 ngày', '180日超'), key: 'empwait:181+', color: dark ? '#ff5555' : '#c45047', value: empWait.filter(x => x.employer_wait_days > 180).length },
+      { label: L('91–180 days', '91–180 ngày', '91–180日'), key: 'empwait:91-180', color: dark ? '#ff79c6' : '#d66d3c', value: empWait.filter(x => x.employer_wait_days >= 91 && x.employer_wait_days <= 180).length },
+      { label: L('31–90 days', '31–90 ngày', '31–90日'), key: 'empwait:31-90', color: dark ? '#ffb86c' : '#d88c2c', value: empWait.filter(x => x.employer_wait_days >= 31 && x.employer_wait_days <= 90).length },
+      { label: L('15–30 days', '15–30 ngày', '15–30日'), key: 'empwait:15-30', color: dark ? '#8be9fd' : '#3d82a8', value: empWait.filter(x => x.employer_wait_days >= 15 && x.employer_wait_days <= 30).length },
+      { label: L('≤ 14 days', '≤ 14 ngày', '14日以内'), key: 'empwait:0-14', color: dark ? '#50fa7b' : '#2b9c8c', value: empWait.filter(x => x.employer_wait_days <= 14).length }
     ];
     renderBars('employerChart', buckets, '#297499', {
       preserveOrder: true,
@@ -6058,7 +6522,9 @@ function renderEmployerPanel(rows) {
     '発行済の発注者回答コード（A / B / C / RBE）。棒をクリックして確認。'
   );
   const statusOrder = { A: 1, B: 2, C: 3, RBE: 4, RFCS: 5 };
-  const statusColors = { A: '#248f68', B: '#d88c2c', C: '#c45047', RBE: '#3562c9', RFCS: '#527796' };
+  const statusColors = dark
+    ? { A: '#50fa7b', B: '#ffb86c', C: '#ff5555', RBE: '#bd93f9', RFCS: '#8be9fd' }
+    : { A: '#248f68', B: '#d88c2c', C: '#c45047', RBE: '#3562c9', RFCS: '#527796' };
   const statusNames = L(
     { A: 'A · Approved', B: 'B · Comments', C: 'C · Revise (Reject)', RBE: 'RBE · Answered', RFCS: 'RFCS · JCJV' },
     { A: 'A · Phê duyệt', B: 'B · Kèm ý kiến', C: 'C · Trả lại (Nộp lại)', RBE: 'RBE · Đã trả lời', RFCS: 'RFCS · JCJV' },
@@ -6095,6 +6561,7 @@ function renderKeywordTreemap(items) {
     return;
   }
   const sorted = items.slice().sort((a, b) => b.value - a.value);
+  const dark = isDarkTheme();
   const palette = analysisPalette();
   const width = root.clientWidth || 640;
   const height = width < 420 ? 250 : width < 720 ? 270 : 286;
@@ -6132,7 +6599,7 @@ function renderKeywordTreemap(items) {
     },
     dataLabels: {
       enabled: true,
-      style: { fontSize: width < 420 ? '11px' : '12.5px', fontWeight: 800, colors: ['#ffffff'] },
+      style: { fontSize: width < 420 ? '11px' : '12.5px', fontWeight: 800, colors: [dark ? '#f8f8f2' : '#ffffff'] },
       formatter: (text, opts) => {
         const value = Number(opts.value || 0);
         const share = total ? value / total : 0;
@@ -6140,9 +6607,10 @@ function renderKeywordTreemap(items) {
       },
       offsetY: -2
     },
-    stroke: { width: 2.5, colors: ['#ffffff'] },
+    stroke: { width: 2.5, colors: [dark ? '#282a36' : '#ffffff'] },
     legend: { show: false },
     tooltip: {
+      theme: dark ? 'dark' : 'light',
       y: {
         title: {
           formatter: (_, opts) => {
@@ -6352,13 +6820,14 @@ function renderAnalysis(rows) {
         `発注者待ち内訳: JCJV提案 B/C ${empJcjvBC}件、A/RFCS ${empJcjvPos}件`
       ))}" onclick="openAnalysisDrill('${esc(L('Pending Employer (JCJV B/C proposed)', 'Đang chờ CĐT (JCJV đề xuất B/C)', '発注者待ち（JCJV提案 B/C）'))}','empjcjv:bc')"><span>${L('Employer pending · JCJV B/C', 'Chờ CĐT · JCJV đề xuất B/C', '発注者待ち · JCJV提案 B/C')}</span><strong>${empJcjvBC} / ${empRows.length}</strong></button>`
     : '';
+  const dark = isDarkTheme();
   renderDonut('workflowChart', [
-    { label: L('Under Review (JCJV)', 'Đang xem xét (JCJV)', '審査中 (JCJV)'), key: 'holder:JCJV', value: jcjvRows.length, color: '#3562c9' },
-    { label: L('Under Review (Employer)', 'Đang xem xét (CĐT)', '審査中 (発注者)'), key: 'holder:Employer', value: empRows.length, color: '#2b9c8c' },
-    { label: holderText('Vietur - Resubmission'), key: 'holder:Vietur - Resubmission', value: rows.filter(x => x.current_holder === 'Vietur - Resubmission').length, color: '#d88c2c' },
-    { label: holderText('ETC - Resubmission'), key: 'holder:ETC - Resubmission', value: rows.filter(x => x.current_holder === 'ETC - Resubmission').length, color: '#b87633' },
-    { label: holderText('Closed'), key: 'holder:Closed', value: rows.filter(x => x.current_holder === 'Closed').length, color: '#6e7f98' },
-    { label: holderText('Withdrawn / Changed'), key: 'holder:Withdrawn / Changed', value: rows.filter(x => x.current_holder === 'Withdrawn / Changed').length, color: '#c45047' }
+    { label: L('Under Review (JCJV)', 'Đang xem xét (JCJV)', '審査中 (JCJV)'), key: 'holder:JCJV', value: jcjvRows.length, color: dark ? '#bd93f9' : '#3562c9' },
+    { label: L('Under Review (Employer)', 'Đang xem xét (CĐT)', '審査中 (発注者)'), key: 'holder:Employer', value: empRows.length, color: dark ? '#8be9fd' : '#2b9c8c' },
+    { label: holderText('Vietur - Resubmission'), key: 'holder:Vietur - Resubmission', value: rows.filter(x => x.current_holder === 'Vietur - Resubmission').length, color: dark ? '#ffb86c' : '#d88c2c' },
+    { label: holderText('ETC - Resubmission'), key: 'holder:ETC - Resubmission', value: rows.filter(x => x.current_holder === 'ETC - Resubmission').length, color: dark ? '#ff79c6' : '#b87633' },
+    { label: holderText('Closed'), key: 'holder:Closed', value: rows.filter(x => x.current_holder === 'Closed').length, color: dark ? '#7384b8' : '#6e7f98' },
+    { label: holderText('Withdrawn / Changed'), key: 'holder:Withdrawn / Changed', value: rows.filter(x => x.current_holder === 'Withdrawn / Changed').length, color: dark ? '#ff5555' : '#c45047' }
   ], { centerLabel: scopeMode === 'latest' ? L('ACTIVE', 'HIỆN HÀNH', '有効') : L('RECORDS', 'HỒ SƠ', '件数'), noteHtml: empNoteHtml });
 
   const responded = rows.filter(x => ['Timely response', 'Late response'].includes(x.response_assessment));
@@ -6366,8 +6835,8 @@ function renderAnalysis(rows) {
   const within14 = responded.filter(x => x.jcjv_within_14 === true).length;
   const pct14 = responded.length ? ((within14 / responded.length) * 100).toFixed(1) : '0.0';
   renderDonut('responseChart', [
-    { label: L('Timely response (≤21d)', 'Đúng hạn (≤21 ngày)', '期限内回答 (≤21日)'), key: 'response:Timely response', value: responded.filter(x => x.response_assessment === 'Timely response').length, color: '#2b9c8c' },
-    { label: L('Late response (>21d)', 'Trễ hạn (>21 ngày)', '期限超過回答 (>21日)'), key: 'response:Late response', value: responded.filter(x => x.response_assessment === 'Late response').length, color: '#c45047' }
+    { label: L('Timely response (≤21d)', 'Đúng hạn (≤21 ngày)', '期限内回答 (≤21日)'), key: 'response:Timely response', value: responded.filter(x => x.response_assessment === 'Timely response').length, color: dark ? '#50fa7b' : '#2b9c8c' },
+    { label: L('Late response (>21d)', 'Trễ hạn (>21 ngày)', '期限超過回答 (>21日)'), key: 'response:Late response', value: responded.filter(x => x.response_assessment === 'Late response').length, color: dark ? '#ff5555' : '#c45047' }
   ], {
     centerLabel: L('RESPONDED', 'ĐÃ PHẢN HỒI', '回答済'),
     noteHtml:
@@ -6391,9 +6860,9 @@ function renderAnalysis(rows) {
   }
   const resubPool = scopeMode === 'latest' ? openResubRows : resubRows;
   const delays = [
-    { label: L('Over 14 days', 'Quá 14 ngày', '14日超'), key: 'delay:15+', color: '#c45047', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) > 14).length },
-    { label: L('8–14 days late', 'Trễ 8–14 ngày', '8–14日遅延'), key: 'delay:8-14', color: '#d88c2c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 8 && Number(resubDelayedDays(x) || 0) <= 14).length },
-    { label: L('1–7 days late', 'Trễ 1–7 ngày', '1–7日遅延'), key: 'delay:1-7', color: '#2b9c8c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 1 && Number(resubDelayedDays(x) || 0) <= 7).length }
+    { label: L('Over 14 days', 'Quá 14 ngày', '14日超'), key: 'delay:15+', color: dark ? '#ff5555' : '#c45047', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) > 14).length },
+    { label: L('8–14 days late', 'Trễ 8–14 ngày', '8–14日遅延'), key: 'delay:8-14', color: dark ? '#ffb86c' : '#d88c2c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 8 && Number(resubDelayedDays(x) || 0) <= 14).length },
+    { label: L('1–7 days late', 'Trễ 1–7 ngày', '1–7日遅延'), key: 'delay:1-7', color: dark ? '#50fa7b' : '#2b9c8c', value: resubPool.filter(x => Number(resubDelayedDays(x) || 0) >= 1 && Number(resubDelayedDays(x) || 0) <= 7).length }
   ];
   renderBars('resubChart', delays, '#c45047', {
     preserveOrder: true,
