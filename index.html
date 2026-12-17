@@ -5120,6 +5120,14 @@ function dateLongText(s) {
   if (subjectLang === 'ja') return `${p.yyyy}年${p.m}月${p.d}日`;
   return `${EN_MONTHS[p.m - 1]} ${p.d}${enOrdinalSuffix(p.d)} ${p.yyyy}`;
 }
+function dateLongMarkup(s) {
+  const p = parseDateParts(s);
+  if (!p) return esc(s || '');
+  if (subjectLang === 'en') {
+    return `${EN_MONTHS[p.m - 1]} ${p.d}<sup class="date-ord">${enOrdinalSuffix(p.d)}</sup> ${p.yyyy}`;
+  }
+  return esc(dateLongText(s));
+}
 function dateTip(s) {
   return parseDateParts(s) ? dateLongText(s) : '';
 }
@@ -5128,7 +5136,7 @@ function dateCell(s) {
   const formatted = datev(s);
   const tip = dateTip(s);
   return tip
-    ? `<span class="date-val" data-tip="${esc(tip)}">${esc(formatted)}</span>`
+    ? `<span class="date-val" data-tip="${esc(tip)}" data-date-tip="${esc(s)}">${esc(formatted)}</span>`
     : esc(formatted);
 }
 function dateLongHtml(s) {
@@ -5138,10 +5146,7 @@ function dateLongHtml(s) {
   const shortStr = datev(s);
   const longTip = dateTip(s);
   const langCls = subjectLang === 'vi' ? 'is-vi' : subjectLang === 'ja' ? 'is-ja' : 'is-en';
-  const longInner = subjectLang === 'en'
-    ? `${EN_MONTHS[p.m - 1]} ${p.d}<sup class="date-ord">${enOrdinalSuffix(p.d)}</sup> ${p.yyyy}`
-    : esc(dateLongText(s));
-  return `<span class="date-full-wrap ${langCls}"><span class="date-long">${longInner}</span><span class="date-short" data-tip="${esc(longTip)}">${esc(shortStr)}</span></span>`;
+  return `<span class="date-full-wrap ${langCls}"><span class="date-long">${dateLongMarkup(s)}</span><span class="date-short" data-tip="${esc(longTip)}" data-date-tip="${esc(s)}">${esc(shortStr)}</span></span>`;
 }
 function employerResponseDays(x) {
   const emp = Number(x.employer_hard_serial || x.employer_email_serial || 0);
@@ -6514,7 +6519,9 @@ function closeSyncPopover() {
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (activeTarget !== el || !document.body.contains(el)) return;
-      tipEl.textContent = text;
+      const rawDate = el.getAttribute('data-date-tip');
+      if (rawDate) tipEl.innerHTML = dateLongMarkup(rawDate);
+      else tipEl.textContent = text;
       tipEl.setAttribute('aria-hidden', 'false');
       positionTip(el);
       tipEl.classList.add('show');
